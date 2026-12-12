@@ -1,0 +1,48 @@
+; Guigo Fighters - sistema/menu (esqueleto pt-BR)
+; Menu, intro, modos e sons entram um de cada vez, aprovados pelo Guigo.
+[Info]
+name = "Guigo Fighters"
+author = "DarknessMetal7"
+versiondate = 12,12,2026
+mugenversion = 1.1
+localcoord = 426,240
+
+[Files]
+spr = system.sff
+snd = system.snd
+logo.storyboard =
+intro.storyboard =
+select = select.def
+fight = fight.def
+font1 = font/f-4x6.def
+font2 = font/f-6x9.def
+font3 = font/jg.fnt
+
+[Music]
+title.bgm = sound/menu.ogg
+title.bgm.loop = 1
+select.bgm = sound/selecao.ogg
+select.bgm.loop = 1
+vs.bgm = sound/versus.ogg
+victory.bgm = sound/vitoria.ogg
+
+[Title Info]
+fadein.time = 10
+fadeout.time = 10
+menu.pos = 213,150
+menu.item.font = 3,0,0
+menu.item.active.font = 3,5,0
+menu.item.spacing = 0,16
+menu.window.margins.y = 12,8
+menu.window.visibleitems = 5
+menu.boxcursor.visible = 1
+menu.boxcursor.coords = -80,-10,80,6
+menu.move.snd = 100,0
+menu.done.snd = 100,1
+cursor.move.snd = 100,0
+cursor.done.snd = 100,1
+cancel.snd = 100,2
+
+; Itens do menu principal (pt-BR) - ordem da lista do Guigo:
+; Arcade/Historia, Versus CPU, Versus 2P, Treino, Opcoes (tempo, vidas,
+; dificuldade da CPU, som), Sair.

@@ -1,0 +1,12 @@
+; Guigo Fighters - selecao de personagens/cenarios (esqueleto)
+; Novos lutadores (amigos/familia) entram aqui conforme forem aprovados.
+[Characters]
+guigo, stages/pratica.def
+randomselect
+
+[ExtraStages]
+stages/pratica.def
+
+[Options]
+arcade.maxmatches = 6,1,1,0,0,0,0,0,0,0
+team.maxmatches = 4,1,1,0,0,0,0,0,0,0
