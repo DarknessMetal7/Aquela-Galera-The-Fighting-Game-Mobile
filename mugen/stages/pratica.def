@@ -1,0 +1,80 @@
+; Guigo Fighters - cenario de pratica (grade roxa escura)
+; Primeiro cenario do jogo. Fundo e chao em grade, estilo treino.
+[Info]
+name = "Pratica"
+displayname = "Cenario de Pratica"
+versiondate = 12,12,2026
+mugenversion = 1.1
+author = "DarknessMetal7"
+
+[Camera]
+startx = 0
+starty = 0
+boundleft = -220
+boundright = 220
+boundhigh = -90
+boundlow = 0
+verticalfollow = .2
+floortension = 30
+tension = 50
+
+[PlayerInfo]
+p1startx = -70
+p1starty = 0
+p1startz = 0
+p1facing = 1
+p2startx = 70
+p2starty = 0
+p2startz = 0
+p2facing = -1
+leftbound = -1000
+rightbound = 1000
+
+[Bound]
+screenleft = 15
+screenright = 15
+
+[StageInfo]
+zoffset = 220
+zoffsetlink = 1
+autoturn = 1
+resetBG = 1
+localcoord = 426,240
+xscale = 1
+yscale = 1
+
+[Shadow]
+intensity = 96
+color = 0,0,0
+yscale = .3
+fade.range = -200,-50
+
+[Reflection]
+reflect = 0
+
+[Music]
+bgmusic = sound/pratica.ogg
+bgvolume = 255
+
+[BGdef]
+spr = pratica.sff
+debugbg = 0
+
+; Grade do fundo (roxa escura) - sprite repetido
+[BG Grade Fundo]
+type = normal
+spriteno = 0,0
+start = 0,0
+delta = .8,.8
+tile = 1,1
+tilespacing = 32,32
+
+; Grade do chao
+[BG Grade Chao]
+type = normal
+spriteno = 0,1
+start = 0,220
+delta = 1,1
+tile = 1,0
+tilespacing = 32,0
+layerno = 0
