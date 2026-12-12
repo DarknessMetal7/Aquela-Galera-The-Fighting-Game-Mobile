@@ -1,0 +1,305 @@
+; Guigo Fighters - estados do Guigo (esqueleto pt-BR)
+; Visual: magrinho (nunca musculoso), cabelao cacheado roxo escuro, colete metal,
+; camiseta Darkness Metal, jeans rasgado, tenis. Magia das trevas.
+; Animacoes (.air) e sprites (.sff) entram um movimento de cada vez, aprovados pelo Guigo.
+; A raposinha companheira e um Helper (ver chars/raposinha/README.md).
+
+[Data]
+life = 1000
+power = 3000
+attack = 100
+defence = 100
+fall.defence_up = 50
+liedown.time = 60
+airjuggle = 15
+sparkno = 2
+guard.sparkno = 40
+KO.echo = 0
+volume = 0
+IntPersistIndex = 60
+FloatPersistIndex = 40
+
+[Size]
+xscale = 1
+yscale = 1
+ground.back = 15
+ground.front = 16
+air.back = 12
+air.front = 12
+height = 60
+attack.dist = 160
+proj.attack.dist = 90
+proj.doscale = 0
+head.pos = -5, -90
+mid.pos = -5, -60
+shadowoffset = 0
+draw.offset = 0,0
+
+[Velocity]
+; Ritmo KOF 2002: rapido e responsivo (valores nossos, sem copiar a SNK)
+walk.fwd = 3.1
+walk.back = -2.7
+run.fwd = 6.2,0
+run.back = -5.4,-4.2
+jump.neu = 0,-9.0
+jump.back = -3.0
+jump.fwd = 3.0
+runjump.back = -3.4,-8.6
+runjump.fwd = 5.2,-8.6
+airjump.neu = 0,-8.6
+airjump.back = -3.0
+airjump.fwd = 3.0
+
+[Movement]
+airjump.num = 1
+airjump.height = 30
+yaccel = .55
+stand.friction = .92
+crouch.friction = .90
+; Tempos de animacao curtos (.air): idle 4-6 ticks/quadro, golpes 2-4,
+; recuperacoes curtas para combos rapidos encadearem.
+
+; ---------- Idle: bracos cruzados, aura roxa fraca, ansiedade ----------
+[Statedef 0]
+type = S
+physics = S
+sprpriority = 0
+
+[State 0, Animacao Idle]
+type = ChangeAnim
+trigger1 = Anim != 0
+value = 0
+; anim 0 = parado bracos cruzados; trecho de ansiedade (esticar bracos,
+; estalar dedos, revirar olhos) entra como anim 1 disparada de tempos em tempos.
+
+[State 0, Ansiedade]
+type = ChangeAnim
+trigger1 = Time > 240 && Random < 8
+value = 1
+
+[State 0, Chama Raposinha]
+type = Helper
+trigger1 = NumHelper(9000) = 0
+helpertype = normal
+name = "raposinha"
+ID = 9000
+stateno = 9000
+pos = -34,0
+postype = p1
+facing = 1
+keyctrl = 0
+ownpal = 1
+
+; ---------- Andar / pulo: estados comuns (common1.cns) ----------
+; Andar: 20/21. Pulo: 40-52. A raposinha segue no chao via Helper 9000.
+
+; ---------- Taunt 1: guitarra invisivel + chifrinho ----------
+[Statedef 195]
+type = S
+physics = S
+ctrl = 0
+anim = 195
+velset = 0,0
+
+[State 195, Fim]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; ---------- Taunt 2: estala dedos cruzando maos + ansiedade ----------
+[Statedef 196]
+type = S
+physics = S
+ctrl = 0
+anim = 196
+velset = 0,0
+
+[State 196, Fim]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; ---------- Golpes de trevas (esqueleto, dano de referencia) ----------
+; 1000 Orbe das Trevas (projetil carregavel) - dano 70-160
+[Statedef 1000]
+type = S
+physics = S
+ctrl = 0
+anim = 1000
+velset = 0,0
+
+[State 1000, Projetil]
+type = Projectile
+trigger1 = AnimElem = 3
+projID = 1001
+projanim = 1001
+projhitanim = 1002
+projremanim = 1002
+projcancelanim = 1002
+projscale = 1,1
+offset = 30,-58
+velocity = 5.5,0
+remvelocity = 0,0
+accel = 0,0
+projpriority = 1
+projsprpriority = 5
+projhits = 1
+projmisstime = 0
+projpriority = 1
+attr = S, SP
+hitflag = MAF
+guardflag = MA
+damage = 90,10
+guard.ctrltime = 12
+pausetime = 0,10
+sparkno = 2
+guard.sparkno = 40
+hitsound = S5,0
+guardsound = S6,0
+ground.type = High
+ground.slidetime = 12
+ground.hittime = 12
+ground.velocity = -4
+air.velocity = -3,-3
+getpower = 60,30
+givepower = 30,15
+fall = 0
+
+[State 1000, Fim]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; 1010 Avanco Sombrio - dano 80-120
+[Statedef 1010]
+type = S
+physics = S
+ctrl = 0
+anim = 1010
+
+[State 1010, Avanca]
+type = VelSet
+trigger1 = Time = 4
+x = 6
+
+[State 1010, Para]
+type = VelSet
+trigger1 = Time = 16
+x = 0
+
+[State 1010, Hit]
+type = HitDef
+trigger1 = AnimElem = 4
+attr = S, SA
+hitflag = MAF
+guardflag = MA
+damage = 100,12
+pausetime = 8,10
+sparkno = 2
+guard.sparkno = 40
+ground.slidetime = 14
+ground.hittime = 14
+ground.velocity = -5
+air.velocity = -4,-4
+fall = 1
+
+[State 1010, Fim]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; 1020 Teleporte de Sombra - recuperacao/mobilidade
+[Statedef 1020]
+type = S
+physics = N
+ctrl = 0
+anim = 1020
+velset = 0,0
+
+[State 1020, Some]
+type = NotHitBy
+trigger1 = Time >= 2 && Time <= 14
+value = SCA
+
+[State 1020, Move]
+type = PosAdd
+trigger1 = Time = 8
+x = 90
+
+[State 1020, Fim]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; 1030 Onda de Trevas - controle no chao, dano 70-110
+[Statedef 1030]
+type = S
+physics = S
+ctrl = 0
+anim = 1030
+velset = 0,0
+
+[State 1030, Projetil Rasteiro]
+type = Projectile
+trigger1 = AnimElem = 3
+projID = 1031
+projanim = 1031
+projhitanim = 1032
+projremanim = 1032
+projcancelanim = 1032
+offset = 26,-8
+velocity = 3.5,0
+attr = S, SP
+hitflag = MAF
+guardflag = MA
+damage = 80,10
+pausetime = 0,10
+sparkno = 2
+guard.sparkno = 40
+ground.slidetime = 12
+ground.hittime = 12
+ground.velocity = -4
+air.velocity = -3,-3
+fall = 1
+
+[State 1030, Fim]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; ---------- Helper: raposinha companheira (aprovada, nao mexer no visual) ----------
+; Segue no chao ao lado das pernas do Guigo, para onde ele for.
+[Statedef 9000]
+type = S
+physics = N
+ctrl = 0
+anim = 9000
+sprpriority = -1
+
+[State 9000, Segue o Guigo]
+type = PosSet
+trigger1 = 1
+x = (Parent,Pos X) + (Parent,Facing)*-34
+y = 0
+
+[State 9000, Vira com o Guigo]
+type = Turn
+trigger1 = Facing != Parent,Facing
+
+[State 9000, Animacao]
+type = ChangeAnim
+trigger1 = Parent,Vel X != 0 && Anim != 9001
+value = 9001 ; andando/trotando
+trigger2 = Parent,Vel X = 0 && Anim != 9000
+value = 9000 ; parada ao lado
+
+[State 9000, Sem colisao]
+type = NotHitBy
+trigger1 = 1
+value = SCA

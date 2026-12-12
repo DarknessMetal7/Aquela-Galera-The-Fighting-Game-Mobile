@@ -1,0 +1,23 @@
+; Guigo Fighters - personagem Guigo (lutador n.1)
+; Esqueleto inicial - sprites/animacoes entram um movimento de cada vez, com aprovacao do Guigo.
+[Info]
+name = "Guigo"
+displayname = "Guigo"
+versiondate = 12,12,2026
+mugenversion = 1.1
+author = "DarknessMetal7"
+pal.defaults = 1
+
+[Files]
+cmd = guigo.cmd
+cns = guigo.cns
+st = guigo.cns
+stcommon = common1.cns
+sprite = guigo.sff
+anim = guigo.air
+sound = guigo.snd
+pal1 = guigo.act
+
+[Arcade]
+intro.storyboard =
+ending.storyboard =
