@@ -1,0 +1,38 @@
+name: Build APK debug
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      # Sem wrapper jar no repositorio: usa o Gradle instalado acima.
+      - name: APK debug
+        run: gradle assembleDebug --stacktrace
+
+      - name: Renomear APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk Guigo-Fighters-Mobile-debug.apk
+
+      - name: Enviar APK como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: Guigo-Fighters-Mobile-debug
+          path: Guigo-Fighters-Mobile-debug.apk
+          if-no-files-found: error
