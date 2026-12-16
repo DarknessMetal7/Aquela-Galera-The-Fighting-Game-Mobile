@@ -23,6 +23,19 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      # Sprites empacotados em tools/sprites.zip (120 PNGs): extrai pra
+      # app/src/main/assets/ antes de compilar e confere a contagem.
+      - name: Extrair sprites
+        run: |
+          mkdir -p app/src/main/assets
+          unzip -o tools/sprites.zip -d app/src/main/assets
+          total=$(find app/src/main/assets/sprites -name '*.png' | wc -l)
+          echo "Sprites extraidos: $total (esperado: 120)"
+          if [ "$total" -ne 120 ]; then
+            echo "::error::Contagem de sprites errada: $total, esperado 120"
+            exit 1
+          fi
+
       # Sem wrapper jar no repositorio: usa o Gradle instalado acima.
       - name: APK debug
         run: gradle assembleDebug --stacktrace
