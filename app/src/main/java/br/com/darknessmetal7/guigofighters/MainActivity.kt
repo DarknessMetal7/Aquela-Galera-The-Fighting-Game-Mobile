@@ -10,6 +10,7 @@ import android.graphics.ColorMatrixColorFilter
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.media.AudioManager
@@ -25,12 +26,13 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Guigo Fighters Mobile 0.3.1 - skins + Rodolpho jogavel, sem raposinha.
+ * Guigo Fighters Mobile 0.3.5 - Darkness (personagem do Guigo,
+ * magia das trevas) e Batuta (personagem do Rodolpho, Tank lento
+ * de golpes fortes, tipo Hugo do SFIII: 3rd Strike).
  * Menu classico tipo KOF, selecao com troca de skin, luta no cenario de
  * pratica com grade, barras de vida/energia, timer, rounds, CPU simples,
- * raposinha companheira (so com o Guigo). Sprites em
- * assets/sprites/<personagem>/skin<N>/<pose>.png, das folhas de poses
- * aprovadas por ele; cenario/HUD/raposinha desenhados por codigo.
+ * Sprites em assets/sprites/<personagem>/skin<N>/<pose>.png, das
+ * folhas de poses aprovadas por ele; cenario/HUD desenhados por codigo.
  * Sem INTERNET, pt-BR.
  */
 class MainActivity : Activity() {
@@ -70,28 +72,42 @@ data class LutadorDef(
     val roupa: Int,
     val calca: Int,
     val aura: Int,
-    val boneco: Boolean = false,
-    // Pasta dos sprites e nomes das skins (vazio = usa sprites do Guigo
-    // com filtro, caso do Espelho e do Boneco)
+    // Pasta dos sprites e nomes das skins
     val pasta: String = "guigo",
-    val skins: List<String> = emptyList()
+    val skins: List<String> = emptyList(),
+    // Atributos do arquetipo (padrao = Guigo rapido/magia; Rodolpho Tank
+    // tem mais vida/dano e e mais lento, com recuperacao maior)
+    val vidaMax: Float = 100f,
+    val velocidade: Float = 300f,      // andar (px/s)
+    val puloVy: Float = 780f,          // impulso do pulo
+    val gravidade: Float = 2100f,
+    val danoSoco: Float = 5f,
+    val danoChute: Float = 8f,
+    val danoEspecial: Float = 12f,
+    val velEspecial: Float = 520f,     // velocidade do projetil
+    val durSoco: Float = 0.28f,        // duracao total = recuperacao
+    val durChute: Float = 0.42f,
+    val durEspecial: Float = 0.5f
 )
 
 val LUTADORES = listOf(
-    LutadorDef("GUIGO", "Magia das Trevas", Color.rgb(232, 190, 160), Color.rgb(88, 28, 135),
+    LutadorDef("DARKNESS", "Magia das Trevas", Color.rgb(232, 190, 160), Color.rgb(88, 28, 135),
         Color.rgb(18, 18, 24), Color.rgb(38, 44, 66), Color.rgb(168, 85, 247),
         pasta = "guigo",
         skins = listOf("Trevas Profundas", "Colete Metal", "Camisa Roxa",
-            "Correntes", "Aura Intensa", "Touca", "Touca Longa")),
-    LutadorDef("RODOLPHO", "Força do Bar", Color.rgb(226, 172, 138), Color.rgb(36, 28, 26),
+            "Correntes", "Aura Intensa")),
+    // Tank: vida 130, dano alto, andar/pulo lentos, recuperacao maior
+    LutadorDef("BATUTA", "Tank", Color.rgb(226, 172, 138), Color.rgb(36, 28, 26),
         Color.rgb(22, 22, 26), Color.rgb(30, 30, 36), Color.rgb(239, 68, 68),
         pasta = "rodolpho",
-        skins = listOf("Classic", "Rock", "Metal", "Street", "Beach Bar")),
-    LutadorDef("ESPELHO", "Sombra do Guigo", Color.rgb(190, 170, 180), Color.rgb(30, 10, 45),
-        Color.rgb(10, 8, 16), Color.rgb(20, 16, 32), Color.rgb(220, 38, 38)),
-    LutadorDef("BONECO", "Boneco de Treino", Color.rgb(150, 150, 158), Color.rgb(90, 90, 98),
-        Color.rgb(70, 70, 80), Color.rgb(55, 55, 64), Color.rgb(56, 189, 248), boneco = true)
+        skins = listOf("Classic", "Rock", "Metal", "Street", "Beach Bar"),
+        vidaMax = 130f, velocidade = 205f, puloVy = 620f, gravidade = 2400f,
+        danoSoco = 8f, danoChute = 13f, danoEspecial = 18f, velEspecial = 430f,
+        durSoco = 0.42f, durChute = 0.62f, durEspecial = 0.7f)
 )
+
+// So Darkness e Batuta: o oponente e sempre o outro personagem
+fun outroLutador(i: Int): Int = (i + 1) % LUTADORES.size
 
 class Projetil(var x: Float, var y: Float, val vx: Float, val dono: Int, val dano: Float)
 
@@ -100,12 +116,13 @@ class Lutador(val def: LutadorDef, var x: Float, val lado: Int, val skin: Int = 
     var vx = 0f
     var vy = 0f
     var virado = if (lado == 0) 1 else -1
-    var vida = 100f
+    var vida = def.vidaMax
     var energia = 30f
     var agachado = false
     var andando = 0            // -1, 0, 1
     var ataque = 0             // 0 nenhum, 1 soco, 2 chute, 3 especial, 4 taunt
     var ataqueT = 0f           // tempo restante do ataque
+    var ataqueDur = 0f         // duracao total do ataque atual
     var jaAcertou = false
     var hitstun = 0f
     var defendendo = false
@@ -167,22 +184,9 @@ class JogoView(context: Context) : View(context) {
     private var toqueMenu: Pair<Float, Float>? = null
 
     // Sprites por personagem/skin/pose, carregados sob demanda e em cache
-    // (12 skins x 10 poses nao precisam ficar todas na memoria)
+    // (10 skins x 10 poses nao precisam ficar todas na memoria)
     private val sprites = mutableMapOf<String, Bitmap>()
     private val spritesFaltando = mutableSetOf<String>()
-    private val filtroEspelho = ColorMatrixColorFilter(ColorMatrix(floatArrayOf(
-        1.15f, 0f, 0f, 0f, -18f,
-        0f, 0.5f, 0f, 0f, -24f,
-        0f, 0f, 0.72f, 0f, -10f,
-        0f, 0f, 0f, 1f, 0f)))
-    private val filtroBoneco = ColorMatrixColorFilter(ColorMatrix().apply {
-        setSaturation(0f)
-        postConcat(ColorMatrix(floatArrayOf(
-            0.85f, 0f, 0f, 0f, 18f,
-            0f, 0.85f, 0f, 0f, 18f,
-            0f, 0f, 0.9f, 0f, 26f,
-            0f, 0f, 0f, 1f, 0f)))
-    })
 
     init {
         isFocusable = true
@@ -222,7 +226,7 @@ class JogoView(context: Context) : View(context) {
 
     /** Sprite da pose na skin do lutador; carrega dos assets na 1a vez. */
     private fun obterSprite(def: LutadorDef, skin: Int, pose: String): Bitmap? {
-        val skinOk = if (def.skins.isEmpty()) 1 else skin.coerceIn(1, def.skins.size)
+        val skinOk = skin.coerceIn(1, def.skins.size)
         val chave = "${def.pasta}/skin$skinOk/$pose"
         sprites[chave]?.let { return it }
         if (chave in spritesFaltando) return null
@@ -242,8 +246,7 @@ class JogoView(context: Context) : View(context) {
 
     private fun comecarPartida() {
         val defCpu = LUTADORES[selCpu]
-        val skinCpu = if (defCpu.skins.isEmpty()) 1
-            else Random.nextInt(defCpu.skins.size) + 1
+        val skinCpu = Random.nextInt(defCpu.skins.size) + 1
         j1 = Lutador(LUTADORES[selJogador], 280f, 0, skinEscolhida[selJogador])
         j2 = Lutador(defCpu, 680f, 1, skinCpu)
         round = 1
@@ -256,7 +259,7 @@ class JogoView(context: Context) : View(context) {
     private fun comecarRound() {
         j1.x = 280f; j2.x = 680f
         for (l in listOf(j1, j2)) {
-            l.y = 0f; l.vx = 0f; l.vy = 0f; l.vida = 100f
+            l.y = 0f; l.vx = 0f; l.vy = 0f; l.vida = l.def.vidaMax
             l.ataque = 0; l.hitstun = 0f; l.caido = false; l.agachado = false
             l.energia = max(l.energia, 30f)
         }
@@ -311,9 +314,9 @@ class JogoView(context: Context) : View(context) {
         atualizarProjeteis(dt)
 
         if (modo == Modo.TREINO) {
-            // Boneco se recupera pra treinar sem parar
-            if (j2.vida < 100f) j2.vida = min(100f, j2.vida + dt * 4f)
-            if (j1.vida < 100f) j1.vida = min(100f, j1.vida + dt * 4f)
+            // Oponente parado se recupera pra treinar sem parar
+            if (j2.vida < j2.def.vidaMax) j2.vida = min(j2.def.vidaMax, j2.vida + dt * 4f)
+            if (j1.vida < j1.def.vidaMax) j1.vida = min(j1.def.vidaMax, j1.vida + dt * 4f)
         } else if (fase == 1 && (j1.vida <= 0f || j2.vida <= 0f)) {
             fimDoRound(tempoEsgotado = false)
         }
@@ -322,9 +325,11 @@ class JogoView(context: Context) : View(context) {
     private fun fimDoRound(tempoEsgotado: Boolean) {
         if (fase != 1) return
         fase = 2; faseT = 2.2f
+        val frac1 = j1.vida / j1.def.vidaMax
+        val frac2 = j2.vida / j2.def.vidaMax
         val vencedor = when {
-            j1.vida > j2.vida -> j1
-            j2.vida > j1.vida -> j2
+            frac1 > frac2 -> j1
+            frac2 > frac1 -> j2
             else -> null
         }
         vencedorRound = vencedor
@@ -350,13 +355,18 @@ class JogoView(context: Context) : View(context) {
         val paraTras = (j1.virado == 1 && esq) || (j1.virado == -1 && dir)
         j1.defendendo = paraTras && j1.noChao() && j1.ataque == 0
         if (apertados.contains("cima") && j1.noChao() && !j1.ocupado()) {
-            j1.vy = 780f; j1.y = 1f
+            j1.vy = j1.def.puloVy; j1.y = 1f
             bip(ToneGenerator.TONE_PROP_BEEP2, 60)
         }
     }
 
     private fun entradaCpu(dt: Float) {
         if (fase != 1) { j2.andando = 0; return }
+        if (modo == Modo.TREINO) {
+            // Treino: o outro personagem fica parado, sem atacar
+            j2.andando = 0; j2.agachado = false; j2.defendendo = false
+            return
+        }
         cpuT -= dt
         val dist = abs(j1.x - j2.x)
         val direcao = if (j1.x > j2.x) 1 else -1
@@ -364,12 +374,11 @@ class JogoView(context: Context) : View(context) {
         if (cpuT <= 0f) {
             cpuT = reacao * (0.7f + Random.nextFloat() * 0.7f)
             cpuAcao = when {
-                modo == Modo.TREINO -> listOf(0, 0, 0, 5, 6).random()
                 dist > 320f -> listOf(1, 1, 1, 4, 3).random()
                 dist > 130f -> listOf(1, 1, 2, 3, 4).random()
                 else -> listOf(2, 2, 3, 5, 0, 6).random()
             }
-            if (modo != Modo.TREINO && j2.energia >= 30f && dist > 260f && Random.nextFloat() < 0.5f) cpuAcao = 4
+            if (j2.energia >= 30f && dist > 260f && Random.nextFloat() < 0.5f) cpuAcao = 4
         }
         j2.andando = 0
         j2.agachado = false
@@ -381,7 +390,7 @@ class JogoView(context: Context) : View(context) {
             3 -> atacar(j2, 2)
             4 -> atacar(j2, 3)
             5 -> { j2.defendendo = true; j2.andando = -direcao }
-            6 -> if (j2.noChao()) { j2.vy = 740f; j2.y = 1f; j2.vx = direcao * 160f }
+            6 -> if (j2.noChao()) { j2.vy = j2.def.puloVy * 0.95f; j2.y = 1f; j2.vx = direcao * j2.def.velocidade * 0.53f }
         }
         // Defender de projetil as vezes
         for (pr in projeteis) {
@@ -401,10 +410,13 @@ class JogoView(context: Context) : View(context) {
         }
         l.ataque = tipo
         l.jaAcertou = false
-        l.ataqueT = when (tipo) { 1 -> 0.28f; 2 -> 0.42f; 3 -> 0.5f; else -> 1.1f }
+        l.ataqueDur = when (tipo) {
+            1 -> l.def.durSoco; 2 -> l.def.durChute; 3 -> l.def.durEspecial; else -> 1.1f
+        }
+        l.ataqueT = l.ataqueDur
         if (tipo == 3) {
             val dono = if (l === j1) 0 else 1
-            projeteis.add(Projetil(l.x + l.virado * 46f, 118f + l.y, l.virado * 520f, dono, 12f))
+            projeteis.add(Projetil(l.x + l.virado * 46f, 118f + l.y, l.virado * l.def.velEspecial, dono, l.def.danoEspecial))
             bip(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 140)
         } else if (tipo == 4) {
             l.energia = min(100f, l.energia + 12f)
@@ -422,15 +434,16 @@ class JogoView(context: Context) : View(context) {
                 val alcance = if (l.ataque == 1) 92f else 118f
                 val alturaOk = abs(l.y - outro.y) < 90f
                 val naFrente = (outro.x - l.x) * l.virado > 0
-                if (naFrente && abs(outro.x - l.x) < alcance && alturaOk && l.ataqueT < (if (l.ataque == 1) 0.2f else 0.3f)) {
+                // Acerto apos ~28% da animacao (startup proporcional a duracao)
+                if (naFrente && abs(outro.x - l.x) < alcance && alturaOk && l.ataqueT < l.ataqueDur * 0.72f) {
                     l.jaAcertou = true
-                    aplicarDano(outro, l, if (l.ataque == 1) 5f else 8f)
+                    aplicarDano(outro, l, if (l.ataque == 1) l.def.danoSoco else l.def.danoChute)
                 }
             }
             if (l.ataqueT <= 0f) l.ataque = 0
         }
         // Movimento horizontal
-        val vel = 300f
+        val vel = l.def.velocidade
         if (l.noChao() && !l.ocupado()) {
             l.x += l.andando * vel * dt
             l.vx = 0f
@@ -443,7 +456,7 @@ class JogoView(context: Context) : View(context) {
         // Gravidade
         if (l.y > 0f || l.vy > 0f) {
             l.y += l.vy * dt
-            l.vy -= 2100f * dt
+            l.vy -= l.def.gravidade * dt
             if (l.y <= 0f) { l.y = 0f; l.vy = 0f }
         }
         l.energia = min(100f, l.energia + dt * 2.2f)
@@ -596,56 +609,112 @@ class JogoView(context: Context) : View(context) {
         }
         // Guigo idle a direita
         desenharLutador(c, Lutador(LUTADORES[0], 730f, 0, skinEscolhida[0]), 730f, CHAO, -1, 1.25f, idleForcado = true)
-        texto(c, "versão 0.3.1 - toque numa opção", 480f, 528f, 18f, Color.rgb(180, 160, 210), negrito = false)
+        texto(c, "versão 0.3.5 - toque numa opção", 480f, 528f, 18f, Color.rgb(180, 160, 210), negrito = false)
     }
 
+    /** Retrato: recorte do rosto/ombros do sprite idle da skin. */
+    private fun desenharRetrato(c: Canvas, def: LutadorDef, skin: Int, r: RectF) {
+        caixa(c, r, Color.argb(230, 24, 10, 46), Color.rgb(139, 92, 246), 10f)
+        val bmp = obterSprite(def, skin, "idle") ?: return
+        // Parte de cima do sprite (rosto e ombros), sem asset externo
+        val src = Rect((bmp.width * 0.03f).toInt(), 0,
+            (bmp.width * 0.97f).toInt(), (bmp.height * 0.36f).toInt())
+        val dst = RectF(r.left + 4f, r.top + 4f, r.right - 4f, r.bottom - 4f)
+        c.save()
+        c.clipRect(dst)
+        p.isFilterBitmap = true
+        c.drawBitmap(bmp, src, dst, p)
+        c.restore()
+    }
+
+    /**
+     * Selecao estilo KOF 2000 no nosso preto/roxo metal: lutador grande
+     * em destaque dos lados (jogador a esquerda, CPU a direita), nome
+     * grande, retratos em grade embaixo com cursor piscando e setas
+     * de skin. So Darkness e Batuta; oponente e sempre o outro.
+     */
     private fun desenharSelecao(c: Canvas) {
         desenharGrade(c)
-        texto(c, "ESCOLHA SEU LUTADOR", 480f, 52f, 42f, Color.WHITE)
+        texto(c, "ESCOLHA SEU LUTADOR", 480f, 42f, 40f, Color.WHITE)
         texto(c, when (modo) {
             Modo.ARCADE -> "Modo Arcade - vença 2 rounds"
             Modo.VERSUS -> "Modo Versus - contra a CPU"
-            Modo.TREINO -> "Modo Treino - sem pressa, aprenda os golpes"
-        }, 480f, 86f, 21f, Color.rgb(216, 180, 254), negrito = false)
+            Modo.TREINO -> "Modo Treino - oponente parado, aprenda os golpes"
+        }, 480f, 72f, 20f, Color.rgb(216, 180, 254), negrito = false)
+
+        val defJogador = LUTADORES[selJogador]
+        val defCpu = LUTADORES[selCpu]
+        // Paineis laterais com o personagem grande
+        val painelEsq = RectF(36f, 88f, 396f, 362f)
+        val painelDir = RectF(564f, 88f, 924f, 362f)
+        caixa(c, painelEsq, Color.argb(210, 16, 8, 32), Color.rgb(250, 204, 21), 16f)
+        caixa(c, painelDir, Color.argb(210, 16, 8, 32), Color.rgb(248, 113, 113), 16f)
+        texto(c, "VOCÊ", 56f, 116f, 20f, Color.rgb(250, 204, 21), Paint.Align.LEFT)
+        texto(c, if (modo == Modo.TREINO) "OPONENTE" else "CPU",
+            904f, 116f, 20f, Color.rgb(248, 113, 113), Paint.Align.RIGHT)
+        desenharLutador(c, Lutador(defJogador, 216f, 0, skinEscolhida[selJogador]),
+            216f, 306f, 1, 0.94f, idleForcado = true)
+        desenharLutador(c, Lutador(defCpu, 744f, 1, skinEscolhida[selCpu]),
+            744f, 306f, -1, 0.94f, idleForcado = true)
+        texto(c, defJogador.nome, 216f, 336f, 40f, Color.WHITE)
+        texto(c, defCpu.nome, 744f, 336f, 40f, Color.WHITE)
+        texto(c, defJogador.titulo, 216f, 356f, 15f, Color.rgb(200, 180, 230), negrito = false)
+        texto(c, defCpu.titulo, 744f, 356f, 15f, Color.rgb(200, 180, 230), negrito = false)
+        texto(c, "VS", 480f, 232f, 54f, Color.rgb(250, 204, 21))
+        texto(c, "toque no retrato", 480f, 262f, 16f,
+            Color.rgb(200, 180, 230), negrito = false)
+
+        // Setas de skin do jogador, acima da grade de retratos
+        val skin = skinEscolhida[selJogador]
+        val rEsq = RectF(268f, 372f, 324f, 416f)
+        val rDir = RectF(636f, 372f, 692f, 416f)
+        botoes["skinEsq"] = rEsq
+        botoes["skinDir"] = rDir
+        caixa(c, rEsq, Color.argb(220, 109, 40, 217), Color.rgb(250, 204, 21), 10f)
+        caixa(c, rDir, Color.argb(220, 109, 40, 217), Color.rgb(250, 204, 21), 10f)
+        texto(c, "◀", rEsq.centerX(), rEsq.centerY() + 10f, 28f, Color.WHITE)
+        texto(c, "▶", rDir.centerX(), rDir.centerY() + 10f, 28f, Color.WHITE)
+        texto(c, "SKIN $skin/${defJogador.skins.size} · ${defJogador.skins[skin - 1]}",
+            480f, 402f, 18f, Color.rgb(250, 204, 21))
+
+        // Grade de retratos embaixo, cursor piscando no selecionado
+        val retrato = 92f
+        val xGrade = 480f - (LUTADORES.size * retrato + (LUTADORES.size - 1) * 8f) / 2f
         for ((i, def) in LUTADORES.withIndex()) {
-            val x0 = 28f + i * 232f
-            val larg = 216f
-            val r = RectF(x0, 108f, x0 + larg, 438f)
+            val r = RectF(xGrade + i * (retrato + 8f), 424f,
+                xGrade + i * (retrato + 8f) + retrato, 424f + retrato)
             botoes["lutador$i"] = r
-            val borda = if (i == selJogador) Color.rgb(250, 204, 21) else Color.rgb(139, 92, 246)
-            caixa(c, r, Color.argb(210, 16, 8, 32), borda, 16f)
-            val previa = Lutador(def, x0 + larg / 2, 0, skinEscolhida[i])
-            desenharLutador(c, previa, x0 + larg / 2, 322f, 1, 0.8f, idleForcado = true)
-            texto(c, def.nome, x0 + larg / 2, 352f, 27f, Color.WHITE)
-            texto(c, def.titulo, x0 + larg / 2, 372f, 15f, Color.rgb(200, 180, 230), negrito = false)
-            if (i == selJogador) texto(c, "VOCÊ", x0 + larg / 2, 134f, 20f, Color.rgb(250, 204, 21))
-            if (i == selCpu && i != selJogador) texto(c, "CPU", x0 + larg / 2, 134f, 20f, Color.rgb(248, 113, 113))
-            if (def.skins.isNotEmpty()) {
-                val skin = skinEscolhida[i]
-                texto(c, "$skin/${def.skins.size} · ${def.skins[skin - 1]}",
-                    x0 + larg / 2, 394f, 15f, Color.rgb(250, 204, 21))
-                if (i == selJogador) {
-                    val rEsq = RectF(x0 + 6f, 400f, x0 + 52f, 434f)
-                    val rDir = RectF(x0 + larg - 52f, 400f, x0 + larg - 6f, 434f)
-                    botoes["skinEsq"] = rEsq
-                    botoes["skinDir"] = rDir
-                    caixa(c, rEsq, Color.argb(220, 109, 40, 217), Color.rgb(250, 204, 21), 10f)
-                    caixa(c, rDir, Color.argb(220, 109, 40, 217), Color.rgb(250, 204, 21), 10f)
-                    texto(c, "◀", rEsq.centerX(), rEsq.centerY() + 9f, 26f, Color.WHITE)
-                    texto(c, "▶", rDir.centerX(), rDir.centerY() + 9f, 26f, Color.WHITE)
-                }
+            desenharRetrato(c, def, skinEscolhida[i], r)
+            // Faixa com o nome no pe do retrato
+            p.color = Color.argb(190, 10, 5, 24)
+            c.drawRect(r.left + 4f, r.bottom - 24f, r.right - 4f, r.bottom - 4f, p)
+            texto(c, def.nome, r.centerX(), r.bottom - 8f, 14f, Color.WHITE)
+            if (i == selJogador) {
+                val aceso = (tempoGlobal * 2.5f) % 1f < 0.65f
+                p.style = Paint.Style.STROKE
+                p.strokeWidth = 6f
+                p.color = if (aceso) Color.rgb(250, 204, 21)
+                    else Color.argb(90, 250, 204, 21)
+                c.drawRoundRect(RectF(r.left - 3f, r.top - 3f, r.right + 3f, r.bottom + 3f),
+                    12f, 12f, p)
+                p.style = Paint.Style.FILL
+            } else if (i == selCpu) {
+                p.style = Paint.Style.STROKE
+                p.strokeWidth = 3f
+                p.color = Color.rgb(248, 113, 113)
+                c.drawRoundRect(r, 10f, 10f, p)
+                p.style = Paint.Style.FILL
             }
         }
-        val rLutar = RectF(330f, 452f, 630f, 512f)
-        botoes["lutar"] = rLutar
-        caixa(c, rLutar, Color.rgb(109, 40, 217), Color.rgb(250, 204, 21), 16f)
-        texto(c, "LUTAR!", 480f, 494f, 40f, Color.WHITE)
-        val rVoltar = RectF(24f, 452f, 170f, 512f)
+
+        val rVoltar = RectF(36f, 440f, 220f, 512f)
         botoes["voltar"] = rVoltar
         caixa(c, rVoltar, Color.argb(200, 20, 10, 38), Color.rgb(139, 92, 246))
-        texto(c, "VOLTAR", 97f, 492f, 26f, Color.WHITE)
-        texto(c, "Toque nas setas pra trocar a skin", 800f, 492f, 18f,
-            Color.rgb(200, 180, 230), negrito = false)
+        texto(c, "VOLTAR", 128f, 486f, 26f, Color.WHITE)
+        val rLutar = RectF(700f, 432f, 924f, 516f)
+        botoes["lutar"] = rLutar
+        caixa(c, rLutar, Color.rgb(109, 40, 217), Color.rgb(250, 204, 21), 16f)
+        texto(c, "LUTAR!", 812f, 489f, 42f, Color.WHITE)
     }
 
     private fun desenharOpcoes(c: Canvas) {
@@ -739,7 +808,7 @@ class JogoView(context: Context) : View(context) {
         // Vitorias (bolinhas)
         for (i in 0 until 2) {
             p.color = if (j1.vitorias > i) Color.rgb(250, 204, 21) else Color.argb(120, 255, 255, 255)
-            c.drawCircle(150f + i * 26f, 88f, 9f, p)
+            c.drawCircle(205f + i * 26f, 88f, 9f, p)  // depois do nome DARKNESS
             p.color = if (j2.vitorias > i) Color.rgb(250, 204, 21) else Color.argb(120, 255, 255, 255)
             c.drawCircle(810f - i * 26f, 88f, 9f, p)
         }
@@ -766,7 +835,7 @@ class JogoView(context: Context) : View(context) {
         }
         caminho.close()
         p.color = Color.rgb(60, 10, 10); c.drawPath(caminho, p)
-        val frac = (l.vida / 100f).coerceIn(0f, 1f)
+        val frac = (l.vida / l.def.vidaMax).coerceIn(0f, 1f)
         c.save(); c.clipPath(caminho)
         p.color = when {
             frac > 0.5f -> Color.rgb(74, 222, 128)
@@ -803,7 +872,7 @@ class JogoView(context: Context) : View(context) {
         botao(c, "soco", RectF(768f, 392f, 850f, 474f), "SOCO")
         botao(c, "chute", RectF(858f, 392f, 940f, 474f), "CHUTE")
         botao(c, "especial", RectF(858f, 302f, 940f, 384f),
-            if (j1.def.nome == "RODOLPHO") "FORÇA" else "TREVA")
+            if (j1.def.nome == "BATUTA") "FORÇA" else "TREVA")
         botao(c, "taunt", RectF(768f, 302f, 850f, 384f), "TAUNT")
     }
 
@@ -855,8 +924,7 @@ class JogoView(context: Context) : View(context) {
 
     /**
      * Desenha o sprite da skin escolhida (igual ao aprovado pelo Guigo),
-     * espelhando quando virado pra esquerda. Espelho usa os sprites do
-     * Guigo com tinta escura/vermelha; Boneco, dessaturado. Retorna false
+     * espelhando quando virado pra esquerda. Retorna false
      * se o sprite nao carregou (ai usa o desenho por codigo de reserva).
      */
     private fun desenharSprite(c: Canvas, l: Lutador, x: Float, baseY: Float,
@@ -876,8 +944,6 @@ class JogoView(context: Context) : View(context) {
             piscando -> ColorMatrixColorFilter(ColorMatrix(floatArrayOf(
                 0f, 0f, 0f, 0f, 255f, 0f, 0f, 0f, 0f, 255f,
                 0f, 0f, 0f, 0f, 255f, 0f, 0f, 0f, 1f, 0f)))
-            l.def.nome == "ESPELHO" -> filtroEspelho
-            l.def.boneco -> filtroBoneco
             else -> null
         }
         p.isFilterBitmap = true
@@ -996,11 +1062,7 @@ class JogoView(context: Context) : View(context) {
         linha(c, x - 13f * s * f, quadrilY, ombroX - 14f * s * f, ombroY, 13f * s, roupa)
         linha(c, x + 13f * s * f, quadrilY, ombroX + 14f * s * f, ombroY, 13f * s, roupa)
         // Estampa Darkness Metal no peito
-        if (!def.boneco) {
-            texto(c, "DM", ombroX + 2f * s * f, ombroY + 26f * s, 15f * s, def.aura)
-        } else {
-            texto(c, "★", ombroX, ombroY + 28f * s, 20f * s, Color.rgb(250, 204, 21))
-        }
+        texto(c, "DM", ombroX + 2f * s * f, ombroY + 26f * s, 15f * s, def.aura)
 
         // Bracos finos conforme a pose
         val ombroFrenteX = ombroX + 12f * s * f
@@ -1053,11 +1115,11 @@ class JogoView(context: Context) : View(context) {
         p.color = Color.argb(160, 30, 20, 50)
         c.drawOval(RectF(cabecaX + 2f * s * f - 8f * s, cabecaY - 8f * s,
             cabecaX + 2f * s * f + 14f * s, cabecaY + 4f * s), p)
-        p.color = if (def.nome == "ESPELHO") Color.rgb(239, 68, 68) else Color.rgb(20, 16, 28)
+        p.color = Color.rgb(20, 16, 28)
         c.drawCircle(cabecaX + 9f * s * f, cabecaY - 2f * s, 3.2f * s, p)
         // Sobrancelha
         linha(c, cabecaX + 2f * s * f, cabecaY - 10f * s, cabecaX + 15f * s * f, cabecaY - 8f * s, 3.5f * s, Color.rgb(24, 18, 30))
-        if (!def.boneco) {
+        run {
             // Bigode + cavanhaque
             p.color = Color.rgb(28, 20, 34)
             c.drawOval(RectF(cabecaX + 2f * s * f - 9f * s, cabecaY + 6f * s,
@@ -1075,12 +1137,6 @@ class JogoView(context: Context) : View(context) {
 
     private fun desenharCabelo(c: Canvas, cabecaX: Float, cabecaY: Float, f: Float, s: Float,
                                def: LutadorDef, caido: Boolean) {
-        if (def.boneco) {
-            p.color = def.cabelo
-            c.drawArc(RectF(cabecaX - 19f * s, cabecaY - 22f * s, cabecaX + 19f * s, cabecaY + 10f * s),
-                180f, 180f, true, p)
-            return
-        }
         // Cachos: fileiras de circulos descendo pelas costas e lados
         p.color = def.cabelo
         val comprimento = if (caido) 4 else 7
@@ -1162,9 +1218,9 @@ class JogoView(context: Context) : View(context) {
                 if (nome.startsWith("menu")) {
                     bip(ToneGenerator.TONE_PROP_BEEP, 80)
                     when (nome) {
-                        "menu0" -> { modo = Modo.ARCADE; selCpu = 1; tela = Tela.SELECAO }
-                        "menu1" -> { modo = Modo.VERSUS; tela = Tela.SELECAO }
-                        "menu2" -> { modo = Modo.TREINO; selCpu = 3; tela = Tela.SELECAO }
+                        "menu0" -> { modo = Modo.ARCADE; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
+                        "menu1" -> { modo = Modo.VERSUS; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
+                        "menu2" -> { modo = Modo.TREINO; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
                         "menu3" -> tela = Tela.OPCOES
                     }
                 }
@@ -1173,18 +1229,15 @@ class JogoView(context: Context) : View(context) {
                 when {
                     nome == "skinEsq" || nome == "skinDir" -> {
                         val def = LUTADORES[selJogador]
-                        if (def.skins.isNotEmpty()) {
-                            val delta = if (nome == "skinDir") 1 else -1
-                            skinEscolhida[selJogador] =
-                                (skinEscolhida[selJogador] - 1 + delta + def.skins.size) %
-                                    def.skins.size + 1
-                            bip(ToneGenerator.TONE_PROP_BEEP, 70)
-                        }
+                        val delta = if (nome == "skinDir") 1 else -1
+                        skinEscolhida[selJogador] =
+                            (skinEscolhida[selJogador] - 1 + delta + def.skins.size) %
+                                def.skins.size + 1
+                        bip(ToneGenerator.TONE_PROP_BEEP, 70)
                     }
                     nome.startsWith("lutador") -> {
                         selJogador = nome.removePrefix("lutador").toInt()
-                        if (selCpu == selJogador) selCpu = (selJogador + 1) % LUTADORES.size
-                        if (modo == Modo.TREINO) selCpu = 3
+                        selCpu = outroLutador(selJogador)
                         bip(ToneGenerator.TONE_PROP_BEEP, 80)
                     }
                     nome == "lutar" -> { bip(ToneGenerator.TONE_PROP_ACK, 150); comecarPartida() }
