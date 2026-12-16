@@ -26,7 +26,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Guigo Fighters Mobile 0.3.5 - Darkness (personagem do Guigo,
+ * Real Fighters Mobile 0.3.6 (antes Guigo Fighters) - Darkness (personagem do Guigo,
  * magia das trevas) e Batuta (personagem do Rodolpho, Tank lento
  * de golpes fortes, tipo Hugo do SFIII: 3rd Strike).
  * Menu classico tipo KOF, selecao com troca de skin, luta no cenario de
@@ -597,19 +597,18 @@ class JogoView(context: Context) : View(context) {
 
     private fun desenharMenu(c: Canvas) {
         desenharGrade(c)
-        texto(c, "GUIGO", 330f, 128f, 96f, Color.WHITE)
-        texto(c, "FIGHTERS", 330f, 208f, 96f, Color.rgb(168, 85, 247))
-        texto(c, "By DarknessMetal7", 330f, 242f, 22f, Color.rgb(216, 180, 254), negrito = false)
+        texto(c, "REAL", 480f, 128f, 96f, Color.WHITE)
+        texto(c, "FIGHTERS", 480f, 208f, 96f, Color.rgb(168, 85, 247))
+        texto(c, "By DarknessMetal7", 480f, 242f, 22f, Color.rgb(216, 180, 254), negrito = false)
         // Opcoes em coluna (menu classico tipo KOF)
         for ((i, nome) in opcoesMenu.withIndex()) {
-            val r = RectF(150f, 278f + i * 58f, 510f, 326f + i * 58f)
+            val r = RectF(300f, 278f + i * 58f, 660f, 326f + i * 58f)
             botoes["menu$i"] = r
             caixa(c, r, Color.argb(200, 20, 10, 38), Color.rgb(139, 92, 246))
-            texto(c, nome, 330f, 313f + i * 58f, 34f, Color.WHITE)
+            texto(c, nome, 480f, 313f + i * 58f, 34f, Color.WHITE)
         }
-        // Guigo idle a direita
-        desenharLutador(c, Lutador(LUTADORES[0], 730f, 0, skinEscolhida[0]), 730f, CHAO, -1, 1.25f, idleForcado = true)
-        texto(c, "versão 0.3.5 - toque numa opção", 480f, 528f, 18f, Color.rgb(180, 160, 210), negrito = false)
+        // Menu limpo: so titulo + opcoes, sem personagem (pedido do Guigo)
+        texto(c, "versão 0.3.6 - toque numa opção", 480f, 528f, 18f, Color.rgb(180, 160, 210), negrito = false)
     }
 
     /** Retrato: recorte do rosto/ombros do sprite idle da skin. */
