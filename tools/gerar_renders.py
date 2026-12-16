@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Renders fieis das telas do Real Fighters Mobile 0.3.6 (mesmo layout/
-cores do Canvas do app, sprites das skins de assets/sprites) + icone
-do launcher. Rotulo honesto: render, nao captura do aparelho."""
+"""Renders fieis das telas do Real Fighters Mobile 0.4.2 (mesmo layout/
+cores do Canvas do app, sprites das skins de assets/sprites). Rotulo honesto: render, nao captura do aparelho."""
 import math, os
 from PIL import Image, ImageDraw, ImageFont
 
@@ -139,17 +138,131 @@ def retrato(img, personagem, skin, r):
                              Image.LANCZOS)
     img.paste(recorte, (int(r[0] + 4), int(r[1] + 4)), recorte)
 
+def chamas(d, forca=1.0, t=1.0):
+    """Fogo pela tela toda igual ao desenharChamas do app (t fixo
+    no render; no app anima pelo tempoGlobal)."""
+    for i in range(26):
+        x = i * (W / 25)
+        onda = math.sin(t * 3.1 + i * 1.7) * 0.5 + math.sin(t * 5.3 + i * 0.9) * 0.5
+        h = (52 + 34 * (0.5 + 0.5 * onda)) * forca
+        larg = 34
+        d.polygon([(x - larg, H), (x - larg * 0.4, H - h * 0.55),
+                   (x + onda * 14, H - h), (x + larg * 0.4, H - h * 0.55),
+                   (x + larg, H)], fill=(220, 38, 38, 120))
+        d.polygon([(x - larg * 0.55, H), (x - larg * 0.2, H - h * 0.34),
+                   (x + onda * 9, H - h * 0.62),
+                   (x + larg * 0.2, H - h * 0.34), (x + larg * 0.55, H)],
+                  fill=(249, 115, 22, 150))
+    for i in range(26):
+        x = i * (W / 25) + 18
+        onda = math.sin(t * 3.6 + i * 2.2) * 0.5 + math.sin(t * 5.9 + i * 1.1) * 0.5
+        h = (30 + 22 * (0.5 + 0.5 * onda)) * forca
+        larg = 30
+        d.polygon([(x - larg, 0), (x - larg * 0.4, h * 0.55),
+                   (x + onda * 16, h), (x + larg * 0.4, h * 0.55),
+                   (x + larg, 0)], fill=(220, 38, 38, 95))
+        d.polygon([(x - larg * 0.55, 0), (x - larg * 0.2, h * 0.34),
+                   (x + onda * 10, h * 0.62),
+                   (x + larg * 0.2, h * 0.34), (x + larg * 0.55, 0)],
+                  fill=(249, 115, 22, 120))
+    for lado in (0, 1):
+        for i in range(9):
+            y = H - i * 62
+            onda = math.sin(t * 2.7 + i * 1.3 + lado * 2.1)
+            comp = (30 + 20 * (0.5 + 0.5 * onda)) * forca
+            x0 = 0 if lado == 0 else W
+            dir_ = 1 if lado == 0 else -1
+            d.polygon([(x0, y - 30), (x0 + dir_ * comp * 0.6, y - 8),
+                       (x0 + dir_ * comp, y - 26 + onda * 10),
+                       (x0 + dir_ * comp * 0.5, y + 12), (x0, y + 30)],
+                      fill=(234, 88, 12, 100))
+    for i in range(46):
+        semente = i * 137.5
+        velocidade = 34 + (i % 7) * 9
+        y = H - ((t * velocidade + semente) % (H + 40))
+        x = (semente * 7.3) % W + math.sin(t * 1.8 + i) * 16
+        raio = 1.6 + (i % 4) * 0.9
+        alfa = int(90 + 120 * (0.5 + 0.5 * math.sin(t * 4 + i * 2.3)))
+        cor = (250, 204, 21, alfa) if i % 5 == 0 else (249, 115, 22, alfa)
+        d.ellipse([x - raio, y - raio, x + raio, y + raio], fill=cor)
+
+def chamas_logo(d, centro_y, largura, altura, t=1.0):
+    """Lavaredas em volta do logo igual ao desenharChamasLogo do app
+    (t fixo no render; no app dancam pelo tempoGlobal)."""
+    rx, ry = largura * 0.46, altura * 0.44
+    for i in range(30):
+        ang = i * (6.2832 / 30)
+        onda = math.sin(t * 4.2 + i * 1.9) * 0.5 + math.sin(t * 6.7 + i * 0.8) * 0.5
+        comp = altura * (0.10 + 0.07 * (0.5 + 0.5 * onda))
+        bx, by = 480 + math.cos(ang) * rx, centro_y + math.sin(ang) * ry
+        px = bx + math.cos(ang) * comp + onda * altura * 0.03
+        py = by + math.sin(ang) * comp - comp * 0.55
+        tx, ty = -math.sin(ang) * altura * 0.045, math.cos(ang) * altura * 0.045
+        d.polygon([(bx - tx, by - ty),
+                   (bx + (px - bx) * 0.4 - tx * 0.5, by + (py - by) * 0.4 - ty * 0.5),
+                   (px, py),
+                   (bx + (px - bx) * 0.4 + tx * 0.5, by + (py - by) * 0.4 + ty * 0.5),
+                   (bx + tx, by + ty)], fill=(220, 38, 38, 110))
+        d.polygon([(bx - tx * 0.55, by - ty * 0.55),
+                   (bx + (px - bx) * 0.25, by + (py - by) * 0.25),
+                   (bx + (px - bx) * 0.62, by + (py - by) * 0.62),
+                   (bx + (px - bx) * 0.25 + tx * 0.3, by + (py - by) * 0.25 + ty * 0.3),
+                   (bx + tx * 0.55, by + ty * 0.55)], fill=(249, 115, 22, 140))
+    for i in range(18):
+        semente = i * 61.7
+        ciclo = (t * (0.14 + (i % 5) * 0.03) + semente) % 1
+        x = 480 + math.sin(semente * 3.1) * rx + math.sin(t * 2.6 + i * 1.7) * altura * 0.04
+        y = centro_y + ry - ciclo * altura * 1.05
+        alfa = int(200 * (1 - ciclo))
+        cor = (250, 204, 21, alfa) if i % 4 == 0 else (249, 115, 22, alfa)
+        raio = altura * 0.008 + (i % 3) * 1.2
+        d.ellipse([x - raio, y - raio, x + raio, y + raio], fill=cor)
+
+def logo(img, centro_y, altura):
+    """Logo oficial (assets/logo.png) igual ao desenharLogo do app."""
+    bmp = Image.open(os.path.join(
+        BASE, "app/src/main/assets/logo.png")).convert("RGBA")
+    largura = int(altura * bmp.width / bmp.height)
+    d = ImageDraw.Draw(img, "RGBA")
+    pulso = 0.5 + 0.5 * math.sin(2.0)
+    d.ellipse([480 - altura * 0.52, centro_y - altura * 0.52,
+               480 + altura * 0.52, centro_y + altura * 0.52],
+              fill=(249, 115, 22, int(36 + 30 * pulso)))
+    chamas_logo(d, centro_y, largura, altura)
+    bmp = bmp.resize((largura, int(altura)), Image.LANCZOS)
+    img.paste(bmp, (int(480 - largura / 2), int(centro_y - altura / 2)), bmp)
+
+# ---- TITULO (estilo arcade, arte original nossa) ----
+img = Image.new("RGB", (W, H)); d = grade(img)
+chamas(d)
+logo(img, 222, 408)
+d = ImageDraw.Draw(img, "RGBA")
+texto(d, "By DarknessMetal7", 480, 430, 22, (216, 180, 254), bold=False)
+# TOQUE PARA COMECAR aceso (no app pisca)
+texto(d, "TOQUE PARA COMEÇAR", 480, 472, 40, (250, 204, 21))
+texto(d, "versão 0.4.2", 480, 516, 17, (150, 130, 185), bold=False)
+img.save(os.path.join(RENDERS, "00-titulo.png"))
+
 # ---- MENU ----
 img = Image.new("RGB", (W, H)); d = grade(img)
-texto(d, "REAL", 480, 78, 96, (255, 255, 255))
-texto(d, "FIGHTERS", 480, 166, 96, (168, 85, 247))
-texto(d, "By DarknessMetal7", 480, 234, 22, (216, 180, 254), bold=False)
+chamas(d, 0.72)
+logo(img, 94, 172)
+d = ImageDraw.Draw(img, "RGBA")
+texto(d, "By DarknessMetal7", 480, 188, 19, (216, 180, 254), bold=False)
+descricoes = ["vença 2 rounds", "contra a CPU",
+              "aprenda os golpes", "tempo e som"]
 for i, nome in enumerate(["ARCADE", "VERSUS", "TREINO", "OPÇÕES"]):
-    r = [300, 278 + i * 58, 660, 326 + i * 58]
-    caixa(d, r, (20, 10, 38, 220), (139, 92, 246))
-    texto(d, nome, 480, 302 + i * 58, 34, (255, 255, 255))
-# Menu limpo: sem personagem, so titulo + opcoes
-texto(d, "versão 0.3.6 - toque numa opção", 480, 520, 18, (180, 160, 210), bold=False)
+    y = 222 + i * 68
+    r = [262, y, 698, y + 56]
+    painel = [(r[0] + 22, r[1]), (r[2], r[1]),
+              (r[2] - 22, r[3]), (r[0], r[3])]
+    d.polygon(painel, fill=(20, 10, 38, 215), outline=(139, 92, 246), width=3)
+    d.rectangle([r[0] + 14, r[1] + 6, r[0] + 24, r[3] - 6], fill=(109, 40, 217))
+    texto(d, "▶", r[0] + 52, y + 28, 26, (250, 204, 21))
+    texto(d, nome, 345, y + 28, 34, (255, 255, 255), anchor="lm")
+    texto(d, descricoes[i], r[2] - 30, y + 28, 16, (200, 180, 230),
+          anchor="rm", bold=False)
+texto(d, "versão 0.4.2 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
 img.save(os.path.join(RENDERS, "01-menu.png"))
 
 # ---- SELECAO (estilo KOF 2000, preto/roxo metal) ----
@@ -166,8 +279,8 @@ sprite(img, "idle", 744, 306, -1, 0.94, personagem="rodolpho", skin=1)
 d = ImageDraw.Draw(img, "RGBA")
 texto(d, "DARKNESS", 216, 324, 40, (255, 255, 255))
 texto(d, "BATUTA", 744, 324, 40, (255, 255, 255))
-texto(d, "Magia das Trevas", 216, 349, 15, (200, 180, 230), bold=False)
-texto(d, "Tank", 744, 349, 15, (200, 180, 230), bold=False)
+texto(d, "Of The Moon · Magia das Trevas", 216, 349, 15, (200, 180, 230), bold=False)
+texto(d, "O Barbudo · Tank", 744, 349, 15, (200, 180, 230), bold=False)
 texto(d, "VS", 480, 214, 54, (250, 204, 21))
 texto(d, "toque no retrato", 480, 252, 16, (200, 180, 230), bold=False)
 # Setas de skin acima da grade
@@ -244,16 +357,5 @@ for (r, rot) in [([24, 356, 104, 436], "◀"), ([116, 356, 196, 436], "▶"),
     texto(d, rot, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 22 if len(rot) > 2 else 34, (255, 255, 255))
 img.save(os.path.join(RENDERS, "03-luta.png"))
 
-# ---- ICONE ----
-for tam, pasta in [(48, "mipmap-mdpi"), (72, "mipmap-hdpi"), (96, "mipmap-xhdpi"),
-                   (144, "mipmap-xxhdpi"), (192, "mipmap-xxxhdpi")]:
-    ic = Image.new("RGB", (tam, tam), (11, 6, 20))
-    d = ImageDraw.Draw(ic, "RGBA")
-    d.ellipse([tam * 0.08, tam * 0.08, tam * 0.92, tam * 0.92], outline=(168, 85, 247), width=max(2, tam // 24))
-    d.ellipse([tam * 0.30, tam * 0.30, tam * 0.70, tam * 0.70], outline=(56, 189, 248), width=max(2, tam // 24))
-    texto(d, "GF", tam / 2, tam / 2, int(tam * 0.34), (255, 255, 255))
-    destino = os.path.join(BASE, "app/src/main/res", pasta)
-    os.makedirs(destino, exist_ok=True)
-    ic.save(os.path.join(destino, "ic_launcher.png"))
-    ic.save(os.path.join(destino, "ic_launcher_round.png"))
-print("renders + icones ok")
+# Icones do launcher: tools/gerar_logo.py (logo oficial)
+print("renders ok")
