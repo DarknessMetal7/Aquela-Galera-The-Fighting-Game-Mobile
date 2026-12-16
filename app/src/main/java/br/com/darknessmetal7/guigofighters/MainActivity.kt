@@ -25,7 +25,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Guigo Fighters Mobile 0.3.0 - skins + Rodolpho jogavel.
+ * Guigo Fighters Mobile 0.3.1 - skins + Rodolpho jogavel, sem raposinha.
  * Menu classico tipo KOF, selecao com troca de skin, luta no cenario de
  * pratica com grade, barras de vida/energia, timer, rounds, CPU simples,
  * raposinha companheira (so com o Guigo). Sprites em
@@ -159,7 +159,6 @@ class JogoView(context: Context) : View(context) {
     private val particulas = mutableListOf<FloatArray>() // x,y,vx,vy,vida,cor
     private var cpuT = 0f
     private var cpuAcao = 0
-    private var raposaX = 200f
 
     // Entrada (botoes virtuais): nome -> apertado
     private val botoes = mutableMapOf<String, RectF>()
@@ -249,7 +248,6 @@ class JogoView(context: Context) : View(context) {
         j2 = Lutador(defCpu, 680f, 1, skinCpu)
         round = 1
         projeteis.clear(); particulas.clear()
-        raposaX = j1.x - 70f
         comecarRound()
         tela = Tela.LUTA
         pausado = false
@@ -311,11 +309,6 @@ class JogoView(context: Context) : View(context) {
         if (!j2.ocupado()) j2.virado = if (j1.x >= j2.x) 1 else -1
 
         atualizarProjeteis(dt)
-        // Raposinha segue no chao, ao lado das pernas do Guigo (so dele)
-        if (j1.def.nome == "GUIGO") {
-            val alvoRaposa = j1.x - j1.virado * 64f
-            raposaX += (alvoRaposa - raposaX) * min(1f, dt * 6f)
-        }
 
         if (modo == Modo.TREINO) {
             // Boneco se recupera pra treinar sem parar
@@ -601,10 +594,9 @@ class JogoView(context: Context) : View(context) {
             caixa(c, r, Color.argb(200, 20, 10, 38), Color.rgb(139, 92, 246))
             texto(c, nome, 330f, 313f + i * 58f, 34f, Color.WHITE)
         }
-        // Guigo idle a direita + raposinha no canto
+        // Guigo idle a direita
         desenharLutador(c, Lutador(LUTADORES[0], 730f, 0, skinEscolhida[0]), 730f, CHAO, -1, 1.25f, idleForcado = true)
-        desenharRaposa(c, 648f, CHAO, -1)
-        texto(c, "versão 0.3.0 - toque numa opção", 480f, 528f, 18f, Color.rgb(180, 160, 210), negrito = false)
+        texto(c, "versão 0.3.1 - toque numa opção", 480f, 528f, 18f, Color.rgb(180, 160, 210), negrito = false)
     }
 
     private fun desenharSelecao(c: Canvas) {
@@ -624,7 +616,6 @@ class JogoView(context: Context) : View(context) {
             caixa(c, r, Color.argb(210, 16, 8, 32), borda, 16f)
             val previa = Lutador(def, x0 + larg / 2, 0, skinEscolhida[i])
             desenharLutador(c, previa, x0 + larg / 2, 322f, 1, 0.8f, idleForcado = true)
-            if (i == 0) desenharRaposa(c, x0 + 94f, 322f, 1)
             texto(c, def.nome, x0 + larg / 2, 352f, 27f, Color.WHITE)
             texto(c, def.titulo, x0 + larg / 2, 372f, 15f, Color.rgb(200, 180, 230), negrito = false)
             if (i == selJogador) texto(c, "VOCÊ", x0 + larg / 2, 134f, 20f, Color.rgb(250, 204, 21))
@@ -688,7 +679,6 @@ class JogoView(context: Context) : View(context) {
             val larg = 52f - min(26f, l.y * 0.08f)
             c.drawOval(RectF(l.x - larg, CHAO - 8f, l.x + larg, CHAO + 10f), p)
         }
-        if (j1.def.nome == "GUIGO") desenharRaposa(c, raposaX, CHAO, j1.virado)
         desenharLutador(c, j2, j2.x, CHAO - j2.y, j2.virado, 1f)
         desenharLutador(c, j1, j1.x, CHAO - j1.y, j1.virado, 1f)
         // Projeteis (orbe das trevas)
@@ -1114,66 +1104,6 @@ class JogoView(context: Context) : View(context) {
         for (i in -2..2) {
             c.drawCircle(cabecaX + i * 9f * s + 3f * s * f, cabecaY - 16f * s + abs(i) * 2.5f * s, 9.5f * s, p)
         }
-    }
-
-    /** Raposinha das trevas: esguia, preta, aneis azuis brilhantes, no chao. */
-    private fun desenharRaposa(c: Canvas, x: Float, chaoY: Float, virado: Int) {
-        val f = virado.toFloat()
-        val t = tempoGlobal
-        val bob = sin(t * 5f) * 2f
-        val corpoY = chaoY - 34f + bob
-        // Sombra
-        p.color = Color.argb(100, 0, 0, 0)
-        c.drawOval(RectF(x - 40f, chaoY - 6f, x + 40f, chaoY + 8f), p)
-        // Rabo grande atras, com anel azul
-        val rabo = Path()
-        rabo.moveTo(x - 30f * f, corpoY)
-        rabo.quadTo(x - 78f * f, corpoY - 34f + sin(t * 3f) * 6f, x - 86f * f, corpoY + 14f)
-        rabo.quadTo(x - 52f * f, corpoY + 22f, x - 28f * f, corpoY + 12f)
-        rabo.close()
-        p.color = Color.rgb(16, 14, 24); c.drawPath(rabo, p)
-        p.style = Paint.Style.STROKE; p.strokeWidth = 5f; p.color = Color.rgb(56, 189, 248)
-        c.drawCircle(x - 72f * f, corpoY - 2f, 12f, p)
-        p.style = Paint.Style.FILL
-        // Pernas finas
-        linha(c, x - 22f * f, corpoY + 8f, x - 24f * f, chaoY - 2f, 8f, Color.rgb(16, 14, 24))
-        linha(c, x + 22f * f, corpoY + 8f, x + 24f * f, chaoY - 2f, 8f, Color.rgb(16, 14, 24))
-        // Corpo esguio
-        p.color = Color.rgb(20, 18, 30)
-        c.drawOval(RectF(x - 38f, corpoY - 18f, x + 38f, corpoY + 16f), p)
-        // Anel azul no corpo
-        p.style = Paint.Style.STROKE; p.strokeWidth = 4.5f; p.color = Color.rgb(56, 189, 248)
-        c.drawCircle(x - 6f * f, corpoY - 1f, 13f, p)
-        p.style = Paint.Style.FILL
-        // Cabeca + orelhas pontudas com aneis
-        val cabX = x + 42f * f
-        val cabY = corpoY - 22f
-        for (ladoOrelha in listOf(-1f, 1f)) {
-            val orelha = Path()
-            orelha.moveTo(cabX + ladoOrelha * 12f, cabY - 10f)
-            orelha.lineTo(cabX + ladoOrelha * 20f, cabY - 44f)
-            orelha.lineTo(cabX + ladoOrelha * 2f, cabY - 18f)
-            orelha.close()
-            p.color = Color.rgb(16, 14, 24); c.drawPath(orelha, p)
-            p.style = Paint.Style.STROKE; p.strokeWidth = 3.5f; p.color = Color.rgb(56, 189, 248)
-            c.drawCircle(cabX + ladoOrelha * 13f, cabY - 30f, 6f, p)
-            p.style = Paint.Style.FILL
-        }
-        p.color = Color.rgb(20, 18, 30)
-        c.drawCircle(cabX, cabY, 19f, p)
-        // Focinho
-        val focinho = Path()
-        focinho.moveTo(cabX + 8f * f, cabY - 4f)
-        focinho.lineTo(cabX + 30f * f, cabY + 6f)
-        focinho.lineTo(cabX + 6f * f, cabY + 12f)
-        focinho.close()
-        c.drawPath(focinho, p)
-        // Olho vermelho brilhante + anel na testa
-        p.color = Color.rgb(239, 68, 68)
-        c.drawCircle(cabX + 9f * f, cabY - 3f, 4f, p)
-        p.style = Paint.Style.STROKE; p.strokeWidth = 3.5f; p.color = Color.rgb(56, 189, 248)
-        c.drawCircle(cabX - 2f * f, cabY - 12f, 7f, p)
-        p.style = Paint.Style.FILL
     }
 
     // ---------------- toque ----------------
