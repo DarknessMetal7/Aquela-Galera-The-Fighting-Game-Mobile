@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Renders fieis das telas do Guigo Fighters Mobile 0.3.1 (mesmo layout/
+"""Renders fieis das telas do Real Fighters Mobile 0.3.6 (mesmo layout/
 cores do Canvas do app, sprites das skins de assets/sprites) + icone
 do launcher. Rotulo honesto: render, nao captura do aparelho."""
 import math, os
-import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 BASE = os.path.join(os.path.dirname(__file__), "..")
@@ -38,9 +37,7 @@ def grade(img):
     return d
 
 PELE = (232, 190, 160); CABELO = (88, 28, 135); ROUPA = (18, 18, 24); CALCA = (38, 44, 66)
-ESPELHO = dict(pele=(190, 170, 180), cabelo=(30, 10, 45), roupa=(10, 8, 16), calca=(20, 16, 32), aura=(220, 38, 38))
 GUIGO = dict(pele=PELE, cabelo=CABELO, roupa=ROUPA, calca=CALCA, aura=(168, 85, 247))
-BONECO = dict(pele=(150, 150, 158), cabelo=(90, 90, 98), roupa=(70, 70, 80), calca=(55, 55, 64), aura=(56, 189, 248))
 
 def linha(d, a, b, larg, cor):
     d.line([a, b], fill=cor, width=int(larg))
@@ -100,7 +97,7 @@ def lutador(d, x, base, f, s, pal, pose="idle"):
     d.ellipse([cab_x - 19 * s, cab_y - 19 * s, cab_x + 19 * s, cab_y + 19 * s], fill=pal["pele"])
     ex = cab_x + 3 * s * f
     d.ellipse([ex - 11 * s, cab_y - 8 * s, ex + 11 * s, cab_y + 4 * s], fill=(30, 20, 50, 160))
-    olho = (239, 68, 68) if pal is ESPELHO else (20, 16, 28)
+    olho = (20, 16, 28)
     d.ellipse([cab_x + 9 * s * f - 3 * s, cab_y - 5 * s, cab_x + 9 * s * f + 3 * s, cab_y + 1 * s], fill=olho)
     linha(d, (cab_x + 2 * s * f, cab_y - 10 * s), (cab_x + 15 * s * f, cab_y - 8 * s), 3.5 * s, (24, 18, 30))
     d.ellipse([ex - 12 * s, cab_y + 6 * s, ex + 12 * s, cab_y + 13 * s], fill=(28, 20, 34))
@@ -117,20 +114,11 @@ SPRITES = os.path.join(BASE, "app/src/main/assets/sprites")
 FATOR = {"andar": .99, "soco": .92, "chute": .96, "especial": .97,
          "taunt": .98, "agachar": .86, "pular": .8, "hit": .92}
 
-def sprite(img, pose, x, base, f, s, filtro=None, personagem="guigo", skin=1):
+def sprite(img, pose, x, base, f, s, personagem="guigo", skin=1):
     """Cola o sprite da skin igual ao app: altura 238*s*fator,
     ancorado embaixo no centro, espelhado se f<0."""
     bmp = Image.open(os.path.join(
         SPRITES, personagem, f"skin{skin}", f"{pose}.png")).convert("RGBA")
-    if filtro == "espelho":
-        a = np.asarray(bmp).astype(float)
-        a[:, :, 0] = a[:, :, 0] * 1.15 - 18
-        a[:, :, 1] = a[:, :, 1] * 0.5 - 24
-        a[:, :, 2] = a[:, :, 2] * 0.72 - 10
-        bmp = Image.fromarray(np.clip(a, 0, 255).astype("uint8"), "RGBA")
-    elif filtro == "boneco":
-        cinza = bmp.convert("L").point(lambda v: int(v * 0.85 + 18))
-        bmp = Image.merge("RGBA", (cinza, cinza, cinza, bmp.split()[3]))
     altura = int(238 * s * FATOR.get(pose, 1.0))
     largura = int(altura * bmp.width / bmp.height)
     bmp = bmp.resize((largura, altura), Image.LANCZOS)
@@ -138,52 +126,75 @@ def sprite(img, pose, x, base, f, s, filtro=None, personagem="guigo", skin=1):
         bmp = bmp.transpose(Image.FLIP_LEFT_RIGHT)
     img.paste(bmp, (int(x - largura / 2), int(base - altura)), bmp)
 
+def retrato(img, personagem, skin, r):
+    """Retrato da grade: recorte do rosto/ombros do sprite idle,
+    igual ao desenharRetrato do app."""
+    d = ImageDraw.Draw(img, "RGBA")
+    caixa(d, r, (24, 10, 46, 255), (139, 92, 246), 10)
+    bmp = Image.open(os.path.join(
+        SPRITES, personagem, f"skin{skin}", "idle.png")).convert("RGBA")
+    recorte = bmp.crop((int(bmp.width * 0.03), 0,
+                        int(bmp.width * 0.97), int(bmp.height * 0.36)))
+    recorte = recorte.resize((int(r[2] - r[0] - 8), int(r[3] - r[1] - 8)),
+                             Image.LANCZOS)
+    img.paste(recorte, (int(r[0] + 4), int(r[1] + 4)), recorte)
+
 # ---- MENU ----
 img = Image.new("RGB", (W, H)); d = grade(img)
-texto(d, "GUIGO", 330, 78, 96, (255, 255, 255))
-texto(d, "FIGHTERS", 330, 166, 96, (168, 85, 247))
-texto(d, "By DarknessMetal7", 330, 234, 22, (216, 180, 254), bold=False)
+texto(d, "REAL", 480, 78, 96, (255, 255, 255))
+texto(d, "FIGHTERS", 480, 166, 96, (168, 85, 247))
+texto(d, "By DarknessMetal7", 480, 234, 22, (216, 180, 254), bold=False)
 for i, nome in enumerate(["ARCADE", "VERSUS", "TREINO", "OPÇÕES"]):
-    r = [150, 278 + i * 58, 510, 326 + i * 58]
+    r = [300, 278 + i * 58, 660, 326 + i * 58]
     caixa(d, r, (20, 10, 38, 220), (139, 92, 246))
-    texto(d, nome, 330, 302 + i * 58, 34, (255, 255, 255))
-sprite(img, "idle", 730, CHAO, -1, 1.25); d = ImageDraw.Draw(img, "RGBA")
-texto(d, "versão 0.3.1 - toque numa opção", 480, 520, 18, (180, 160, 210), bold=False)
+    texto(d, nome, 480, 302 + i * 58, 34, (255, 255, 255))
+# Menu limpo: sem personagem, so titulo + opcoes
+texto(d, "versão 0.3.6 - toque numa opção", 480, 520, 18, (180, 160, 210), bold=False)
 img.save(os.path.join(RENDERS, "01-menu.png"))
 
-# ---- SELECAO ----
+# ---- SELECAO (estilo KOF 2000, preto/roxo metal) ----
 img = Image.new("RGB", (W, H)); d = grade(img)
-texto(d, "ESCOLHA SEU LUTADOR", 480, 42, 42, (255, 255, 255))
-texto(d, "Modo Arcade - vença 2 rounds", 480, 78, 21, (216, 180, 254), bold=False)
-defs = [("GUIGO", "Magia das Trevas", "guigo", 7, "7/7 · Touca Longa", None),
-        ("RODOLPHO", "Força do Bar", "rodolpho", 1, "1/5 · Classic", None),
-        ("ESPELHO", "Sombra do Guigo", "guigo", 1, None, "espelho"),
-        ("BONECO", "Boneco de Treino", "guigo", 1, None, "boneco")]
-for i, (nome, titulo, personagem, skin, rotulo_skin, filtro) in enumerate(defs):
-    x0 = 28 + i * 232; larg = 216
-    caixa(d, [x0, 108, x0 + larg, 438], (16, 8, 32, 230),
-          (250, 204, 21) if i == 0 else (139, 92, 246), 16)
-    sprite(img, "idle", x0 + larg / 2, 322, 1, 0.8, filtro=filtro,
-           personagem=personagem, skin=skin)
+texto(d, "ESCOLHA SEU LUTADOR", 480, 32, 40, (255, 255, 255))
+texto(d, "Modo Arcade - vença 2 rounds", 480, 68, 20, (216, 180, 254), bold=False)
+# Paineis laterais: jogador a esquerda, CPU a direita, nome grande
+caixa(d, [36, 88, 396, 362], (16, 8, 32, 230), (250, 204, 21), 16)
+caixa(d, [564, 88, 924, 362], (16, 8, 32, 230), (248, 113, 113), 16)
+texto(d, "VOCÊ", 56, 106, 20, (250, 204, 21), anchor="lm")
+texto(d, "CPU", 904, 106, 20, (248, 113, 113), anchor="rm")
+sprite(img, "idle", 216, 306, 1, 0.94, personagem="guigo", skin=1)
+sprite(img, "idle", 744, 306, -1, 0.94, personagem="rodolpho", skin=1)
+d = ImageDraw.Draw(img, "RGBA")
+texto(d, "DARKNESS", 216, 324, 40, (255, 255, 255))
+texto(d, "BATUTA", 744, 324, 40, (255, 255, 255))
+texto(d, "Magia das Trevas", 216, 349, 15, (200, 180, 230), bold=False)
+texto(d, "Tank", 744, 349, 15, (200, 180, 230), bold=False)
+texto(d, "VS", 480, 214, 54, (250, 204, 21))
+texto(d, "toque no retrato", 480, 252, 16, (200, 180, 230), bold=False)
+# Setas de skin acima da grade
+for r, seta in [([268, 372, 324, 416], "◀"), ([636, 372, 692, 416], "▶")]:
+    caixa(d, r, (109, 40, 217), (250, 204, 21), 10)
+    texto(d, seta, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 28, (255, 255, 255))
+texto(d, "SKIN 1/5 · Trevas Profundas", 480, 394, 18, (250, 204, 21))
+# Grade de retratos embaixo, cursor aceso no selecionado (no app pisca)
+defs = [("DARKNESS", "guigo", 1), ("BATUTA", "rodolpho", 1)]
+retrato_tam = 92
+x_grade = 480 - (len(defs) * retrato_tam + (len(defs) - 1) * 8) / 2
+for i, (nome, personagem, skin) in enumerate(defs):
+    r = [x_grade + i * (retrato_tam + 8), 424,
+         x_grade + i * (retrato_tam + 8) + retrato_tam, 424 + retrato_tam]
+    retrato(img, personagem, skin, r)
     d = ImageDraw.Draw(img, "RGBA")
-    if i == 0:
-        texto(d, "VOCÊ", x0 + larg / 2, 124, 20, (250, 204, 21))
-    if i == 1:
-        texto(d, "CPU", x0 + larg / 2, 124, 20, (248, 113, 113))
-    texto(d, nome, x0 + larg / 2, 344, 27, (255, 255, 255))
-    texto(d, titulo, x0 + larg / 2, 366, 15, (200, 180, 230), bold=False)
-    if rotulo_skin:
-        texto(d, rotulo_skin, x0 + larg / 2, 388, 15, (250, 204, 21))
-    if i == 0:  # setas de skin no card selecionado
-        for r, seta in [([x0 + 6, 400, x0 + 52, 434], "◀"),
-                        ([x0 + larg - 52, 400, x0 + larg - 6, 434], "▶")]:
-            caixa(d, r, (109, 40, 217), (250, 204, 21), 10)
-            texto(d, seta, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 26, (255, 255, 255))
-caixa(d, [330, 452, 630, 512], (109, 40, 217), (250, 204, 21), 16)
-texto(d, "LUTAR!", 480, 482, 40, (255, 255, 255))
-caixa(d, [24, 452, 170, 512], (20, 10, 38, 220), (139, 92, 246))
-texto(d, "VOLTAR", 97, 482, 26, (255, 255, 255))
-texto(d, "Toque nas setas pra trocar a skin", 800, 482, 18, (200, 180, 230), bold=False)
+    d.rectangle([r[0] + 4, r[3] - 24, r[2] - 4, r[3] - 4], fill=(10, 5, 24, 215))
+    texto(d, nome, (r[0] + r[2]) / 2, r[3] - 14, 14, (255, 255, 255))
+    if i == 0:  # cursor do jogador (aceso; no app pisca)
+        d.rounded_rectangle([r[0] - 3, r[1] - 3, r[2] + 3, r[3] + 3],
+                            radius=12, outline=(250, 204, 21), width=6)
+    else:  # marca da CPU
+        d.rounded_rectangle(r, radius=10, outline=(248, 113, 113), width=3)
+caixa(d, [36, 440, 220, 512], (20, 10, 38, 220), (139, 92, 246))
+texto(d, "VOLTAR", 128, 476, 26, (255, 255, 255))
+caixa(d, [700, 432, 924, 516], (109, 40, 217), (250, 204, 21), 16)
+texto(d, "LUTAR!", 812, 474, 42, (255, 255, 255))
 img.save(os.path.join(RENDERS, "02-selecao.png"))
 
 # ---- LUTA ----
@@ -207,13 +218,13 @@ def barra_vida(x0, frac, esquerda):
         d.rectangle([x0 + 400 * (1 - frac), 22, x0 + 400, 52], fill=cor)
     d.polygon([(x0, 22), (x0 + 400, 22), (x0 + 378, 52), (x0, 52)] if esquerda
               else [(x0 + 22, 22), (x0 + 400, 22), (x0 + 400, 52), (x0, 52)], outline=(255, 255, 255), width=3)
-barra_vida(30, 0.82, True); barra_vida(530, 0.64, False)
+barra_vida(30, 0.82, True); barra_vida(530, 83 / 130, False)  # Batuta vidaMax 130
 caixa(d, [442, 14, 518, 74], (10, 5, 24, 240), (250, 204, 21), 10)
 texto(d, "47", 480, 44, 40, (255, 255, 255))
-texto(d, "GUIGO", 36, 86, 24, (255, 255, 255), anchor="lm")
-texto(d, "RODOLPHO", 924, 86, 24, (255, 255, 255), anchor="rm")
-d.ellipse([141, 79, 159, 97], fill=(250, 204, 21))
-d.ellipse([167, 79, 185, 97], outline=(255, 255, 255), width=2)
+texto(d, "DARKNESS", 36, 86, 24, (255, 255, 255), anchor="lm")
+texto(d, "BATUTA", 924, 86, 24, (255, 255, 255), anchor="rm")
+d.ellipse([196, 79, 214, 97], fill=(250, 204, 21))
+d.ellipse([222, 79, 240, 97], outline=(255, 255, 255), width=2)
 for (x0, frac, esq) in [(30, 0.55, True), (690, 0.35, False)]:
     caixa(d, [x0, 502, x0 + 240, 526], (10, 5, 24, 220), (56, 189, 248), 6)
     if esq:
