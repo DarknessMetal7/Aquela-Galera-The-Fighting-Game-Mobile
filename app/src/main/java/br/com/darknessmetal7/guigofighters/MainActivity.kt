@@ -27,9 +27,10 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Real Fighters Mobile 0.4.2 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
+ * Real Fighters Mobile 0.5.0 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
  * magia das trevas) e Batuta, O Barbudo (personagem do Rodolpho, Tank lento
- * de golpes fortes, tipo Hugo do SFIII: 3rd Strike).
+ * de golpes fortes, tipo Hugo do SFIII: 3rd Strike) e Nuscas Samambaia
+ * (atacante e meio Tank, golpes de samambaia + tecnologia).
  * Menu classico tipo KOF, selecao com troca de skin, luta no cenario de
  * pratica com grade, barras de vida/energia, timer, rounds, CPU simples,
  * Sprites em assets/sprites/<personagem>/skin<N>/<pose>.png, das
@@ -108,13 +109,25 @@ val LUTADORES = listOf(
         skins = listOf("Classic", "Rock", "Metal", "Street", "Beach Bar"),
         vidaMax = 130f, velocidade = 205f, puloVy = 620f, gravidade = 2400f,
         danoSoco = 8f, danoChute = 13f, danoEspecial = 18f, velEspecial = 430f,
-        durSoco = 0.42f, durChute = 0.62f, durEspecial = 0.7f)
+        durSoco = 0.42f, durChute = 0.62f, durEspecial = 0.7f),
+    // Atacante meio Tank: vida 115, dano alto, velocidade media;
+    // especial = folha tecnologica verde (samambaia + tecnologia)
+    LutadorDef("NUSCAS", "Atacante Meio Tank", apelido = "Samambaia",
+        nomeCompleto = "NUSCAS SAMAMBAIA", Color.rgb(214, 164, 128), Color.rgb(28, 24, 22),
+        Color.rgb(52, 84, 44), Color.rgb(36, 40, 48), Color.rgb(74, 222, 128),
+        pasta = "nuscas",
+        skins = listOf("Camiseta Verde", "Regata Preta", "Xadrez",
+            "Colete e Luvas", "Aura Samambaia"),
+        vidaMax = 115f, velocidade = 255f, puloVy = 720f, gravidade = 2250f,
+        danoSoco = 7f, danoChute = 11f, danoEspecial = 16f, velEspecial = 500f,
+        durSoco = 0.34f, durChute = 0.5f, durEspecial = 0.55f)
 )
 
-// So Darkness Of The Moon e Batuta, O Barbudo: oponente e o outro
+// Oponente e o proximo da lista (Darkness -> Batuta -> Nuscas -> ...)
 fun outroLutador(i: Int): Int = (i + 1) % LUTADORES.size
 
-class Projetil(var x: Float, var y: Float, val vx: Float, val dono: Int, val dano: Float)
+class Projetil(var x: Float, var y: Float, val vx: Float, val dono: Int, val dano: Float,
+    val folhaTech: Boolean = false)
 
 class Lutador(val def: LutadorDef, var x: Float, val lado: Int, val skin: Int = 1) {
     var y = 0f                 // altura acima do chao (0 = no chao)
@@ -423,7 +436,8 @@ class JogoView(context: Context) : View(context) {
         l.ataqueT = l.ataqueDur
         if (tipo == 3) {
             val dono = if (l === j1) 0 else 1
-            projeteis.add(Projetil(l.x + l.virado * 46f, 118f + l.y, l.virado * l.def.velEspecial, dono, l.def.danoEspecial))
+            projeteis.add(Projetil(l.x + l.virado * 46f, 118f + l.y, l.virado * l.def.velEspecial, dono, l.def.danoEspecial,
+                folhaTech = l.def.nome == "NUSCAS"))
             bip(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 140)
         } else if (tipo == 4) {
             l.energia = min(100f, l.energia + 12f)
@@ -493,7 +507,8 @@ class JogoView(context: Context) : View(context) {
             pr.x += pr.vx * dt
             if (Random.nextFloat() < 0.7f) {
                 particulas.add(floatArrayOf(pr.x, CHAO - pr.y, -pr.vx * 0.1f, -30f, 0.3f,
-                    Color.rgb(168, 85, 247).toFloat()))
+                    (if (pr.folhaTech) Color.rgb(74, 222, 128)
+                     else Color.rgb(168, 85, 247)).toFloat()))
             }
             val alvo = if (pr.dono == 0) j2 else j1
             val atacante = if (pr.dono == 0) j1 else j2
@@ -793,7 +808,7 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.4.2", 480f, 524f, 17f,
+        texto(c, "versão 0.5.0", 480f, 524f, 17f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
@@ -832,7 +847,7 @@ class JogoView(context: Context) : View(context) {
             texto(c, descricoes[i], r.right - 30f, y + 37f, 16f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.4.2 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.5.0 - toque numa opção", 480f, 524f, 17f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
@@ -855,7 +870,7 @@ class JogoView(context: Context) : View(context) {
      * Selecao estilo KOF 2000 no nosso preto/roxo metal: lutador grande
      * em destaque dos lados (jogador a esquerda, CPU a direita), nome
      * grande, retratos em grade embaixo com cursor piscando e setas
-     * de skin. So Darkness e Batuta; oponente e sempre o outro.
+     * de skin. Darkness, Batuta e Nuscas; oponente e o proximo da lista.
      */
     private fun desenharSelecao(c: Canvas) {
         desenharGrade(c)
@@ -974,15 +989,38 @@ class JogoView(context: Context) : View(context) {
         }
         desenharLutador(c, j2, j2.x, CHAO - j2.y, j2.virado, 1f)
         desenharLutador(c, j1, j1.x, CHAO - j1.y, j1.virado, 1f)
-        // Projeteis (orbe das trevas)
+        // Projeteis: orbe das trevas ou folha tecnologica verde do Nuscas
         for (pr in projeteis) {
             val cy = CHAO - pr.y
-            p.color = Color.argb(90, 168, 85, 247)
-            c.drawCircle(pr.x, cy, 30f, p)
-            p.color = Color.rgb(88, 28, 135)
-            c.drawCircle(pr.x, cy, 19f, p)
-            p.color = Color.rgb(216, 180, 254)
-            c.drawCircle(pr.x - 5f, cy - 5f, 7f, p)
+            if (pr.folhaTech) {
+                val dir = if (pr.vx >= 0f) 1f else -1f
+                p.color = Color.argb(90, 74, 222, 128)
+                c.drawCircle(pr.x, cy, 30f, p)
+                // Folha de samambaia: lamina verde apontando pra frente
+                val folha = Path()
+                folha.moveTo(pr.x - dir * 24f, cy + 10f)
+                folha.quadTo(pr.x - dir * 2f, cy - 22f, pr.x + dir * 28f, cy - 4f)
+                folha.quadTo(pr.x + dir * 2f, cy + 16f, pr.x - dir * 24f, cy + 10f)
+                p.color = Color.rgb(34, 197, 94)
+                c.drawPath(folha, p)
+                // Circuitos de tecnologia sobre a folha
+                p.style = Paint.Style.STROKE; p.strokeWidth = 2.5f
+                p.color = Color.rgb(187, 247, 208)
+                c.drawLine(pr.x - dir * 20f, cy + 8f, pr.x + dir * 24f, cy - 3f, p)
+                c.drawLine(pr.x, cy + 3f, pr.x, cy - 10f, p)
+                c.drawLine(pr.x + dir * 10f, cy, pr.x + dir * 10f, cy + 9f, p)
+                p.style = Paint.Style.FILL
+                p.color = Color.rgb(220, 252, 231)
+                c.drawCircle(pr.x, cy - 10f, 3.5f, p)
+                c.drawCircle(pr.x + dir * 10f, cy + 9f, 3.5f, p)
+            } else {
+                p.color = Color.argb(90, 168, 85, 247)
+                c.drawCircle(pr.x, cy, 30f, p)
+                p.color = Color.rgb(88, 28, 135)
+                c.drawCircle(pr.x, cy, 19f, p)
+                p.color = Color.rgb(216, 180, 254)
+                c.drawCircle(pr.x - 5f, cy - 5f, 7f, p)
+            }
         }
         // Particulas
         for (pt in particulas) {
@@ -1100,7 +1138,7 @@ class JogoView(context: Context) : View(context) {
         botao(c, "soco", RectF(768f, 392f, 850f, 474f), "SOCO")
         botao(c, "chute", RectF(858f, 392f, 940f, 474f), "CHUTE")
         botao(c, "especial", RectF(858f, 302f, 940f, 384f),
-            if (j1.def.nome == "BATUTA") "FORÇA" else "TREVA")
+            when (j1.def.nome) { "BATUTA" -> "FORÇA"; "NUSCAS" -> "FOLHA"; else -> "TREVA" })
         botao(c, "taunt", RectF(768f, 302f, 850f, 384f), "TAUNT")
     }
 
