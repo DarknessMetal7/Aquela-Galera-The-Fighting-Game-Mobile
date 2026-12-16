@@ -27,8 +27,8 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Real Fighters Mobile 0.4.1 (antes Guigo Fighters) - Darkness (personagem do Guigo,
- * magia das trevas) e Batuta (personagem do Rodolpho, Tank lento
+ * Real Fighters Mobile 0.4.2 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
+ * magia das trevas) e Batuta, O Barbudo (personagem do Rodolpho, Tank lento
  * de golpes fortes, tipo Hugo do SFIII: 3rd Strike).
  * Menu classico tipo KOF, selecao com troca de skin, luta no cenario de
  * pratica com grade, barras de vida/energia, timer, rounds, CPU simples,
@@ -68,6 +68,8 @@ enum class Modo { ARCADE, VERSUS, TREINO }
 data class LutadorDef(
     val nome: String,
     val titulo: String,
+    val apelido: String = "",
+    val nomeCompleto: String = nome,
     val pele: Int,
     val cabelo: Int,
     val roupa: Int,
@@ -92,13 +94,15 @@ data class LutadorDef(
 )
 
 val LUTADORES = listOf(
-    LutadorDef("DARKNESS", "Magia das Trevas", Color.rgb(232, 190, 160), Color.rgb(88, 28, 135),
+    LutadorDef("DARKNESS", "Magia das Trevas", apelido = "Of The Moon",
+        nomeCompleto = "DARKNESS OF THE MOON", Color.rgb(232, 190, 160), Color.rgb(88, 28, 135),
         Color.rgb(18, 18, 24), Color.rgb(38, 44, 66), Color.rgb(168, 85, 247),
         pasta = "guigo",
         skins = listOf("Trevas Profundas", "Colete Metal", "Camisa Roxa",
             "Correntes", "Aura Intensa")),
     // Tank: vida 130, dano alto, andar/pulo lentos, recuperacao maior
-    LutadorDef("BATUTA", "Tank", Color.rgb(226, 172, 138), Color.rgb(36, 28, 26),
+    LutadorDef("BATUTA", "Tank", apelido = "O Barbudo",
+        nomeCompleto = "BATUTA, O BARBUDO", Color.rgb(226, 172, 138), Color.rgb(36, 28, 26),
         Color.rgb(22, 22, 26), Color.rgb(30, 30, 36), Color.rgb(239, 68, 68),
         pasta = "rodolpho",
         skins = listOf("Classic", "Rock", "Metal", "Street", "Beach Bar"),
@@ -107,7 +111,7 @@ val LUTADORES = listOf(
         durSoco = 0.42f, durChute = 0.62f, durEspecial = 0.7f)
 )
 
-// So Darkness e Batuta: o oponente e sempre o outro personagem
+// So Darkness Of The Moon e Batuta, O Barbudo: oponente e o outro
 fun outroLutador(i: Int): Int = (i + 1) % LUTADORES.size
 
 class Projetil(var x: Float, var y: Float, val vx: Float, val dono: Int, val dano: Float)
@@ -286,7 +290,7 @@ class JogoView(context: Context) : View(context) {
             2 -> if (faseT <= 0f) {
                 if (j1.vitorias >= 2 || j2.vitorias >= 2) {
                     fase = 3; faseT = 999f
-                    anuncio = if (j1.vitorias >= 2) "VOCÊ VENCEU!" else "${j2.def.nome} VENCEU"
+                    anuncio = if (j1.vitorias >= 2) "${j1.def.nomeCompleto} VENCEU!" else "${j2.def.nomeCompleto} VENCEU"
                 } else {
                     round++; comecarRound()
                 }
@@ -789,7 +793,7 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.4.1", 480f, 524f, 17f,
+        texto(c, "versão 0.4.2", 480f, 524f, 17f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
@@ -828,7 +832,7 @@ class JogoView(context: Context) : View(context) {
             texto(c, descricoes[i], r.right - 30f, y + 37f, 16f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.4.1 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.4.2 - toque numa opção", 480f, 524f, 17f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
@@ -878,8 +882,8 @@ class JogoView(context: Context) : View(context) {
             744f, 306f, -1, 0.94f, idleForcado = true)
         texto(c, defJogador.nome, 216f, 336f, 40f, Color.WHITE)
         texto(c, defCpu.nome, 744f, 336f, 40f, Color.WHITE)
-        texto(c, defJogador.titulo, 216f, 356f, 15f, Color.rgb(200, 180, 230), negrito = false)
-        texto(c, defCpu.titulo, 744f, 356f, 15f, Color.rgb(200, 180, 230), negrito = false)
+        texto(c, "${defJogador.apelido} · ${defJogador.titulo}", 216f, 356f, 15f, Color.rgb(200, 180, 230), negrito = false)
+        texto(c, "${defCpu.apelido} · ${defCpu.titulo}", 744f, 356f, 15f, Color.rgb(200, 180, 230), negrito = false)
         texto(c, "VS", 480f, 232f, 54f, Color.rgb(250, 204, 21))
         texto(c, "toque no retrato", 480f, 262f, 16f,
             Color.rgb(200, 180, 230), negrito = false)
@@ -988,7 +992,11 @@ class JogoView(context: Context) : View(context) {
         desenharHud(c)
         desenharControles(c)
         if (anuncio.isNotEmpty()) {
-            val tam = if (anuncio.length > 10) 54f else 84f
+            val tam = when {
+                anuncio.length > 24 -> 40f
+                anuncio.length > 10 -> 54f
+                else -> 84f
+            }
             texto(c, anuncio, 480f, 250f, tam, Color.rgb(250, 204, 21))
         }
         if (fase == 3) {
