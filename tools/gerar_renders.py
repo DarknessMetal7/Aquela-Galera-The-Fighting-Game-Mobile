@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders fieis das telas do Real Fighters Mobile 0.4.2 (mesmo layout/
+"""Renders fieis das telas do Real Fighters Mobile 0.5.0 (mesmo layout/
 cores do Canvas do app, sprites das skins de assets/sprites). Rotulo honesto: render, nao captura do aparelho."""
 import math, os
 from PIL import Image, ImageDraw, ImageFont
@@ -240,7 +240,7 @@ d = ImageDraw.Draw(img, "RGBA")
 texto(d, "By DarknessMetal7", 480, 430, 22, (216, 180, 254), bold=False)
 # TOQUE PARA COMECAR aceso (no app pisca)
 texto(d, "TOQUE PARA COMEÇAR", 480, 472, 40, (250, 204, 21))
-texto(d, "versão 0.4.2", 480, 516, 17, (150, 130, 185), bold=False)
+texto(d, "versão 0.5.0", 480, 516, 17, (150, 130, 185), bold=False)
 img.save(os.path.join(RENDERS, "00-titulo.png"))
 
 # ---- MENU ----
@@ -262,7 +262,7 @@ for i, nome in enumerate(["ARCADE", "VERSUS", "TREINO", "OPÇÕES"]):
     texto(d, nome, 345, y + 28, 34, (255, 255, 255), anchor="lm")
     texto(d, descricoes[i], r[2] - 30, y + 28, 16, (200, 180, 230),
           anchor="rm", bold=False)
-texto(d, "versão 0.4.2 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
+texto(d, "versão 0.5.0 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
 img.save(os.path.join(RENDERS, "01-menu.png"))
 
 # ---- SELECAO (estilo KOF 2000, preto/roxo metal) ----
@@ -289,7 +289,7 @@ for r, seta in [([268, 372, 324, 416], "◀"), ([636, 372, 692, 416], "▶")]:
     texto(d, seta, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 28, (255, 255, 255))
 texto(d, "SKIN 1/5 · Trevas Profundas", 480, 394, 18, (250, 204, 21))
 # Grade de retratos embaixo, cursor aceso no selecionado (no app pisca)
-defs = [("DARKNESS", "guigo", 1), ("BATUTA", "rodolpho", 1)]
+defs = [("DARKNESS", "guigo", 1), ("BATUTA", "rodolpho", 1), ("NUSCAS", "nuscas", 1)]
 retrato_tam = 92
 x_grade = 480 - (len(defs) * retrato_tam + (len(defs) - 1) * 8) / 2
 for i, (nome, personagem, skin) in enumerate(defs):
@@ -302,7 +302,7 @@ for i, (nome, personagem, skin) in enumerate(defs):
     if i == 0:  # cursor do jogador (aceso; no app pisca)
         d.rounded_rectangle([r[0] - 3, r[1] - 3, r[2] + 3, r[3] + 3],
                             radius=12, outline=(250, 204, 21), width=6)
-    else:  # marca da CPU
+    elif i == 1:  # marca da CPU (proximo da lista)
         d.rounded_rectangle(r, radius=10, outline=(248, 113, 113), width=3)
 caixa(d, [36, 440, 220, 512], (20, 10, 38, 220), (139, 92, 246))
 texto(d, "VOLTAR", 128, 476, 26, (255, 255, 255))

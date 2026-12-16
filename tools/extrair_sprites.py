@@ -47,10 +47,20 @@ FOLHAS = [
                     "f4dcfffb-0286-4509-adc0-aecb08e79db2.webp"),
     ("rodolpho", 5, "media-generation-folha-de-sprites-nica-grade-5-0-"
                     "9e75fd38-82b3-45ed-965e-878af349ddce.webp"),
+    ("nuscas", 1, "media-generation-folha-de-sprites-nica-grade-5x-0-"
+                  "d8ba58b1-8ee1-4896-b7d9-ada823000b3f.webp"),
+    ("nuscas", 2, "media-generation-folha-de-sprites-nica-grade-5x-0-"
+                  "8af59092-b7a3-4c50-9c18-618d2e74984d.webp"),
+    ("nuscas", 3, "media-generation-folha-de-sprites-nica-grade-5x-0-"
+                  "787b3412-34cf-462c-ad47-f97f9269d032.webp"),
+    ("nuscas", 4, "media-generation-folha-de-sprites-nica-grade-5x-0-"
+                  "0d6a13fc-6dc1-4120-bf14-dc33b182abdf.webp"),
+    ("nuscas", 5, "media-generation-folha-de-sprites-nica-grade-5x-0-"
+                  "31ddd06b-d147-4beb-a522-5cfbabe4c00e.webp"),
 ]
 
 
-def chroma(rgb):
+def chroma(rgb, personagem="guigo"):
     """Retorna RGBA float: alfa cai conforme o verde domina."""
     r, g, b = rgb[:, :, 0], rgb[:, :, 1], rgb[:, :, 2]
     dominancia = g - np.maximum(r, b)          # ~255 no fundo puro
@@ -59,7 +69,7 @@ def chroma(rgb):
     g_limpo = np.minimum(g, np.maximum(r, b) + 10.0)
     # Aura roxa translucida sobre o verde vira azul-esverdeada: recolore
     # os pixels semitransparentes esverdeados de volta pra roxo.
-    esverdeado = (alfa > 0.02) & (alfa < 0.95) & (g > b) & (b >= r)
+    esverdeado = (personagem == "guigo") & (alfa > 0.02) & (alfa < 0.95) & (g > b) & (b >= r)
     r = np.where(esverdeado, b * 0.65, r)
     g_limpo = np.where(esverdeado, b * 0.28, g_limpo)
     saida = np.dstack([r, g_limpo, b, alfa * 255.0])
@@ -85,9 +95,9 @@ def limpar_celula(rgba):
         topo = fatia[0].start
         # Numero da pose: componente pequeno e separado, colado na borda
         # esquerda, na altura do topo do personagem
-        if topo < topo_conteudo + altura_celula * 0.08 \
-                and fatia[1].start < rgba.shape[1] * 0.15 \
-                and altura < altura_celula * 0.08 and area < maior * 0.05:
+        if topo < topo_conteudo + altura_celula * 0.14 \
+                and fatia[1].start < rgba.shape[1] * 0.22 \
+                and altura < altura_celula * 0.15 and area < maior * 0.09:
             continue
         # Fragmentos de aura: mantem os razoaveis, descarta poeira
         if area < 60 and area < maior * 0.001:
@@ -116,7 +126,7 @@ def extrair(personagem, skin, arquivo):
         linha, coluna = divmod(indice, 5)
         celula = folha.crop((coluna * cel_w, linha * cel_h,
                              (coluna + 1) * cel_w, (linha + 1) * cel_h))
-        rgba = chroma(np.asarray(celula).astype(np.float64))
+        rgba = chroma(np.asarray(celula).astype(np.float64), personagem)
         rgba = limpar_celula(rgba)
         img = Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA")
         alfa = img.split()[3].filter(ImageFilter.GaussianBlur(0.7))
