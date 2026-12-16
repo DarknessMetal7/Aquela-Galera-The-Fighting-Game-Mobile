@@ -27,7 +27,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Real Fighters Mobile 0.5.0 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
+ * Real Fighters Mobile 0.5.1 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
  * magia das trevas) e Batuta, O Barbudo (personagem do Rodolpho, Tank lento
  * de golpes fortes, tipo Hugo do SFIII: 3rd Strike) e Nuscas Samambaia
  * (atacante e meio Tank, golpes de samambaia + tecnologia).
@@ -117,7 +117,7 @@ val LUTADORES = listOf(
         Color.rgb(52, 84, 44), Color.rgb(36, 40, 48), Color.rgb(74, 222, 128),
         pasta = "nuscas",
         skins = listOf("Camiseta Verde", "Regata Preta", "Xadrez",
-            "Colete e Luvas", "Aura Samambaia"),
+            "Samambaia Tech", "Aura Samambaia"),
         vidaMax = 115f, velocidade = 255f, puloVy = 720f, gravidade = 2250f,
         danoSoco = 7f, danoChute = 11f, danoEspecial = 16f, velEspecial = 500f,
         durSoco = 0.34f, durChute = 0.5f, durEspecial = 0.55f)
@@ -808,7 +808,7 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.5.0", 480f, 524f, 17f,
+        texto(c, "versão 0.5.1", 480f, 524f, 17f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
@@ -847,7 +847,7 @@ class JogoView(context: Context) : View(context) {
             texto(c, descricoes[i], r.right - 30f, y + 37f, 16f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.5.0 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.5.1 - toque numa opção", 480f, 524f, 17f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
