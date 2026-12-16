@@ -22,11 +22,12 @@ import android.view.WindowManager
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Real Fighters Mobile 0.3.6 (antes Guigo Fighters) - Darkness (personagem do Guigo,
+ * Real Fighters Mobile 0.4.1 (antes Guigo Fighters) - Darkness (personagem do Guigo,
  * magia das trevas) e Batuta (personagem do Rodolpho, Tank lento
  * de golpes fortes, tipo Hugo do SFIII: 3rd Strike).
  * Menu classico tipo KOF, selecao com troca de skin, luta no cenario de
@@ -61,7 +62,7 @@ class MainActivity : Activity() {
     }
 }
 
-enum class Tela { MENU, SELECAO, LUTA, OPCOES }
+enum class Tela { TITULO, MENU, SELECAO, LUTA, OPCOES }
 enum class Modo { ARCADE, VERSUS, TREINO }
 
 data class LutadorDef(
@@ -142,7 +143,7 @@ class JogoView(context: Context) : View(context) {
     private val CHAO = 452f
 
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
-    private var tela = Tela.MENU
+    private var tela = Tela.TITULO
     private var modo = Modo.ARCADE
     private var tempoGlobal = 0f
     private var ultimoMs = 0L
@@ -185,6 +186,8 @@ class JogoView(context: Context) : View(context) {
 
     // Sprites por personagem/skin/pose, carregados sob demanda e em cache
     // (10 skins x 10 poses nao precisam ficar todas na memoria)
+    private var logoBmp: Bitmap? = null
+    private var logoTentou = false
     private val sprites = mutableMapOf<String, Bitmap>()
     private val spritesFaltando = mutableSetOf<String>()
 
@@ -535,6 +538,7 @@ class JogoView(context: Context) : View(context) {
         }
         botoes.clear()
         when (tela) {
+            Tela.TITULO -> desenharTitulo(canvas)
             Tela.MENU -> desenharMenu(canvas)
             Tela.SELECAO -> desenharSelecao(canvas)
             Tela.OPCOES -> desenharOpcoes(canvas)
@@ -595,20 +599,237 @@ class JogoView(context: Context) : View(context) {
         p.style = Paint.Style.FILL
     }
 
+    /** Logo oficial (asset logo.png, gotico metal com lavaredas,
+     *  aprovado pelo Guigo); reserva desenhada por codigo se faltar. */
+    private fun obterLogo(): Bitmap? {
+        if (!logoTentou) {
+            logoTentou = true
+            logoBmp = try {
+                context.assets.open("logo.png").use {
+                    BitmapFactory.decodeStream(it)
+                }
+            } catch (e: Exception) { null }
+        }
+        return logoBmp
+    }
+
+    private fun desenharLogo(c: Canvas, centroY: Float, altura: Float) {
+        val bmp = obterLogo()
+        if (bmp == null) {
+            texto(c, "REAL FIGHTERS", 480f, centroY, altura * 0.32f,
+                Color.rgb(168, 85, 247))
+            return
+        }
+        val largura = altura * bmp.width / bmp.height
+        // Respiracao leve do brilho, sem deformar o logo
+        val pulso = 0.5f + 0.5f * sin(tempoGlobal * 2f)
+        p.style = Paint.Style.FILL
+        p.color = Color.argb((36 + 30 * pulso).toInt(), 249, 115, 22)
+        c.drawCircle(480f, centroY, altura * 0.52f, p)
+        // Lavaredas dancando em volta do logo (titulo e menu)
+        desenharChamasLogo(c, centroY, largura, altura)
+        p.isFilterBitmap = true
+        c.drawBitmap(bmp, null, RectF(480f - largura / 2, centroY - altura / 2,
+            480f + largura / 2, centroY + altura / 2), p)
+    }
+
+    /** Lavaredas animadas em volta do logo: linguas de fogo dancando
+     *  ao redor das letras (elipse) + brasas orbitando. Pelo
+     *  tempoGlobal, leve (~30 linguas + 18 brasas). Vale pro titulo
+     *  e pro menu, pois os dois chamam desenharLogo. */
+    private fun desenharChamasLogo(c: Canvas, centroY: Float,
+                                   largura: Float, altura: Float) {
+        val t = tempoGlobal
+        val rx = largura * 0.46f
+        val ry = altura * 0.44f
+        p.style = Paint.Style.FILL
+        for (i in 0 until 30) {
+            val ang = i * (6.2832f / 30f)
+            val onda = sin(t * 4.2f + i * 1.9f) * 0.5f +
+                sin(t * 6.7f + i * 0.8f) * 0.5f
+            val comp = altura * (0.10f + 0.07f * (0.5f + 0.5f * onda))
+            val bx = 480f + cos(ang) * rx
+            val by = centroY + sin(ang) * ry
+            // Ponta da lingua: pra fora e pra cima, balancando
+            val px = bx + cos(ang) * comp + onda * altura * 0.03f
+            val py = by + sin(ang) * comp - comp * 0.55f
+            // Base da lingua: tangente a elipse
+            val tx = -sin(ang) * altura * 0.045f
+            val ty = cos(ang) * altura * 0.045f
+            val caminho = Path()
+            caminho.moveTo(bx - tx, by - ty)
+            caminho.quadTo(bx + (px - bx) * 0.4f - tx * 0.5f,
+                by + (py - by) * 0.4f - ty * 0.5f, px, py)
+            caminho.quadTo(bx + (px - bx) * 0.4f + tx * 0.5f,
+                by + (py - by) * 0.4f + ty * 0.5f, bx + tx, by + ty)
+            caminho.close()
+            p.color = Color.argb(110, 220, 38, 38)
+            c.drawPath(caminho, p)
+            val interno = Path()
+            interno.moveTo(bx - tx * 0.55f, by - ty * 0.55f)
+            interno.quadTo(bx + (px - bx) * 0.25f,
+                by + (py - by) * 0.25f, bx + (px - bx) * 0.62f,
+                by + (py - by) * 0.62f)
+            interno.quadTo(bx + (px - bx) * 0.25f + tx * 0.3f,
+                by + (py - by) * 0.25f + ty * 0.3f,
+                bx + tx * 0.55f, by + ty * 0.55f)
+            interno.close()
+            p.color = Color.argb(140, 249, 115, 22)
+            c.drawPath(interno, p)
+        }
+        // Brasas subindo em volta do logo
+        for (i in 0 until 18) {
+            val semente = i * 61.7f
+            val ciclo = (t * (0.14f + (i % 5) * 0.03f) + semente) % 1f
+            val x = 480f + sin(semente * 3.1f) * rx +
+                sin(t * 2.6f + i * 1.7f) * altura * 0.04f
+            val y = centroY + ry - ciclo * altura * 1.05f
+            val alfa = (200 * (1f - ciclo)).toInt()
+            p.color = if (i % 4 == 0) Color.argb(alfa, 250, 204, 21)
+                else Color.argb(alfa, 249, 115, 22)
+            c.drawCircle(x, y, altura * 0.008f + (i % 3) * 1.2f, p)
+        }
+    }
+
+    /** Fogo espalhado pela tela inteira: linguas de chama nas bordas
+     *  (baixo e laterais) + brasas subindo. Desenhado por codigo,
+     *  deterministico pelo tempoGlobal, leve (~90 formas). */
+    private fun desenharChamas(c: Canvas, forca: Float = 1f) {
+        val t = tempoGlobal
+        p.style = Paint.Style.FILL
+        // Linguas de chama ao longo da base
+        for (i in 0 until 26) {
+            val x = i * (VW / 25f)
+            val onda = sin(t * 3.1f + i * 1.7f) * 0.5f + sin(t * 5.3f + i * 0.9f) * 0.5f
+            val h = (52f + 34f * (0.5f + 0.5f * onda)) * forca
+            val larg = 34f
+            val caminho = Path()
+            caminho.moveTo(x - larg, VH)
+            caminho.quadTo(x - larg * 0.4f, VH - h * 0.55f,
+                x + onda * 14f, VH - h)
+            caminho.quadTo(x + larg * 0.4f, VH - h * 0.55f, x + larg, VH)
+            caminho.close()
+            p.color = Color.argb(120, 220, 38, 38)
+            c.drawPath(caminho, p)
+            val interno = Path()
+            interno.moveTo(x - larg * 0.55f, VH)
+            interno.quadTo(x - larg * 0.2f, VH - h * 0.34f,
+                x + onda * 9f, VH - h * 0.62f)
+            interno.quadTo(x + larg * 0.2f, VH - h * 0.34f, x + larg * 0.55f, VH)
+            interno.close()
+            p.color = Color.argb(150, 249, 115, 22)
+            c.drawPath(interno, p)
+        }
+        // Linguas de chama penduradas no topo (bordas todas mexendo)
+        for (i in 0 until 26) {
+            val x = i * (VW / 25f) + 18f
+            val onda = sin(t * 3.6f + i * 2.2f) * 0.5f +
+                sin(t * 5.9f + i * 1.1f) * 0.5f
+            val h = (30f + 22f * (0.5f + 0.5f * onda)) * forca
+            val larg = 30f
+            val caminho = Path()
+            caminho.moveTo(x - larg, 0f)
+            caminho.quadTo(x - larg * 0.4f, h * 0.55f,
+                x + onda * 16f, h)
+            caminho.quadTo(x + larg * 0.4f, h * 0.55f, x + larg, 0f)
+            caminho.close()
+            p.color = Color.argb(95, 220, 38, 38)
+            c.drawPath(caminho, p)
+            val interno = Path()
+            interno.moveTo(x - larg * 0.55f, 0f)
+            interno.quadTo(x - larg * 0.2f, h * 0.34f,
+                x + onda * 10f, h * 0.62f)
+            interno.quadTo(x + larg * 0.2f, h * 0.34f, x + larg * 0.55f, 0f)
+            interno.close()
+            p.color = Color.argb(120, 249, 115, 22)
+            c.drawPath(interno, p)
+        }
+        // Chamas subindo pelas laterais
+        for (lado in 0..1) {
+            for (i in 0 until 9) {
+                val y = VH - i * 62f
+                val onda = sin(t * 2.7f + i * 1.3f + lado * 2.1f)
+                val comp = (30f + 20f * (0.5f + 0.5f * onda)) * forca
+                val x0 = if (lado == 0) 0f else VW
+                val dir = if (lado == 0) 1f else -1f
+                val caminho = Path()
+                caminho.moveTo(x0, y - 30f)
+                caminho.quadTo(x0 + dir * comp * 0.6f, y - 8f,
+                    x0 + dir * comp, y - 26f + onda * 10f)
+                caminho.quadTo(x0 + dir * comp * 0.5f, y + 12f, x0, y + 30f)
+                caminho.close()
+                p.color = Color.argb(100, 234, 88, 12)
+                c.drawPath(caminho, p)
+            }
+        }
+        // Brasas subindo pela tela toda
+        for (i in 0 until 46) {
+            val semente = i * 137.5f
+            val velocidade = 34f + (i % 7) * 9f
+            val y = VH - ((t * velocidade + semente) % (VH + 40f))
+            val x = (semente * 7.3f) % VW + sin(t * 1.8f + i) * 16f
+            val raio = 1.6f + (i % 4) * 0.9f
+            val alfa = (90 + 120 * (0.5f + 0.5f * sin(t * 4f + i * 2.3f))).toInt()
+            p.color = if (i % 5 == 0) Color.argb(alfa, 250, 204, 21)
+                else Color.argb(alfa, 249, 115, 22)
+            c.drawCircle(x, y, raio, p)
+        }
+    }
+
+    /** Tela de titulo estilo arcade: logo grande, TOQUE PARA COMECAR
+     *  piscando; tocar em qualquer lugar abre o menu de opcoes. */
+    private fun desenharTitulo(c: Canvas) {
+        desenharGrade(c)
+        desenharChamas(c)
+        botoes["comecar"] = RectF(0f, 0f, VW, VH)
+        desenharLogo(c, 222f, 408f)
+        texto(c, "By DarknessMetal7", 480f, 438f, 22f,
+            Color.rgb(216, 180, 254), negrito = false)
+        // Piscando de verdade (tempoGlobal avanca sempre)
+        if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
+            texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
+        }
+        texto(c, "versão 0.4.1", 480f, 524f, 17f,
+            Color.rgb(150, 130, 185), negrito = false)
+    }
+
     private fun desenharMenu(c: Canvas) {
         desenharGrade(c)
-        texto(c, "REAL", 480f, 128f, 96f, Color.WHITE)
-        texto(c, "FIGHTERS", 480f, 208f, 96f, Color.rgb(168, 85, 247))
-        texto(c, "By DarknessMetal7", 480f, 242f, 22f, Color.rgb(216, 180, 254), negrito = false)
-        // Opcoes em coluna (menu classico tipo KOF)
+        desenharChamas(c, 0.72f)
+        desenharLogo(c, 94f, 172f)
+        texto(c, "By DarknessMetal7", 480f, 196f, 19f,
+            Color.rgb(216, 180, 254), negrito = false)
+        // Opcoes em paineis inclinados, mesmo estilo do titulo
+        val descricoes = listOf("vença 2 rounds", "contra a CPU",
+            "aprenda os golpes", "tempo e som")
         for ((i, nome) in opcoesMenu.withIndex()) {
-            val r = RectF(300f, 278f + i * 58f, 660f, 326f + i * 58f)
+            val y = 222f + i * 68f
+            val r = RectF(262f, y, 698f, y + 56f)
             botoes["menu$i"] = r
-            caixa(c, r, Color.argb(200, 20, 10, 38), Color.rgb(139, 92, 246))
-            texto(c, nome, 480f, 313f + i * 58f, 34f, Color.WHITE)
+            val caminho = Path()
+            caminho.moveTo(r.left + 22f, r.top)
+            caminho.lineTo(r.right, r.top)
+            caminho.lineTo(r.right - 22f, r.bottom)
+            caminho.lineTo(r.left, r.bottom)
+            caminho.close()
+            p.style = Paint.Style.FILL
+            p.color = Color.argb(215, 20, 10, 38)
+            c.drawPath(caminho, p)
+            p.style = Paint.Style.STROKE
+            p.strokeWidth = 3f
+            p.color = Color.rgb(139, 92, 246)
+            c.drawPath(caminho, p)
+            p.style = Paint.Style.FILL
+            // Faixa roxa na esquerda + seta
+            p.color = Color.rgb(109, 40, 217)
+            c.drawRect(r.left + 14f, r.top + 6f, r.left + 24f, r.bottom - 6f, p)
+            texto(c, "▶", r.left + 52f, y + 39f, 26f, Color.rgb(250, 204, 21))
+            texto(c, nome, 345f, y + 39f, 34f, Color.WHITE, Paint.Align.LEFT)
+            texto(c, descricoes[i], r.right - 30f, y + 37f, 16f,
+                Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        // Menu limpo: so titulo + opcoes, sem personagem (pedido do Guigo)
-        texto(c, "versão 0.3.6 - toque numa opção", 480f, 528f, 18f, Color.rgb(180, 160, 210), negrito = false)
+        texto(c, "versão 0.4.1 - toque numa opção", 480f, 524f, 17f,
+            Color.rgb(180, 160, 210), negrito = false)
     }
 
     /** Retrato: recorte do rosto/ombros do sprite idle da skin. */
@@ -1213,6 +1434,10 @@ class JogoView(context: Context) : View(context) {
 
     private fun apertar(nome: String) {
         when (tela) {
+            Tela.TITULO -> {
+                bip(ToneGenerator.TONE_PROP_ACK, 150)
+                tela = Tela.MENU
+            }
             Tela.MENU -> {
                 if (nome.startsWith("menu")) {
                     bip(ToneGenerator.TONE_PROP_BEEP, 80)
