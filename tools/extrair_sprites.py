@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Recorta as 10 poses de cada folha de skin (grade 5x2, fundo verde
+#00FF00) e gera PNGs transparentes otimizados em
+app/src/main/assets/sprites/<personagem>/skin<N>/<pose>.png.
+
+Chroma key por dominancia do verde, com feather no alfa e despill
+(reduz o verde residual nas bordas) pra nao deixar halo verde.
+Os numeros 1-10 no canto de cada celula sao removidos como componentes
+pequenos no topo da celula. Guigo skin1 (Trevas Profundas) vem da folha
+original da variacao 5.
+"""
+import os
+import numpy as np
+from PIL import Image, ImageFilter
+from scipy import ndimage
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OPCOES = os.path.join(BASE, "..", "opcoes")
+SAIDA = os.path.join(BASE, "app", "src", "main", "assets", "sprites")
+POSES = ["idle", "andar", "soco", "chute", "especial",
+         "taunt", "agachar", "pular", "hit", "vitoria"]
+ALTURA_FINAL = 340  # px; leve pro APK (12 skins x 10 poses) e nitido
+
+# (personagem, skin, arquivo da folha em ../opcoes)
+FOLHAS = [
+    ("guigo", 1, "media-generation-gera-as-poses-de-luta-da-varia-0-"
+                 "4822f2df-4d23-4072-a786-7aee40ada486.webp"),
+    ("guigo", 2, "media-generation-folha-de-sprites-nica-grade-5-0-"
+                 "32026541-7313-4231-9727-d53e8d9e9654.webp"),
+    ("guigo", 3, "media-generation-folha-de-sprites-nica-grade-5-0-"
+                 "f5e85265-4f41-4a69-997f-00c8e57f06d9.webp"),
+    ("guigo", 4, "media-generation-folha-de-sprites-nica-grade-5-0-"
+                 "1ffb368d-7abf-4ec1-b1b8-92b12282b0dd.webp"),
+    ("guigo", 5, "media-generation-folha-de-sprites-nica-grade-5-0-"
+                 "b71e7f7d-fa1d-49ae-b251-0db484569f52.webp"),
+    ("guigo", 6, "media-generation-vers-o-com-touca-do-meu-person-0-"
+                 "c02917f3-a452-4c10-a017-e81262af3f6b.webp"),
+    ("guigo", 7, "media-generation-uma-das-vers-es-usando-touca-l-0-"
+                 "48127575-554d-4eba-ba2d-0c9906464b64.webp"),
+    ("rodolpho", 1, "media-generation-folha-de-sprites-nica-grade-5-0-"
+                    "fea9d41b-107e-4129-a1b8-3928a4691eb6.webp"),
+    ("rodolpho", 2, "media-generation-folha-de-sprites-nica-grade-5-0-"
+                    "147b85d1-5e9c-436e-bdf8-a0901497f6c4.webp"),
+    ("rodolpho", 3, "media-generation-folha-de-sprites-nica-grade-5-0-"
+                    "910dc39c-7357-4ded-b48c-bfeeb115d1a8.webp"),
+    ("rodolpho", 4, "media-generation-folha-de-sprites-nica-grade-5-0-"
+                    "f4dcfffb-0286-4509-adc0-aecb08e79db2.webp"),
+    ("rodolpho", 5, "media-generation-folha-de-sprites-nica-grade-5-0-"
+                    "9e75fd38-82b3-45ed-965e-878af349ddce.webp"),
+]
+
+
+def chroma(rgb):
+    """Retorna RGBA float: alfa cai conforme o verde domina."""
+    r, g, b = rgb[:, :, 0], rgb[:, :, 1], rgb[:, :, 2]
+    dominancia = g - np.maximum(r, b)          # ~255 no fundo puro
+    alfa = np.clip(1.0 - (dominancia - 8.0) / 55.0, 0.0, 1.0)
+    # Despill: onde o verde sobra, limita ao maior dos outros canais
+    g_limpo = np.minimum(g, np.maximum(r, b) + 10.0)
+    # Aura roxa translucida sobre o verde vira azul-esverdeada: recolore
+    # os pixels semitransparentes esverdeados de volta pra roxo.
+    esverdeado = (alfa > 0.02) & (alfa < 0.95) & (g > b) & (b >= r)
+    r = np.where(esverdeado, b * 0.65, r)
+    g_limpo = np.where(esverdeado, b * 0.28, g_limpo)
+    saida = np.dstack([r, g_limpo, b, alfa * 255.0])
+    return saida
+
+
+def limpar_celula(rgba):
+    """Remove os numeros (componentes pequenos no topo) e sujeira."""
+    mascara = rgba[:, :, 3] > 24
+    rotulos, n = ndimage.label(mascara)
+    if n == 0:
+        return rgba
+    objetos = ndimage.find_objects(rotulos)
+    manter = np.zeros_like(mascara)
+    maior = max((rotulos == i + 1).sum() for i in range(n))
+    altura_celula = rgba.shape[0]
+    # As folhas tem margem verde grande: o numero fica perto do topo do
+    # conteudo (personagem), nao do topo da celula.
+    topo_conteudo = min(f[0].start for f in objetos)
+    for i, fatia in enumerate(objetos):
+        area = (rotulos[fatia] == i + 1).sum()
+        altura = fatia[0].stop - fatia[0].start
+        topo = fatia[0].start
+        # Numero da pose: componente pequeno e separado, colado na borda
+        # esquerda, na altura do topo do personagem
+        if topo < topo_conteudo + altura_celula * 0.08 \
+                and fatia[1].start < rgba.shape[1] * 0.15 \
+                and altura < altura_celula * 0.08 and area < maior * 0.05:
+            continue
+        # Fragmentos de aura: mantem os razoaveis, descarta poeira
+        if area < 60 and area < maior * 0.001:
+            continue
+        # Fragmento da pose vizinha vazando na borda lateral da celula
+        largura_comp = fatia[1].stop - fatia[1].start
+        if (fatia[1].start == 0 or fatia[1].stop >= rgba.shape[1]) \
+                and largura_comp < rgba.shape[1] * 0.45 \
+                and area < maior * 0.18:
+            continue
+        manter |= rotulos == i + 1
+    rgba = rgba.copy()
+    rgba[~manter, 3] = 0
+    return rgba
+
+
+def extrair(personagem, skin, arquivo):
+    caminho_folha = os.path.join(OPCOES, arquivo)
+    destino = os.path.join(SAIDA, personagem, f"skin{skin}")
+    os.makedirs(destino, exist_ok=True)
+    folha = Image.open(caminho_folha).convert("RGB")
+    largura, altura = folha.size
+    cel_w, cel_h = largura // 5, altura // 2
+    total = 0
+    for indice, pose in enumerate(POSES):
+        linha, coluna = divmod(indice, 5)
+        celula = folha.crop((coluna * cel_w, linha * cel_h,
+                             (coluna + 1) * cel_w, (linha + 1) * cel_h))
+        rgba = chroma(np.asarray(celula).astype(np.float64))
+        rgba = limpar_celula(rgba)
+        img = Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA")
+        alfa = img.split()[3].filter(ImageFilter.GaussianBlur(0.7))
+        img.putalpha(alfa)
+        caixa = img.getbbox()
+        img = img.crop(caixa)
+        com_margem = Image.new("RGBA", (img.width + 8, img.height + 8),
+                               (0, 0, 0, 0))
+        com_margem.paste(img, (4, 4))
+        img = com_margem
+        escala = ALTURA_FINAL / img.height
+        img = img.resize((max(1, round(img.width * escala)), ALTURA_FINAL),
+                         Image.LANCZOS)
+        img = img.quantize(colors=192, method=Image.FASTOCTREE).convert("RGBA")
+        caminho = os.path.join(destino, f"{pose}.png")
+        img.save(caminho, optimize=True)
+        total += os.path.getsize(caminho)
+    print(f"{personagem} skin{skin}: folha {largura}x{altura} "
+          f"-> 10 poses, {total // 1024} KiB")
+    return total
+
+
+def main():
+    total = 0
+    for personagem, skin, arquivo in FOLHAS:
+        total += extrair(personagem, skin, arquivo)
+    print(f"TOTAL {len(FOLHAS)} skins x 10 poses = {total // 1024} KiB "
+          f"({total / 1048576:.2f} MiB)")
+
+
+if __name__ == "__main__":
+    main()
