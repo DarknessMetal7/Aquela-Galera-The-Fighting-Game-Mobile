@@ -72,7 +72,7 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- *  Aquela Galera The Fighting Game Mobile 0.21.0 (PRESENCA DE
+ *  Aquela Galera The Fighting Game Mobile 0.22.0 (TABELA UNICA 60Hz Mobile=3DS: frame data/buffer 8f/hitstop harmonizados, paleta quantizada aplicada de verdade, estrela de impacto menor; ver docs/planejamento-final-kof.md). 0.21.0 (PRESENCA DE
  * PALCO estilo video/MUGEN: lutador maior (348px/64% da tela,
  * chao em 474), cenario atras bem mais escuro/dessaturado/
  * desfocado e sem grade de perspectiva/neon/plateia competindo
@@ -430,9 +430,9 @@ data class LutadorDef(
     val danoChute: Float = 8f,
     val danoEspecial: Float = 12f,
     val velEspecial: Float = 760f,     // velocidade do projetil
-    val durSoco: Float = 0.19f,        // duracao total = recuperacao
-    val durChute: Float = 0.29f,
-    val durEspecial: Float = 0.35f,
+    val durSoco: Float = 0.2500f, // 15f tabela unica 60Hz (0.22.0)
+    val durChute: Float = 0.4000f, // 24f
+    val durEspecial: Float = 0.4833f, // 29f
     // Proporcao de altura estilo KOF (sprite aprovado sem alteracao,
     // so a escala na tela): Batuta maior, Mushi grandao, Piu menor
     val alturaEscala: Float = 1f,
@@ -456,7 +456,7 @@ val LUTADORES = listOf(
         skins = listOf("Classic", "Rock", "Metal", "Street", "Beach Bar"),
         vidaMax = 130f, velocidade = 285f, puloVy = 720f, gravidade = 3150f,
         danoSoco = 8f, danoChute = 13f, danoEspecial = 18f, velEspecial = 625f,
-        durSoco = 0.29f, durChute = 0.43f, durEspecial = 0.49f, alturaEscala = 1.12f),
+        durSoco = 0.3667f, durChute = 0.5333f, durEspecial = 0.6000f, alturaEscala = 1.12f),
     // Atacante meio Tank: vida 115, dano alto, velocidade media;
     // serio, lerdo, mexe com computador (hardware/software),
     // carregando; Samambaia porque e lerdo/fala lento
@@ -469,7 +469,7 @@ val LUTADORES = listOf(
             "Computador", "Aura Samambaia"),
         vidaMax = 115f, velocidade = 355f, puloVy = 830f, gravidade = 2950f,
         danoSoco = 7f, danoChute = 11f, danoEspecial = 16f, velEspecial = 725f,
-        durSoco = 0.23f, durChute = 0.35f, durEspecial = 0.38f, alturaEscala = 1.0f),
+        durSoco = 0.3333f, durChute = 0.4833f, durEspecial = 0.5500f, alturaEscala = 1.0f),
     // Rap/rimas/produtor musical bobo e rapido (nao e roqueiro):
     // vida 90, dano menor, recuperacao curta (iguais aos de antes);
     // especial = Rima no Beat (botao BEAT), nota so no golpe
@@ -481,7 +481,7 @@ val LUTADORES = listOf(
             "Moletom Azul", "Aura Azul"),
         vidaMax = 90f, velocidade = 480f, puloVy = 960f, gravidade = 2700f,
         danoSoco = 4f, danoChute = 6f, danoEspecial = 10f, velEspecial = 815f,
-        durSoco = 0.15f, durChute = 0.24f, durEspecial = 0.29f, alturaEscala = 0.88f,
+        durSoco = 0.2167f, durChute = 0.3333f, durEspecial = 0.4333f, alturaEscala = 0.88f,
         botaoEspecial = "BEAT"),
     // Meio Tank cibernetico que fala muito, bom amigo, faz
     // birra e demora a entender: vida 120, dano 7/11/17, andar 330;
@@ -496,7 +496,7 @@ val LUTADORES = listOf(
             "Roxo Violeta", "Amarelo Solar"),
         vidaMax = 120f, velocidade = 330f, puloVy = 810f, gravidade = 3000f,
         danoSoco = 7f, danoChute = 11f, danoEspecial = 17f, velEspecial = 790f,
-        durSoco = 0.25f, durChute = 0.36f, durEspecial = 0.40f, alturaEscala = 1.06f),
+        durSoco = 0.2833f, durChute = 0.4333f, durEspecial = 0.5167f, alturaEscala = 1.06f),
     // Impulsivo de pavio curto comico (estressa do nada com
     // coisa boba; sem glorificar agressao real) e do soco
     // (estilo Balrog so no jeito de lutar): vida 110,
@@ -513,7 +513,7 @@ val LUTADORES = listOf(
             "Cargo Verde", "Jeans Claro"),
         vidaMax = 110f, velocidade = 445f, puloVy = 880f, gravidade = 2850f,
         danoSoco = 7f, danoChute = 5f, danoEspecial = 14f, velEspecial = 980f,
-        durSoco = 0.16f, durChute = 0.26f, durEspecial = 0.34f, alturaEscala = 1.04f,
+        durSoco = 0.2333f, durChute = 0.3833f, durEspecial = 0.5000f, alturaEscala = 1.04f,
         botaoEspecial = "SOCÃO"),
     // Assombrado: sombra que copia o estilo dos outros. Na luta o
     // def dele vira o do estilo copiado (golpes/comandos/poderes);
@@ -826,35 +826,35 @@ data class EstiloMecanica(
 fun estiloMecanica(def: LutadorDef): EstiloMecanica = when (def.nome) {
     // Elegante: startup curto, recuperacao enxuta, dash tras
     // bem evasivo, empurrao leve (fica colado pro combo)
-    "DARKNESS" -> EstiloMecanica(0.050f, 0.050f, 0.080f, 0.060f,
-        0.110f, 0.060f, 2.15f, 0.15f, 0.18f, 0.14f, 0.52f,
+    "DARKNESS" -> EstiloMecanica(0.0667f, 0.0500f, 0.1167f, 0.0667f,
+        0.1667f, 0.0500f, 2.15f, 0.15f, 0.18f, 0.14f, 0.52f,
         0.045f, 0.080f, 0.95f)
     // Pesado: startup e recuperacao longos, ativo longo, corrida
     // e dash tras mais lentos com invulnerabilidade curta,
     // pouso pesado e empurrao forte
-    "BATUTA" -> EstiloMecanica(0.080f, 0.070f, 0.120f, 0.090f,
-        0.150f, 0.080f, 1.85f, 0.17f, 0.20f, 0.09f, 0.50f,
+    "BATUTA" -> EstiloMecanica(0.1000f, 0.0667f, 0.1667f, 0.0667f,
+        0.2167f, 0.0500f, 1.85f, 0.17f, 0.20f, 0.09f, 0.50f,
         0.060f, 0.110f, 1.15f)
     // Lento de computador: startup arrastado (lag), recuperacao
     // media-longa, corrida sem pressa
-    "NUSCAS" -> EstiloMecanica(0.070f, 0.050f, 0.105f, 0.065f,
-        0.130f, 0.060f, 1.95f, 0.15f, 0.18f, 0.10f, 0.50f,
+    "NUSCAS" -> EstiloMecanica(0.1000f, 0.0500f, 0.1500f, 0.0667f,
+        0.2000f, 0.0500f, 1.95f, 0.15f, 0.18f, 0.10f, 0.50f,
         0.055f, 0.095f, 1.05f)
     // Rap bobo no beat: tudo rapidinho, hop saltitante mais alto,
     // pouso quase sem recuperacao, empurrao fraquinho
-    "PIU" -> EstiloMecanica(0.035f, 0.040f, 0.060f, 0.050f,
-        0.085f, 0.050f, 2.25f, 0.14f, 0.16f, 0.13f, 0.58f,
+    "PIU" -> EstiloMecanica(0.0500f, 0.0500f, 0.1000f, 0.0500f,
+        0.1500f, 0.0500f, 2.25f, 0.14f, 0.16f, 0.13f, 0.58f,
         0.035f, 0.065f, 0.80f)
     // Cibernetico preciso: tempos firmes e constantes, ativo um
     // pouco mais longo, empurrao de maquina
-    "MUSHI" -> EstiloMecanica(0.055f, 0.055f, 0.090f, 0.070f,
-        0.105f, 0.070f, 2.10f, 0.15f, 0.18f, 0.12f, 0.54f,
+    "MUSHI" -> EstiloMecanica(0.0833f, 0.0500f, 0.1333f, 0.0667f,
+        0.1833f, 0.0500f, 2.10f, 0.15f, 0.18f, 0.12f, 0.54f,
         0.045f, 0.085f, 1.10f)
     // Impulsivo do soco: soco sai quase na hora, chute e o golpe
     // fraco e mais lento, SOCAO tem ativo longo avancando,
     // corrida/dash rapidos
-    else -> EstiloMecanica(0.040f, 0.045f, 0.075f, 0.055f,
-        0.090f, 0.110f, 2.30f, 0.14f, 0.16f, 0.11f, 0.56f,
+    else -> EstiloMecanica(0.0500f, 0.0500f, 0.1167f, 0.0500f,
+        0.1500f, 0.1000f, 2.30f, 0.14f, 0.16f, 0.11f, 0.56f,
         0.040f, 0.070f, 1.10f)
 }
 
@@ -2270,10 +2270,12 @@ class JogoView(context: Context) : View(context) {
             val g = Color.green(px).toFloat()
             val b = Color.blue(px).toFloat()
             val media = (r + g + b) / 3f
+            // 0.22.0: quantizar() de verdade (antes era funcao
+            // morta: paleta prometida nao era aplicada)
             pixels[i] = Color.argb(alfa,
-                canal(media + (r - media) * 1.15f),
-                canal(media + (g - media) * 1.15f),
-                canal(media + (b - media) * 1.15f))
+                quantizar(canal(media + (r - media) * 1.15f)),
+                quantizar(canal(media + (g - media) * 1.15f)),
+                quantizar(canal(media + (b - media) * 1.15f)))
         }
         // Luz de contorno (rim light): pixel da borda de cima/
         // esquerda ganha brilho sutil da luz da cena, separando
@@ -3775,7 +3777,7 @@ class JogoView(context: Context) : View(context) {
         // na direcao do golpe - leitura instantanea do acerto,
         // igual spark de MUGEN/KOF (sem asset copiado)
         efeitos.add(Efeito(x, y, dir * 1f, 0f, 0.16f, 0.16f, cor,
-            30f * forca, 5))
+            21f * forca, 5))
         for (i in 0 until 14) {
             val ang = (Random.nextFloat() - 0.5f) * 1.7f
             val v = (300f + Random.nextFloat() * 430f) * forca
@@ -4151,14 +4153,15 @@ class JogoView(context: Context) : View(context) {
         } else if (tipo == 1 || tipo == 2) {
             atacante.vx = -atacante.virado * (20f + dano * 2f)
         }
-        // Hitstop em ticks de 60Hz estilo MUGEN (0.15.0): defesa
-        // 1 tick, soco 2, chute/especial 3, forte 4. Congela a
+        // Hitstop unico Mobile=3DS em ticks 60Hz (0.22.0):
+        // defesa 2, soco 3, chute 5, especial 6, forte 8. Congela a
         // simulacao; faisca/anel/flash/shake seguem por cima.
         hitstopT = (when {
-            defendeu || escudado -> 1
-            tipo == 5 -> 4
-            tipo == 2 || tipo == 3 || tipo == 6 -> 3
-            else -> 2
+            defendeu || escudado -> 2
+            tipo == 5 -> 8
+            tipo == 3 || tipo == 6 -> 6
+            tipo == 2 -> 5
+            else -> 3
         }) / 60f
         impactoFlashT = if (defendeu || escudado) 0.03f else 0.07f
         impactoFlashCor = when {
@@ -5278,7 +5281,7 @@ class JogoView(context: Context) : View(context) {
             val tipo = pvpAcoesRemotas.poll() ?: break
             if (tipo in 1..8) {
                 pvpBufferRemotoTipo = tipo
-                pvpBufferRemotoT = 0.25f
+                pvpBufferRemotoT = 8f / 60f // buffer unico 8f (0.22.0)
             }
         }
         val tipo = pvpBufferRemotoTipo
@@ -7253,7 +7256,7 @@ class JogoView(context: Context) : View(context) {
         c.drawRoundRect(retTemp, 8f, 8f, p)
         texto(c, "sem tocar, a demonstração começa sozinha", 480f,
             471f, 15f, Color.rgb(200, 180, 230), negrito = false)
-        texto(c, "versão 0.20.0", 36f, 34f, 15f,
+        texto(c, "versão 0.22.0", 36f, 34f, 15f,
             Color.rgb(200, 180, 230), Paint.Align.LEFT,
             negrito = false)
     }
@@ -7290,7 +7293,7 @@ class JogoView(context: Context) : View(context) {
                 else Color.rgb(200, 180, 230), Paint.Align.RIGHT,
                 negrito = false)
         }
-        texto(c, "versão 0.19.0 · toque numa opção", 52f, 532f,
+        texto(c, "versão 0.22.0 · toque numa opção", 52f, 532f,
             14f, Color.rgb(200, 180, 230), Paint.Align.LEFT,
             negrito = false)
     }
@@ -8106,7 +8109,7 @@ class JogoView(context: Context) : View(context) {
                 "${min(formatoN, equipeJogador.size + 1)}º ▶"
         }, rLutar.centerX(), 503f,
             if (ehEliminacao()) 21f else 24f, Color.WHITE)
-        texto(c, "versão 0.19.0", 480f, 533f, 12f,
+        texto(c, "versão 0.22.0", 480f, 533f, 12f,
             Color.rgb(150, 130, 185), negrito = false)
 
         // Player 1 / Player 2 nos cantos de baixo, como na referencia
@@ -10649,7 +10652,7 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                         val cancela = podeCancelar(j1, tipo)
                         if (fase == 1 && j1.ocupado() && !cancela) {
                             bufferNome = nome; bufferTipo = tipo
-                            bufferT = 0.25f
+                            bufferT = 8f / 60f // buffer unico 8f (0.22.0)
                         } else executarAcao(nome, forcado = cancela,
                             tipoEspecial = tipo)
                     }
