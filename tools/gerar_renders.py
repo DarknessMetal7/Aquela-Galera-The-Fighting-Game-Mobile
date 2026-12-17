@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders fieis das telas do Real Fighters Mobile 0.9.4 (mesmo layout/
+"""Renders fieis das telas do Real Fighters Mobile 0.9.6 (mesmo layout/
 cores do Canvas do app, sprites das skins de assets/sprites). Rotulo honesto: render, nao captura do aparelho."""
 import math, os
 from PIL import Image, ImageDraw, ImageFont
@@ -263,7 +263,7 @@ d = ImageDraw.Draw(img, "RGBA")
 texto(d, "By DarknessMetal7", 480, 430, 22, (216, 180, 254), bold=False)
 # TOQUE PARA COMECAR aceso (no app pisca)
 texto(d, "TOQUE PARA COMEÇAR", 480, 472, 40, (250, 204, 21))
-texto(d, "versão 0.9.4", 480, 516, 17, (150, 130, 185), bold=False)
+texto(d, "versão 0.9.6", 480, 516, 17, (150, 130, 185), bold=False)
 img.save(os.path.join(RENDERS, "00-titulo.png"))
 
 # ---- MENU ----
@@ -285,7 +285,7 @@ for i, nome in enumerate(["ARCADE", "VERSUS", "TREINO", "OPÇÕES", "CRÉDITOS"]
     texto(d, nome, 345, y + 28, 34, (255, 255, 255), anchor="lm")
     texto(d, descricoes[i], r[2] - 30, y + 28, 16, (200, 180, 230),
           anchor="rm", bold=False)
-texto(d, "versão 0.9.4 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
+texto(d, "versão 0.9.6 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
 img.save(os.path.join(RENDERS, "01-menu.png"))
 
 # ---- SELECAO (estilo KOF 2000, preto/roxo metal) ----
@@ -364,7 +364,7 @@ caixa(d, [442, 14, 518, 74], (10, 5, 24, 240), (250, 204, 21), 10)
 texto(d, "47", 480, 44, 40, (255, 255, 255))
 texto(d, "ARCADE 1/3", 92, 114, 18, (250,204,21), anchor="lm")
 texto(d, "3 HITS!", 120, 140, 34, (250,204,21), anchor="lm")
-texto(d, "BAR DE METAL", 480, 532, 14, (255,255,255), bold=False)
+texto(d, "USINA DO METAL", 480, 532, 14, (255,255,255), bold=False)
 retrato(img,"guigo",1,[28,60,84,116]); retrato(img,"rodolpho",3,[876,60,932,116]); d=ImageDraw.Draw(img,"RGBA")
 texto(d, "DARKNESS", 92, 86, 24, (255, 255, 255), anchor="lm")
 texto(d, "BATUTA", 868, 86, 24, (255, 255, 255), anchor="rm")
