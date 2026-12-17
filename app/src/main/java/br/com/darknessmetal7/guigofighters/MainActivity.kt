@@ -41,6 +41,8 @@ import android.os.Bundle
 import android.view.Choreographer
 import android.view.MotionEvent
 import android.view.View
+import android.view.WindowInsets
+import android.view.WindowInsetsController
 import android.view.WindowManager
 import kotlin.math.abs
 import kotlin.math.max
@@ -68,7 +70,21 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- * Real Fighters Mobile 0.11.0 (passagem visual completa:
+ * Real Fighters Mobile 0.12.0 (fluxo arcade completo igual
+ * fliperama dos anos 90: SPLASH da DarknessMetal7, INTRO/
+ * abertura animada com os 6 amigos entrando em cena e o
+ * Assombrado espreitando, titulo que entra em ATTRACT
+ * (demonstracao CPU x CPU com lutas aleatorias em loop,
+ * depois tabela de pontuacoes e volta pro titulo),
+ * PONTUACOES com recorde salvo no aparelho e entrada de
+ * iniciais estilo arcade, pontos no Arcade e ENDING/final
+ * proprio de cada personagem depois de vencer o chefao;
+ * tela cheia imersiva adaptavel a cada smartphone: barras
+ * laterais preenchidas com o fundo do jogo (sem faixa
+ * preta), recorte da camera aproveitado e area de jogo
+ * 960x540 sempre inteira, sem cortar HUD nem controles.
+ * Mecanicas, balanceamento, PvP, 3 contra 3 e sprites da
+ * 0.11.0 sem mudanca). 0.11.0 (passagem visual completa:
  * folhas de poses NOVAS desenhadas em estilo arcade 2D - guarda,
  * andar, correr, pular, soco, chute, especial, apanhar, bloquear,
  * agachar, cair, levantar, taunt e vitoria pros 6 lutadores;
@@ -133,14 +149,51 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        @Suppress("DEPRECATION")
-        window.decorView.systemUiVisibility =
-            View.SYSTEM_UI_FLAG_FULLSCREEN or
-                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
-                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+        aplicarTelaCheia()
         jogo = JogoView(this)
         setContentView(jogo)
+    }
+
+    /** Tela cheia imersiva adaptavel (0.12.0): esconde barras
+     *  de status/navegacao em qualquer smartphone (API nova
+     *  com WindowInsetsController, antiga com as flags de
+     *  sempre) e aproveita a area do recorte da camera
+     *  (notch/furo), pra o jogo ocupar a tela inteira sem
+     *  faixa preta. A area de jogo 960x540 continua inteira
+     *  e centrada (ver onDraw), entao HUD/controles nunca
+     *  sao cortados, seja 16:9, 20:9 ou tablet. */
+    private fun aplicarTelaCheia() {
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        if (Build.VERSION.SDK_INT >= 28) {
+            window.attributes = window.attributes.apply {
+                layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams
+                        .LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            }
+        }
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.setDecorFitsSystemWindows(false)
+            window.insetsController?.let { controlador ->
+                controlador.hide(WindowInsets.Type.systemBars())
+                controlador.systemBarsBehavior =
+                    WindowInsetsController
+                        .BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            }
+        } else {
+            @Suppress("DEPRECATION")
+            window.decorView.systemUiVisibility =
+                View.SYSTEM_UI_FLAG_FULLSCREEN or
+                    View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+                    View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+                    View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+        }
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) aplicarTelaCheia()
     }
 
     override fun onPause() {
@@ -150,6 +203,7 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        aplicarTelaCheia()
         jogo.retomarLoop()
     }
 
@@ -272,7 +326,8 @@ class MainActivity : Activity() {
     }
 }
 
-enum class Tela { TITULO, MENU, SELECAO, LUTA, OPCOES, CREDITOS, PVP }
+enum class Tela { SPLASH, INTRO, TITULO, MENU, SELECAO, LUTA,
+    OPCOES, CREDITOS, PVP, ATTRACT, PONTUACOES, ENDING }
 enum class Modo { ARCADE, TIMES, VERSUS, TREINO, PVP }
 
 data class LutadorDef(
@@ -752,7 +807,7 @@ class JogoView(context: Context) : View(context) {
     private val FATOR_TAMANHO = 1.31f
 
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
-    private var tela = Tela.TITULO
+    private var tela = Tela.SPLASH
     private var modo = Modo.ARCADE
     private var tempoGlobal = 0f
     private var ultimoMs = 0L
@@ -779,6 +834,39 @@ class JogoView(context: Context) : View(context) {
     private var arcadeEtapa = 0
     private var arcadeOponentes = listOf<Int>()
     private var campeao = false
+    // ---- fluxo arcade 0.12.0 (splash/intro/attract/pontos/final) ----
+    private var tempoTela = 0f      // tempo na tela atual do fluxo
+    private var tempoSemToque = 0f  // ocioso no titulo/menu
+    private var attractAtivo = false
+    private var attractT = 0f       // tempo da demonstracao atual
+    private var attractFimT = 0f    // tempo apos o fim da demo
+    private var attractDemos = 0    // demos seguidas neste loop
+    private var attractCpuT = 0f    // relogio da CPU do lado esquerdo
+    private var attractCpuAcao = 1
+    // Estado do jogador guardado durante a demonstracao, pra
+    // demo nao baguncar modo/selecao/skin/dificuldade dele
+    private var salvoModo = Modo.ARCADE
+    private var salvoSelJogador = 0
+    private var salvoSelCpu = 1
+    private var salvoChefe = false
+    private var salvoDificuldade = 1
+    private var salvoSkinIdx = 0
+    private var salvoSkin = 1
+    // Pontos do Arcade (0.12.0) e tabela de recordes salva
+    private var pontuacaoArcade = 0
+    private var pontuacaoRegistrada = false
+    private data class Recorde(val iniciais: String,
+        val pontos: Int, val lutador: String)
+    private val recordes = mutableListOf<Recorde>()
+    private var recordeNovoIdx = -1
+    private var entradaRecordePendente = false
+    private var pontuacoesAutomatica = false // veio do loop attract
+    private var pontuacoesDestino = Tela.MENU
+    private val letrasIniciais =
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    private val iniciaisIdx = intArrayOf(3, 0, 17) // "DAR"
+    private var inicialSlot = 0
+    private var endingIdx = 0 // personagem do final (pos-chefao)
     // Chefao final do Arcade (0.9.30): depois dos oponentes da
     // escada entra o ASSOMBRADO forte, que copia o estilo de um
     // lutador e troca de estilo a cada ~8s ou ao perder 1/3 da
@@ -818,7 +906,7 @@ class JogoView(context: Context) : View(context) {
 
     // Menu / selecao
     private val opcoesMenu = listOf("ARCADE", "3 CONTRA 3", "VERSUS",
-        "2 JOGADORES", "TREINO", "OPÇÕES", "CRÉDITOS")
+        "2 JOGADORES", "TREINO", "PONTUAÇÕES", "OPÇÕES", "CRÉDITOS")
     private var selJogador = 0
     private var selCpu = 1
     // Roleta do "?" flamejante no centro da grade: cicla os lutadores
@@ -951,6 +1039,7 @@ class JogoView(context: Context) : View(context) {
 
     init {
         isFocusable = true
+        carregarRecordes()
         try {
             tom = ToneGenerator(AudioManager.STREAM_MUSIC, 55)
         } catch (e: Exception) {
@@ -1607,7 +1696,9 @@ class JogoView(context: Context) : View(context) {
     // (drone menor lento e tenso). Tudo original, por codigo.
 
     private fun temaMusicaDesejado(): Int = when {
-        tela == Tela.LUTA -> cenario.coerceIn(1, 3)
+        tela == Tela.SPLASH -> -1 // splash em silencio, igual arcade
+        tela == Tela.LUTA || tela == Tela.ATTRACT ->
+            cenario.coerceIn(1, 3)
         tela == Tela.OPCOES && opcoesDeLuta ->
             cenario.coerceIn(1, 3)
         else -> 0
@@ -1804,6 +1895,10 @@ class JogoView(context: Context) : View(context) {
     private fun atualizarMusica() {
         if (!musicaLigada || !rodando) return
         val tema = temaMusicaDesejado()
+        if (tema < 0) { // splash: silencio (sem parar em loop)
+            if (musicaTema != -1) pararMusica()
+            return
+        }
         // Tema ja tocando ou gerando em segundo plano: nao mexe
         if (tema == musicaTema) return
         pararMusica()
@@ -2266,6 +2361,7 @@ class JogoView(context: Context) : View(context) {
                         l.vidaExibida - dt * l.vidaMaxAtual() * 0.22f)
             }
         }
+        atualizarFluxoArcade(dt) // splash/intro/attract (0.12.0)
         atualizarMusica() // menu x cenario da luta (0.9.29)
         // Ducking: volume da musica cai no K.O. e volta suave
         if (musicaDuckT > 0f) musicaDuckT -= dt
@@ -2301,8 +2397,8 @@ class JogoView(context: Context) : View(context) {
                 somMenu("roleta")
             }
         }
-        if (tela != Tela.LUTA || pausado || pvpPausaAmigo ||
-            pvpConexaoPerdida) return
+        if ((tela != Tela.LUTA && tela != Tela.ATTRACT) ||
+            pausado || pvpPausaAmigo || pvpConexaoPerdida) return
         // Quack do Piu no idle (so som; convidado infere local)
         atualizarPatoIdle(dt)
         // Convidado PvP nao simula a luta: so renderiza o estado
@@ -2327,7 +2423,8 @@ class JogoView(context: Context) : View(context) {
                 } else if (j1.vitorias >= 2 || j2.vitorias >= 2) {
                     fase = 3; faseT = 999f
                     // Campeao so depois de vencer o chefao final
-                    campeao = modo == Modo.ARCADE && chefeAtivo &&
+                    campeao = !attractAtivo &&
+                        modo == Modo.ARCADE && chefeAtivo &&
                         j1.vitorias >= 2
                     anuncio = when {
                         campeao -> "CAMPEÃO!"
@@ -2374,7 +2471,13 @@ class JogoView(context: Context) : View(context) {
             executarAcao(nomeBuffer, forcado = true, tipoEspecial = tipoBuffer)
         }
         atualizarAssombrado(dt) // troca de estilo, se for a hora
-        entradaLutador(j1, j2, apertados, entradaLocal, dt, som = true)
+        if (attractAtivo) {
+            // Demonstracao: CPU dos dois lados (esquerda com a
+            // CPU simples da demo, direita com a CPU de sempre)
+            entradaCpuAttract(dt)
+            entradaCpu(dt)
+        } else entradaLutador(j1, j2, apertados, entradaLocal,
+            dt, som = true)
         if (ehPvp()) {
             // Host aplica os comandos do amigo no j2 com a MESMA
             // movimentacao do jogador (dash/corrida/pulo baixo-alto)
@@ -2436,6 +2539,19 @@ class JogoView(context: Context) : View(context) {
             tremor = max(tremor, 8f)
         }
         anuncio = if (tempoEsgotado) "TEMPO ESGOTADO" else "K.O.!"
+        // Bonus de round no Arcade (0.12.0): vencer vale pontos
+        // pelo tempo que sobrou e pela vida restante; round
+        // perfeito (sem apanhar) da bonus grande e aviso.
+        if (modo == Modo.ARCADE && !attractAtivo &&
+            vencedor === j1) {
+            pontuacaoArcade += 1000 +
+                (max(0f, timer) * 20f).toInt() +
+                (frac1 * 1000f).toInt()
+            if (j1.vida >= j1.vidaMaxAtual() && !tempoEsgotado) {
+                pontuacaoArcade += 3000
+                anuncio = "PERFEITO!"
+            }
+        }
         musicaDuckT = 1.4f // 0.10.0: musica abaixa pro impacto
         somMenu("ko")
     }
@@ -3446,6 +3562,16 @@ class JogoView(context: Context) : View(context) {
             else -> dano
         }
         alvo.vida = max(0f, alvo.vida - danoFinal2)
+        // Pontos do Arcade (0.12.0): dano vale pontos, contra-
+        // ataque e combo dao bonus. So o jogador pontua, so no
+        // Arcade de verdade (demo/PvP/treino nao pontuam).
+        if (modo == Modo.ARCADE && !attractAtivo &&
+            atacante === j1 && !defendeu) {
+            pontuacaoArcade +=
+                (danoFinal2 * 20f).toInt() / 10 * 10
+            if (contraAtaque) pontuacaoArcade += 200
+            if (comboHits >= 3) pontuacaoArcade += comboHits * 50
+        }
         alvo.dashT = 0f; alvo.correndo = false; alvo.puloCorrida = false
         alvo.puloPreT = 0f // apanhou no pre-pulo: nao sai o pulo
         // Apanhou no startup: projetil/avanco/unico nao saem
@@ -4759,6 +4885,40 @@ class JogoView(context: Context) : View(context) {
         val ox = (width - VW * escala) / 2f
         val oy = (height - VH * escala) / 2f
         canvas.drawColor(Color.rgb(5, 3, 10))
+        // Tela cheia adaptavel (0.12.0): em celular mais largo
+        // ou mais alto que 16:9, o fundo do jogo se estende
+        // ate as bordas (cenario na luta, grade+chamas nas
+        // telas) em vez de faixa preta. A area de jogo 960x540
+        // continua inteira e centrada: nada de HUD/controle
+        // cortado em nenhum smartphone.
+        if (width > 0 && height > 0) {
+            val escalaFundo = max(width / VW, height / VH)
+            if (escalaFundo > escala + 0.001f &&
+                tela != Tela.SPLASH) {
+                canvas.save()
+                canvas.translate(width / 2f, height / 2f)
+                canvas.scale(escalaFundo, escalaFundo)
+                canvas.translate(-VW / 2f, -VH / 2f)
+                if (tela == Tela.LUTA || tela == Tela.ATTRACT ||
+                    tela == Tela.ENDING) {
+                    val bmpFundo = obterCenario()
+                    if (bmpFundo != null) {
+                        p.isFilterBitmap = true
+                        p.colorFilter = null
+                        canvas.drawBitmap(bmpFundo, null,
+                            RectF(0f, 0f, VW, VH), p)
+                    } else desenharGrade(canvas)
+                    p.color = Color.argb(125, 5, 3, 10)
+                    canvas.drawRect(0f, 0f, VW, VH, p)
+                } else {
+                    desenharGrade(canvas)
+                    desenharChamas(canvas, 0.45f)
+                    p.color = Color.argb(90, 5, 3, 10)
+                    canvas.drawRect(0f, 0f, VW, VH, p)
+                }
+                canvas.restore()
+            }
+        }
         canvas.save()
         canvas.translate(ox, oy)
         canvas.scale(escala, escala)
@@ -4767,6 +4927,8 @@ class JogoView(context: Context) : View(context) {
         }
         botoes.clear()
         when (tela) {
+            Tela.SPLASH -> desenharSplash(canvas)
+            Tela.INTRO -> desenharIntro(canvas)
             Tela.TITULO -> desenharTitulo(canvas)
             Tela.MENU -> desenharMenu(canvas)
             Tela.SELECAO -> desenharSelecao(canvas)
@@ -4774,8 +4936,22 @@ class JogoView(context: Context) : View(context) {
             Tela.CREDITOS -> desenharCreditos(canvas)
             Tela.PVP -> desenharPvp(canvas)
             Tela.LUTA -> desenharLuta(canvas)
+            Tela.ATTRACT -> desenharLuta(canvas)
+            Tela.PONTUACOES -> desenharPontuacoes(canvas)
+            Tela.ENDING -> desenharEnding(canvas)
         }
         canvas.restore()
+        // Moldura roxa fina na area de jogo quando a tela do
+        // aparelho nao e 16:9 (fecha o visual de fliperama)
+        if (width > 0 && height > 0 &&
+            (ox > 1f || oy > 1f)) {
+            p.style = Paint.Style.STROKE
+            p.strokeWidth = 3f
+            p.color = Color.argb(150, 139, 92, 246)
+            canvas.drawRect(ox, oy, ox + VW * escala,
+                oy + VH * escala, p)
+            p.style = Paint.Style.FILL
+        }
     }
 
     private fun texto(c: Canvas, s: String, x: Float, y: Float, tam: Float, cor: Int,
@@ -5143,6 +5319,582 @@ class JogoView(context: Context) : View(context) {
         // neblina
         for(i in 0 until 12){val x=((i*173f+tempoGlobal*22f)%(VW+200f))-100f;p.color=Color.argb(28,180,200,220);c.drawOval(RectF(x,CHAO-46f-(i%3)*18f,x+220f,CHAO+6f),p)}
     }
+    // ---------------- fluxo arcade 0.12.0 ----------------
+    // Igual fliperama dos anos 90: SPLASH -> INTRO (abertura
+    // animada) -> TITULO; sem tocar, entra a demonstracao
+    // (ATTRACT, CPU x CPU com lutas aleatorias em loop),
+    // depois a tabela de PONTUACOES e volta pro titulo.
+    // Vencer o chefao no Arcade abre o ENDING do personagem
+    // e a entrada de iniciais do recorde.
+
+    /** Troca de tela do fluxo arcade, zerando os relogios. */
+    private fun irPara(nova: Tela) {
+        tela = nova
+        tempoTela = 0f
+        tempoSemToque = 0f
+    }
+
+    /** Relogios do fluxo: splash/intro avancam sozinhos,
+     *  titulo/menu ocioso entra na demonstracao, a demo
+     *  troca de luta e o loop fecha nas pontuacoes. */
+    private fun atualizarFluxoArcade(dt: Float) {
+        tempoTela += dt
+        when (tela) {
+            Tela.SPLASH -> if (tempoTela >= 2.4f) irPara(Tela.INTRO)
+            Tela.INTRO -> if (tempoTela >= 7.6f) irPara(Tela.TITULO)
+            Tela.TITULO -> {
+                tempoSemToque += dt
+                if (tempoSemToque >= 12f) comecarAttract()
+            }
+            Tela.MENU -> {
+                tempoSemToque += dt
+                if (tempoSemToque >= 45f) irPara(Tela.TITULO)
+            }
+            Tela.ATTRACT -> {
+                attractT += dt
+                if (fase == 3) attractFimT += dt
+                else attractFimT = 0f
+                // Demo corta em 28s ou 3,2s depois do fim da
+                // luta; depois de 2 demos, tabela de pontos
+                if (attractT >= 28f || attractFimT >= 3.2f) {
+                    attractDemos++
+                    if (attractDemos >= 2)
+                        sairAttract(Tela.PONTUACOES, automatica = true)
+                    else comecarAttract()
+                }
+            }
+            Tela.PONTUACOES -> if (pontuacoesAutomatica &&
+                tempoTela >= 9f) irPara(Tela.TITULO)
+            else -> { }
+        }
+    }
+
+    /** Comeca (ou troca) a demonstracao: dois amigos
+     *  sorteados, skins e cenario sorteados, CPU dos dois
+     *  lados no motor de luta de sempre. Guarda modo,
+     *  selecao, skin e dificuldade do jogador pra demo nao
+     *  baguncar nada dele. O Assombrado fica de fora da
+     *  demo: quem aparece e a turma de amigos. */
+    private fun comecarAttract() {
+        if (!attractAtivo) {
+            salvoModo = modo
+            salvoSelJogador = selJogador
+            salvoSelCpu = selCpu
+            salvoChefe = chefeAtivo
+            salvoDificuldade = dificuldade
+            attractDemos = 0
+        } else {
+            // Devolve a skin sorteada da demo anterior
+            skinEscolhida[salvoSkinIdx] = salvoSkin
+        }
+        attractAtivo = true
+        attractT = 0f; attractFimT = 0f; attractCpuT = 0f
+        modo = Modo.VERSUS
+        chefeAtivo = false
+        dificuldade = 1 // demo viva, sem ser impossivel
+        selJogador = Random.nextInt(6)
+        do { selCpu = Random.nextInt(6) } while (selCpu == selJogador)
+        salvoSkinIdx = selJogador
+        salvoSkin = skinEscolhida[selJogador]
+        skinEscolhida[selJogador] =
+            Random.nextInt(LUTADORES[selJogador].skins.size) + 1
+        val opcaoCenarioSalva = cenarioOpcao
+        cenarioOpcao = 0 // cenario sorteado na demo
+        comecarPartida()
+        cenarioOpcao = opcaoCenarioSalva
+        pausado = false
+        mostrandoComandos = false
+        irPara(Tela.ATTRACT)
+    }
+
+    /** Sai da demonstracao devolvendo tudo do jogador. */
+    private fun sairAttract(destino: Tela,
+            automatica: Boolean = false) {
+        if (attractAtivo) {
+            skinEscolhida[salvoSkinIdx] = salvoSkin
+            modo = salvoModo
+            selJogador = salvoSelJogador
+            selCpu = salvoSelCpu
+            chefeAtivo = salvoChefe
+            dificuldade = salvoDificuldade
+        }
+        attractAtivo = false
+        pausado = false
+        mostrandoComandos = false
+        if (destino == Tela.PONTUACOES) {
+            pontuacoesAutomatica = automatica
+            pontuacoesDestino = Tela.TITULO
+            entradaRecordePendente = false
+            recordeNovoIdx = -1
+        }
+        irPara(destino)
+    }
+
+    /** CPU simples do lado esquerdo na demonstracao (a do
+     *  lado direito e a entradaCpu de sempre): aproxima,
+     *  corre, pula, defende e ataca conforme a distancia,
+     *  com os mesmos golpes/custos do jogador. */
+    private fun entradaCpuAttract(dt: Float) {
+        if (fase != 1) {
+            j1.andando = 0; j1.correndo = false
+            return
+        }
+        attractCpuT -= dt
+        val dist = abs(j2.x - j1.x)
+        val direcao = if (j2.x > j1.x) 1 else -1
+        if (attractCpuT <= 0f) {
+            attractCpuT = 0.16f + Random.nextFloat() * 0.20f
+            attractCpuAcao = when {
+                dist > 300f -> listOf(1, 1, 8, 4).random()
+                dist > 170f -> listOf(1, 8, 2, 3, 9).random()
+                dist > 115f -> listOf(1, 2, 3, 4, 6).random()
+                else -> listOf(2, 2, 3, 5, 7, 10).random()
+            }
+            if ((attractCpuAcao == 9 || attractCpuAcao == 10) &&
+                j1.energia < 20f) attractCpuAcao = 1
+            if (j1.energia >= 30f && dist > 260f &&
+                Random.nextFloat() < 0.4f) attractCpuAcao = 4
+        }
+        j1.andando = 0
+        j1.agachado = false
+        j1.defendendo = false
+        if (j1.ocupado()) return
+        if (!j1.noChao() && j1.puloCorrida) j1.andando = direcao
+        when (attractCpuAcao) {
+            1 -> j1.andando = direcao
+            2 -> atacar(j1, 1)
+            3 -> atacar(j1, 2)
+            4 -> { atacar(j1, 3); attractCpuAcao = 1 }
+            5 -> { j1.defendendo = true; j1.andando = -direcao }
+            6 -> if (j1.noChao() && j1.puloPreT <= 0f) {
+                iniciarPulo(j1,
+                    j1.def.puloVy *
+                        estiloMecanica(j1.def).hopFator,
+                    direcao * j1.def.velocidade * 1.6f,
+                    corrida = true, cortado = true)
+                attractCpuAcao = 1
+            }
+            7 -> atacar(j1, 6)
+            8 -> if (j1.noChao()) {
+                if (j1.dashT <= 0f && !j1.correndo && dist > 170f) {
+                    j1.dashDir = direcao
+                    j1.dashT = estiloMecanica(j1.def).dashFrenteT
+                }
+                j1.andando = direcao
+                j1.correndo = dist > 170f
+            }
+            9 -> { atacar(j1, 7); attractCpuAcao = 1 }
+            10 -> { atacar(j1, 8); attractCpuAcao = 1 }
+        }
+    }
+
+    // ---- recordes (tabela de pontuacoes salva no aparelho) ----
+
+    private fun recordesPadrao(): List<Recorde> = listOf(
+        Recorde("DAR", 30000, "DARKNESS"),
+        Recorde("BAT", 26400, "BATUTA"),
+        Recorde("NUS", 22800, "NUSCAS"),
+        Recorde("PIU", 19200, "PIU"),
+        Recorde("MUS", 15600, "MUSHI"),
+        Recorde("ALE", 12000, "ALEX"),
+        Recorde("DAR", 9000, "DARKNESS"),
+        Recorde("BAT", 6600, "BATUTA"),
+        Recorde("NUS", 4200, "NUSCAS"),
+        Recorde("PIU", 2400, "PIU"))
+
+    private fun carregarRecordes() {
+        recordes.clear()
+        try {
+            val salvo = context.getSharedPreferences(
+                "real_fighters", Context.MODE_PRIVATE)
+                .getString("recordes_v1", null)
+            if (!salvo.isNullOrEmpty()) {
+                for (parte in salvo.split(";")) {
+                    val campos = parte.split("|")
+                    if (campos.size == 3) {
+                        val pontos = campos[1].toIntOrNull()
+                        if (pontos != null && campos[0].isNotEmpty())
+                            recordes.add(Recorde(
+                                campos[0].take(3), pontos,
+                                campos[2]))
+                    }
+                }
+            }
+        } catch (e: Exception) { recordes.clear() }
+        if (recordes.isEmpty()) recordes.addAll(recordesPadrao())
+        recordes.sortByDescending { it.pontos }
+        while (recordes.size > 10) recordes.removeAt(recordes.size - 1)
+    }
+
+    private fun salvarRecordes() {
+        try {
+            context.getSharedPreferences(
+                "real_fighters", Context.MODE_PRIVATE).edit()
+                .putString("recordes_v1",
+                    recordes.joinToString(";") {
+                        "${it.iniciais}|${it.pontos}|${it.lutador}"
+                    }).apply()
+        } catch (e: Exception) { }
+    }
+
+    private fun pontuacaoQualifica(pontos: Int): Boolean =
+        pontos > 0 && (recordes.size < 10 ||
+            pontos > recordes.last().pontos)
+
+    /** Abre a tabela; com entrada, pede as iniciais do
+     *  recorde novo (comecando pelas do personagem). */
+    private fun abrirPontuacoes(comEntrada: Boolean,
+            automatica: Boolean, destino: Tela) {
+        pontuacoesAutomatica = automatica
+        pontuacoesDestino = destino
+        entradaRecordePendente = comEntrada
+        recordeNovoIdx = -1
+        if (comEntrada) {
+            val nome = LUTADORES[selJogador].nome
+            for (i in 0..2) {
+                val letra = if (i < nome.length) nome[i] else 'A'
+                val idx = letrasIniciais.indexOf(letra)
+                iniciaisIdx[i] = if (idx >= 0) idx else 0
+            }
+            inicialSlot = 0
+        }
+        irPara(Tela.PONTUACOES)
+    }
+
+    private fun confirmarRecorde() {
+        val iniciais = iniciaisIdx.joinToString("") {
+            letrasIniciais[it].toString()
+        }
+        val novo = Recorde(iniciais, pontuacaoArcade,
+            LUTADORES[selJogador].nome)
+        recordes.add(novo)
+        recordes.sortByDescending { it.pontos }
+        recordeNovoIdx = recordes.indexOf(novo)
+        while (recordes.size > 10) recordes.removeAt(recordes.size - 1)
+        if (recordeNovoIdx >= 10) recordeNovoIdx = -1
+        salvarRecordes()
+        entradaRecordePendente = false
+        pontuacaoRegistrada = true
+        somMenu("confirmar")
+    }
+
+    /** Final do personagem campeao (depois do chefao). */
+    private fun iniciarEnding() {
+        endingIdx = selJogador
+        irPara(Tela.ENDING)
+    }
+
+    /** Texto do final de cada personagem, fiel a cada amigo
+     *  (caracteristicas ensinadas pelo Guigo). */
+    private fun textosEnding(idx: Int): List<String> = when (idx) {
+        1 -> listOf(
+            "O riff final ecoou pela Usina do Metal.",
+            "Batuta, o Barbudo, tank death metal e punk,",
+            "levantou o punho e a galera foi ao delírio.",
+            "Depois da luta, bar, amigos e som pesado:",
+            "porque vitória boa se comemora junto.")
+        2 -> listOf(
+            "Nuscas Samambaia venceu no tempo dele,",
+            "sem se prender a nada: fez o que podia,",
+            "do jeito dele, e foi o bastante.",
+            "Inteligente se quiser, de computação e",
+            "programação — o código final compilou.")
+        3 -> listOf(
+            "Piu Pói Pangua rimou até o último round:",
+            "rap, beat e produção própria na arena.",
+            "Preguiçoso de mordomia, mas no palco",
+            "ninguém segura o freestyle dele.",
+            "No fim, um quack de pato do nada. Quack!")
+        4 -> listOf(
+            "Mushi Sales Mushimba falou, fez birra,",
+            "dramatizou... e mesmo assim não desistiu.",
+            "Inteligente e talentoso, também de",
+            "computação e programação, ele provou:",
+            "o drama passa, o talento fica, amigo!")
+        5 -> listOf(
+            "Alex Freire venceu e já contou a história:",
+            "\"Foi fácil, juro! Podem concordar!\"",
+            "Os amigos concordaram, pra ele ficar",
+            "de boa — dramático como sempre.",
+            "História verídica. Confia. (Ele jura.)")
+        6 -> listOf(
+            "A sombra copiou todos os estilos...",
+            "e no fim, quem venceu foi a própria sombra.",
+            "Olhos brilhando no corredor escuro,",
+            "o Assombrado some sem dizer nada.",
+            "Quem ele vai copiar da próxima vez?")
+        else -> listOf(
+            "Darkness Of The Moon, magia das trevas,",
+            "cabelão cacheado roxo ao vento da arena.",
+            "Estalou os dedos, ansioso até o fim,",
+            "e venceu pelo sonho de dez anos atrás:",
+            "os amigos todos juntos, no mesmo jogo.")
+    }
+
+    // ---- desenhos do fluxo arcade ----
+
+    /** Splash da DarknessMetal7: fade in/out em silencio. */
+    private fun desenharSplash(c: Canvas) {
+        c.drawColor(Color.rgb(3, 2, 8))
+        desenharChamas(c, 0.35f)
+        botoes["pularIntro"] = RectF(0f, 0f, VW, VH)
+        val alfa = when {
+            tempoTela < 0.6f -> tempoTela / 0.6f
+            tempoTela > 1.9f -> (2.4f - tempoTela) / 0.5f
+            else -> 1f
+        }.coerceIn(0f, 1f)
+        val a = (alfa * 255f).toInt()
+        texto(c, "DARKNESSMETAL7", 480f, 252f, 62f,
+            Color.argb(a, 216, 180, 254))
+        // Filete roxo crescendo sob o nome
+        p.color = Color.argb(a, 139, 92, 246)
+        val meiaLargura = 260f * alfa
+        c.drawRect(480f - meiaLargura, 272f,
+            480f + meiaLargura, 276f, p)
+        texto(c, "A P R E S E N T A", 480f, 318f, 30f,
+            Color.argb(a, 250, 204, 21))
+        texto(c, "um jogo de amigos, pra amigos", 480f, 356f,
+            20f, Color.argb(a, 230, 220, 250), negrito = false)
+        texto(c, "toque para pular", 480f, 512f, 15f,
+            Color.argb((a * 0.7f).toInt(), 180, 160, 210),
+            negrito = false)
+    }
+
+    /** Abertura animada: os 6 amigos entram em cena um a um
+     *  (sprites de verdade, andando), o Assombrado espreita
+     *  no escuro e o logo cai no meio com as chamas. */
+    private fun desenharIntro(c: Canvas) {
+        desenharGrade(c)
+        desenharChamas(c, 0.8f)
+        botoes["pularIntro"] = RectF(0f, 0f, VW, VH)
+        val t = tempoTela
+        fun suavizar(u: Float): Float {
+            val x = u.coerceIn(0f, 1f)
+            return 1f - (1f - x) * (1f - x) * (1f - x)
+        }
+        // Assombrado espreitando atras, so os olhos no escuro
+        val alfaOlhos = (suavizar((t - 2.6f) / 1.2f) *
+            (1f - suavizar((t - 5.4f) / 1.0f) * 0.55f))
+        if (alfaOlhos > 0.02f) {
+            p.color = Color.argb((alfaOlhos * 190f).toInt(),
+                8, 4, 16)
+            c.drawOval(RectF(408f, 26f, 552f, 196f), p)
+            p.color = Color.argb((alfaOlhos * 255f).toInt(),
+                255, 60, 60)
+            c.drawCircle(452f, 96f, 7f, p)
+            c.drawCircle(508f, 96f, 7f, p)
+            p.color = Color.argb((alfaOlhos * 90f).toInt(),
+                255, 60, 60)
+            c.drawCircle(452f, 96f, 16f, p)
+            c.drawCircle(508f, 96f, 16f, p)
+        }
+        // Os 6 amigos entrando, um a um, dos dois lados
+        val posicoes = listOf(105f, 252f, 398f, 562f, 708f, 855f)
+        for (i in 0..5) {
+            val def = LUTADORES[i]
+            val alvoX = posicoes[i]
+            val daEsquerda = alvoX < 480f
+            val inicioX = if (daEsquerda) -95f else VW + 95f
+            val progresso = suavizar((t - 0.25f - i * 0.38f) / 1.55f)
+            if (progresso <= 0f) continue
+            val x = inicioX + (alvoX - inicioX) * progresso
+            val lut = Lutador(def, x, if (daEsquerda) 0 else 1,
+                skinEscolhida[i])
+            if (progresso < 1f)
+                lut.andando = if (daEsquerda) 1 else -1
+            else if (t > 5.2f && i % 2 == 0) lut.ataque = 4
+            // Sombra no chao
+            p.color = Color.argb(130, 0, 0, 0)
+            c.drawOval(RectF(x - 58f, CHAO - 6f, x + 58f,
+                CHAO + 10f), p)
+            desenharLutador(c, lut, x, CHAO + 4f,
+                if (daEsquerda) 1 else -1, 0.68f)
+            // Nome quando chega (some no final da abertura)
+            val alfaNome = (progresso *
+                (1f - suavizar((t - 5.8f) / 0.7f)))
+            if (alfaNome > 0.05f) {
+                texto(c, def.nome, alvoX, 498f, 18f,
+                    Color.argb((alfaNome * 255f).toInt(),
+                        255, 255, 255))
+                texto(c, def.apelido, alvoX, 518f, 13f,
+                    Color.argb((alfaNome * 255f).toInt(),
+                        216, 180, 254), negrito = false)
+            }
+        }
+        // Frases da abertura, estilo trailer de arcade
+        when {
+            t < 2.3f -> texto(c, "SEIS AMIGOS.", 480f, 84f, 44f,
+                Color.WHITE)
+            t < 4.3f -> texto(c, "UMA ARENA.", 480f, 84f, 44f,
+                Color.WHITE)
+        }
+        // Logo caindo no meio com as chamas de sempre
+        val progressoLogo = suavizar((t - 4.3f) / 0.85f)
+        if (progressoLogo > 0f) {
+            val alturaLogo = 252f * (0.55f + 0.45f * progressoLogo)
+            desenharLogo(c, 138f - (1f - progressoLogo) * 90f,
+                alturaLogo)
+        }
+        if (t > 6.1f && (tempoGlobal * 1.4f) % 1f < 0.72f)
+            texto(c, "TOQUE PARA COMEÇAR", 480f, 516f, 30f,
+                Color.rgb(250, 204, 21))
+        texto(c, "toque para pular a abertura", 480f, 24f, 14f,
+            Color.argb(170, 200, 180, 230), negrito = false)
+    }
+
+    /** Tabela de pontuacoes estilo fliperama + entrada de
+     *  iniciais quando tem recorde novo. */
+    private fun desenharPontuacoes(c: Canvas) {
+        desenharGrade(c)
+        desenharChamas(c, 0.6f)
+        desenharLogo(c, 42f, 74f)
+        texto(c, "MELHORES PONTUAÇÕES", 480f, 112f, 34f,
+            Color.rgb(250, 204, 21))
+        if (pontuacoesAutomatica)
+            botoes["pontuacoesToque"] = RectF(0f, 0f, VW, VH)
+        val passo = if (entradaRecordePendente) 26f else 30f
+        val y0 = 142f
+        for ((i, recorde) in recordes.withIndex()) {
+            val y = y0 + i * passo
+            val destaque = i == recordeNovoIdx
+            if (destaque || i == 0) {
+                p.color = if (destaque)
+                    Color.argb(120, 250, 204, 21)
+                else Color.argb(55, 139, 92, 246)
+                c.drawRoundRect(RectF(252f, y - 21f, 708f,
+                    y + 7f), 8f, 8f, p)
+            }
+            val cor = when {
+                destaque -> Color.rgb(250, 204, 21)
+                i == 0 -> Color.rgb(255, 236, 170)
+                else -> Color.WHITE
+            }
+            texto(c, "${i + 1}º", 292f, y, 22f, cor,
+                Paint.Align.RIGHT)
+            texto(c, recorde.iniciais, 330f, y, 24f, cor,
+                Paint.Align.LEFT)
+            texto(c, recorde.lutador, 448f, y, 19f,
+                Color.rgb(216, 180, 254), Paint.Align.LEFT,
+                negrito = false)
+            texto(c, String.format("%06d", recorde.pontos),
+                692f, y, 24f, cor, Paint.Align.RIGHT)
+        }
+        if (entradaRecordePendente) {
+            // Entrada de iniciais estilo arcade: 3 letras,
+            // setas pra cima/baixo em cada uma
+            val painel = RectF(196f, 424f, 764f, 530f)
+            caixa(c, painel, Color.argb(232, 14, 7, 30),
+                Color.rgb(250, 204, 21), 14f)
+            texto(c, "NOVO RECORDE! " +
+                String.format("%06d", pontuacaoArcade) +
+                " PTS · SUAS INICIAIS", 480f, 450f, 21f,
+                Color.rgb(250, 204, 21))
+            for (i in 0..2) {
+                val cx = 352f + i * 72f
+                val selecionado = i == inicialSlot
+                val rCima = RectF(cx - 28f, 456f, cx + 28f, 482f)
+                val rBaixo = RectF(cx - 28f, 508f, cx + 28f, 530f)
+                val rLetra = RectF(cx - 30f, 480f, cx + 30f, 510f)
+                botoes["iniCima$i"] = rCima
+                botoes["iniBaixo$i"] = rBaixo
+                botoes["iniSlot$i"] = rLetra
+                caixa(c, rLetra,
+                    if (selecionado) Color.rgb(109, 40, 217)
+                    else Color.argb(220, 20, 10, 38),
+                    if (selecionado) Color.rgb(250, 204, 21)
+                    else Color.rgb(139, 92, 246), 8f)
+                texto(c, "▲", cx, 478f, 20f,
+                    Color.rgb(250, 204, 21))
+                texto(c, letrasIniciais[iniciaisIdx[i]]
+                    .toString(), cx, 504f, 30f, Color.WHITE)
+                texto(c, "▼", cx, 528f, 18f,
+                    Color.rgb(250, 204, 21))
+            }
+            val rConfirmar = RectF(580f, 462f, 756f, 512f)
+            botoes["confirmarRecorde"] = rConfirmar
+            caixa(c, rConfirmar, Color.rgb(109, 40, 217),
+                Color.rgb(250, 204, 21), 12f)
+            texto(c, "CONFIRMAR", 668f, 495f, 21f, Color.WHITE)
+            val rPular = RectF(212f, 462f, 300f, 512f)
+            botoes["pularRecorde"] = rPular
+            caixa(c, rPular, Color.argb(220, 20, 10, 38),
+                Color.rgb(139, 92, 246), 12f)
+            texto(c, "PULAR", 256f, 496f, 20f, Color.WHITE)
+        } else if (pontuacoesAutomatica) {
+            if ((tempoGlobal * 1.4f) % 1f < 0.72f)
+                texto(c, "TOQUE PARA JOGAR", 480f, 512f, 28f,
+                    Color.rgb(250, 204, 21))
+        } else {
+            if (recordeNovoIdx >= 0)
+                texto(c, "recorde salvo na tabela!", 480f, 484f,
+                    19f, Color.rgb(134, 239, 172), negrito = false)
+            val r = RectF(380f, 492f, 580f, 532f)
+            botoes["voltar"] = r
+            caixa(c, r, Color.argb(220, 20, 10, 38),
+                Color.rgb(139, 92, 246), 12f)
+            texto(c, "VOLTAR", 480f, 521f, 24f, Color.WHITE)
+        }
+    }
+
+    /** Final do personagem: pose de vitoria de verdade,
+     *  texto revelando linha a linha, cenario atras. */
+    private fun desenharEnding(c: Canvas) {
+        val bmp = obterCenario()
+        if (bmp != null) {
+            p.isFilterBitmap = true
+            p.colorFilter = null
+            c.drawBitmap(bmp, null, RectF(0f, 0f, VW, VH), p)
+            p.color = Color.argb(150, 5, 3, 12)
+            c.drawRect(0f, 0f, VW, VH, p)
+        } else desenharGrade(c)
+        desenharChamas(c, 0.5f)
+        botoes["endingContinuar"] = RectF(0f, 0f, VW, VH)
+        val def = LUTADORES[endingIdx]
+        // Campeao em pose de vitoria (mesma pose da tela de
+        // vitoria: fase/vencedor temporarios so pro desenho)
+        val lut = Lutador(def, 238f, 0, skinEscolhida[endingIdx])
+        if (endingIdx == ASSOMBRADO_IDX) lut.assombrado = true
+        p.color = Color.argb(140, 0, 0, 0)
+        c.drawOval(RectF(150f, CHAO - 4f, 326f, CHAO + 14f), p)
+        val faseAntiga = fase
+        val vencedorAntigo = vencedorRound
+        fase = 3
+        vencedorRound = lut
+        desenharLutador(c, lut, 238f, CHAO + 6f, 1, 0.96f)
+        fase = faseAntiga
+        vencedorRound = vencedorAntigo
+        // Painel do texto do final
+        caixa(c, RectF(416f, 44f, 932f, 438f),
+            Color.argb(205, 12, 6, 28),
+            Color.rgb(139, 92, 246), 16f)
+        texto(c, "FINAL", 674f, 96f, 42f,
+            Color.rgb(250, 204, 21))
+        texto(c, if (endingIdx == ASSOMBRADO_IDX)
+            "ASSOMBRADO · O CHEFÃO" else def.nomeCompleto,
+            674f, 134f, 27f, Color.WHITE)
+        texto(c, def.titulo, 674f, 162f, 18f,
+            Color.rgb(216, 180, 254), negrito = false)
+        val linhas = textosEnding(endingIdx)
+        for ((i, linha) in linhas.withIndex()) {
+            // Linha a linha, com fade, igual final de arcade
+            val alfa = ((tempoTela - i * 0.85f) / 0.6f)
+                .coerceIn(0f, 1f)
+            if (alfa <= 0f) continue
+            texto(c, linha, 452f, 208f + i * 36f, 21f,
+                Color.argb((alfa * 255f).toInt(), 255, 255, 255),
+                Paint.Align.LEFT, negrito = false)
+        }
+        texto(c, "PONTOS DO ARCADE: " +
+            String.format("%06d", pontuacaoArcade),
+            674f, 414f, 20f, Color.rgb(250, 204, 21))
+        texto(c, "OBRIGADO POR JOGAR!", 480f, 492f, 30f,
+            Color.WHITE)
+        val r = RectF(352f, 502f, 608f, 536f)
+        caixa(c, r, Color.rgb(109, 40, 217),
+            Color.rgb(250, 204, 21), 12f)
+        texto(c, "CONTINUAR ▶", 480f, 529f, 22f, Color.WHITE)
+    }
+
     private fun desenharCreditos(c: Canvas) {
         desenharGrade(c); desenharChamas(c,0.6f); desenharLogo(c,150f,240f)
         texto(c,"CRÉDITOS",480f,316f,44f,Color.WHITE)
@@ -5168,25 +5920,27 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.11.0", 480f, 524f, 17f,
+        texto(c, "versão 0.12.0 · sem tocar, a demonstração " +
+            "começa sozinha", 480f, 524f, 16f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
     private fun desenharMenu(c: Canvas) {
         desenharGrade(c)
         desenharChamas(c, 0.72f)
-        desenharLogo(c, 80f, 146f)
-        texto(c, "By DarknessMetal7", 480f, 168f, 18f,
+        desenharLogo(c, 70f, 130f)
+        texto(c, "By DarknessMetal7", 480f, 150f, 17f,
             Color.rgb(216, 180, 254), negrito = false)
         // Opcoes em paineis inclinados, mesmo estilo do titulo
-        // (7 itens com o 3 CONTRA 3: passo menor pra caber tudo)
+        // (8 itens com PONTUACOES na 0.12.0: passo menor)
         val descricoes = listOf("vença todos + chefão",
             "times estilo KOF", "escolha o oponente",
             "contra um amigo", "aprenda os golpes",
-            "tempo, som e cenário", "quem fez o jogo")
+            "recordes do fliperama", "tempo, som e cenário",
+            "quem fez o jogo")
         for ((i, nome) in opcoesMenu.withIndex()) {
-            val y = 178f + i * 46f
-            val r = RectF(232f, y, 728f, y + 40f)
+            val y = 158f + i * 41f
+            val r = RectF(232f, y, 728f, y + 36f)
             botoes["menu$i"] = r
             val caminho = Path()
             caminho.moveTo(r.left + 22f, r.top)
@@ -5205,12 +5959,12 @@ class JogoView(context: Context) : View(context) {
             // Faixa roxa na esquerda + seta
             p.color = Color.rgb(109, 40, 217)
             c.drawRect(r.left + 14f, r.top + 6f, r.left + 24f, r.bottom - 6f, p)
-            texto(c, "▶", r.left + 52f, y + 28f, 24f, Color.rgb(250, 204, 21))
-            texto(c, nome, 345f, y + 28f, 27f, Color.WHITE, Paint.Align.LEFT)
-            texto(c, descricoes[i], r.right - 30f, y + 26f, 15f,
+            texto(c, "▶", r.left + 52f, y + 25f, 22f, Color.rgb(250, 204, 21))
+            texto(c, nome, 345f, y + 25f, 25f, Color.WHITE, Paint.Align.LEFT)
+            texto(c, descricoes[i], r.right - 30f, y + 23f, 14f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.11.0 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.12.0 - toque numa opção", 480f, 524f, 16f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
@@ -5895,7 +6649,7 @@ class JogoView(context: Context) : View(context) {
             else -> "LUTAR! ▶"
         }, rLutar.centerX(), 503f,
             if (modo == Modo.TIMES) 21f else 24f, Color.WHITE)
-        texto(c, "versão 0.11.0", 480f, 533f, 12f,
+        texto(c, "versão 0.12.0", 480f, 533f, 12f,
             Color.rgb(150, 130, 185), negrito = false)
 
         // Player 1 / Player 2 nos cantos de baixo, como na referencia
@@ -6220,7 +6974,7 @@ class JogoView(context: Context) : View(context) {
         c.restore() // fim da camera dinamica
         // Vida baixa: vinheta vermelha pulsante nas bordas
         val meuLutador = if (ehConvidadoPvp()) j2 else j1
-        if (fase == 1 && meuLutador.vida > 0f &&
+        if (!attractAtivo && fase == 1 && meuLutador.vida > 0f &&
             meuLutador.vida < meuLutador.vidaMaxAtual() * 0.25f) {
             val pulsoVida = 0.5f + 0.5f * sin(tempoGlobal * 5.2f)
             val vinhetaVida = android.graphics.RadialGradient(
@@ -6232,7 +6986,20 @@ class JogoView(context: Context) : View(context) {
             p.shader = null
         }
         desenharHud(c)
-        desenharControles(c)
+        if (attractAtivo) {
+            // Demonstracao (0.12.0): sem controles na tela, so
+            // o aviso de fliperama piscando; tocar em qualquer
+            // lugar sai da demo pro titulo
+            botoes["attractToque"] = RectF(0f, 0f, VW, VH)
+            caixa(c, RectF(290f, 476f, 670f, 524f),
+                Color.argb(215, 12, 4, 28),
+                Color.rgb(250, 204, 21), 12f)
+            if ((tempoGlobal * 1.4f) % 1f < 0.72f)
+                texto(c, "DEMO · TOQUE PARA JOGAR", 480f, 508f,
+                    26f, Color.rgb(250, 204, 21))
+            texto(c, "DEMONSTRAÇÃO", 480f, 128f, 16f,
+                Color.rgb(216, 180, 254), negrito = false)
+        } else desenharControles(c)
         if (anuncio.isNotEmpty()) {
             val tam = when {
                 anuncio.length > 24 -> 40f
@@ -6262,7 +7029,7 @@ class JogoView(context: Context) : View(context) {
             texto(c, avisoAssombradoTexto, 480f, 178f, 24f,
                 Color.rgb(250, 204, 21))
         }
-        if (fase == 3) {
+        if (fase == 3 && !attractAtivo) {
             p.color = Color.argb(165,0,0,0); c.drawRect(0f,0f,VW,VH,p)
             if (modo == Modo.TIMES) {
                 // Vitoria do time: os 3 em pe, quem caiu apagado
@@ -6337,6 +7104,7 @@ class JogoView(context: Context) : View(context) {
                 Color.rgb(22, 101, 52) else Color.rgb(109,40,217),
                 Color.rgb(250,204,21), 16f)
             texto(c, when {
+                campeao -> "FINAL ▶"
                 proximaChefao -> "⚠ ENFRENTAR O CHEFÃO ▶"
                 proxima -> "PRÓXIMO OPONENTE ▶"
                 ehPvp() && pvpDenovoEu -> "DENOVO ✓"
@@ -6535,7 +7303,9 @@ class JogoView(context: Context) : View(context) {
                 Color.rgb(248, 113, 113) else Color.WHITE,
             Color.rgb(60, 30, 0))
         if (modo == Modo.ARCADE) texto(c, "ARCADE ${arcadeEtapa+1}/${arcadeOponentes.size + 1}" +
-            if (chefeAtivo) " · CHEFÃO" else "", 92f, 122f, 18f, Color.rgb(250,204,21), Paint.Align.LEFT)
+            (if (chefeAtivo) " · CHEFÃO" else "") +
+            " · " + String.format("%06d", pontuacaoArcade) + " PTS",
+            92f, 122f, 17f, Color.rgb(250,204,21), Paint.Align.LEFT)
         if (j1.assombrado && modo != Modo.ARCADE &&
             modo != Modo.PVP) texto(c,
             "estilo ${j1.def.nome}", 92f, 122f, 16f,
@@ -6598,11 +7368,14 @@ class JogoView(context: Context) : View(context) {
         // Barras de energia embaixo
         barraEnergia(c, j1, esquerda = true)
         barraEnergia(c, j2, esquerda = false)
-        // Botao pausa
-        val r = RectF(888f, 104f, 944f, 152f)
-        botoes["pausa"] = r
-        caixa(c, r, Color.argb(170, 20, 10, 38), Color.rgb(139, 92, 246), 10f)
-        texto(c, "II", 916f, 139f, 24f, Color.WHITE)
+        // Botao pausa (na demonstracao nao tem pausa: tocar
+        // em qualquer lugar sai da demo)
+        if (!attractAtivo) {
+            val r = RectF(888f, 104f, 944f, 152f)
+            botoes["pausa"] = r
+            caixa(c, r, Color.argb(170, 20, 10, 38), Color.rgb(139, 92, 246), 10f)
+            texto(c, "II", 916f, 139f, 24f, Color.WHITE)
+        }
     }
 
     /**
@@ -7770,6 +8543,7 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
 
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
+                tempoSemToque = 0f // qualquer toque acorda o arcade
                 val idx = event.actionIndex
                 val (vx, vy) = converter(event.getX(idx), event.getY(idx))
                 val overlay = listOf("pvpMenuPerda", "denovo", "menu",
@@ -7778,7 +8552,7 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                     .firstOrNull { chave ->
                         botoes[chave]?.contains(vx, vy) == true
                     }
-                val nome = if (overlay != null) {
+                var nome = if (overlay != null) {
                     overlay
                 } else if (tela == Tela.LUTA && !pausado && pontoNoDirecional(vx, vy)) {
                     "direcional"
@@ -7788,6 +8562,18 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                     }?.key ?: botoes.entries.firstOrNull {
                         it.key != "direcional" && it.value.contains(vx, vy)
                     }?.key
+                }
+                // Toque na borda estendida (celular mais largo
+                // que 16:9) tambem vale nas telas de fluxo
+                if (nome == null) nome = when (tela) {
+                    Tela.SPLASH, Tela.INTRO -> "pularIntro"
+                    Tela.ATTRACT -> "attractToque"
+                    Tela.TITULO -> "comecar"
+                    Tela.ENDING -> "endingContinuar"
+                    Tela.PONTUACOES ->
+                        if (pontuacoesAutomatica)
+                            "pontuacoesToque" else null
+                    else -> null
                 }
                 if (nome != null) {
                     val id = event.getPointerId(idx)
@@ -7850,9 +8636,66 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
 
     private fun apertar(nome: String) {
         when (tela) {
+            Tela.SPLASH -> if (tempoTela > 0.25f) {
+                somMenu("confirmar")
+                irPara(Tela.INTRO)
+            }
+            Tela.INTRO -> if (tempoTela > 0.25f) {
+                somMenu("confirmar")
+                irPara(Tela.TITULO)
+            }
+            Tela.ATTRACT -> {
+                somMenu("confirmar")
+                sairAttract(Tela.TITULO)
+            }
+            Tela.ENDING -> if (tempoTela > 0.8f) {
+                somMenu("confirmar")
+                abrirPontuacoes(
+                    comEntrada = !pontuacaoRegistrada &&
+                        pontuacaoQualifica(pontuacaoArcade),
+                    automatica = false, destino = Tela.MENU)
+            }
+            Tela.PONTUACOES -> {
+                when {
+                    pontuacoesAutomatica -> {
+                        somMenu("confirmar")
+                        irPara(Tela.TITULO)
+                    }
+                    nome.startsWith("iniCima") -> {
+                        val i = nome.removePrefix("iniCima").toInt()
+                        inicialSlot = i
+                        iniciaisIdx[i] = (iniciaisIdx[i] + 1) %
+                            letrasIniciais.length
+                        somMenu("mover")
+                    }
+                    nome.startsWith("iniBaixo") -> {
+                        val i = nome.removePrefix("iniBaixo").toInt()
+                        inicialSlot = i
+                        iniciaisIdx[i] = (iniciaisIdx[i] - 1 +
+                            letrasIniciais.length) %
+                            letrasIniciais.length
+                        somMenu("mover")
+                    }
+                    nome.startsWith("iniSlot") -> {
+                        inicialSlot =
+                            nome.removePrefix("iniSlot").toInt()
+                        somMenu("mover")
+                    }
+                    nome == "confirmarRecorde" -> confirmarRecorde()
+                    nome == "pularRecorde" -> {
+                        entradaRecordePendente = false
+                        pontuacaoRegistrada = true
+                        somMenu("voltar")
+                    }
+                    nome == "voltar" -> {
+                        somMenu("voltar")
+                        irPara(pontuacoesDestino)
+                    }
+                }
+            }
             Tela.TITULO -> {
                 somMenu("confirmar")
-                tela = Tela.MENU
+                irPara(Tela.MENU)
             }
             Tela.MENU -> {
                 if (nome.startsWith("menu")) {
@@ -7872,8 +8715,10 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                         "menu2" -> { modo = Modo.VERSUS; chefeAtivo = false; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
                         "menu3" -> { modo = Modo.PVP; pvpEtapa = 0; tela = Tela.PVP }
                         "menu4" -> { modo = Modo.TREINO; chefeAtivo = false; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
-                        "menu5" -> { opcoesDeLuta=false; tela = Tela.OPCOES }
-                        "menu6" -> tela = Tela.CREDITOS
+                        "menu5" -> abrirPontuacoes(comEntrada = false,
+                            automatica = false, destino = Tela.MENU)
+                        "menu6" -> { opcoesDeLuta=false; tela = Tela.OPCOES }
+                        "menu7" -> tela = Tela.CREDITOS
                     }
                 }
             }
@@ -8025,6 +8870,9 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                                 it != selJogador && it != ASSOMBRADO_IDX }
                             arcadeEtapa = 0; selCpu = arcadeOponentes[0]
                             chefeAtivo = false
+                            pontuacaoArcade = 0
+                            pontuacaoRegistrada = false
+                            recordeNovoIdx = -1
                         }
                         somMenu("confirmar"); comecarPartida()
                     }
@@ -8106,6 +8954,12 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                             somMenu("confirmar")
                             return
                         }
+                        if (campeao) {
+                            // Venceu o chefao: final do personagem
+                            somMenu("confirmar")
+                            iniciarEnding()
+                            return
+                        }
                         if (modo == Modo.ARCADE && j1.vitorias >= 2 && !campeao) {
                             if (!chefeAtivo &&
                                 arcadeEtapa >= arcadeOponentes.size - 1) {
@@ -8123,7 +8977,15 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                     "menu" -> {
                         somMenu("voltar")
                         if (ehPvp()) pvpVoltarMenu(avisar = true)
-                        else tela = Tela.MENU
+                        else if (modo == Modo.ARCADE &&
+                            !pontuacaoRegistrada &&
+                            pontuacaoQualifica(pontuacaoArcade)) {
+                            // Saiu do Arcade com recorde: pede
+                            // as iniciais antes de voltar
+                            abrirPontuacoes(comEntrada = true,
+                                automatica = false,
+                                destino = Tela.MENU)
+                        } else tela = Tela.MENU
                     }
                     "soco", "chute", "especial", "taunt" -> {
                         if (ehConvidadoPvp()) {
