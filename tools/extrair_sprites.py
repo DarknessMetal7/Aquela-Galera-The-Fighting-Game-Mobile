@@ -53,8 +53,8 @@ FOLHAS = [
                   "8af59092-b7a3-4c50-9c18-618d2e74984d.webp"),
     ("nuscas", 3, "media-generation-folha-de-sprites-nica-grade-5x-0-"
                   "787b3412-34cf-462c-ad47-f97f9269d032.webp"),
-    ("nuscas", 4, "media-generation-folha-de-sprites-nica-grade-5x-0-"
-                  "0d6a13fc-6dc1-4120-bf14-dc33b182abdf.webp"),
+    ("nuscas", 4, "media-generation-folha-de-sprites-grade-5x2-10-0-"
+                  "9a349f39-8207-4f79-9c35-68d8bb81ec14.webp"),
     ("nuscas", 5, "media-generation-folha-de-sprites-nica-grade-5x-0-"
                   "31ddd06b-d147-4beb-a522-5cfbabe4c00e.webp"),
 ]
