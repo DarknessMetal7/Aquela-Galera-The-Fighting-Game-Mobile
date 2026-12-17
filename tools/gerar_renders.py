@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders fieis das telas do Real Fighters Mobile 0.9.0 (mesmo layout/
+"""Renders fieis das telas do Real Fighters Mobile 0.9.4 (mesmo layout/
 cores do Canvas do app, sprites das skins de assets/sprites). Rotulo honesto: render, nao captura do aparelho."""
 import math, os
 from PIL import Image, ImageDraw, ImageFont
@@ -113,29 +113,52 @@ SPRITES = os.path.join(BASE, "app/src/main/assets/sprites")
 FATOR = {"andar": .99, "soco": .92, "chute": .96, "especial": .97,
          "taunt": .98, "agachar": .86, "pular": .8, "hit": .92}
 
+def tratar_pixel_art(bmp):
+    """Igual ao tratarPixelArt do app: metade da altura nearest,
+    paleta reduzida em degraus, contraste e alfa duro (sem halo)."""
+    largura = max(1, bmp.width * 170 // bmp.height)
+    bmp = bmp.resize((largura, 170), Image.NEAREST)
+    px = bmp.load()
+    def canal(v):
+        contraste = max(0, min(255, int((v - 128) * 1.18 + 128)))
+        return max(0, min(255, ((contraste + 18) // 36) * 36))
+    for yy in range(bmp.height):
+        for xx in range(bmp.width):
+            r, g, b, a = px[xx, yy]
+            px[xx, yy] = (0, 0, 0, 0) if a < 128 else \
+                (canal(r), canal(g), canal(b), 255)
+    return bmp
+
 def sprite(img, pose, x, base, f, s, personagem="guigo", skin=1):
-    """Cola o sprite da skin igual ao app: altura 238*s*fator,
-    ancorado embaixo no centro, espelhado se f<0."""
-    bmp = Image.open(os.path.join(
-        SPRITES, personagem, f"skin{skin}", f"{pose}.png")).convert("RGBA")
+    """Sprite igual ao app: tratamento pixel-art SNK, contorno escuro
+    integrado (silhueta deslocada), altura 252*s*fator, ancorado
+    embaixo no centro, espelhado se f<0."""
+    bmp = tratar_pixel_art(Image.open(os.path.join(
+        SPRITES, personagem, f"skin{skin}", f"{pose}.png")).convert("RGBA"))
     altura = int(252 * s * FATOR.get(pose, 1.0))
     largura = int(altura * bmp.width / bmp.height)
     bmp = bmp.resize((largura, altura), Image.NEAREST)
     if f < 0:
         bmp = bmp.transpose(Image.FLIP_LEFT_RIGHT)
-    img.paste(bmp, (int(x - largura / 2), int(base - altura)), bmp)
+    # Contorno: silhueta escura nos 8 lados
+    silhueta = Image.new("RGBA", bmp.size, (8, 4, 18, 0))
+    silhueta.putalpha(bmp.getchannel("A").point(lambda a: int(a * 0.62)))
+    ox, oy = int(x - largura / 2), int(base - altura)
+    for dx, dy in [(-2,0),(2,0),(0,-2),(0,2),(-2,-2),(2,-2),(-2,2),(2,2)]:
+        img.paste(silhueta, (ox + dx, oy + dy), silhueta)
+    img.paste(bmp, (ox, oy), bmp)
 
 def retrato(img, personagem, skin, r):
     """Retrato da grade: recorte do rosto/ombros do sprite idle,
     igual ao desenharRetrato do app."""
     d = ImageDraw.Draw(img, "RGBA")
     caixa(d, r, (24, 10, 46, 255), (139, 92, 246), 10)
-    bmp = Image.open(os.path.join(
-        SPRITES, personagem, f"skin{skin}", "idle.png")).convert("RGBA")
+    bmp = tratar_pixel_art(Image.open(os.path.join(
+        SPRITES, personagem, f"skin{skin}", "idle.png")).convert("RGBA"))
     recorte = bmp.crop((int(bmp.width * 0.03), 0,
                         int(bmp.width * 0.97), int(bmp.height * 0.36)))
     recorte = recorte.resize((int(r[2] - r[0] - 8), int(r[3] - r[1] - 8)),
-                             Image.LANCZOS)
+                             Image.NEAREST)
     img.paste(recorte, (int(r[0] + 4), int(r[1] + 4)), recorte)
 
 def chamas(d, forca=1.0, t=1.0):
@@ -240,7 +263,7 @@ d = ImageDraw.Draw(img, "RGBA")
 texto(d, "By DarknessMetal7", 480, 430, 22, (216, 180, 254), bold=False)
 # TOQUE PARA COMECAR aceso (no app pisca)
 texto(d, "TOQUE PARA COMEÇAR", 480, 472, 40, (250, 204, 21))
-texto(d, "versão 0.9.0", 480, 516, 17, (150, 130, 185), bold=False)
+texto(d, "versão 0.9.4", 480, 516, 17, (150, 130, 185), bold=False)
 img.save(os.path.join(RENDERS, "00-titulo.png"))
 
 # ---- MENU ----
@@ -262,7 +285,7 @@ for i, nome in enumerate(["ARCADE", "VERSUS", "TREINO", "OPÇÕES", "CRÉDITOS"]
     texto(d, nome, 345, y + 28, 34, (255, 255, 255), anchor="lm")
     texto(d, descricoes[i], r[2] - 30, y + 28, 16, (200, 180, 230),
           anchor="rm", bold=False)
-texto(d, "versão 0.9.0 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
+texto(d, "versão 0.9.4 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
 img.save(os.path.join(RENDERS, "01-menu.png"))
 
 # ---- SELECAO (estilo KOF 2000, preto/roxo metal) ----
@@ -316,6 +339,7 @@ d = ImageDraw.Draw(img, "RGBA")
 for x in (300, 640):
     d.ellipse([x - 74, CHAO - 9, x + 74, CHAO + 11], fill=(0, 0, 0, 150))
     d.ellipse([x - 46, CHAO - 6, x + 46, CHAO + 8], fill=(0, 0, 0, 80))
+    d.ellipse([x - 28, CHAO - 4, x + 28, CHAO + 6], fill=(0, 0, 0, 170))
 sprite(img, "especial", 300, CHAO, 1, 1.0); d = ImageDraw.Draw(img, "RGBA")
 sprite(img, "soco", 640, CHAO, -1, 1.0, personagem="rodolpho", skin=3); d = ImageDraw.Draw(img, "RGBA")
 # orbe das trevas no ar
@@ -356,13 +380,31 @@ for (x0, frac, esq) in [(30, 0.55, True), (690, 0.35, False)]:
           anchor="lm" if esq else "rm", bold=False)
 caixa(d, [888, 104, 944, 152], (20, 10, 38, 200), (139, 92, 246), 10)
 texto(d, "II", 916, 128, 24, (255, 255, 255))
-# controles
-for (r, rot) in [([24, 356, 104, 436], "◀"), ([116, 356, 196, 436], "▶"),
-                 ([70, 440, 150, 492], "▼"), ([70, 282, 150, 342], "▲"),
-                 ([768, 392, 850, 474], "SOCO"), ([858, 392, 940, 474], "CHUTE"),
-                 ([858, 302, 940, 384], "TREVA"), ([768, 302, 850, 384], "TAUNT")]:
-    caixa(d, r, (20, 10, 38, 170), (168, 85, 247), 18)
-    texto(d, rot, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 22 if len(rot) > 2 else 34, (255, 255, 255))
+# controles 0.9.2: direcional arcade em cruz a esquerda, SOCO/CHUTE/
+# ESPECIAL redondos em fileira a direita, TAUNT redondo no meio inferior
+cruz = [(87,295),(153,295),(153,361),(219,361),(219,427),(153,427),
+        (153,493),(87,493),(87,427),(21,427),(21,361),(87,361)]
+d.polygon([(x, y + 5) for x, y in cruz], fill=(0, 0, 0, 130))
+d.polygon(cruz, fill=(20, 10, 38, 175), outline=(168, 85, 247), width=3)
+d.ellipse([93, 367, 147, 421], fill=(46, 16, 101, 230),
+          outline=(216, 180, 254), width=3)
+d.ellipse([103, 377, 119, 393], fill=(255, 255, 255, 180))
+texto(d, "▲", 120, 326, 34, (255, 255, 255))
+texto(d, "▼", 120, 456, 34, (255, 255, 255))
+texto(d, "◀", 58, 394, 34, (255, 255, 255))
+texto(d, "▶", 182, 394, 34, (255, 255, 255))
+def botao_redondo(cx, cy, raio, rot, cor):
+    d.ellipse([cx-raio, cy-raio+5, cx+raio, cy+raio+5], fill=(0,0,0,130))
+    d.ellipse([cx-raio, cy-raio, cx+raio, cy+raio],
+              fill=(20,10,38,175), outline=cor, width=4)
+    br = raio * 0.34
+    d.ellipse([cx-raio*0.32-br, cy-raio*0.36-br, cx-raio*0.32+br, cy-raio*0.36+br],
+              fill=(255,255,255,55))
+    texto(d, rot, cx, cy, 15 if len(rot) > 5 else 18, (255, 255, 255))
+botao_redondo(690, 408, 46, "SOCO", (239, 68, 68))
+botao_redondo(795, 408, 46, "CHUTE", (56, 189, 248))
+botao_redondo(900, 408, 46, "ESPECIAL", (168, 85, 247))
+botao_redondo(480, 460, 40, "TAUNT", (250, 204, 21))
 img.save(os.path.join(RENDERS, "03-luta.png"))
 
 # ---- VITORIA ----
@@ -382,10 +424,10 @@ d.rectangle([0,0,W,H],fill=(0,0,0,150))
 caixa(d,[90,54,870,486],(14,7,30,245),(250,204,21),18)
 texto(d,"COMANDOS",480,90,42,(250,204,21))
 linhas=[
- "◀ ▶ andar · ▲ pular · ▼ agachar · segurar pra trás defende",
- "SOCO / CHUTE · especial (30 energia) · TAUNT ganha energia",
+ "Direcional arcade: ◀ ▶ andar · ▲ pular · ▼ agachar · trás defende",
+ "SOCO · CHUTE · ESPECIAL (30) · TAUNT no meio só provoca",
  "BAIXO + especial = golpe forte (50) · soco-soco-chute = combo +4",
- "BAIXO + TAUNT = golpe único de cada personagem:",
+ "CIMA + ESPECIAL = golpe único de cada personagem:",
  "DARKNESS — Teleporte das Trevas atrás do oponente (20)",
  "BATUTA — Agarrão forte de perto / Ombrada de longe",
  "NUSCAS — Lag de computador: oponente lento (25)",
