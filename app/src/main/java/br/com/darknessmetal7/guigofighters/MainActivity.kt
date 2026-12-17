@@ -516,7 +516,7 @@ val LUTADORES = listOf(
         skins = listOf("Clássico", "Rock", "Metal", "Rua", "Bar da Praia"),
         vidaMax = 130f, velocidade = 285f, puloVy = 720f, gravidade = 3150f,
         danoSoco = 8f, danoChute = 13f, danoEspecial = 18f, velEspecial = 625f,
-        durSoco = 0.3667f, durChute = 0.5333f, durEspecial = 0.6000f, alturaEscala = 1.06f) // 0.26.0: tamanho do Mushi (era 1.20, grande demais),
+        durSoco = 0.3667f, durChute = 0.5333f, durEspecial = 0.6000f, alturaEscala = 1.06f,), // 0.26.0: tamanho do Mushi (era 1.20, grande demais),
     // Atacante meio Tank: vida 115, dano alto, velocidade media;
     // serio, lerdo, mexe com computador (hardware/software),
     // carregando; Samambaia porque e lerdo/fala lento
