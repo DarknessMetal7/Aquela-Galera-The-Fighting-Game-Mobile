@@ -11,8 +11,8 @@ android {
         applicationId = "br.com.darknessmetal7.guigofighters"
         minSdk = 26
         targetSdk = 35
-        versionCode = 46
-        versionName = "0.9.25"
+        versionCode = 49
+        versionName = "0.9.28"
     }
 
     buildTypes {
@@ -33,4 +33,5 @@ kotlin {
     }
 }
 
-// Sem dependencias externas e sem INTERNET: jogo leve, tudo desenhado por codigo.
+// Sem dependencias externas: jogo leve, tudo desenhado por codigo.
+// INTERNET/Wi-Fi Direct/Bluetooth so pro PvP 2 jogadores.
