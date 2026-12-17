@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders fieis das telas do Real Fighters Mobile 0.9.11 (mesmo layout/
+"""Renders fieis das telas do Real Fighters Mobile 0.9.14 (mesmo layout/
 cores do Canvas do app, sprites das skins de assets/sprites). Rotulo honesto: render, nao captura do aparelho."""
 import math, os
 from PIL import Image, ImageDraw, ImageFont
@@ -263,7 +263,7 @@ d = ImageDraw.Draw(img, "RGBA")
 texto(d, "By DarknessMetal7", 480, 430, 22, (216, 180, 254), bold=False)
 # TOQUE PARA COMECAR aceso (no app pisca)
 texto(d, "TOQUE PARA COMEÇAR", 480, 472, 40, (250, 204, 21))
-texto(d, "versão 0.9.11", 480, 516, 17, (150, 130, 185), bold=False)
+texto(d, "versão 0.9.14", 480, 516, 17, (150, 130, 185), bold=False)
 img.save(os.path.join(RENDERS, "00-titulo.png"))
 
 # ---- MENU ----
@@ -285,7 +285,7 @@ for i, nome in enumerate(["ARCADE", "VERSUS", "TREINO", "OPÇÕES", "CRÉDITOS"]
     texto(d, nome, 345, y + 28, 34, (255, 255, 255), anchor="lm")
     texto(d, descricoes[i], r[2] - 30, y + 28, 16, (200, 180, 230),
           anchor="rm", bold=False)
-texto(d, "versão 0.9.11 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
+texto(d, "versão 0.9.14 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
 img.save(os.path.join(RENDERS, "01-menu.png"))
 
 # ---- SELECAO (igualzinha ao layout da referencia, cores nossas) ----
@@ -340,7 +340,9 @@ d.ellipse([16, 66, 260, 524], fill=(168, 85, 247, 76))
 d.ellipse([700, 66, 944, 524], fill=(239, 68, 68, 64))
 d.ellipse([52, 516, 224, 538], fill=(0, 0, 0, 150))
 d.ellipse([736, 516, 908, 538], fill=(0, 0, 0, 150))
-sprite(img, "idle", 138, 542, 1, 1.92, personagem="guigo", skin=1)
+# De frente um pro outro: Darkness (idle nasce pra esquerda)
+# espelhado pra olhar pra direita; Batuta espelhado pra esquerda
+sprite(img, "idle", 138, 542, -1, 1.92, personagem="guigo", skin=1)
 sprite(img, "idle", 822, 542, -1, 1.92, personagem="rodolpho", skin=1)
 d = ImageDraw.Draw(img, "RGBA")
 # Topo centro: menu/voltar e o infinito
@@ -434,16 +436,15 @@ for camada, cor in enumerate([(185, 28, 28), (234, 88, 12), (250, 204, 21)]):
                    (cx + largura, base_y)], fill=cor)
 texto_contorno(d, "?", 480, 272, 72, (0, 0, 0), (220, 38, 38))
 texto(d, "ALEATÓRIO", 480, 330, 12, (255, 255, 255))
-# Caixas largas dos cantos da ultima linha
-caixa(d, [281, 348, 353, 412], (12, 6, 28, 250), (139, 92, 246), 4)
-caixa(d, [607, 348, 679, 412], (109, 40, 217), (250, 204, 21), 4)
-texto(d, "LUTAR!", 643, 376, 17, (255, 255, 255))
-texto(d, "▶", 643, 398, 15, (250, 204, 21))
-# Centro embaixo da grade
-texto_contorno(d, "VS", 480, 432, 28, (250, 204, 21), (109, 40, 217))
-texto(d, "Oponentes: BATUTA → NUSCAS → PIU", 480, 460, 15,
+# Centro embaixo da grade: VS, oponentes e botao LUTAR no centro
+# (sem quadro no canto; no Arcade tambem nao ha caixa no canto
+# esquerdo, ela so existe no Versus/Treino pra trocar oponente)
+texto_contorno(d, "VS", 480, 430, 28, (250, 204, 21), (109, 40, 217))
+texto(d, "Oponentes: BATUTA → NUSCAS → PIU", 480, 454, 15,
       (200, 180, 230), bold=False)
-texto(d, "versão 0.9.11", 480, 514, 14, (150, 130, 185), bold=False)
+caixa(d, [370, 472, 590, 518], (109, 40, 217), (250, 204, 21), 4)
+texto(d, "LUTAR! ▶", 480, 495, 24, (255, 255, 255))
+texto(d, "versão 0.9.14", 480, 528, 12, (150, 130, 185), bold=False)
 # Player 1 / Player 2 nos cantos de baixo
 caixa(d, [10, 490, 196, 534], (12, 6, 28, 255), (250, 204, 21), 6)
 caixa(d, [764, 490, 950, 534], (12, 6, 28, 255), (248, 113, 113), 6)
