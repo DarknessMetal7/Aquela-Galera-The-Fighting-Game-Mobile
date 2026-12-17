@@ -30,7 +30,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Real Fighters Mobile 0.9.4 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
+ * Real Fighters Mobile 0.9.6 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
  * magia das trevas) e Batuta, O Barbudo (personagem do Rodolpho, Tank lento
  * de golpes fortes, tipo Hugo do SFIII: 3rd Strike) e Nuscas Samambaia
  * (atacante e meio Tank, golpes de samambaia + tecnologia) e Piu
@@ -1021,7 +1021,7 @@ class JogoView(context: Context) : View(context) {
         } else {
             when (cenario) { 2 -> desenharBar(c); 3 -> desenharTerror(c); else -> desenharGrade(c) }
         }
-        val nome = when (cenario) { 2 -> "BAR DE METAL"; 3 -> "CORREDOR DO TERROR"; else -> "PRÁTICA" }
+        val nome = when (cenario) { 2 -> "USINA DO METAL"; 3 -> "CORREDOR DO TERROR"; else -> "PRÁTICA" }
         texto(c, nome, 480f, 532f, 14f, Color.argb(170,255,255,255), negrito=false)
     }
     private fun desenharBar(c: Canvas) {
@@ -1031,7 +1031,7 @@ class JogoView(context: Context) : View(context) {
         for (prat in 0..1) { val y=150f+prat*90f; p.color=Color.rgb(90,55,30); c.drawRect(40f,y,920f,y+10f,p)
             for (i in 0 until 22) { val x=60f+i*40f; p.color=Color.rgb(40+(i*37)%120,120+(i*53)%100,60+(i*29)%140); c.drawRect(x,y-42f,x+16f,y,p); c.drawRect(x+5f,y-54f,x+11f,y-42f,p) } }
         val pisca = if ((tempoGlobal*2f)%1f<0.85f) 255 else 90
-        texto(c,"REAL BAR",480f,112f,52f,Color.argb(pisca,250,80,180))
+        texto(c,"USINA DO METAL",480f,112f,44f,Color.argb(pisca,250,80,180))
         texto(c,"METAL AO VIVO",480f,140f,20f,Color.rgb(56,189,248),negrito=false)
         // luzes do palco
         for (i in 0 until 7) { val x=90f+i*130f; p.color=Color.argb(70,250,204,21); val feixe=Path(); feixe.moveTo(x,70f); feixe.lineTo(x-70f,CHAO); feixe.lineTo(x+70f,CHAO); feixe.close(); c.drawPath(feixe,p); p.color=Color.rgb(250,204,21); c.drawCircle(x,66f,10f,p) }
@@ -1081,7 +1081,7 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.9.4", 480f, 524f, 17f,
+        texto(c, "versão 0.9.6", 480f, 524f, 17f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
@@ -1120,7 +1120,7 @@ class JogoView(context: Context) : View(context) {
             texto(c, descricoes[i], r.right - 30f, y + 34f, 16f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.9.4 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.9.6 - toque numa opção", 480f, 524f, 17f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
@@ -1244,7 +1244,7 @@ class JogoView(context: Context) : View(context) {
             "Dificuldade da CPU" to listOf("Fácil", "Normal", "Difícil")[dificuldade],
             "Som" to if (somLigado) "Ligado" else "Desligado",
             "Música" to if (musicaLigada) "Ligada" else "Desligada",
-            "Cenário" to listOf("Aleatório","Prática","Bar de Metal","Terror")[cenarioOpcao]
+            "Cenário" to listOf("Aleatório","Prática","Usina do Metal","Terror")[cenarioOpcao]
         )
         for ((i, linha) in linhas.withIndex()) {
             val y = 150f + i * 62f
