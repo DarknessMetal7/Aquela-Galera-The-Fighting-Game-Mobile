@@ -30,7 +30,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Real Fighters Mobile 0.9.0 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
+ * Real Fighters Mobile 0.9.4 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
  * magia das trevas) e Batuta, O Barbudo (personagem do Rodolpho, Tank lento
  * de golpes fortes, tipo Hugo do SFIII: 3rd Strike) e Nuscas Samambaia
  * (atacante e meio Tank, golpes de samambaia + tecnologia) e Piu
@@ -232,6 +232,9 @@ class JogoView(context: Context) : View(context) {
     private val botoes = mutableMapOf<String, RectF>()
     private val apertados = mutableSetOf<String>()
     private val ponteiros = mutableMapOf<Int, String>()
+    // Direcional arcade: direcoes ativas por dedo (permite diagonal e
+    // segurar direcao com um dedo enquanto aperta acao com outro)
+    private val direcoesPorPonteiro = mutableMapOf<Int, MutableSet<String>>()
     private var toqueMenu: Pair<Float, Float>? = null
 
     // Sprites por personagem/skin/pose, carregados sob demanda e em cache
@@ -317,7 +320,8 @@ class JogoView(context: Context) : View(context) {
         musicaTrack = null
     }
 
-    /** Sprite da pose na skin do lutador; carrega dos assets na 1a vez. */
+    /** Sprite da pose na skin do lutador; carrega dos assets na 1a vez
+     *  ja com tratamento pixel-art estilo SNK/KOF (ver tratarPixelArt). */
     private fun obterSprite(def: LutadorDef, skin: Int, pose: String): Bitmap? {
         val skinOk = skin.coerceIn(1, def.skins.size)
         val chave = "${def.pasta}/skin$skinOk/$pose"
@@ -326,7 +330,7 @@ class JogoView(context: Context) : View(context) {
         return try {
             context.assets.open("sprites/$chave.png").use { entrada ->
                 BitmapFactory.decodeStream(entrada)
-            }?.also { sprites[chave] = it }
+            }?.let { tratarPixelArt(it) }?.also { sprites[chave] = it }
                 ?: run { spritesFaltando.add(chave); null }
         } catch (e: Exception) {
             // Sem sprite, cai pro desenho por codigo (reserva)
@@ -335,7 +339,35 @@ class JogoView(context: Context) : View(context) {
         }
     }
 
-    /** Fundo pixel-art estilo SNK dos assets (cenarios/*.png). */
+    /**
+     * Tratamento pixel-art estilo SNK/KOF, pra nao parecer PNG colado:
+     * reduz pra metade da altura com nearest (pixel grande e crocante
+     * ao ampliar na tela), paleta reduzida (canais em degraus), mais
+     * contraste e alfa duro (sem halo suave nas bordas). Feito uma vez
+     * no carregamento e guardado em cache.
+     */
+    private fun tratarPixelArt(original: Bitmap): Bitmap {
+        val alturaAlvo = 170
+        val larguraAlvo = max(1, original.width * alturaAlvo / original.height)
+        val reduzido = Bitmap.createScaledBitmap(original, larguraAlvo, alturaAlvo, false)
+        val pixels = IntArray(larguraAlvo * alturaAlvo)
+        reduzido.getPixels(pixels, 0, larguraAlvo, 0, 0, larguraAlvo, alturaAlvo)
+        fun canal(v: Int): Int {
+            val contraste = ((v - 128) * 1.18f + 128f).toInt().coerceIn(0, 255)
+            return (((contraste + 18) / 36) * 36).coerceIn(0, 255)
+        }
+        for (i in pixels.indices) {
+            val px = pixels[i]
+            val alfa = Color.alpha(px)
+            pixels[i] = if (alfa < 128) 0 else Color.argb(255,
+                canal(Color.red(px)), canal(Color.green(px)), canal(Color.blue(px)))
+        }
+        val tratado = Bitmap.createBitmap(larguraAlvo, alturaAlvo, Bitmap.Config.ARGB_8888)
+        tratado.setPixels(pixels, 0, larguraAlvo, 0, 0, larguraAlvo, alturaAlvo)
+        return tratado
+    }
+
+    /** Fundo pixel-art estilo SNK dos assets (pasta cenarios, .png). */
     private fun obterCenario(): Bitmap? {
         if (cenariosBmp.containsKey(cenario)) return cenariosBmp[cenario]
         val nome = when (cenario) { 2 -> "bar"; 3 -> "terror"; else -> "treino" }
@@ -537,10 +569,12 @@ class JogoView(context: Context) : View(context) {
         }
     }
 
-    /** Golpe unico de cada personagem: segurar BAIXO + TAUNT.
+    /** Golpe unico de cada personagem: segurar CIMA + ESPECIAL.
+     *  TAUNT e so provocacao (pose/energia), nunca golpe.
      *  Darkness teleporte, Batuta agarrão/ombrada, Nuscas lag de
      *  computador, Piu dança musical. Ele revisa depois. */
     private fun golpeUnico(l: Lutador) {
+        l.y = 0f; l.vy = 0f // segurar cima nao vira pulo no comando
         val outro = if (l === j1) j2 else j1
         when (l.def.nome) {
             "DARKNESS" -> {
@@ -1047,7 +1081,7 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.9.0", 480f, 524f, 17f,
+        texto(c, "versão 0.9.4", 480f, 524f, 17f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
@@ -1086,7 +1120,7 @@ class JogoView(context: Context) : View(context) {
             texto(c, descricoes[i], r.right - 30f, y + 34f, 16f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.9.0 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.9.4 - toque numa opção", 480f, 524f, 17f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
@@ -1100,7 +1134,7 @@ class JogoView(context: Context) : View(context) {
         val dst = RectF(r.left + 4f, r.top + 4f, r.right - 4f, r.bottom - 4f)
         c.save()
         c.clipRect(dst)
-        p.isFilterBitmap = true
+        p.isFilterBitmap = false // retrato pixel-art crocante
         c.drawBitmap(bmp, src, dst, p)
         c.restore()
     }
@@ -1238,6 +1272,9 @@ class JogoView(context: Context) : View(context) {
             c.drawOval(RectF(l.x - larg, CHAO - 9f, l.x + larg, CHAO + 11f), p)
             p.color = Color.argb((70 - alt * 40).toInt(), 0, 0, 0)
             c.drawOval(RectF(l.x - larg * 0.62f, CHAO - 6f, l.x + larg * 0.62f, CHAO + 8f), p)
+            // Nucleo de contato bem escuro sob os pes (assenta no cenario)
+            p.color = Color.argb((170 - alt * 110).toInt(), 0, 0, 0)
+            c.drawOval(RectF(l.x - larg * 0.38f, CHAO - 4f, l.x + larg * 0.38f, CHAO + 6f), p)
         }
         desenharLutador(c, j2, j2.x, CHAO - j2.y, j2.virado, 1f)
         desenharLutador(c, j1, j1.x, CHAO - j1.y, j1.virado, 1f)
@@ -1348,10 +1385,10 @@ class JogoView(context: Context) : View(context) {
         caixa(c, RectF(90f, 54f, 870f, 486f), Color.argb(238, 14, 7, 30), Color.rgb(250, 204, 21), 18f)
         texto(c, "COMANDOS", 480f, 102f, 42f, Color.rgb(250, 204, 21))
         val linhas = listOf(
-            "◀ ▶ andar · ▲ pular · ▼ agachar · segurar pra trás defende",
-            "SOCO / CHUTE · especial (30 energia) · TAUNT ganha energia",
+            "Direcional arcade: ◀ ▶ andar · ▲ pular · ▼ agachar · trás defende",
+            "SOCO · CHUTE · ESPECIAL (30) · TAUNT no meio só provoca",
             "BAIXO + especial = golpe forte (50) · soco-soco-chute = combo +4",
-            "BAIXO + TAUNT = golpe único de cada personagem:",
+            "CIMA + ESPECIAL = golpe único de cada personagem:",
             "DARKNESS — Teleporte das Trevas atrás do oponente (20)",
             "BATUTA — Agarrão forte de perto / Ombrada de longe",
             "NUSCAS — Lag de computador: oponente lento (25)",
@@ -1446,26 +1483,97 @@ class JogoView(context: Context) : View(context) {
             Color.rgb(165, 220, 255), if (esquerda) Paint.Align.LEFT else Paint.Align.RIGHT, negrito = false)
     }
 
+    /**
+     * Layout pedido pelo Guigo (0.9.2): so direcional em cruz igual
+     * manete de arcade a esquerda; a direita, em fileira, SOCO, CHUTE
+     * e ESPECIAL redondos; TAUNT redondo no meio inferior.
+     * O direcional aceita diagonal e deslizar o dedo entre direcoes,
+     * sem atrapalhar o multi-toque com os botoes de acao.
+     */
     private fun desenharControles(c: Canvas) {
-        // Direcional a esquerda
-        botao(c, "esq", RectF(24f, 356f, 104f, 436f), "◀")
-        botao(c, "dir", RectF(116f, 356f, 196f, 436f), "▶")
-        botao(c, "baixo", RectF(70f, 440f, 150f, 492f), "▼")
-        botao(c, "cima", RectF(70f, 282f, 150f, 342f), "▲")
-        // Acoes a direita: soco, chute, especial, taunt
-        botao(c, "soco", RectF(768f, 392f, 850f, 474f), "SOCO")
-        botao(c, "chute", RectF(858f, 392f, 940f, 474f), "CHUTE")
-        botao(c, "especial", RectF(858f, 302f, 940f, 384f),
-            when (j1.def.nome) { "BATUTA" -> "FORÇA"; "NUSCAS" -> "ERRO"; "PIU" -> "SOM"; else -> "TREVA" })
-        botao(c, "taunt", RectF(768f, 302f, 850f, 384f), "TAUNT")
+        desenharDirecionalArcade(c)
+        botaoRedondo(c, "soco", 690f, 408f, 46f, "SOCO", Color.rgb(239, 68, 68))
+        botaoRedondo(c, "chute", 795f, 408f, 46f, "CHUTE", Color.rgb(56, 189, 248))
+        botaoRedondo(c, "especial", 900f, 408f, 46f, "ESPECIAL", Color.rgb(168, 85, 247))
+        botaoRedondo(c, "taunt", 480f, 460f, 40f, "TAUNT", Color.rgb(250, 204, 21))
     }
 
-    private fun botao(c: Canvas, nome: String, r: RectF, rotulo: String) {
-        botoes[nome] = r
-        val ativo = apertados.contains(nome)
-        caixa(c, r, if (ativo) Color.argb(220, 109, 40, 217) else Color.argb(150, 20, 10, 38),
-            Color.rgb(168, 85, 247), 18f)
-        texto(c, rotulo, r.centerX(), r.centerY() + 10f, if (rotulo.length > 2) 22f else 34f, Color.WHITE)
+    private fun desenharDirecionalArcade(c: Canvas) {
+        // Cruz unica: centro (120,394), braco de 66px, total 198x198.
+        botoes["direcional"] = RectF(21f, 295f, 219f, 493f)
+        val cruz = Path().apply {
+            moveTo(87f, 295f); lineTo(153f, 295f); lineTo(153f, 361f)
+            lineTo(219f, 361f); lineTo(219f, 427f); lineTo(153f, 427f)
+            lineTo(153f, 493f); lineTo(87f, 493f); lineTo(87f, 427f)
+            lineTo(21f, 427f); lineTo(21f, 361f); lineTo(87f, 361f); close()
+        }
+        // Sombra + corpo da cruz
+        c.save(); c.translate(0f, 5f)
+        p.style = Paint.Style.FILL; p.color = Color.argb(130, 0, 0, 0)
+        c.drawPath(cruz, p); c.restore()
+        p.color = Color.argb(175, 20, 10, 38); c.drawPath(cruz, p)
+        // Braco aceso conforme a direcao segurada (diagonal acende dois)
+        p.color = Color.argb(225, 109, 40, 217)
+        if (apertados.contains("cima")) c.drawRect(87f, 295f, 153f, 394f, p)
+        if (apertados.contains("baixo")) c.drawRect(87f, 394f, 153f, 493f, p)
+        if (apertados.contains("esq")) c.drawRect(21f, 361f, 120f, 427f, p)
+        if (apertados.contains("dir")) c.drawRect(120f, 361f, 219f, 427f, p)
+        p.style = Paint.Style.STROKE; p.strokeWidth = 3f
+        p.color = Color.rgb(168, 85, 247); c.drawPath(cruz, p)
+        p.style = Paint.Style.FILL
+        // Miolo da manete
+        p.color = Color.argb(230, 46, 16, 101); c.drawCircle(120f, 394f, 27f, p)
+        p.style = Paint.Style.STROKE; p.strokeWidth = 3f
+        p.color = Color.rgb(216, 180, 254); c.drawCircle(120f, 394f, 27f, p)
+        p.style = Paint.Style.FILL
+        p.color = Color.argb(180, 255, 255, 255); c.drawCircle(111f, 385f, 8f, p)
+        texto(c, "▲", 120f, 338f, 34f, Color.WHITE)
+        texto(c, "▼", 120f, 468f, 34f, Color.WHITE)
+        texto(c, "◀", 58f, 406f, 34f, Color.WHITE)
+        texto(c, "▶", 182f, 406f, 34f, Color.WHITE)
+    }
+
+    private fun botaoRedondo(c: Canvas, nome: String, cx: Float, cy: Float,
+                             raio: Float, rotulo: String, cor: Int) {
+        botoes[nome] = RectF(cx - raio, cy - raio, cx + raio, cy + raio)
+        val ativo = apertados.contains(nome) || ponteiros.containsValue(nome)
+        // Sombra, aro colorido e miolo (apertado acende e "afunda")
+        p.style = Paint.Style.FILL; p.color = Color.argb(130, 0, 0, 0)
+        c.drawCircle(cx, cy + 5f, raio, p)
+        p.color = if (ativo) cor else Color.argb(175, 20, 10, 38)
+        c.drawCircle(cx, cy, raio, p)
+        p.style = Paint.Style.STROKE; p.strokeWidth = 4f; p.color = cor
+        c.drawCircle(cx, cy, raio - 2f, p)
+        p.style = Paint.Style.FILL
+        p.color = Color.argb(if (ativo) 90 else 55, 255, 255, 255)
+        c.drawCircle(cx - raio * 0.32f, cy - raio * 0.36f, raio * 0.34f, p)
+        texto(c, rotulo, cx, cy + 6f, if (rotulo.length > 5) 15f else 18f, Color.WHITE)
+    }
+
+    /** Ponto dentro da cruz do direcional (cantos vazios nao contam). */
+    private fun pontoNoDirecional(x: Float, y: Float): Boolean =
+        (x in 87f..153f && y in 295f..493f) || (x in 21f..219f && y in 361f..427f)
+
+    /** Recalcula as direcoes seguradas a partir de todos os dedos no direcional. */
+    private fun atualizarDirecional(id: Int, x: Float, y: Float) {
+        val dirs = mutableSetOf<String>()
+        // Fora da area expandida da manete, solta a direcao
+        if (x in -10f..250f && y in 264f..524f) {
+            val dx = x - 120f
+            val dy = y - 394f
+            if (dx < -26f) dirs.add("esq") else if (dx > 26f) dirs.add("dir")
+            if (dy < -26f) dirs.add("cima") else if (dy > 26f) dirs.add("baixo")
+        }
+        direcoesPorPonteiro[id] = dirs
+        apertados.removeAll(listOf("esq", "dir", "cima", "baixo"))
+        for (d in direcoesPorPonteiro.values) apertados.addAll(d)
+    }
+
+    private fun soltarDirecional(id: Int) {
+        if (direcoesPorPonteiro.remove(id) != null) {
+            apertados.removeAll(listOf("esq", "dir", "cima", "baixo"))
+            for (d in direcoesPorPonteiro.values) apertados.addAll(d)
+        }
     }
 
     private fun linha(c: Canvas, x1: Float, y1: Float, x2: Float, y2: Float, larg: Float, cor: Int) {
@@ -1524,26 +1632,34 @@ class JogoView(context: Context) : View(context) {
         }
         val largura = altura * bmp.width / bmp.height
         val piscando = l.piscar > 0f && (tempoGlobal * 20f).toInt() % 2 == 0
+        p.isFilterBitmap = false // sprite crocante estilo SNK (nearest)
+        val destino = if (l.caido && !idleForcado)
+            RectF(-largura * 0.32f, -altura, largura * 0.68f, 0f)
+        else RectF(-largura / 2f, -altura, largura / 2f, 0f)
+        c.save()
+        c.translate(x, baseY + bob)
+        c.scale(virado.toFloat(), 1f)
+        if (l.caido && !idleForcado) c.rotate(-78f) // deitado no chao
+        else if (pose == "andar") c.rotate(sin(t * 14f) * 1.6f)
+        // Contorno escuro integrado: silhueta do sprite deslocada nos
+        // 8 lados, igual ao contorno dos sprites SNK/KOF
+        p.colorFilter = ColorMatrixColorFilter(ColorMatrix(floatArrayOf(
+            0f, 0f, 0f, 0f, 8f, 0f, 0f, 0f, 0f, 4f,
+            0f, 0f, 0f, 0f, 18f, 0f, 0f, 0f, 0.62f, 0f)))
+        val contorno = 2.2f * s
+        for ((ox, oy) in listOf(-contorno to 0f, contorno to 0f, 0f to -contorno,
+                0f to contorno, -contorno to -contorno, contorno to -contorno,
+                -contorno to contorno, contorno to contorno)) {
+            c.drawBitmap(bmp, null, RectF(destino.left + ox, destino.top + oy,
+                destino.right + ox, destino.bottom + oy), p)
+        }
         p.colorFilter = when {
             piscando -> ColorMatrixColorFilter(ColorMatrix(floatArrayOf(
                 0f, 0f, 0f, 0f, 255f, 0f, 0f, 0f, 0f, 255f,
                 0f, 0f, 0f, 0f, 255f, 0f, 0f, 0f, 1f, 0f)))
             else -> null
         }
-        p.isFilterBitmap = false // sprite crocante estilo SNK
-        c.save()
-        c.translate(x, baseY + bob)
-        c.scale(virado.toFloat(), 1f)
-        if (l.caido && !idleForcado) {
-            // Caido: sprite de hit deitado no chao
-            c.rotate(-78f)
-            c.drawBitmap(bmp, null,
-                RectF(-largura * 0.32f, -altura, largura * 0.68f, 0f), p)
-        } else {
-            if (pose == "andar") c.rotate(sin(t * 14f) * 1.6f)
-            c.drawBitmap(bmp, null,
-                RectF(-largura / 2f, -altura, largura / 2f, 0f), p)
-        }
+        c.drawBitmap(bmp, null, destino, p)
         c.restore()
         p.colorFilter = null
         // Marca de ansiedade no taunt (estalando os dedos)
@@ -1776,37 +1892,39 @@ class JogoView(context: Context) : View(context) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
                 val idx = event.actionIndex
                 val (vx, vy) = converter(event.getX(idx), event.getY(idx))
-                val nome = botoes.entries.firstOrNull {
-                    it.key.startsWith("skin") && it.value.contains(vx, vy)
-                }?.key ?: botoes.entries.firstOrNull { it.value.contains(vx, vy) }?.key
+                val nome = if (tela == Tela.LUTA && !pausado && pontoNoDirecional(vx, vy)) {
+                    "direcional"
+                } else {
+                    botoes.entries.firstOrNull {
+                        it.key.startsWith("skin") && it.value.contains(vx, vy)
+                    }?.key ?: botoes.entries.firstOrNull {
+                        it.key != "direcional" && it.value.contains(vx, vy)
+                    }?.key
+                }
                 if (nome != null) {
-                    ponteiros[event.getPointerId(idx)] = nome
+                    val id = event.getPointerId(idx)
+                    ponteiros[id] = nome
+                    if (nome == "direcional") atualizarDirecional(id, vx, vy)
                     apertar(nome)
                 }
             }
             MotionEvent.ACTION_MOVE -> {
                 for (i in 0 until event.pointerCount) {
                     val id = event.getPointerId(i)
-                    val atual = ponteiros[id] ?: continue
-                    if (atual in listOf("esq", "dir", "baixo", "cima")) {
+                    if (ponteiros[id] == "direcional") {
                         val (vx, vy) = converter(event.getX(i), event.getY(i))
-                        val nome = botoes.entries.firstOrNull {
-                            it.key in listOf("esq", "dir", "baixo", "cima") && it.value.contains(vx, vy)
-                        }?.key
-                        if (nome != null && nome != atual) {
-                            apertados.remove(atual)
-                            ponteiros[id] = nome
-                            apertados.add(nome)
-                        }
+                        atualizarDirecional(id, vx, vy)
                     }
                 }
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP, MotionEvent.ACTION_CANCEL -> {
                 val idx = event.actionIndex
-                val nome = ponteiros.remove(event.getPointerId(idx))
-                if (nome != null) apertados.remove(nome)
+                val id = event.getPointerId(idx)
+                val nome = ponteiros.remove(id)
+                if (nome == "direcional") soltarDirecional(id)
+                else if (nome != null) apertados.remove(nome)
                 if (event.actionMasked == MotionEvent.ACTION_CANCEL) {
-                    ponteiros.clear(); apertados.clear()
+                    ponteiros.clear(); apertados.clear(); direcoesPorPonteiro.clear()
                 }
             }
         }
@@ -1898,8 +2016,13 @@ class JogoView(context: Context) : View(context) {
                     "menu" -> tela = Tela.MENU
                     "soco" -> atacar(j1, 1)
                     "chute" -> atacar(j1, 2)
-                    "especial" -> atacar(j1, if (apertados.contains("baixo")) 5 else 3)
-                    "taunt" -> atacar(j1, if (apertados.contains("baixo")) 6 else 4)
+                    "especial" -> atacar(j1, when {
+                        apertados.contains("cima") -> 6
+                        apertados.contains("baixo") -> 5
+                        else -> 3
+                    })
+                    "taunt" -> atacar(j1, 4) // so implicar com o adversario
+                    "direcional" -> { /* direcoes ja estao em apertados */ }
                     else -> apertados.add(nome)
                 }
             }
