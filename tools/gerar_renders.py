@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders fieis das telas do Real Fighters Mobile 0.5.1 (mesmo layout/
+"""Renders fieis das telas do Real Fighters Mobile 0.9.0 (mesmo layout/
 cores do Canvas do app, sprites das skins de assets/sprites). Rotulo honesto: render, nao captura do aparelho."""
 import math, os
 from PIL import Image, ImageDraw, ImageFont
@@ -118,9 +118,9 @@ def sprite(img, pose, x, base, f, s, personagem="guigo", skin=1):
     ancorado embaixo no centro, espelhado se f<0."""
     bmp = Image.open(os.path.join(
         SPRITES, personagem, f"skin{skin}", f"{pose}.png")).convert("RGBA")
-    altura = int(238 * s * FATOR.get(pose, 1.0))
+    altura = int(252 * s * FATOR.get(pose, 1.0))
     largura = int(altura * bmp.width / bmp.height)
-    bmp = bmp.resize((largura, altura), Image.LANCZOS)
+    bmp = bmp.resize((largura, altura), Image.NEAREST)
     if f < 0:
         bmp = bmp.transpose(Image.FLIP_LEFT_RIGHT)
     img.paste(bmp, (int(x - largura / 2), int(base - altura)), bmp)
@@ -240,7 +240,7 @@ d = ImageDraw.Draw(img, "RGBA")
 texto(d, "By DarknessMetal7", 480, 430, 22, (216, 180, 254), bold=False)
 # TOQUE PARA COMECAR aceso (no app pisca)
 texto(d, "TOQUE PARA COMEÇAR", 480, 472, 40, (250, 204, 21))
-texto(d, "versão 0.5.1", 480, 516, 17, (150, 130, 185), bold=False)
+texto(d, "versão 0.9.0", 480, 516, 17, (150, 130, 185), bold=False)
 img.save(os.path.join(RENDERS, "00-titulo.png"))
 
 # ---- MENU ----
@@ -249,11 +249,11 @@ chamas(d, 0.72)
 logo(img, 94, 172)
 d = ImageDraw.Draw(img, "RGBA")
 texto(d, "By DarknessMetal7", 480, 188, 19, (216, 180, 254), bold=False)
-descricoes = ["vença 2 rounds", "contra a CPU",
-              "aprenda os golpes", "tempo e som"]
-for i, nome in enumerate(["ARCADE", "VERSUS", "TREINO", "OPÇÕES"]):
-    y = 222 + i * 68
-    r = [262, y, 698, y + 56]
+descricoes = ["escada: vença todos", "escolha o oponente",
+              "aprenda os golpes", "tempo, som e cenário", "quem fez o jogo"]
+for i, nome in enumerate(["ARCADE", "VERSUS", "TREINO", "OPÇÕES", "CRÉDITOS"]):
+    y = 212 + i * 58
+    r = [262, y, 698, y + 50]
     painel = [(r[0] + 22, r[1]), (r[2], r[1]),
               (r[2] - 22, r[3]), (r[0], r[3])]
     d.polygon(painel, fill=(20, 10, 38, 215), outline=(139, 92, 246), width=3)
@@ -262,20 +262,20 @@ for i, nome in enumerate(["ARCADE", "VERSUS", "TREINO", "OPÇÕES"]):
     texto(d, nome, 345, y + 28, 34, (255, 255, 255), anchor="lm")
     texto(d, descricoes[i], r[2] - 30, y + 28, 16, (200, 180, 230),
           anchor="rm", bold=False)
-texto(d, "versão 0.5.1 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
+texto(d, "versão 0.9.0 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
 img.save(os.path.join(RENDERS, "01-menu.png"))
 
 # ---- SELECAO (estilo KOF 2000, preto/roxo metal) ----
 img = Image.new("RGB", (W, H)); d = grade(img)
 texto(d, "ESCOLHA SEU LUTADOR", 480, 32, 40, (255, 255, 255))
-texto(d, "Modo Arcade - vença 2 rounds", 480, 68, 20, (216, 180, 254), bold=False)
+texto(d, "Arcade em escada - vença os outros 3", 480, 68, 20, (216, 180, 254), bold=False)
 # Paineis laterais: jogador a esquerda, CPU a direita, nome grande
 caixa(d, [36, 88, 396, 362], (16, 8, 32, 230), (250, 204, 21), 16)
 caixa(d, [564, 88, 924, 362], (16, 8, 32, 230), (248, 113, 113), 16)
 texto(d, "VOCÊ", 56, 106, 20, (250, 204, 21), anchor="lm")
 texto(d, "CPU", 904, 106, 20, (248, 113, 113), anchor="rm")
-sprite(img, "idle", 216, 306, 1, 0.94, personagem="guigo", skin=1)
-sprite(img, "idle", 744, 306, -1, 0.94, personagem="rodolpho", skin=1)
+sprite(img, "idle", 216, 306, 1, 0.88, personagem="guigo", skin=1)
+sprite(img, "idle", 744, 306, -1, 0.88, personagem="rodolpho", skin=1)
 d = ImageDraw.Draw(img, "RGBA")
 texto(d, "DARKNESS", 216, 324, 40, (255, 255, 255))
 texto(d, "BATUTA", 744, 324, 40, (255, 255, 255))
@@ -289,7 +289,7 @@ for r, seta in [([268, 372, 324, 416], "◀"), ([636, 372, 692, 416], "▶")]:
     texto(d, seta, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 28, (255, 255, 255))
 texto(d, "SKIN 1/5 · Trevas Profundas", 480, 394, 18, (250, 204, 21))
 # Grade de retratos embaixo, cursor aceso no selecionado (no app pisca)
-defs = [("DARKNESS", "guigo", 1), ("BATUTA", "rodolpho", 1), ("NUSCAS", "nuscas", 1)]
+defs = [("DARKNESS", "guigo", 1), ("BATUTA", "rodolpho", 1), ("NUSCAS", "nuscas", 1), ("PIU", "piu", 1)]
 retrato_tam = 92
 x_grade = 480 - (len(defs) * retrato_tam + (len(defs) - 1) * 8) / 2
 for i, (nome, personagem, skin) in enumerate(defs):
@@ -311,9 +311,11 @@ texto(d, "LUTAR!", 812, 474, 42, (255, 255, 255))
 img.save(os.path.join(RENDERS, "02-selecao.png"))
 
 # ---- LUTA ----
-img = Image.new("RGB", (W, H)); d = grade(img)
-for x in (300, 660):
-    d.ellipse([x - 52, CHAO - 8, x + 52, CHAO + 10], fill=(0, 0, 0, 110))
+img = Image.open(os.path.join(BASE,"app/src/main/assets/cenarios/bar.png")).convert("RGB")
+d = ImageDraw.Draw(img, "RGBA")
+for x in (300, 640):
+    d.ellipse([x - 74, CHAO - 9, x + 74, CHAO + 11], fill=(0, 0, 0, 150))
+    d.ellipse([x - 46, CHAO - 6, x + 46, CHAO + 8], fill=(0, 0, 0, 80))
 sprite(img, "especial", 300, CHAO, 1, 1.0); d = ImageDraw.Draw(img, "RGBA")
 sprite(img, "soco", 640, CHAO, -1, 1.0, personagem="rodolpho", skin=3); d = ImageDraw.Draw(img, "RGBA")
 # orbe das trevas no ar
@@ -329,15 +331,21 @@ def barra_vida(x0, frac, esquerda):
         d.rectangle([x0, 22, x0 + 400 * frac, 52], fill=cor)
     else:
         d.rectangle([x0 + 400 * (1 - frac), 22, x0 + 400, 52], fill=cor)
+    d.rectangle([x0,22,x0+400,30],fill=(255,255,255,90))
+    for sx in range(int(x0+40),int(x0+400),40): d.rectangle([sx,22,sx+2,52],fill=(0,0,0,80))
     d.polygon([(x0, 22), (x0 + 400, 22), (x0 + 378, 52), (x0, 52)] if esquerda
               else [(x0 + 22, 22), (x0 + 400, 22), (x0 + 400, 52), (x0, 52)], outline=(255, 255, 255), width=3)
 barra_vida(30, 0.82, True); barra_vida(530, 83 / 130, False)  # Batuta vidaMax 130
 caixa(d, [442, 14, 518, 74], (10, 5, 24, 240), (250, 204, 21), 10)
 texto(d, "47", 480, 44, 40, (255, 255, 255))
-texto(d, "DARKNESS", 36, 86, 24, (255, 255, 255), anchor="lm")
-texto(d, "BATUTA", 924, 86, 24, (255, 255, 255), anchor="rm")
-d.ellipse([196, 79, 214, 97], fill=(250, 204, 21))
-d.ellipse([222, 79, 240, 97], outline=(255, 255, 255), width=2)
+texto(d, "ARCADE 1/3", 92, 114, 18, (250,204,21), anchor="lm")
+texto(d, "3 HITS!", 120, 140, 34, (250,204,21), anchor="lm")
+texto(d, "BAR DE METAL", 480, 532, 14, (255,255,255), bold=False)
+retrato(img,"guigo",1,[28,60,84,116]); retrato(img,"rodolpho",3,[876,60,932,116]); d=ImageDraw.Draw(img,"RGBA")
+texto(d, "DARKNESS", 92, 86, 24, (255, 255, 255), anchor="lm")
+texto(d, "BATUTA", 868, 86, 24, (255, 255, 255), anchor="rm")
+d.ellipse([243, 79, 261, 97], fill=(250, 204, 21))
+d.ellipse([269, 79, 287, 97], outline=(255, 255, 255), width=2)
 for (x0, frac, esq) in [(30, 0.55, True), (690, 0.35, False)]:
     caixa(d, [x0, 502, x0 + 240, 526], (10, 5, 24, 220), (56, 189, 248), 6)
     if esq:
@@ -356,6 +364,38 @@ for (r, rot) in [([24, 356, 104, 436], "◀"), ([116, 356, 196, 436], "▶"),
     caixa(d, r, (20, 10, 38, 170), (168, 85, 247), 18)
     texto(d, rot, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 22 if len(rot) > 2 else 34, (255, 255, 255))
 img.save(os.path.join(RENDERS, "03-luta.png"))
+
+# ---- VITORIA ----
+img = Image.open(os.path.join(BASE,"app/src/main/assets/cenarios/bar.png")).convert("RGB"); d=ImageDraw.Draw(img,"RGBA")
+d.rectangle([0,0,W,H],fill=(0,0,0,150))
+d.ellipse([406,CHAO-125,554,CHAO-105],fill=(0,0,0,140))
+sprite(img,"vitoria",480,332,1,0.78); d=ImageDraw.Draw(img,"RGBA")
+texto(d,"VITÓRIA",480,100,40,(250,204,21))
+texto(d,"DARKNESS OF THE MOON",480,142,36,(255,255,255))
+caixa(d,[280,336,680,398],(109,40,217),(250,204,21),16); texto(d,"PRÓXIMO OPONENTE ▶",480,367,32,(255,255,255))
+caixa(d,[340,412,620,466],(20,10,38,240),(139,92,246)); texto(d,"MENU",480,439,30,(255,255,255))
+img.save(os.path.join(RENDERS,"04-vitoria.png"))
+
+# ---- COMANDOS (pausa > COMANDOS) ----
+img = Image.new("RGB", (W, H)); d = grade(img)
+d.rectangle([0,0,W,H],fill=(0,0,0,150))
+caixa(d,[90,54,870,486],(14,7,30,245),(250,204,21),18)
+texto(d,"COMANDOS",480,90,42,(250,204,21))
+linhas=[
+ "◀ ▶ andar · ▲ pular · ▼ agachar · segurar pra trás defende",
+ "SOCO / CHUTE · especial (30 energia) · TAUNT ganha energia",
+ "BAIXO + especial = golpe forte (50) · soco-soco-chute = combo +4",
+ "BAIXO + TAUNT = golpe único de cada personagem:",
+ "DARKNESS — Teleporte das Trevas atrás do oponente (20)",
+ "BATUTA — Agarrão forte de perto / Ombrada de longe",
+ "NUSCAS — Lag de computador: oponente lento (25)",
+ "PIU — Dança musical: +energia e recupera um pouco"]
+for i,linha_txt in enumerate(linhas):
+    cor=(216,180,254) if i>=4 else (255,255,255)
+    texto(d,linha_txt,480,136+i*34,23 if i==3 else 21,cor,bold=(i==3))
+caixa(d,[380,428,580,476],(109,40,217),(250,204,21),12)
+texto(d,"VOLTAR",480,452,26,(255,255,255))
+img.save(os.path.join(RENDERS,"05-comandos.png"))
 
 # Icones do launcher: tools/gerar_logo.py (logo oficial)
 print("renders ok")
