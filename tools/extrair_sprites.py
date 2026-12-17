@@ -53,10 +53,20 @@ FOLHAS = [
                   "8af59092-b7a3-4c50-9c18-618d2e74984d.webp"),
     ("nuscas", 3, "media-generation-folha-de-sprites-nica-grade-5x-0-"
                   "787b3412-34cf-462c-ad47-f97f9269d032.webp"),
-    ("nuscas", 4, "media-generation-folha-de-sprites-grade-5x2-10-0-"
-                  "9a349f39-8207-4f79-9c35-68d8bb81ec14.webp"),
+    ("nuscas", 4, "media-generation-folha-sprites-grade-5x2-10-pos-0-"
+                  "c37c3c66-bc79-4d40-83a8-02a05a75f6b5.webp"),
     ("nuscas", 5, "media-generation-folha-de-sprites-nica-grade-5x-0-"
                   "31ddd06b-d147-4beb-a522-5cfbabe4c00e.webp"),
+    ("piu", 1, "media-generation-folha-sprites-grade-5x2-10-pos-0-"
+               "569dce9b-5960-480b-9a7d-05698317ba5c.webp"),
+    ("piu", 2, "media-generation-folha-sprites-grade-5x2-10-pos-0-"
+               "2c5c65c0-7380-459f-bf7e-9aedabd8be4c.webp"),
+    ("piu", 3, "media-generation-folha-sprites-grade-5x2-10-pos-0-"
+               "1c8676cd-8a6c-4180-a25e-cae7e4034d24.webp"),
+    ("piu", 4, "media-generation-folha-sprites-grade-5x2-10-pos-0-"
+               "fbb460dc-9e86-47b8-803f-f3dbb0856671.webp"),
+    ("piu", 5, "media-generation-folha-sprites-grade-5x2-10-pos-0-"
+               "bfc07998-602a-4c60-ba4a-4129348e584b.webp"),
 ]
 
 
@@ -98,6 +108,13 @@ def limpar_celula(rgba):
         if topo < topo_conteudo + altura_celula * 0.14 \
                 and fatia[1].start < rgba.shape[1] * 0.22 \
                 and altura < altura_celula * 0.15 and area < maior * 0.09:
+            continue
+        # Cracha com numero da pose no topo (folhas retrato do Piu)
+        if topo < altura_celula * 0.20 and altura < altura_celula * 0.09 \
+                and area < maior * 0.08:
+            continue
+        # Rotulo de texto no rodape da celula (folhas do Piu)
+        if fatia[0].start > altura_celula * 0.86 and area < maior * 0.35:
             continue
         # Fragmentos de aura: mantem os razoaveis, descarta poeira
         if area < 60 and area < maior * 0.001:
