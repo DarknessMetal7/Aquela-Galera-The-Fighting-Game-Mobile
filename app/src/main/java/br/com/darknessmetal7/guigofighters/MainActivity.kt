@@ -70,9 +70,15 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- * Aquela Galera The Fighting Game Mobile 0.18.0 (menus
- * modernos combinando com a logo opcao 1, sem alterar
- * logo/icone e sem lavaredas/chamas nas pontas dos menus:
+ * Aquela Galera The Fighting Game Mobile 0.19.0 (fonte e
+ * cores do nome unificadas com a logo Opcao 1 aprovada em
+ * TODAS as telas: AQUELA branco brush inclinado, GALERA roxo
+ * vibrante grande, THE FIGHTING GAME branco na barra escura,
+ * corte vermelho/roxo; saiu o gotico laranja com espinhos do
+ * titulo/intro/menu/creditos/cabecalhos e do icone do
+ * launcher, sem redesenhar a logo aprovada e sem lavaredas
+ * nas pontas. 0.18.0: menus modernos combinando com a logo
+ * opcao 1, sem lavaredas/chamas nas pontas dos menus:
  * fundo luar/praca/show metal escuro roxo/vermelho, paineis
  * inclinados limpos com destaque dourado/roxo pulsante,
  * tipografia grande inclinada, icones desenhados, amigos
@@ -5949,7 +5955,7 @@ class JogoView(context: Context) : View(context) {
      *  filete vermelho/dourado, subtitulo e logo no canto
      *  (logo sem alteracao). */
     private fun cabecalhoMenu(c: Canvas, titulo: String, sub: String) {
-        desenharLogoEm(c, 852f, 58f, 104f)
+        desenharLogoEm(c, 828f, 58f, 84f)
         textoInclinado(c, titulo, 54f, 66f, 48f, Color.WHITE,
             Paint.Align.LEFT)
         caminhoPainel.reset()
@@ -6009,8 +6015,10 @@ class JogoView(context: Context) : View(context) {
         p.style = Paint.Style.FILL
     }
 
-    /** Logo oficial (asset logo.png, gotico metal com lavaredas,
-     *  aprovado pelo Guigo); reserva desenhada por codigo se faltar. */
+    /** Logo oficial (asset logo.png 960x422 transparente, titulo
+     *  da Opcao 1 aprovada: AQUELA branco brush, GALERA roxo
+     *  grande, THE FIGHTING GAME branco, corte vermelho/roxo);
+     *  reserva desenhada por codigo nas mesmas cores se faltar. */
     private fun obterLogo(): Bitmap? {
         if (!logoTentou) {
             logoTentou = true
@@ -6027,29 +6035,42 @@ class JogoView(context: Context) : View(context) {
             centroY: Float, altura: Float) {
         val bmp = obterLogo()
         if (bmp == null) {
-            // Reserva sem asset: nome novo em duas linhas
-            texto(c, "AQUELA GALERA", centroX,
-                centroY - altura * 0.08f, altura * 0.30f,
+            // Reserva sem asset: mesma hierarquia/cores da
+            // Opcao 1 (AQUELA branco menor, GALERA roxo grande,
+            // subtitulo branco, corte vermelho entre as linhas)
+            textoInclinado(c, "AQUELA", centroX,
+                centroY - altura * 0.18f, altura * 0.24f,
+                Color.WHITE)
+            p.color = Color.rgb(220, 38, 38)
+            c.drawRect(centroX - altura * 0.55f,
+                centroY - altura * 0.10f,
+                centroX + altura * 0.55f,
+                centroY - altura * 0.075f, p)
+            textoInclinado(c, "GALERA", centroX,
+                centroY + altura * 0.20f, altura * 0.36f,
                 Color.rgb(168, 85, 247))
             texto(c, "THE FIGHTING GAME", centroX,
-                centroY + altura * 0.20f, altura * 0.13f,
-                Color.rgb(250, 204, 21))
+                centroY + altura * 0.38f, altura * 0.11f,
+                Color.WHITE)
             return
         }
-        val largura = altura * bmp.width / bmp.height
-        // Brilho roxo suave atras, sem deformar nem cercar a
-        // logo de lavaredas (0.18.0: logo/icone sem alteracao)
+        // Logo larga (960x422): altura pedida, largura com teto
+        // de 880 pra nunca sair da tela (intro/splash grandes)
+        var alt = altura
+        var largura = alt * bmp.width / bmp.height
+        if (largura > 880f) { largura = 880f; alt = largura * bmp.height / bmp.width }
+        // Brilho roxo suave atras, sem deformar a logo aprovada
         val pulso = 0.5f + 0.5f * sin(tempoGlobal * 2f)
         p.style = Paint.Style.FILL
         p.color = Color.argb((26 + 18 * pulso).toInt(), 139, 92, 246)
         c.drawOval(RectF(centroX - largura * 0.52f,
-            centroY - altura * 0.52f, centroX + largura * 0.52f,
-            centroY + altura * 0.52f), p)
+            centroY - alt * 0.52f, centroX + largura * 0.52f,
+            centroY + alt * 0.52f), p)
         p.isFilterBitmap = true
         p.colorFilter = null
         c.drawBitmap(bmp, null, RectF(centroX - largura / 2f,
-            centroY - altura / 2f, centroX + largura / 2f,
-            centroY + altura / 2f), p)
+            centroY - alt / 2f, centroX + largura / 2f,
+            centroY + alt / 2f), p)
     }
 
     private fun desenharLogo(c: Canvas, centroY: Float, altura: Float) =
@@ -6723,7 +6744,7 @@ class JogoView(context: Context) : View(context) {
         c.drawRect(480f - meiaLargura, 272f,
             480f + meiaLargura, 276f, p)
         texto(c, "A P R E S E N T A", 480f, 318f, 30f,
-            Color.argb(a, 250, 204, 21))
+            Color.argb(a, 255, 255, 255))
         texto(c, "um jogo de amigos, pra amigos", 480f, 356f,
             20f, Color.argb(a, 230, 220, 250), negrito = false)
         texto(c, "toque para pular", 480f, 512f, 15f,
@@ -6955,7 +6976,7 @@ class JogoView(context: Context) : View(context) {
         val pl = suavizar((t - 5.6f) / 1.5f)
         if (pl > 0f) {
             desenharLogo(c, 228f - (1f - pl) * 120f,
-                392f * (0.6f + 0.4f * pl))
+                340f * (0.6f + 0.4f * pl))
             texto(c, "By DarknessMetal7", 480f, 442f, 21f,
                 Color.rgb(216, 180, 254), negrito = false)
         }
@@ -7127,9 +7148,9 @@ class JogoView(context: Context) : View(context) {
             false, 22f)
         desenharLogo(c, 208f + deslize, 150f)
         textoInclinado(c, "Aquela Galera The Fighting Game", 480f,
-            310f + deslize, 27f, Color.rgb(250, 204, 21))
+            310f + deslize, 27f, Color.WHITE)
         texto(c, "By DarknessMetal7", 480f, 344f + deslize, 26f,
-            Color.WHITE)
+            Color.rgb(216, 180, 254))
         texto(c, "Darkness Of The Moon · Batuta, O Barbudo " +
             "(death metal/punk)", 480f, 378f + deslize, 17f,
             Color.rgb(216, 180, 254), negrito = false)
@@ -7154,7 +7175,7 @@ class JogoView(context: Context) : View(context) {
         // lados e placa inclinada pulsante (0.18.0, sem chamas)
         desenharPracaNoite(c, 400f)
         botoes["comecar"] = RectF(0f, 0f, VW, VH)
-        desenharLogo(c, 182f, 330f)
+        desenharLogo(c, 178f, 300f)
         texto(c, "By DarknessMetal7", 480f, 366f, 20f,
             Color.rgb(216, 180, 254), negrito = false)
         for (i in 0..5) {
@@ -7175,7 +7196,7 @@ class JogoView(context: Context) : View(context) {
         c.drawRoundRect(retTemp, 8f, 8f, p)
         texto(c, "sem tocar, a demonstração começa sozinha", 480f,
             471f, 15f, Color.rgb(200, 180, 230), negrito = false)
-        texto(c, "versão 0.18.0", 36f, 34f, 15f,
+        texto(c, "versão 0.19.0", 36f, 34f, 15f,
             Color.rgb(200, 180, 230), Paint.Align.LEFT,
             negrito = false)
     }
@@ -7212,7 +7233,7 @@ class JogoView(context: Context) : View(context) {
                 else Color.rgb(200, 180, 230), Paint.Align.RIGHT,
                 negrito = false)
         }
-        texto(c, "versão 0.18.0 · toque numa opção", 52f, 532f,
+        texto(c, "versão 0.19.0 · toque numa opção", 52f, 532f,
             14f, Color.rgb(200, 180, 230), Paint.Align.LEFT,
             negrito = false)
     }
@@ -8028,7 +8049,7 @@ class JogoView(context: Context) : View(context) {
                 "${min(formatoN, equipeJogador.size + 1)}º ▶"
         }, rLutar.centerX(), 503f,
             if (ehEliminacao()) 21f else 24f, Color.WHITE)
-        texto(c, "versão 0.18.0", 480f, 533f, 12f,
+        texto(c, "versão 0.19.0", 480f, 533f, 12f,
             Color.rgb(150, 130, 185), negrito = false)
 
         // Player 1 / Player 2 nos cantos de baixo, como na referencia
