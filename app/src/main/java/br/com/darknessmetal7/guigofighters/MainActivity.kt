@@ -30,7 +30,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Real Fighters Mobile 0.8.0 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
+ * Real Fighters Mobile 0.9.0 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
  * magia das trevas) e Batuta, O Barbudo (personagem do Rodolpho, Tank lento
  * de golpes fortes, tipo Hugo do SFIII: 3rd Strike) e Nuscas Samambaia
  * (atacante e meio Tank, golpes de samambaia + tecnologia) e Piu
@@ -163,6 +163,9 @@ class Lutador(val def: LutadorDef, var x: Float, val lado: Int, val skin: Int = 
     var vitorias = 0
     var caido = false
     var piscar = 0f
+    var lagT = 0f        // Nuscas: lag proposital no oponente (lento)
+    var invulnT = 0f     // Darkness: teleporte
+    var dancaT = 0f      // Piu: danca comica musical
 
     fun ocupado(): Boolean = ataque > 0 || hitstun > 0f || caido
     fun noChao(): Boolean = y <= 0.5f
@@ -217,6 +220,7 @@ class JogoView(context: Context) : View(context) {
     private var faseT = 0f
     private var anuncio = ""
     private var pausado = false
+    private var mostrandoComandos = false
     private var vencedorRound: Lutador? = null
     private var tremor = 0f
     private val projeteis = mutableListOf<Projetil>()
@@ -362,7 +366,7 @@ class JogoView(context: Context) : View(context) {
         j1.x = 280f; j2.x = 680f
         for (l in listOf(j1, j2)) {
             l.y = 0f; l.vx = 0f; l.vy = 0f; l.vida = l.def.vidaMax
-            l.ataque = 0; l.hitstun = 0f; l.caido = false; l.agachado = false
+            l.ataque = 0; l.hitstun = 0f; l.caido = false; l.agachado = false; l.lagT = 0f; l.invulnT = 0f; l.dancaT = 0f
             l.energia = max(l.energia, 30f)
         }
         j1.virado = 1; j2.virado = -1
@@ -481,7 +485,7 @@ class JogoView(context: Context) : View(context) {
             cpuAcao = when {
                 dist > 320f -> listOf(1, 1, 1, 4, 3).random()
                 dist > 130f -> listOf(1, 1, 2, 3, 4).random()
-                else -> listOf(2, 2, 3, 5, 0, 6).random()
+                else -> listOf(2, 2, 3, 5, 0, 6, 7).random()
             }
             if (j2.energia >= 30f && dist > 260f && Random.nextFloat() < 0.5f) cpuAcao = 4
         }
@@ -495,6 +499,7 @@ class JogoView(context: Context) : View(context) {
             3 -> atacar(j2, 2)
             4 -> atacar(j2, 3)
             5 -> { j2.defendendo = true; j2.andando = -direcao }
+            7 -> atacar(j2, 6)
             6 -> if (j2.noChao()) { j2.vy = j2.def.puloVy * 0.95f; j2.y = 1f; j2.vx = direcao * j2.def.velocidade * 0.53f }
         }
         // Defender de projetil as vezes
@@ -507,6 +512,7 @@ class JogoView(context: Context) : View(context) {
 
     private fun atacar(l: Lutador, tipo: Int) {
         if (l.ocupado() || fase != 1) return
+        if (tipo == 6) { golpeUnico(l); return }
         val custo = if (tipo == 5) 50f else 30f
         if ((tipo == 3 || tipo == 5) && l.energia < custo) {
             // Sem energia: orbe fraquinho mesmo assim, pra nao travar o teste
@@ -531,12 +537,76 @@ class JogoView(context: Context) : View(context) {
         }
     }
 
+    /** Golpe unico de cada personagem: segurar BAIXO + TAUNT.
+     *  Darkness teleporte, Batuta agarrão/ombrada, Nuscas lag de
+     *  computador, Piu dança musical. Ele revisa depois. */
+    private fun golpeUnico(l: Lutador) {
+        val outro = if (l === j1) j2 else j1
+        when (l.def.nome) {
+            "DARKNESS" -> {
+                if (l.energia < 20f) { bip(ToneGenerator.TONE_PROP_NACK, 80); return }
+                l.energia -= 20f
+                faiscas(l.x, CHAO - 130f, Color.rgb(168, 85, 247))
+                // Teleporte curto: surge atras do oponente
+                l.x = (outro.x - outro.virado * 92f).coerceIn(50f, VW - 50f)
+                l.virado = if (outro.x >= l.x) 1 else -1
+                l.invulnT = 0.45f
+                l.ataque = 3; l.ataqueDur = 0.32f; l.ataqueT = 0.32f; l.jaAcertou = true
+                faiscas(l.x, CHAO - 130f, Color.rgb(216, 180, 254))
+                bip(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 160)
+            }
+            "BATUTA" -> {
+                l.ataque = 6; l.jaAcertou = false
+                l.ataqueDur = 0.62f; l.ataqueT = 0.62f
+                // Perto = agarrão forte; longe = ombrada avançando
+                if (abs(outro.x - l.x) < 128f) {
+                    l.jaAcertou = true
+                    aplicarDano(outro, l, 16f, 6)
+                    outro.vx = l.virado * 430f
+                    tremor = 9f
+                } else {
+                    l.vx = l.virado * 520f
+                }
+                bip(ToneGenerator.TONE_PROP_NACK, 120)
+            }
+            "NUSCAS" -> {
+                if (l.energia < 25f) { bip(ToneGenerator.TONE_PROP_NACK, 80); return }
+                l.energia -= 25f
+                l.ataque = 6; l.ataqueDur = 0.7f; l.ataqueT = 0.7f; l.jaAcertou = true
+                // Lag proposital: oponente fica lento (carregando...)
+                outro.lagT = 2.6f
+                aplicarDano(outro, l, 4f, 6)
+                faiscas(outro.x, CHAO - 210f, Color.rgb(74, 222, 128))
+                bip(ToneGenerator.TONE_CDMA_ABBR_ALERT, 200)
+            }
+            else -> { // PIU: dança cômica musical
+                l.ataque = 4; l.ataqueDur = 1.15f; l.ataqueT = 1.15f; l.jaAcertou = true
+                l.dancaT = 1.15f
+                l.energia = min(100f, l.energia + 26f)
+                l.vida = min(l.def.vidaMax, l.vida + 4f)
+                for (i in 0 until 10) particulas.add(floatArrayOf(
+                    l.x + Random.nextFloat() * 90f - 45f, CHAO - 150f - Random.nextFloat() * 70f,
+                    Random.nextFloat() * 60f - 30f, -90f, 0.7f, Color.rgb(56, 189, 248).toFloat()))
+                bip(ToneGenerator.TONE_PROP_BEEP2, 180)
+            }
+        }
+    }
+
     private fun fisica(l: Lutador, outro: Lutador, dt: Float) {
         if (l.hitstun > 0f) l.hitstun -= dt
         if (l.piscar > 0f) l.piscar -= dt
+        if (l.lagT > 0f) l.lagT -= dt
+        if (l.invulnT > 0f) l.invulnT -= dt
+        if (l.dancaT > 0f) l.dancaT -= dt
         if (l.ataque > 0) {
             l.ataqueT -= dt
             // Acerto corpo a corpo no meio da animacao
+            if (l.ataque == 6 && l.def.nome == "BATUTA" && !l.jaAcertou &&
+                abs(outro.x - l.x) < 96f && abs(l.y - outro.y) < 90f) {
+                l.jaAcertou = true
+                aplicarDano(outro, l, 13f, 6)
+                outro.vx = l.virado * 380f
+            }
             if ((l.ataque == 1 || l.ataque == 2) && !l.jaAcertou) {
                 val alcance = if (l.ataque == 1) 92f else 118f
                 val alturaOk = abs(l.y - outro.y) < 90f
@@ -550,7 +620,7 @@ class JogoView(context: Context) : View(context) {
             if (l.ataqueT <= 0f) l.ataque = 0
         }
         // Movimento horizontal
-        val vel = l.def.velocidade
+        val vel = l.def.velocidade * if (l.lagT > 0f) 0.42f else 1f
         if (l.noChao() && !l.ocupado()) {
             l.x += l.andando * vel * dt
             l.vx = 0f
@@ -571,7 +641,7 @@ class JogoView(context: Context) : View(context) {
 
     private fun aplicarDano(alvo: Lutador, atacante: Lutador, danoBase: Float, tipo: Int = 0) {
         var dano = danoBase
-        if (alvo.caido) return
+        if (alvo.caido || alvo.invulnT > 0f) return
         val defendeu = alvo.defendendo && alvo.noChao()
         val danoFinal = if (defendeu) 1f else dano
         if (!defendeu && atacante === j1) {
@@ -977,7 +1047,7 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.8.0", 480f, 524f, 17f,
+        texto(c, "versão 0.9.0", 480f, 524f, 17f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
@@ -1016,7 +1086,7 @@ class JogoView(context: Context) : View(context) {
             texto(c, descricoes[i], r.right - 30f, y + 34f, 16f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.8.0 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.9.0 - toque numa opção", 480f, 524f, 17f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
@@ -1258,15 +1328,43 @@ class JogoView(context: Context) : View(context) {
         if (pausado) {
             p.color = Color.argb(170, 0, 0, 0)
             c.drawRect(0f, 0f, VW, VH, p)
-            texto(c, "PAUSADO", 480f, 190f, 60f, Color.WHITE)
-            val itens = listOf("continuar" to "CONTINUAR", "reiniciar" to "REINICIAR LUTA", "opcoesPausa" to "OPÇÕES", "sair" to "SAIR PRO MENU")
-            for ((i, item) in itens.withIndex()) {
-                val r = RectF(320f, 214f + i * 66f, 640f, 272f + i * 66f)
-                botoes[item.first] = r
-                caixa(c, r, Color.argb(220, 20, 10, 38), Color.rgb(139, 92, 246))
-                texto(c, item.second, 480f, 253f + i * 66f, 28f, Color.WHITE)
+            if (mostrandoComandos) {
+                desenharComandos(c)
+            } else {
+                texto(c, "PAUSADO", 480f, 118f, 54f, Color.WHITE)
+                val itens = listOf("continuar" to "CONTINUAR", "comandos" to "COMANDOS", "reiniciar" to "REINICIAR LUTA", "opcoesPausa" to "OPÇÕES", "sair" to "SAIR PRO MENU")
+                for ((i, item) in itens.withIndex()) {
+                    val r = RectF(320f, 140f + i * 62f, 640f, 194f + i * 62f)
+                    botoes[item.first] = r
+                    caixa(c, r, Color.argb(220, 20, 10, 38), Color.rgb(139, 92, 246))
+                    texto(c, item.second, 480f, 176f + i * 62f, 27f, Color.WHITE)
+                }
             }
         }
+    }
+
+    /** Ajuda de comandos (pausa > COMANDOS), pt-BR. */
+    private fun desenharComandos(c: Canvas) {
+        caixa(c, RectF(90f, 54f, 870f, 486f), Color.argb(238, 14, 7, 30), Color.rgb(250, 204, 21), 18f)
+        texto(c, "COMANDOS", 480f, 102f, 42f, Color.rgb(250, 204, 21))
+        val linhas = listOf(
+            "◀ ▶ andar · ▲ pular · ▼ agachar · segurar pra trás defende",
+            "SOCO / CHUTE · especial (30 energia) · TAUNT ganha energia",
+            "BAIXO + especial = golpe forte (50) · soco-soco-chute = combo +4",
+            "BAIXO + TAUNT = golpe único de cada personagem:",
+            "DARKNESS — Teleporte das Trevas atrás do oponente (20)",
+            "BATUTA — Agarrão forte de perto / Ombrada de longe",
+            "NUSCAS — Lag de computador: oponente lento (25)",
+            "PIU — Dança musical: +energia e recupera um pouco"
+        )
+        for ((i, linhaTxt) in linhas.withIndex()) {
+            val cor = if (i >= 4) Color.rgb(216, 180, 254) else Color.WHITE
+            texto(c, linhaTxt, 480f, 148f + i * 34f, if (i == 3) 23f else 21f, cor,
+                negrito = i == 3)
+        }
+        val r = RectF(380f, 428f, 580f, 476f); botoes["voltarComandos"] = r
+        caixa(c, r, Color.rgb(109, 40, 217), Color.rgb(250, 204, 21), 12f)
+        texto(c, "VOLTAR", 480f, 461f, 26f, Color.WHITE)
     }
 
     private fun desenharHud(c: Canvas) {
@@ -1393,7 +1491,7 @@ class JogoView(context: Context) : View(context) {
         l.hitstun > 0f -> "hit"
         l.ataque == 1 -> "soco"
         l.ataque == 2 -> "chute"
-        l.ataque == 3 || l.ataque == 5 -> "especial"
+        l.ataque == 3 || l.ataque == 5 || l.ataque == 6 -> "especial"
         l.ataque == 4 -> "taunt"
         !l.noChao() -> "pular"
         l.agachado || l.defendendo -> "agachar"
@@ -1460,6 +1558,23 @@ class JogoView(context: Context) : View(context) {
                             x + 58f * s, baseY - altura * 0.08f),
                 if (virado > 0) -70f else 110f, 140f, false, p)
             p.style = Paint.Style.FILL
+        }
+        // Aura das trevas do Darkness com energia alta / teleporte
+        if (l.def.nome == "DARKNESS" && (l.energia >= 50f || l.invulnT > 0f) && !idleForcado) {
+            val pulso = 0.5f + 0.5f * sin(tempoGlobal * 6f)
+            p.color = Color.argb((46 + pulso * 44).toInt(), 168, 85, 247)
+            c.drawOval(RectF(x - 58f * s, baseY - altura * 1.02f, x + 58f * s, baseY), p)
+        }
+        // Janela CARREGANDO do lag do Nuscas
+        if (l.lagT > 0f && !idleForcado) {
+            caixa(c, RectF(x - 62f * s, baseY - altura - 52f * s, x + 62f * s, baseY - altura - 18f * s),
+                Color.argb(225, 8, 32, 20), Color.rgb(74, 222, 128), 6f)
+            val pontos = ".".repeat(1 + (tempoGlobal * 2f).toInt() % 3)
+            texto(c, "CARREGANDO$pontos", x, baseY - altura - 28f * s, 15f * s, Color.rgb(134, 239, 172))
+        }
+        if (l.dancaT > 0f && !idleForcado) {
+            texto(c, "♪ ♫ ♪", x, baseY - altura - 24f * s + sin(tempoGlobal * 8f) * 6f,
+                30f * s, Color.rgb(56, 189, 248))
         }
         return true
     }
@@ -1763,10 +1878,12 @@ class JogoView(context: Context) : View(context) {
             Tela.LUTA -> {
                 if (pausado) {
                     when (nome) {
-                        "continuar" -> pausado = false
+                        "comandos" -> mostrandoComandos = true
+                        "voltarComandos" -> mostrandoComandos = false
+                        "continuar" -> { pausado = false; mostrandoComandos = false }
                         "reiniciar" -> { pausado = false; comecarPartida() }
                         "opcoesPausa" -> { opcoesDeLuta = true; tela = Tela.OPCOES }
-                        "sair" -> { pausado = false; tela = Tela.MENU }
+                        "sair" -> { pausado = false; mostrandoComandos = false; tela = Tela.MENU }
                     }
                     return
                 }
@@ -1782,7 +1899,7 @@ class JogoView(context: Context) : View(context) {
                     "soco" -> atacar(j1, 1)
                     "chute" -> atacar(j1, 2)
                     "especial" -> atacar(j1, if (apertados.contains("baixo")) 5 else 3)
-                    "taunt" -> atacar(j1, 4)
+                    "taunt" -> atacar(j1, if (apertados.contains("baixo")) 6 else 4)
                     else -> apertados.add(nome)
                 }
             }
