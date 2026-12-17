@@ -68,7 +68,20 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- * Real Fighters Mobile 0.10.2 (caracteristicas de todos,
+ * Real Fighters Mobile 0.11.0 (passagem visual completa:
+ * folhas de poses NOVAS desenhadas em estilo arcade 2D - guarda,
+ * andar, correr, pular, soco, chute, especial, apanhar, bloquear,
+ * agachar, cair, levantar, taunt e vitoria pros 6 lutadores;
+ * cenario desfocado/dessaturado pra separar do fundo, sprite
+ * ilustrado suave sem posterizar, HUD/controles mais limpos.
+ * Caracteristicas novas: Mushi inteligente e talentoso mas desiste
+ * por preocupacoes/dramas, tambem de computacao/programacao; Alex
+ * dramatico que inventa historia e os amigos concordam pra ele
+ * ficar de boa (humor leve, sem humilhar nem glorificar agressao);
+ * Piu preguiçoso de mordomia; Nuscas inteligente se quiser, de
+ * computacao/programacao, faz o que pode no momento sem se prender.
+ * Mecanicas, PvP, 3 contra 3 e Assombrado mantidos). 0.10.2
+ * (caracteristicas de todos,
  * ensinadas pelo Guigo em 2026-12-17: Mushi fala muito, bom
  * amigo, faz birra e demora a entender; Alex impulsivo de
  * pavio curto comico, estressa do nada com coisa boba, sem
@@ -316,7 +329,7 @@ val LUTADORES = listOf(
     // serio, lerdo, mexe com computador (hardware/software),
     // carregando; Samambaia porque e lerdo/fala lento
     // especial = janela de codigo/erro verde
-    LutadorDef("NUSCAS", "Sério · PC Lerdo", apelido = "Samambaia",
+    LutadorDef("NUSCAS", "Sério · Programador Lerdo", apelido = "Samambaia",
         nomeCompleto = "NUSCAS SAMAMBAIA", Color.rgb(214, 164, 128), Color.rgb(28, 24, 22),
         Color.rgb(52, 84, 44), Color.rgb(36, 40, 48), Color.rgb(74, 222, 128),
         pasta = "nuscas",
@@ -328,7 +341,7 @@ val LUTADORES = listOf(
     // Rap/rimas/produtor musical bobo e rapido (nao e roqueiro):
     // vida 90, dano menor, recuperacao curta (iguais aos de antes);
     // especial = Rima no Beat (botao BEAT), nota so no golpe
-    LutadorDef("PIU", "Rap Bobo · Produtor", apelido = "Pói Pangua",
+    LutadorDef("PIU", "Rap Bobo · Mordomia", apelido = "Pói Pangua",
         nomeCompleto = "PIU PÓI PANGUA", Color.rgb(214, 164, 128), Color.rgb(28, 24, 22),
         Color.rgb(29, 78, 216), Color.rgb(24, 24, 32), Color.rgb(56, 189, 248),
         pasta = "piu",
@@ -343,7 +356,7 @@ val LUTADORES = listOf(
     // especial = raio cibernetico; cima+especial = escudo/overclock.
     // Nada de computador/lag/erro (isso e do Nuscas): aqui e energia
     // eletrica nos bracos ciberneticos, escudo e sobrecarga.
-    LutadorDef("MUSHI", "Fala Muito · Amigo", apelido = "Sales Mushimba",
+    LutadorDef("MUSHI", "Talento · Drama · Amigo", apelido = "Sales Mushimba",
         nomeCompleto = "MUSHI SALES MUSHIMBA", Color.rgb(198, 138, 96), Color.rgb(24, 20, 20),
         Color.rgb(20, 20, 26), Color.rgb(26, 26, 32), Color.rgb(34, 211, 238),
         pasta = "mushi",
@@ -360,7 +373,7 @@ val LUTADORES = listOf(
     // velEspecial aqui e a velocidade do avanco, 980 px/s).
     // cima+especial = cabecada/upper, frente = soco avancando curto,
     // tras = recuo/guarda. Sprites placeholder derivados (0.9.21).
-    LutadorDef("ALEX", "Impulsivo · Pavio Curto", apelido = "Freire",
+    LutadorDef("ALEX", "Dramático · Pavio Curto", apelido = "Freire",
         nomeCompleto = "ALEX FREIRE", Color.rgb(226, 164, 120), Color.rgb(30, 24, 22),
         Color.rgb(18, 18, 22), Color.rgb(30, 34, 44), Color.rgb(249, 115, 22),
         pasta = "alex",
@@ -454,13 +467,11 @@ data class QuadroAnim(val pose: String, val dx: Float = 0f,
 // Idle/guarda: 8 quadros, respiracao e balanco da guarda (0.10.0)
 val QUADROS_IDLE = listOf(
     QuadroAnim("idle", dy = 0f),
-    QuadroAnim("idle", dy = -2f, escY = 1.01f),
-    QuadroAnim("andar", dy = -3f, rot = 1f),
-    QuadroAnim("andar", dy = -2f, rot = 1.5f),
-    QuadroAnim("idle", dy = -2f, escY = 1.01f),
+    QuadroAnim("idle", dy = -3f, escY = 1.01f),
+    QuadroAnim("idle", dy = -5f, rot = 1f),
+    QuadroAnim("idle", dy = -3f, escY = 1.01f),
     QuadroAnim("idle", dy = 0f, escY = 0.99f),
-    QuadroAnim("andar", dy = -1f, rot = -1f),
-    QuadroAnim("idle", dy = -1f, rot = -0.5f))
+    QuadroAnim("idle", dy = -2f, rot = -1f))
 // Andar pra frente: 10 quadros, passo completo com sobe-e-desce
 val QUADROS_ANDAR = listOf(
     QuadroAnim("andar", dy = 0f, rot = 2f),
@@ -485,14 +496,12 @@ val QUADROS_RECUAR = listOf(
     QuadroAnim("idle", dy = -1f, rot = -3f))
 // Correr/dash: 8 quadros rapidos, tronco inclinado, passada larga
 val QUADROS_CORRER = listOf(
-    QuadroAnim("andar", dy = 0f, escX = 1.03f, escY = 0.97f, rot = 6f),
-    QuadroAnim("andar", dy = -5f, escY = 1.0f, rot = 7f),
-    QuadroAnim("andar", dy = -8f, escY = 1.02f, rot = 8f),
-    QuadroAnim("idle", dy = -10f, escY = 1.03f, rot = 7f),
-    QuadroAnim("idle", dy = -5f, rot = 6f),
-    QuadroAnim("andar", dy = 0f, escX = 1.03f, escY = 0.97f, rot = 6f),
-    QuadroAnim("andar", dy = -6f, escY = 1.01f, rot = 8f),
-    QuadroAnim("idle", dy = -8f, escY = 1.02f, rot = 8f))
+    QuadroAnim("correr", dy = 0f, rot = 3f),
+    QuadroAnim("correr", dy = -6f, rot = 4f),
+    QuadroAnim("andar", dy = -8f, rot = 3f),
+    QuadroAnim("correr", dy = -4f, rot = 4f),
+    QuadroAnim("correr", dy = 0f, rot = 3f),
+    QuadroAnim("andar", dy = -6f, rot = 2f))
 // Vitoria: 6 quadros; taunt: 6 de provocacao (0.10.0)
 val QUADROS_VITORIA = listOf(
     QuadroAnim("vitoria", dy = 0f),
@@ -1111,7 +1120,8 @@ class JogoView(context: Context) : View(context) {
         if (nome == "NUSCAS" && tipo == "taunt") dur = 0.85
         if (nome == "NUSCAS" && tipo == "unico") dur = 0.80
         if (nome == "ALEX" && (tipo == "taunt" ||
-                tipo == "unico")) dur = 0.62
+                tipo == "unico")) dur = 0.78
+        if (nome == "PIU" && tipo == "taunt") dur = 0.66 // bocejo de mordomia
         // Motivos de notas (x base) de unico/taunt/menu: cada
         // lutador tem o seu desenho, sem imitar voz nenhuma
         val notas: DoubleArray = when (tipo) {
@@ -1127,9 +1137,9 @@ class JogoView(context: Context) : View(context) {
                 "DARKNESS" -> doubleArrayOf(1.5, 1.189, 1.0)
                 "BATUTA" -> doubleArrayOf(1.0, 0.89, 0.75) // gutural descendo
                 "NUSCAS" -> doubleArrayOf(1.0, 1.0, 1.122, 1.0, 1.189, 1.0, 1.335, 2.0) // carregando
-                "PIU" -> doubleArrayOf(1.0, 1.26, 1.5, 1.26, 1.0) // rima ritmada
-                "MUSHI" -> doubleArrayOf(1.0, 1.189, 1.059, 1.26, 1.122, 1.335, 1.189, 1.0, 1.0, 1.0, 1.498, 1.335, 1.189, 0.841, 1.0, 1.122) // bla-bla, pausa, birra, amigo
-                else -> doubleArrayOf(1.0, 1.335, 1.782, 2.378, 1.0, 0.75) // ALEX pavio curto
+                "PIU" -> doubleArrayOf(0.75, 0.67, 0.75, 1.0, 1.26, 1.5, 1.26, 1.0) // bocejo preguiçoso, depois a rima
+                "MUSHI" -> doubleArrayOf(1.0, 1.189, 1.059, 1.26, 1.122, 1.335, 1.0, 0.84, 0.75, 0.84, 1.0, 1.26, 1.5, 1.335, 1.189, 1.26) // bla-bla, suspiro do drama, volta talentoso
+                else -> doubleArrayOf(1.0, 1.26, 1.5, 1.782, 2.378, 1.782, 1.5, 2.0) // ALEX teatro dramático subindo
             }
             "confirmar" -> doubleArrayOf(1.26, 1.89)
             "voltar" -> doubleArrayOf(1.5, 1.0)
@@ -1865,21 +1875,22 @@ class JogoView(context: Context) : View(context) {
         val pixels = IntArray(larguraAlvo * alturaAlvo)
         reduzido.getPixels(pixels, 0, larguraAlvo, 0, 0, larguraAlvo, alturaAlvo)
         fun canal(v: Float): Int {
-            val contraste = ((v - 128f) * 1.08f + 128f)
-            return (((contraste + 8f) / 16f).toInt() * 16).coerceIn(0, 255)
+            // v0.11: sem posterizar - sombreado desenhado continuo
+            val contraste = ((v - 128f) * 1.05f + 128f)
+            return contraste.toInt().coerceIn(0, 255)
         }
         for (i in pixels.indices) {
             val px = pixels[i]
             val alfa = Color.alpha(px)
-            if (alfa < 128) { pixels[i] = 0; continue }
+            if (alfa < 24) { pixels[i] = 0; continue }
             val r = Color.red(px).toFloat()
             val g = Color.green(px).toFloat()
             val b = Color.blue(px).toFloat()
             val media = (r + g + b) / 3f
-            pixels[i] = Color.argb(255,
-                canal(media + (r - media) * 1.18f),
-                canal(media + (g - media) * 1.18f),
-                canal(media + (b - media) * 1.18f))
+            pixels[i] = Color.argb(alfa,
+                canal(media + (r - media) * 1.10f),
+                canal(media + (g - media) * 1.10f),
+                canal(media + (b - media) * 1.10f))
         }
         // Luz de contorno (rim light): pixel da borda de cima/
         // esquerda ganha brilho sutil da luz da cena, separando
@@ -1893,9 +1904,9 @@ class JogoView(context: Context) : View(context) {
             if (bordaCima || bordaEsq) {
                 val px = copia[i]
                 pixels[i] = Color.argb(255,
-                    min(255, Color.red(px) + 26),
-                    min(255, Color.green(px) + 22),
-                    min(255, Color.blue(px) + 30))
+                    min(255, Color.red(px) + 14),
+                    min(255, Color.green(px) + 12),
+                    min(255, Color.blue(px) + 18))
             }
         }
         val tratado = Bitmap.createBitmap(larguraAlvo, alturaAlvo, Bitmap.Config.ARGB_8888)
@@ -1907,9 +1918,30 @@ class JogoView(context: Context) : View(context) {
     private fun obterCenario(): Bitmap? {
         if (cenariosBmp.containsKey(cenario)) return cenariosBmp[cenario]
         val nome = when (cenario) { 2 -> "bar"; 3 -> "terror"; else -> "treino" }
-        val bmp = try {
+        val bruto = try {
             context.assets.open("cenarios/$nome.png").use { BitmapFactory.decodeStream(it) }
         } catch (e: Exception) { null }
+        // v0.11: fundo com profundidade de campo - reduz e
+        // amplia (desfoque), dessatura e escurece, pra o
+        // lutador desenhado saltar da tela como em video arcade
+        val bmp = bruto?.let { original ->
+            val pequeno = Bitmap.createScaledBitmap(original,
+                max(1, original.width / 4), max(1, original.height / 4), true)
+            val suave = Bitmap.createScaledBitmap(pequeno,
+                original.width, original.height, true)
+            val saida = Bitmap.createBitmap(original.width,
+                original.height, Bitmap.Config.ARGB_8888)
+            val pincel = Paint()
+            val matriz = android.graphics.ColorMatrix()
+            matriz.setSaturation(0.72f)
+            val escurece = android.graphics.ColorMatrix(floatArrayOf(
+                0.82f, 0f, 0f, 0f, 0f, 0f, 0.82f, 0f, 0f, 0f,
+                0f, 0f, 0.88f, 0f, 6f, 0f, 0f, 0f, 1f, 0f))
+            matriz.postConcat(escurece)
+            pincel.colorFilter = ColorMatrixColorFilter(matriz)
+            Canvas(saida).drawBitmap(suave, 0f, 0f, pincel)
+            saida
+        }
         cenariosBmp[cenario] = bmp
         return bmp
     }
@@ -4985,7 +5017,7 @@ class JogoView(context: Context) : View(context) {
     private fun desenharCenario(c: Canvas) {
         val bmp = obterCenario()
         if (bmp != null) {
-            p.isFilterBitmap = false // pixel-art crocante estilo SNK
+            p.isFilterBitmap = true // fundo suave com profundidade
             p.colorFilter = null
             val meio = if (this::j1.isInitialized &&
                 this::j2.isInitialized) (j1.x + j2.x) / 2f else 480f
@@ -5069,13 +5101,14 @@ class JogoView(context: Context) : View(context) {
         p.shader = null
         // Faixa escura atras do HUD (barras/nomes/timer legiveis)
         val faixa = android.graphics.LinearGradient(0f, 0f, 0f, 150f,
-            Color.argb(190, 4, 2, 12), Color.argb(0, 4, 2, 12),
+            Color.argb(150, 4, 2, 12), Color.argb(0, 4, 2, 12),
             android.graphics.Shader.TileMode.CLAMP)
         p.shader = faixa
-        c.drawRect(0f, 0f, VW, 150f, p)
+        c.drawRect(0f, 0f, VW, 128f, p)
         p.shader = null
+        // Nome do cenario discreto no canto (sem poluir a luta)
         val nome = when (cenario) { 2 -> "USINA DO METAL"; 3 -> "CORREDOR DO TERROR"; else -> "PRÁTICA" }
-        texto(c, nome, 480f, 522f, 13f, Color.argb(170,255,255,255), negrito=false)
+        texto(c, nome, 948f, 532f, 11f, Color.argb(120,255,255,255), Paint.Align.RIGHT, negrito=false)
     }
     private fun desenharBar(c: Canvas) {
         c.drawColor(Color.rgb(26,14,20))
@@ -5116,8 +5149,8 @@ class JogoView(context: Context) : View(context) {
         texto(c,"Real Fighters",480f,356f,28f,Color.rgb(250,204,21))
         texto(c,"By DarknessMetal7",480f,392f,30f,Color.WHITE)
         texto(c,"Darkness Of The Moon · Batuta, O Barbudo (death metal/punk)",480f,420f,19f,Color.rgb(216,180,254),negrito=false)
-        texto(c,"Nuscas Samambaia (sério/lerdo · PC carregando) · Piu Pói Pangua (rap/rimas · quack!)",480f,446f,19f,Color.rgb(216,180,254),negrito=false)
-        texto(c,"Mushi Sales Mushimba (fala muito · bom amigo) · Alex Freire (pavio curto)",480f,470f,19f,Color.rgb(216,180,254),negrito=false)
+        texto(c,"Nuscas Samambaia (programação, no tempo dele) · Piu Pói Pangua (rap · mordomia · quack!)",480f,446f,19f,Color.rgb(216,180,254),negrito=false)
+        texto(c,"Mushi Sales Mushimba (talento · drama · programação) · Alex Freire (dramático)",480f,470f,19f,Color.rgb(216,180,254),negrito=false)
         val r=RectF(380f,484f,580f,530f);botoes["voltar"]=r
         caixa(c,r,Color.argb(200,20,10,38),Color.rgb(139,92,246));texto(c,"VOLTAR",480f,515f,26f,Color.WHITE)
     }
@@ -5135,7 +5168,7 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.10.2", 480f, 524f, 17f,
+        texto(c, "versão 0.11.0", 480f, 524f, 17f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
@@ -5177,7 +5210,7 @@ class JogoView(context: Context) : View(context) {
             texto(c, descricoes[i], r.right - 30f, y + 26f, 15f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.10.2 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.11.0 - toque numa opção", 480f, 524f, 17f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
@@ -5705,10 +5738,12 @@ class JogoView(context: Context) : View(context) {
             else defDir.nome, 822f, 442f,
             if (modo == Modo.TIMES) 30f else 38f,
             Color.WHITE, Color.rgb(185, 28, 28))
-        texto(c, "${defEsq.apelido} · ${defEsq.titulo}", 138f, 470f, 14f,
+        texto(c, "${defEsq.apelido} · ${defEsq.titulo}", 138f, 470f,
+            if ("${defEsq.apelido} · ${defEsq.titulo}".length > 34) 11.5f else 14f,
             Color.rgb(216, 180, 254), negrito = false)
         texto(c, if (modo == Modo.TIMES) "3 sorteados dos que sobrarem"
-            else "${defDir.apelido} · ${defDir.titulo}", 822f, 470f, 14f,
+            else "${defDir.apelido} · ${defDir.titulo}", 822f, 470f,
+            if ("${defDir.apelido} · ${defDir.titulo}".length > 34) 11.5f else 14f,
             Color.rgb(216, 180, 254), negrito = false)
 
         // Grade grande no centro: 6 + 10 + 10 + 6 quadrinhos; so os
@@ -5860,7 +5895,7 @@ class JogoView(context: Context) : View(context) {
             else -> "LUTAR! ▶"
         }, rLutar.centerX(), 503f,
             if (modo == Modo.TIMES) 21f else 24f, Color.WHITE)
-        texto(c, "versão 0.10.2", 480f, 533f, 12f,
+        texto(c, "versão 0.11.0", 480f, 533f, 12f,
             Color.rgb(150, 130, 185), negrito = false)
 
         // Player 1 / Player 2 nos cantos de baixo, como na referencia
@@ -6259,7 +6294,7 @@ class JogoView(context: Context) : View(context) {
                 }
             } else {
                 val venc = if (j1.vitorias >= 2) j1 else j2
-                desenharLutador(c, venc, 480f, 332f, 1, 0.596f, idleForcado=true)
+                desenharLutador(c, venc, 480f, 332f, 1, 0.596f) // pose de vitoria desenhada
                 texto(c, if (campeao) "🏆 CAMPEÃO DO REAL FIGHTERS!" else "VITÓRIA", 480f, 112f, 40f, Color.rgb(250,204,21))
                 texto(c, when {
                     venc.chefeForte -> "ASSOMBRADO · O Chefão"
@@ -6269,10 +6304,10 @@ class JogoView(context: Context) : View(context) {
                 // Personalidade do vencedor (0.10.1/0.10.2)
                 if (!venc.assombrado) texto(c, when (venc.def.nome) {
                     "BATUTA" -> "O Barbudo · Tank Death Metal Punk"
-                    "PIU" -> "Rap, rimas e beat · quack do nada!"
-                    "NUSCAS" -> "Sério e lerdo · computador (hardware/software) · carregando..."
-                    "MUSHI" -> "Fala muito, faz birra · bom amigo que demora a entender"
-                    "ALEX" -> "Pavio curto cômico · estressa do nada com coisa boba"
+                    "PIU" -> "Preguiça e mordomia venceram! Alguém traz um lanche? Quack!"
+                    "NUSCAS" -> "Inteligente se quiser · programação no meu tempo, sem me prender"
+                    "MUSHI" -> "Inteligente e talentoso · hoje o drama não me fez desistir, amigo!"
+                    "ALEX" -> "Dramático · história verídica, podem concordar que tá tudo bem!"
                     else -> "${venc.def.apelido} · ${venc.def.titulo}"
                 }, 480f, 182f, 19f, Color.rgb(216, 180, 254),
                     negrito = false)
@@ -6367,14 +6402,14 @@ class JogoView(context: Context) : View(context) {
             "FRENTE+ESPECIAL / TRÁS+ESPECIAL (20; frente = pro oponente):",
             "DARKNESS — frente Garra das Trevas (11) · trás Passo Sombrio invulnerável",
             "BATUTA (death metal/punk) — frente Cabeçada do Riff (14) · trás Gutural de Guarda (6)",
-            "NUSCAS (sério/lerdo · PC carregando) — frente Teclado Voador (10 + lag) · trás Backup (+18)",
-            "PIU (rap/rimas · quack) — frente Sample Giratório (8) · trás Beat de Recuo (5)",
-            "MUSHI (fala muito · birra · bom amigo) — frente Punho Voltaico (13) · trás Campo Magnético",
-            "ALEX (pavio curto cômico) — frente Soco Avançando (12) · trás Guarda Recuada",
+            "NUSCAS (programação · faz o que pode no momento) — frente Teclado Voador (10 + lag) · trás Backup (+18)",
+            "PIU (rap · preguiça e mordomia · quack) — frente Sample Giratório (8) · trás Beat de Recuo (5)",
+            "MUSHI (talento · drama · programação) — frente Punho Voltaico (13) · trás Campo Magnético",
+            "ALEX (dramático · inventa história) — frente Soco Avançando (12) · trás Guarda Recuada",
             "CIMA + ESPECIAL = golpe único de cada personagem:",
             "DARKNESS Teleporte (20) · BATUTA Agarrão/Ombrada Death Metal",
             "NUSCAS Lag carregando (25) · PIU Freestyle no Beat · MUSHI Escudo Overclock (25)",
-            "ALEX (estressa com coisa boba) Cabeçada/Upper (20) · SOCÃO sem magia (30)",
+            "ALEX (dramático, amigos concordam) Cabeçada/Upper (20) · SOCÃO sem magia (30)",
             "3 CONTRA 3: eliminação estilo KOF — quem vence fica em",
             "campo com a vida restante +15%; cai quem perder os 3",
             "ASSOMBRADO (7º): silhueta de pessoa em guarda; o ESPECIAL",
@@ -6802,7 +6837,7 @@ class JogoView(context: Context) : View(context) {
         c.save(); c.translate(0f, 4f)
         p.style = Paint.Style.FILL; p.color = Color.argb(100, 0, 0, 0)
         c.drawPath(cruz, p); c.restore()
-        p.color = Color.argb(118, 20, 10, 38); c.drawPath(cruz, p)
+        p.color = Color.argb(88, 20, 10, 38); c.drawPath(cruz, p)
         // Braco aceso conforme a direcao segurada (diagonal acende dois)
         p.color = Color.argb(200, 109, 40, 217)
         if (apertados.contains("cima")) c.drawRect(91f, 319f, 149f, 404f, p)
@@ -6833,7 +6868,7 @@ class JogoView(context: Context) : View(context) {
         // Sombra, aro colorido e miolo translucido (apertado acende)
         p.style = Paint.Style.FILL; p.color = Color.argb(100, 0, 0, 0)
         c.drawCircle(cx, cy + 4f, raio, p)
-        p.color = if (ativo) cor else Color.argb(118, 20, 10, 38)
+        p.color = if (ativo) cor else Color.argb(88, 20, 10, 38)
         c.drawCircle(cx, cy, raio, p)
         p.style = Paint.Style.STROKE; p.strokeWidth = 3.5f
         p.color = Color.argb(215, Color.red(cor), Color.green(cor),
@@ -6889,7 +6924,7 @@ class JogoView(context: Context) : View(context) {
     /** Pose conforme o estado do lutador. */
     private fun poseDoLutador(l: Lutador, idleForcado: Boolean): String = when {
         idleForcado -> "idle"
-        l.caido -> "hit"
+        l.caido -> "cair"
         fase >= 2 && vencedorRound === l -> "vitoria"
         // Meio da recuperacao ja volta pra pose de guarda/idle, sem
         // ficar travado na pose do golpe ate o fim (fluidez 0.9.21,
@@ -6904,19 +6939,24 @@ class JogoView(context: Context) : View(context) {
         l.ataque == 4 -> "taunt"
         // Agachamento do impulso, compressao do pouso, levantar
         // do round e reacao de defesa (0.9.24)
-        l.puloPreT > 0f || l.levantarT > 0.16f || l.bloqueioT > 0f -> "agachar"
+        l.levantarT > 0.16f -> "levantar"
+        l.bloqueioT > 0f || l.defendendo -> "bloquear"
+        l.puloPreT > 0f -> "agachar"
         l.pousoT > 0.03f && !l.correndo && l.andando == 0 -> "agachar"
         !l.noChao() -> "pular"
-        l.agachado || l.defendendo -> "agachar"
-        l.andando != 0 || l.dashT > 0f || l.correndo -> "andar"
+        l.agachado -> "agachar"
+        l.correndo || (l.dashT > 0f && l.dashDir == l.virado) -> "correr"
+        l.andando != 0 || l.dashT > 0f -> "andar"
         else -> "idle"
     }
 
     // Altura de cada pose em relacao ao idle (agachar/pular sao mais baixas)
     private fun fatorPose(pose: String): Float = when (pose) {
         "andar" -> 0.99f; "soco" -> 0.92f; "chute" -> 0.96f
-        "especial" -> 0.97f; "taunt" -> 0.98f; "agachar" -> 0.86f
-        "pular" -> 0.8f; "hit" -> 0.92f; else -> 1f
+        "especial" -> 0.97f; "taunt" -> 0.98f; "agachar" -> 0.72f
+        "pular" -> 0.82f; "hit" -> 0.94f; "correr" -> 0.94f
+        "bloquear" -> 0.97f; "cair" -> 0.34f; "levantar" -> 0.64f
+        else -> 1f
     }
 
     /**
@@ -6928,7 +6968,7 @@ class JogoView(context: Context) : View(context) {
                                virado: Int, s: Float, idleForcado: Boolean): Boolean {
         val pers = movimentoPers(l.def)
         val poseBase = poseDoLutador(l, idleForcado)
-        val correndoAgora = l.correndo && poseBase == "andar" && !idleForcado
+        val correndoAgora = poseBase == "correr" && !idleForcado
         val recuando = poseBase == "andar" && l.andando != 0 &&
             l.andando != l.virado && !correndoAgora && !idleForcado
         // Quadro a quadro (0.9.32): sequencia discreta de quadros
@@ -6974,7 +7014,7 @@ class JogoView(context: Context) : View(context) {
                     else -> QuadroAnim("idle", dx = 1f)
                 }
             }
-            poseBase == "andar" && (correndoAgora || l.dashT > 0f) ->
+            poseBase == "correr" ->
                 ciclo(QUADROS_CORRER, 14f * ritmo)
             poseBase == "andar" && recuando ->
                 ciclo(QUADROS_RECUAR, 7f * ritmo)
@@ -7022,8 +7062,7 @@ class JogoView(context: Context) : View(context) {
         // direita, EXCETO o idle do Darkness skin 1 (Trevas Profundas),
         // que nasce olhando pra esquerda. Sem esta correcao ele ficava
         // de costas pro oponente na selecao, na luta e na vitoria.
-        val viradoEfetivo = virado *
-            if (l.def.pasta == "guigo" && l.skin == 1 && pose == "idle") -1 else 1
+val viradoEfetivo = virado // folhas v0.11: todos olham pra direita
         val t = tempoGlobal
         // Altura 0.9.33: 330px = 61% da tela (x escala do
         // lutador), pes ancorados na base; bob do quadro em px.
@@ -7087,10 +7126,10 @@ class JogoView(context: Context) : View(context) {
             }
             when {
                 correndoAgora -> {
-                    // Corrida estilo KOF/Iori: tronco bem inclinado
+                    // Corrida desenhada: tronco inclinado: tronco bem inclinado
                     // pra frente, balancando no ritmo das pernas
-                    rotacao += pers.inclinacaoCorrida +
-                        sin(t * pers.correrFreq) * 1.6f
+                    rotacao += pers.inclinacaoCorrida * 0.35f +
+                        sin(t * pers.correrFreq) * 1.2f
                     escalaY += sin(t * pers.correrFreq) * 0.025f
                     escalaX -= sin(t * pers.correrFreq) * 0.02f
                 }
@@ -7171,10 +7210,8 @@ class JogoView(context: Context) : View(context) {
         }
         val largura = altura * bmp.width / bmp.height
         val piscando = l.piscar > 0f && (tempoGlobal * 28f).toInt() % 2 == 0
-        p.isFilterBitmap = false // sprite crocante estilo SNK (nearest)
-        val destino = if (l.caido && !idleForcado)
-            RectF(-largura * 0.32f, -altura, largura * 0.68f, 0f)
-        else RectF(-largura / 2f, -altura, largura / 2f, 0f)
+        p.isFilterBitmap = true // sprite ilustrado HD, escala suave
+val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
         c.save()
         c.translate(x + avancoVisual + deslocX, baseY + bob)
         c.scale(viradoEfetivo * escalaX, escalaY)
@@ -7185,7 +7222,9 @@ class JogoView(context: Context) : View(context) {
             val quique = if (l.caidoT > 0.38f)
                 sin((l.caidoT - 0.38f) * 18f) * 3f *
                     max(0f, 1f - (l.caidoT - 0.38f) * 3f) else 0f
-            c.rotate((-78f * queda / 6f).roundToInt() * 6f + quique)
+            // Pose "cair" ja e o corpo deitado desenhado:
+            // so o quiquezinho do impacto no chao
+            c.rotate(-6f * (1f - queda) + quique * 0.4f)
         } else {
             c.rotate(rotacao)
         }
@@ -7425,11 +7464,11 @@ class JogoView(context: Context) : View(context) {
         // copiado, igual aos sons dele.
         if (pose == "taunt") {
             val fraseTaunt = when (l.def.nome) {
-                "MUSHI" -> "Blá-blá-blá... peraí... entendi, amigo!"
-                "ALEX" -> "Argh! Que coisa boba!"
-                "NUSCAS" -> "Processando... carregando..."
+                "MUSHI" -> "Talento eu tenho! Ai, drama... peraí, amigo!"
+                "ALEX" -> "Eu já venci um dragão, juro! Podem concordar!"
+                "NUSCAS" -> "Se eu quiser, eu programo. No meu tempo..."
                 "BATUTA" -> "Death metal punk!"
-                "PIU" -> "Solta o beat, a rima vai!"
+                "PIU" -> "Calma... tô de mordomia. Solta o beat!"
                 else -> "💢"
             }
             if (fraseTaunt == "💢") texto(c, fraseTaunt,
