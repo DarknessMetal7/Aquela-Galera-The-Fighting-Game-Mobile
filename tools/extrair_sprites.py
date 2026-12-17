@@ -7,7 +7,7 @@ Chroma key por dominancia do verde, com feather no alfa e despill
 (reduz o verde residual nas bordas) pra nao deixar halo verde.
 Os numeros 1-10 no canto de cada celula sao removidos como componentes
 pequenos no topo da celula. Guigo skin1 (Trevas Profundas) vem da folha
-original da variacao 5.
+pixel-art SNK em proporcao KOF aprovada pelo Guigo (0.9.3).
 """
 import os
 import numpy as np
@@ -23,8 +23,8 @@ ALTURA_FINAL = 340  # px; leve pro APK (12 skins x 10 poses) e nitido
 
 # (personagem, skin, arquivo da folha em ../opcoes)
 FOLHAS = [
-    ("guigo", 1, "media-generation-gera-as-poses-de-luta-da-varia-0-"
-                 "4822f2df-4d23-4072-a786-7aee40ada486.webp"),
+    ("guigo", 1, "media-generation-folha-sprites-pixel-art-snk-ko-0-"
+                 "43fab02e-1661-4fc1-b96f-f1a1f612ecb4.webp"),
     ("guigo", 2, "media-generation-folha-de-sprites-nica-grade-5-0-"
                  "32026541-7313-4231-9727-d53e8d9e9654.webp"),
     ("guigo", 3, "media-generation-folha-de-sprites-nica-grade-5-0-"
@@ -37,8 +37,8 @@ FOLHAS = [
                  "c02917f3-a452-4c10-a017-e81262af3f6b.webp"),
     ("guigo", 7, "media-generation-uma-das-vers-es-usando-touca-l-0-"
                  "48127575-554d-4eba-ba2d-0c9906464b64.webp"),
-    ("rodolpho", 1, "media-generation-folha-de-sprites-nica-grade-5-0-"
-                    "fea9d41b-107e-4129-a1b8-3928a4691eb6.webp"),
+    ("rodolpho", 1, "media-generation-folha-sprites-pixel-art-snk-ko-0-"
+                    "173db972-d3ce-4b3f-abb6-51f20d5cb30a.webp"),
     ("rodolpho", 2, "media-generation-folha-de-sprites-nica-grade-5-0-"
                     "147b85d1-5e9c-436e-bdf8-a0901497f6c4.webp"),
     ("rodolpho", 3, "media-generation-folha-de-sprites-nica-grade-5-0-"
@@ -47,8 +47,8 @@ FOLHAS = [
                     "f4dcfffb-0286-4509-adc0-aecb08e79db2.webp"),
     ("rodolpho", 5, "media-generation-folha-de-sprites-nica-grade-5-0-"
                     "9e75fd38-82b3-45ed-965e-878af349ddce.webp"),
-    ("nuscas", 1, "media-generation-folha-de-sprites-nica-grade-5x-0-"
-                  "d8ba58b1-8ee1-4896-b7d9-ada823000b3f.webp"),
+    ("nuscas", 1, "media-generation-folha-sprites-pixel-art-snk-ko-0-"
+                  "74dff766-45bb-4ea4-a304-66c05daae8ae.webp"),
     ("nuscas", 2, "media-generation-folha-de-sprites-nica-grade-5x-0-"
                   "8af59092-b7a3-4c50-9c18-618d2e74984d.webp"),
     ("nuscas", 3, "media-generation-folha-de-sprites-nica-grade-5x-0-"
@@ -57,8 +57,8 @@ FOLHAS = [
                   "c37c3c66-bc79-4d40-83a8-02a05a75f6b5.webp"),
     ("nuscas", 5, "media-generation-folha-de-sprites-nica-grade-5x-0-"
                   "31ddd06b-d147-4beb-a522-5cfbabe4c00e.webp"),
-    ("piu", 1, "media-generation-folha-sprites-grade-5x2-10-pos-0-"
-               "569dce9b-5960-480b-9a7d-05698317ba5c.webp"),
+    ("piu", 1, "media-generation-folha-sprites-pixel-art-snk-ko-0-"
+               "0bec7757-0dc4-41a0-bed7-7aeb7b39dce8.webp"),
     ("piu", 2, "media-generation-folha-sprites-grade-5x2-10-pos-0-"
                "2c5c65c0-7380-459f-bf7e-9aedabd8be4c.webp"),
     ("piu", 3, "media-generation-folha-sprites-grade-5x2-10-pos-0-"
@@ -95,6 +95,8 @@ def limpar_celula(rgba):
     objetos = ndimage.find_objects(rotulos)
     manter = np.zeros_like(mascara)
     maior = max((rotulos == i + 1).sum() for i in range(n))
+    fundo_maior = max(objetos[i][0].stop for i in range(n)
+                      if (rotulos[objetos[i]] == i + 1).sum() == maior)
     altura_celula = rgba.shape[0]
     # As folhas tem margem verde grande: o numero fica perto do topo do
     # conteudo (personagem), nao do topo da celula.
@@ -115,6 +117,10 @@ def limpar_celula(rgba):
             continue
         # Rotulo de texto no rodape da celula (folhas do Piu)
         if fatia[0].start > altura_celula * 0.86 and area < maior * 0.35:
+            continue
+        # Numero da pose abaixo do personagem (folha KOF do Piu, onde as
+        # poses ocupam o meio da celula alta)
+        if topo >= fundo_maior - 5 and area < maior * 0.04:
             continue
         # Fragmentos de aura: mantem os razoaveis, descarta poeira
         if area < 60 and area < maior * 0.001:
@@ -145,6 +151,15 @@ def extrair(personagem, skin, arquivo):
                              (coluna + 1) * cel_w, (linha + 1) * cel_h))
         rgba = chroma(np.asarray(celula).astype(np.float64), personagem)
         rgba = limpar_celula(rgba)
+        # Fragmento da pose vizinha colado no pe (folhas KOF): apaga o
+        # canto inferior direito da celula dessas poses.
+        cantos = {("guigo", 1, "andar"): (0.84, 0.64),
+                  ("rodolpho", 1, "andar"): (0.72, 0.60),
+                  ("rodolpho", 1, "chute"): (0.55, 0.66),
+                  ("piu", 1, "andar"): (0.64, 0.66)}
+        if (personagem, skin, pose) in cantos:
+            fx, fy = cantos[(personagem, skin, pose)]
+            rgba[int(cel_h * fy):, int(cel_w * fx):, 3] = 0
         img = Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA")
         alfa = img.split()[3].filter(ImageFilter.GaussianBlur(0.7))
         img.putalpha(alfa)
@@ -157,6 +172,12 @@ def extrair(personagem, skin, arquivo):
         escala = ALTURA_FINAL / img.height
         img = img.resize((max(1, round(img.width * escala)), ALTURA_FINAL),
                          Image.LANCZOS)
+        # Taunt do Nuscas na folha KOF e meio-corpo (teclado): respiro
+        # transparente acima pra nao ficar gigante na altura da luta.
+        if (personagem, skin, pose) == ("nuscas", 1, "taunt"):
+            tela = Image.new("RGBA", (img.width, 560), (0, 0, 0, 0))
+            tela.paste(img, (0, 560 - ALTURA_FINAL), img)
+            img = tela
         img = img.quantize(colors=192, method=Image.FASTOCTREE).convert("RGBA")
         caminho = os.path.join(destino, f"{pose}.png")
         img.save(caminho, optimize=True)
