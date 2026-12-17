@@ -48,7 +48,7 @@ FOLHAS = [
     ("rodolpho", 5, "media-generation-folha-de-sprites-nica-grade-5-0-"
                     "9e75fd38-82b3-45ed-965e-878af349ddce.webp"),
     ("nuscas", 1, "media-generation-folha-sprites-pixel-art-snk-ko-0-"
-                  "74dff766-45bb-4ea4-a304-66c05daae8ae.webp"),
+                  "92317427-45dc-4fbe-8dfa-9461121a4455.webp"),
     ("nuscas", 2, "media-generation-folha-de-sprites-nica-grade-5x-0-"
                   "8af59092-b7a3-4c50-9c18-618d2e74984d.webp"),
     ("nuscas", 3, "media-generation-folha-de-sprites-nica-grade-5x-0-"
@@ -58,7 +58,7 @@ FOLHAS = [
     ("nuscas", 5, "media-generation-folha-de-sprites-nica-grade-5x-0-"
                   "31ddd06b-d147-4beb-a522-5cfbabe4c00e.webp"),
     ("piu", 1, "media-generation-folha-sprites-pixel-art-snk-ko-0-"
-               "0bec7757-0dc4-41a0-bed7-7aeb7b39dce8.webp"),
+               "6a93ca7b-af18-43ac-b99d-759481449beb.webp"),
     ("piu", 2, "media-generation-folha-sprites-grade-5x2-10-pos-0-"
                "2c5c65c0-7380-459f-bf7e-9aedabd8be4c.webp"),
     ("piu", 3, "media-generation-folha-sprites-grade-5x2-10-pos-0-"
@@ -147,8 +147,15 @@ def extrair(personagem, skin, arquivo):
     total = 0
     for indice, pose in enumerate(POSES):
         linha, coluna = divmod(indice, 5)
-        celula = folha.crop((coluna * cel_w, linha * cel_h,
-                             (coluna + 1) * cel_w, (linha + 1) * cel_h))
+        # Poses que invadem a celula vizinha a esquerda (folhas KOF
+        # novas do Nuscas/Piu): desloca a janela pra nao cortar o corpo;
+        # fragmentos da pose anterior saem na limpeza de borda.
+        desloc_x = {("nuscas", 1, "soco"): -22,
+                    ("piu", 1, "soco"): -55,
+                    ("piu", 1, "chute"): -32}.get((personagem, skin, pose), 0)
+        celula = folha.crop((coluna * cel_w + desloc_x, linha * cel_h,
+                             (coluna + 1) * cel_w + desloc_x,
+                             (linha + 1) * cel_h))
         rgba = chroma(np.asarray(celula).astype(np.float64), personagem)
         rgba = limpar_celula(rgba)
         # Fragmento da pose vizinha colado no pe (folhas KOF): apaga o
@@ -156,10 +163,19 @@ def extrair(personagem, skin, arquivo):
         cantos = {("guigo", 1, "andar"): (0.84, 0.64),
                   ("rodolpho", 1, "andar"): (0.72, 0.60),
                   ("rodolpho", 1, "chute"): (0.55, 0.66),
-                  ("piu", 1, "andar"): (0.64, 0.66)}
+                  ("nuscas", 1, "andar"): (0.84, 0.52)}
         if (personagem, skin, pose) in cantos:
             fx, fy = cantos[(personagem, skin, pose)]
             rgba[int(cel_h * fy):, int(cel_w * fx):, 3] = 0
+        # Numero da pose seguinte vazando no topo direito da celula e
+        # fragmento da pose vizinha a direita (folhas KOF novas).
+        apagar = {("nuscas", 1, "andar"): [(0.85, 0.32, 1.0, 0.50)],
+                  ("piu", 1, "andar"): [(0.85, 0.32, 1.0, 0.50),
+                                        (0.0, 0.78, 0.08, 1.0)],
+                  ("piu", 1, "chute"): [(0.80, 0.32, 1.0, 0.50)]}
+        for fx0, fy0, fx1, fy1 in apagar.get((personagem, skin, pose), []):
+            rgba[int(cel_h * fy0):int(cel_h * fy1),
+                 int(cel_w * fx0):int(cel_w * fx1), 3] = 0
         img = Image.fromarray(np.clip(rgba, 0, 255).astype(np.uint8), "RGBA")
         alfa = img.split()[3].filter(ImageFilter.GaussianBlur(0.7))
         img.putalpha(alfa)
@@ -172,12 +188,6 @@ def extrair(personagem, skin, arquivo):
         escala = ALTURA_FINAL / img.height
         img = img.resize((max(1, round(img.width * escala)), ALTURA_FINAL),
                          Image.LANCZOS)
-        # Taunt do Nuscas na folha KOF e meio-corpo (teclado): respiro
-        # transparente acima pra nao ficar gigante na altura da luta.
-        if (personagem, skin, pose) == ("nuscas", 1, "taunt"):
-            tela = Image.new("RGBA", (img.width, 560), (0, 0, 0, 0))
-            tela.paste(img, (0, 560 - ALTURA_FINAL), img)
-            img = tela
         img = img.quantize(colors=192, method=Image.FASTOCTREE).convert("RGBA")
         caminho = os.path.join(destino, f"{pose}.png")
         img.save(caminho, optimize=True)
