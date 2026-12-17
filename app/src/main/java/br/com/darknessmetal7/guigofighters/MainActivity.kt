@@ -30,7 +30,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Real Fighters Mobile 0.9.6 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
+ * Real Fighters Mobile 0.9.11 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
  * magia das trevas) e Batuta, O Barbudo (personagem do Rodolpho, Tank lento
  * de golpes fortes, tipo Hugo do SFIII: 3rd Strike) e Nuscas Samambaia
  * (atacante e meio Tank, golpes de samambaia + tecnologia) e Piu
@@ -208,6 +208,11 @@ class JogoView(context: Context) : View(context) {
     private val opcoesMenu = listOf("ARCADE", "VERSUS", "TREINO", "OPÇÕES", "CRÉDITOS")
     private var selJogador = 0
     private var selCpu = 1
+    // Roleta do "?" flamejante no centro da grade: cicla os lutadores
+    // por um instante e para num sorteado (modo aleatorio)
+    private var roletaAtiva = false
+    private var roletaT = 0f
+    private var roletaPassoT = 0f
     // Skin escolhida por lutador (1 = primeira); CPU sorteia a dela
     private val skinEscolhida = IntArray(LUTADORES.size) { 1 }
 
@@ -409,10 +414,33 @@ class JogoView(context: Context) : View(context) {
         anuncio = if (modo == Modo.TREINO) "TREINO" else "ROUND $round"
     }
 
+    /** Mantem CPU/oponentes coerentes com o lutador escolhido. */
+    private fun sincronizarSelecao() {
+        if (modo == Modo.ARCADE) {
+            arcadeOponentes = LUTADORES.indices.filter { it != selJogador }
+            arcadeEtapa = 0; selCpu = arcadeOponentes[0]
+        } else if (selCpu == selJogador) selCpu = outroLutador(selJogador)
+    }
+
     private fun atualizar(dt: Float) {
         tempoGlobal += dt
         if (tremor > 0f) tremor = max(0f, tremor - dt * 30f)
         atualizarParticulas(dt)
+        if (tela == Tela.SELECAO && roletaAtiva) {
+            roletaT -= dt
+            roletaPassoT -= dt
+            if (roletaT <= 0f) {
+                // Fim da roleta: para num lutador sorteado
+                roletaAtiva = false
+                selJogador = Random.nextInt(LUTADORES.size)
+                sincronizarSelecao()
+                bip(ToneGenerator.TONE_PROP_ACK, 150)
+            } else if (roletaPassoT <= 0f) {
+                roletaPassoT = 0.09f
+                selJogador = (selJogador + 1) % LUTADORES.size
+                bip(ToneGenerator.TONE_PROP_BEEP, 40)
+            }
+        }
         if (tela != Tela.LUTA || pausado) return
 
         faseT -= dt
@@ -1081,7 +1109,7 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.9.6", 480f, 524f, 17f,
+        texto(c, "versão 0.9.11", 480f, 524f, 17f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
@@ -1120,7 +1148,7 @@ class JogoView(context: Context) : View(context) {
             texto(c, descricoes[i], r.right - 30f, y + 34f, 16f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.9.6 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.9.11 - toque numa opção", 480f, 524f, 17f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
@@ -1139,101 +1167,332 @@ class JogoView(context: Context) : View(context) {
         c.restore()
     }
 
+    /** Fundo de arena da selecao: trelica, holofotes e brilho
+     *  roxo/azul, so os efeitos/iluminacao/cores sao nossos. */
+    private fun desenharFundoSelecao(c: Canvas) {
+        val grad = android.graphics.LinearGradient(0f, 0f, 0f, VH,
+            Color.rgb(18, 14, 48), Color.rgb(5, 3, 16),
+            android.graphics.Shader.TileMode.CLAMP)
+        p.shader = grad
+        c.drawRect(0f, 0f, VW, VH, p)
+        p.shader = null
+        p.color = Color.argb(64, 88, 28, 135)
+        c.drawOval(RectF(225f, 35f, 735f, 475f), p)
+        // Trelica do teto da arena
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 2f
+        p.color = Color.argb(90, 125, 211, 252)
+        c.drawLine(0f, 24f, VW, 24f, p)
+        c.drawLine(0f, 54f, VW, 54f, p)
+        var x = -40f
+        while (x < VW) {
+            c.drawLine(x, 0f, x + 70f, 58f, p)
+            c.drawLine(x + 70f, 0f, x, 58f, p)
+            x += 80f
+        }
+        p.style = Paint.Style.FILL
+        // Holofotes com feixes sobre a grade
+        for (hx in listOf(300f, 480f, 660f)) {
+            val feixe = Path()
+            feixe.moveTo(hx, 66f)
+            feixe.lineTo(hx - 115f, 435f)
+            feixe.lineTo(hx + 115f, 435f)
+            feixe.close()
+            p.color = Color.argb(26, 125, 211, 252)
+            c.drawPath(feixe, p)
+            p.color = Color.argb(70, 125, 211, 252)
+            c.drawCircle(hx, 82f, 30f, p)
+            p.color = Color.argb(205, 205, 242, 255)
+            c.drawCircle(hx, 82f, 15f, p)
+        }
+        // Chao escuro refletindo a luz da arena
+        p.color = Color.argb(130, 10, 5, 26)
+        c.drawRect(0f, 452f, VW, VH, p)
+        p.color = Color.argb(150, 168, 85, 247)
+        c.drawRect(0f, 452f, VW, 455f, p)
+    }
+
+    /** Quadrinho da grade: rosto/ombros do sprite idle preenchendo
+     *  a celula alta, igual aos retratos da referencia. */
+    private fun desenharCelulaSelecao(c: Canvas, def: LutadorDef, skin: Int, r: RectF) {
+        p.color = Color.rgb(24, 10, 46)
+        c.drawRect(r, p)
+        val bmp = obterSprite(def, skin, "idle")
+        if (bmp != null) {
+            val src = Rect((bmp.width * 0.16f).toInt(), 0,
+                (bmp.width * 0.84f).toInt(), (bmp.height * 0.38f).toInt())
+            val dst = RectF(r.left + 1f, r.top + 1f, r.right - 1f, r.bottom - 1f)
+            c.save()
+            c.clipRect(dst)
+            p.isFilterBitmap = false
+            c.drawBitmap(bmp, src, dst, p)
+            c.restore()
+        }
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.5f
+        p.color = Color.argb(220, 220, 228, 255)
+        c.drawRect(r, p)
+        p.style = Paint.Style.FILL
+    }
+
+    /** Nome grande com contorno colorido, como na referencia. */
+    private fun textoContornoSelecao(c: Canvas, s: String, x: Float, y: Float,
+                                     tam: Float, cor: Int, contorno: Int) {
+        for ((dx, dy) in listOf(-2f to 0f, 2f to 0f, 0f to -2f, 0f to 2f,
+                -2f to -2f, 2f to -2f, -2f to 2f, 2f to 2f)) {
+            texto(c, s, x + dx, y + dy, tam, contorno)
+        }
+        texto(c, s, x, y, tam, cor)
+    }
+
+    /** "?" preto com vermelho e efeito de chamas (centro da grade):
+     *  tocar gira a roleta e sorteia o personagem. */
+    private fun desenharInterrogacaoChamas(c: Canvas, r: RectF) {
+        // Brilho vermelho atras da celula
+        p.color = Color.argb(90, 220, 38, 38)
+        c.drawOval(RectF(r.left - 14f, r.top - 14f, r.right + 14f, r.bottom + 14f), p)
+        caixa(c, r, Color.rgb(5, 2, 2),
+            if (roletaAtiva) Color.rgb(250, 204, 21) else Color.rgb(220, 38, 38), 6f)
+        // Chamas subindo do fundo da celula, tremulando
+        c.save()
+        c.clipRect(RectF(r.left + 2f, r.top + 2f, r.right - 2f, r.bottom - 2f))
+        val coresChama = listOf(Color.rgb(185, 28, 28),
+            Color.rgb(234, 88, 12), Color.rgb(250, 204, 21))
+        for ((camada, cor) in coresChama.withIndex()) {
+            p.color = cor
+            val baseY = r.bottom - 2f
+            val alturaBase = (r.height() * (0.78f - camada * 0.18f))
+            for (i in 0..6) {
+                val cx = r.left + 8f + i * (r.width() - 16f) / 6f
+                val tremula = sin(tempoGlobal * 11f + i * 1.7f + camada) * 7f
+                val altura = alturaBase + tremula -
+                    abs(i - 3) * 5f
+                val largura = 11f - camada * 2.5f
+                val chama = Path()
+                chama.moveTo(cx - largura, baseY)
+                chama.quadTo(cx - largura, baseY - altura * 0.55f,
+                    cx + tremula * 0.4f, baseY - altura)
+                chama.quadTo(cx + largura, baseY - altura * 0.55f,
+                    cx + largura, baseY)
+                chama.close()
+                c.drawPath(chama, p)
+            }
+        }
+        c.restore()
+        // "?" preto com contorno vermelho sobre as chamas
+        textoContornoSelecao(c, "?", r.centerX(), r.centerY() + 18f, 72f,
+            Color.BLACK, Color.rgb(220, 38, 38))
+        texto(c, if (roletaAtiva) "ROLETA..." else "ALEATÓRIO",
+            r.centerX(), r.bottom - 8f, 12f, Color.WHITE)
+    }
+
     /**
-     * Selecao estilo KOF 2000 no nosso preto/roxo metal: lutador grande
-     * em destaque dos lados (jogador a esquerda, CPU a direita), nome
-     * grande, retratos em grade embaixo com cursor piscando e setas
-     * de skin. Darkness, Batuta e Nuscas; oponente e o proximo da lista.
+     * Selecao igualzinha ao layout da referencia que ele mandou, so
+     * mudam efeitos/iluminacao/cores (preto/roxo metal): grade
+     * grande de quadrinhos no centro, so os primeiros quadros com
+     * os 4 personagens existentes e os outros com "?", um "?"
+     * preto/vermelho com chamas no centro da grade (roleta do modo
+     * aleatorio), imagem
+     * grande de cada selecionado dos lados, nome grande, costume
+     * no topo e Player 1/2 embaixo. Personagens sem alteracao.
      */
     private fun desenharSelecao(c: Canvas) {
-        desenharGrade(c)
-        texto(c, "ESCOLHA SEU LUTADOR", 480f, 42f, 40f, Color.WHITE)
-        texto(c, when (modo) {
-            Modo.ARCADE -> "Arcade em escada - vença os outros 3"
-            Modo.VERSUS -> "Modo Versus - contra a CPU"
-            Modo.TREINO -> "Modo Treino - oponente parado, aprenda os golpes"
-        }, 480f, 72f, 20f, Color.rgb(216, 180, 254), negrito = false)
-
+        desenharFundoSelecao(c)
         val defJogador = LUTADORES[selJogador]
         val defCpu = LUTADORES[selCpu]
-        // Paineis laterais com o personagem grande
-        val painelEsq = RectF(36f, 88f, 396f, 362f)
-        val painelDir = RectF(564f, 88f, 924f, 362f)
-        caixa(c, painelEsq, Color.argb(210, 16, 8, 32), Color.rgb(250, 204, 21), 16f)
-        caixa(c, painelDir, Color.argb(210, 16, 8, 32), Color.rgb(248, 113, 113), 16f)
-        texto(c, "VOCÊ", 56f, 116f, 20f, Color.rgb(250, 204, 21), Paint.Align.LEFT)
-        texto(c, if (modo == Modo.TREINO) "OPONENTE" else "CPU",
-            904f, 116f, 20f, Color.rgb(248, 113, 113), Paint.Align.RIGHT)
-        desenharLutador(c, Lutador(defJogador, 216f, 0, skinEscolhida[selJogador]),
-            216f, 306f, 1, 0.88f, idleForcado = true)
-        desenharLutador(c, Lutador(defCpu, 744f, 1, skinEscolhida[selCpu]),
-            744f, 306f, -1, 0.88f, idleForcado = true)
-        texto(c, defJogador.nome, 216f, 336f, 40f, Color.WHITE)
-        texto(c, defCpu.nome, 744f, 336f, 40f, Color.WHITE)
-        texto(c, "${defJogador.apelido} · ${defJogador.titulo}", 216f, 356f, 15f, Color.rgb(200, 180, 230), negrito = false)
-        texto(c, "${defCpu.apelido} · ${defCpu.titulo}", 744f, 356f, 15f, Color.rgb(200, 180, 230), negrito = false)
-        texto(c, "VS", 480f, 232f, 54f, Color.rgb(250, 204, 21))
-        texto(c, "toque no retrato", 480f, 262f, 16f,
-            Color.rgb(200, 180, 230), negrito = false)
-
-        // Setas de skin do jogador, acima da grade de retratos
         val skin = skinEscolhida[selJogador]
-        val rEsq = RectF(268f, 372f, 324f, 416f)
-        val rDir = RectF(636f, 372f, 692f, 416f)
+        val skinCpu = skinEscolhida[selCpu]
+
+        // Imagem grande dos selecionados dos lados, atras da grade
+        p.color = Color.argb(76, 168, 85, 247)
+        c.drawOval(RectF(16f, 66f, 260f, 524f), p)
+        p.color = Color.argb(64, 239, 68, 68)
+        c.drawOval(RectF(700f, 66f, 944f, 524f), p)
+        p.color = Color.argb(150, 0, 0, 0)
+        c.drawOval(RectF(52f, 516f, 224f, 538f), p)
+        c.drawOval(RectF(736f, 516f, 908f, 538f), p)
+        desenharLutador(c, Lutador(defJogador, 138f, 0, skin),
+            138f, 542f, 1, 1.92f, idleForcado = true)
+        desenharLutador(c, Lutador(defCpu, 822f, 1, skinCpu),
+            822f, 542f, -1, 1.92f, idleForcado = true)
+
+        // Topo centro: menu/voltar e o infinito, como na referencia
+        val rVoltar = RectF(424f, 8f, 536f, 38f)
+        botoes["voltar"] = rVoltar
+        caixa(c, rVoltar, Color.argb(220, 12, 6, 28), Color.rgb(139, 92, 246), 6f)
+        texto(c, "≡ VOLTAR", 480f, 29f, 17f, Color.WHITE)
+        // Infinito desenhado (dois aneis), igual ao da referencia
+        p.style = Paint.Style.STROKE; p.strokeWidth = 4f
+        p.color = Color.rgb(165, 220, 255)
+        c.drawOval(RectF(456f, 56f, 480f, 76f), p)
+        c.drawOval(RectF(480f, 56f, 504f, 76f), p)
+        p.style = Paint.Style.FILL
+        texto(c, when (modo) {
+            Modo.ARCADE -> "ARCADE"
+            Modo.VERSUS -> "MODO VERSUS"
+            Modo.TREINO -> "MODO TREINO"
+        }, 480f, 102f, 15f, Color.rgb(216, 180, 254), negrito = false)
+
+        // Costume no topo: jogador a esquerda (setas tocam), CPU a direita
+        texto(c, "COSTUME", 14f, 24f, 15f, Color.rgb(250, 204, 21), Paint.Align.LEFT)
+        texto(c, defJogador.skins[skin - 1], 250f, 24f, 13f,
+            Color.rgb(216, 180, 254), Paint.Align.RIGHT, negrito = false)
+        p.color = Color.rgb(250, 204, 21)
+        c.drawRect(14f, 30f, 250f, 52f, p)
+        val rEsq = RectF(14f, 30f, 52f, 52f)
+        val rDir = RectF(212f, 30f, 250f, 52f)
         botoes["skinEsq"] = rEsq
         botoes["skinDir"] = rDir
-        caixa(c, rEsq, Color.argb(220, 109, 40, 217), Color.rgb(250, 204, 21), 10f)
-        caixa(c, rDir, Color.argb(220, 109, 40, 217), Color.rgb(250, 204, 21), 10f)
-        texto(c, "◀", rEsq.centerX(), rEsq.centerY() + 10f, 28f, Color.WHITE)
-        texto(c, "▶", rDir.centerX(), rDir.centerY() + 10f, 28f, Color.WHITE)
-        texto(c, "SKIN $skin/${defJogador.skins.size} · ${defJogador.skins[skin - 1]}",
-            480f, 402f, 18f, Color.rgb(250, 204, 21))
+        p.color = Color.rgb(109, 40, 217)
+        c.drawRect(rEsq, p); c.drawRect(rDir, p)
+        texto(c, "◀", rEsq.centerX(), 47f, 18f, Color.WHITE)
+        texto(c, "▶", rDir.centerX(), 47f, 18f, Color.WHITE)
+        texto(c, "%02d / %02d".format(skin, defJogador.skins.size),
+            132f, 47f, 18f, Color.rgb(30, 16, 8))
+        texto(c, defCpu.skins[skinCpu - 1], 710f, 24f, 13f,
+            Color.rgb(216, 180, 254), Paint.Align.LEFT, negrito = false)
+        texto(c, "COSTUME CPU", 946f, 24f, 15f,
+            Color.rgb(248, 113, 113), Paint.Align.RIGHT)
+        p.color = Color.rgb(220, 38, 38)
+        c.drawRect(710f, 30f, 946f, 52f, p)
+        p.color = Color.rgb(60, 16, 30)
+        c.drawRect(710f, 30f, 748f, 52f, p)
+        c.drawRect(908f, 30f, 946f, 52f, p)
+        texto(c, "2P", 729f, 47f, 14f, Color.WHITE)
+        texto(c, "2P", 927f, 47f, 14f, Color.WHITE)
+        texto(c, "%02d / %02d".format(skinCpu, defCpu.skins.size),
+            828f, 47f, 18f, Color.WHITE)
 
-        // Grade de retratos embaixo, cursor piscando no selecionado
-        val retrato = 92f
-        val xGrade = 480f - (LUTADORES.size * retrato + (LUTADORES.size - 1) * 8f) / 2f
-        for ((i, def) in LUTADORES.withIndex()) {
-            val r = RectF(xGrade + i * (retrato + 8f), 424f,
-                xGrade + i * (retrato + 8f) + retrato, 424f + retrato)
-            botoes["lutador$i"] = r
-            desenharRetrato(c, def, skinEscolhida[i], r)
-            // Faixa com o nome no pe do retrato
-            p.color = Color.argb(190, 10, 5, 24)
-            c.drawRect(r.left + 4f, r.bottom - 24f, r.right - 4f, r.bottom - 4f, p)
-            texto(c, def.nome, r.centerX(), r.bottom - 8f, 14f, Color.WHITE)
-            if (i == selJogador) {
-                val aceso = (tempoGlobal * 2.5f) % 1f < 0.65f
-                p.style = Paint.Style.STROKE
-                p.strokeWidth = 6f
-                p.color = if (aceso) Color.rgb(250, 204, 21)
-                    else Color.argb(90, 250, 204, 21)
-                c.drawRoundRect(RectF(r.left - 3f, r.top - 3f, r.right + 3f, r.bottom + 3f),
-                    12f, 12f, p)
-                p.style = Paint.Style.FILL
-            } else if (i == selCpu) {
-                p.style = Paint.Style.STROKE
-                p.strokeWidth = 3f
-                p.color = Color.rgb(248, 113, 113)
-                c.drawRoundRect(r, 10f, 10f, p)
-                p.style = Paint.Style.FILL
+        // Nome grande embaixo, na direcao da canela de cada selecionado
+        for (lado in 0..1) {
+            val faixa = if (lado == 0) RectF(6f, 408f, 270f, 452f)
+                else RectF(690f, 408f, 954f, 452f)
+            p.color = Color.argb(165, 8, 4, 24)
+            c.drawRect(faixa, p)
+            p.color = if (lado == 0) Color.rgb(250, 204, 21)
+                else Color.rgb(248, 113, 113)
+            c.drawRect(faixa.left, faixa.top, faixa.right, faixa.top + 3f, p)
+            c.drawRect(faixa.left, faixa.bottom - 3f, faixa.right, faixa.bottom, p)
+        }
+        textoContornoSelecao(c, defJogador.nome, 138f, 442f, 38f,
+            Color.WHITE, Color.rgb(109, 40, 217))
+        textoContornoSelecao(c, defCpu.nome, 822f, 442f, 38f,
+            Color.WHITE, Color.rgb(185, 28, 28))
+        texto(c, "${defJogador.apelido} · ${defJogador.titulo}", 138f, 470f, 14f,
+            Color.rgb(216, 180, 254), negrito = false)
+        texto(c, "${defCpu.apelido} · ${defCpu.titulo}", 822f, 470f, 14f,
+            Color.rgb(216, 180, 254), negrito = false)
+
+        // Grade grande no centro: 6 + 10 + 10 + 6 quadrinhos; so os
+        // primeiros 4 tem personagem, todos os outros ficam vazios
+        val celulaW = 38f
+        val celulaH = 64f
+        val linhas = listOf(6, 10, 10, 6)
+        var indice = 0
+        for ((linha, colunas) in linhas.withIndex()) {
+            val larguraGrade = colunas * celulaW + (colunas - 1) * 2f
+            val x0 = 480f - larguraGrade / 2f
+            val y0 = 150f + linha * 66f
+            for (coluna in 0 until colunas) {
+                val r = RectF(x0 + coluna * 40f, y0,
+                    x0 + coluna * 40f + celulaW, y0 + celulaH)
+                if (indice < LUTADORES.size) {
+                    val def = LUTADORES[indice]
+                    botoes["lutador$indice"] = r
+                    desenharCelulaSelecao(c, def, skinEscolhida[indice], r)
+                    if (indice == selJogador) {
+                        val aceso = (tempoGlobal * 2.5f) % 1f < 0.65f
+                        p.style = Paint.Style.STROKE; p.strokeWidth = 4f
+                        p.color = if (aceso) Color.rgb(250, 204, 21)
+                            else Color.argb(100, 250, 204, 21)
+                        c.drawRect(RectF(r.left - 2f, r.top - 2f,
+                            r.right + 2f, r.bottom + 2f), p)
+                        p.style = Paint.Style.FILL
+                        p.color = Color.rgb(250, 204, 21)
+                        c.drawRect(r.left, r.top, r.left + 20f, r.top + 16f, p)
+                        texto(c, "1P", r.left + 10f, r.top + 13f, 11f,
+                            Color.rgb(30, 16, 8))
+                    } else if (indice == selCpu) {
+                        p.style = Paint.Style.STROKE; p.strokeWidth = 3f
+                        p.color = Color.rgb(248, 113, 113)
+                        c.drawRect(RectF(r.left - 2f, r.top - 2f,
+                            r.right + 2f, r.bottom + 2f), p)
+                        p.style = Paint.Style.FILL
+                        p.color = Color.rgb(220, 38, 38)
+                        c.drawRect(r.right - 20f, r.top, r.right, r.top + 16f, p)
+                        texto(c, "2P", r.right - 10f, r.top + 13f, 11f, Color.WHITE)
+                    }
+                } else {
+                    // Quadrinho vazio, esperando personagem futuro
+                    p.color = Color.argb(205, 10, 8, 30)
+                    c.drawRect(r, p)
+                    p.style = Paint.Style.STROKE; p.strokeWidth = 1.5f
+                    p.color = Color.argb(140, 180, 190, 255)
+                    c.drawRect(r, p)
+                    p.color = Color.argb(45, 139, 92, 246)
+                    c.drawRect(RectF(r.left + 4f, r.top + 4f,
+                        r.right - 4f, r.bottom - 4f), p)
+                    p.style = Paint.Style.FILL
+                    texto(c, "?", r.centerX(), r.centerY() + 11f, 30f,
+                        Color.argb(165, 167, 139, 250))
+                }
+                indice++
             }
         }
 
+        // "?" preto/vermelho com chamas no centro da grade: celula
+        // 2x2 preenchendo exatamente os quatro quadrinhos atras dela
+        // (colunas centrais das duas linhas do meio, incluindo o
+        // respiro de 2px entre eles); tocar entra na roleta
+        val rCentro = RectF(441f, 216f, 519f, 346f)
+        botoes["aleatorio"] = rCentro
+        desenharInterrogacaoChamas(c, rCentro)
+
+        // Caixas largas dos cantos da ultima linha, como na referencia
+        val rEsquerda = RectF(281f, 348f, 353f, 412f)
+        caixa(c, rEsquerda, Color.argb(235, 12, 6, 28),
+            Color.rgb(139, 92, 246), 4f)
         if (modo != Modo.ARCADE) {
-            val rCpu = RectF(36f, 372f, 330f, 416f); botoes["trocarCpu"] = rCpu
-            caixa(c, rCpu, Color.argb(220,60,16,30), Color.rgb(248,113,113), 10f)
-            texto(c, "OPONENTE: ${defCpu.nome} ▶", rCpu.centerX(), rCpu.centerY()+8f, 19f, Color.WHITE)
-        } else {
-            texto(c, "Escada: " + arcadeOponentes.joinToString(" → ") { LUTADORES[it].nome }, 480f, 532f, 15f, Color.rgb(200,180,230), negrito=false)
+            botoes["trocarCpu"] = rEsquerda
+            texto(c, "OPONENTE", rEsquerda.centerX(), 368f, 12f,
+                Color.rgb(248, 113, 113))
+            texto(c, defCpu.nome, rEsquerda.centerX(), 388f, 14f, Color.WHITE)
+            texto(c, "▶ TROCAR", rEsquerda.centerX(), 405f, 11f,
+                Color.rgb(216, 180, 254), negrito = false)
         }
-        val rVoltar = RectF(36f, 440f, 220f, 512f)
-        botoes["voltar"] = rVoltar
-        caixa(c, rVoltar, Color.argb(200, 20, 10, 38), Color.rgb(139, 92, 246))
-        texto(c, "VOLTAR", 128f, 486f, 26f, Color.WHITE)
-        val rLutar = RectF(700f, 432f, 924f, 516f)
+        val rLutar = RectF(607f, 348f, 679f, 412f)
         botoes["lutar"] = rLutar
-        caixa(c, rLutar, Color.rgb(109, 40, 217), Color.rgb(250, 204, 21), 16f)
-        texto(c, "LUTAR!", 812f, 489f, 42f, Color.WHITE)
+        caixa(c, rLutar, Color.rgb(109, 40, 217), Color.rgb(250, 204, 21), 4f)
+        texto(c, "LUTAR!", rLutar.centerX(), 386f, 17f, Color.WHITE)
+        texto(c, "▶", rLutar.centerX(), 405f, 15f, Color.rgb(250, 204, 21))
+
+        // Centro embaixo da grade: VS e os oponentes/instrucao
+        textoContornoSelecao(c, "VS", 480f, 444f, 28f,
+            Color.rgb(250, 204, 21), Color.rgb(109, 40, 217))
+        texto(c, when {
+            roletaAtiva -> "ROLETA GIRANDO..."
+            modo == Modo.ARCADE -> "Oponentes: " +
+                arcadeOponentes.joinToString(" → ") { LUTADORES[it].nome }
+            modo == Modo.VERSUS -> "toque num retrato ou no ? de chamas"
+            else -> "oponente parado, aprenda os golpes"
+        }, 480f, 468f, 15f, Color.rgb(200, 180, 230), negrito = false)
+        texto(c, "versão 0.9.11", 480f, 522f, 14f,
+            Color.rgb(150, 130, 185), negrito = false)
+
+        // Player 1 / Player 2 nos cantos de baixo, como na referencia
+        val p1 = RectF(10f, 490f, 196f, 534f)
+        val p2 = RectF(764f, 490f, 950f, 534f)
+        caixa(c, p1, Color.argb(240, 12, 6, 28), Color.rgb(250, 204, 21), 6f)
+        caixa(c, p2, Color.argb(240, 12, 6, 28), Color.rgb(248, 113, 113), 6f)
+        texto(c, "PLAYER", 20f, 508f, 13f, Color.WHITE, Paint.Align.LEFT)
+        texto(c, "1", 30f, 531f, 30f, Color.rgb(250, 204, 21), Paint.Align.LEFT)
+        desenharRetrato(c, defJogador, skin, RectF(78f, 495f, 118f, 529f))
+        texto(c, "VOCÊ", 126f, 522f, 15f, Color.rgb(250, 204, 21), Paint.Align.LEFT)
+        texto(c, "PLAYER", 940f, 508f, 13f, Color.WHITE, Paint.Align.RIGHT)
+        texto(c, "2", 930f, 531f, 30f, Color.rgb(248, 113, 113), Paint.Align.RIGHT)
+        desenharRetrato(c, defCpu, skinCpu, RectF(842f, 495f, 882f, 529f))
+        texto(c, if (modo == Modo.TREINO) "OPONENTE" else "CPU",
+            834f, 522f, 15f, Color.rgb(248, 113, 113), Paint.Align.RIGHT)
     }
 
     private fun desenharOpcoes(c: Canvas) {
@@ -1950,6 +2209,11 @@ class JogoView(context: Context) : View(context) {
                 }
             }
             Tela.SELECAO -> {
+                if (roletaAtiva) {
+                    // Durante o giro so o voltar responde (cancela)
+                    if (nome == "voltar") { roletaAtiva = false; tela = Tela.MENU }
+                    return
+                }
                 when {
                     nome == "skinEsq" || nome == "skinDir" -> {
                         val def = LUTADORES[selJogador]
@@ -1963,12 +2227,15 @@ class JogoView(context: Context) : View(context) {
                         do { selCpu = (selCpu + 1) % LUTADORES.size } while (selCpu == selJogador)
                         bip(ToneGenerator.TONE_PROP_BEEP, 80)
                     }
+                    nome == "aleatorio" -> {
+                        roletaAtiva = true
+                        roletaT = 1.4f
+                        roletaPassoT = 0f
+                        bip(ToneGenerator.TONE_PROP_BEEP, 80)
+                    }
                     nome.startsWith("lutador") -> {
                         selJogador = nome.removePrefix("lutador").toInt()
-                        if (modo == Modo.ARCADE) {
-                            arcadeOponentes = LUTADORES.indices.filter { it != selJogador }
-                            arcadeEtapa = 0; selCpu = arcadeOponentes[0]
-                        } else if (selCpu == selJogador) selCpu = outroLutador(selJogador)
+                        sincronizarSelecao()
                         bip(ToneGenerator.TONE_PROP_BEEP, 80)
                     }
                     nome == "lutar" -> {
