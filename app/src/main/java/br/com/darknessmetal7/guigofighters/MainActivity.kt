@@ -1,7 +1,26 @@
 package br.com.darknessmetal7.guigofighters
 
+import android.Manifest
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothDevice
+import android.bluetooth.BluetoothManager
+import android.bluetooth.BluetoothServerSocket
+import android.bluetooth.BluetoothSocket
 import android.app.Activity
+import android.app.AlertDialog
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.PackageManager
+import android.net.wifi.p2p.WifiP2pConfig
+import android.net.wifi.p2p.WifiP2pDevice
+import android.net.wifi.p2p.WifiP2pManager
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.text.InputType
+import android.widget.EditText
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -28,9 +47,25 @@ import kotlin.math.min
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
+import java.io.BufferedReader
+import java.io.Closeable
+import java.io.InputStream
+import java.io.OutputStream
+import java.io.InputStreamReader
+import java.io.PrintWriter
+import java.net.ConnectException
+import java.net.Inet4Address
+import java.net.InetSocketAddress
+import java.net.NetworkInterface
+import java.net.ServerSocket
+import java.net.Socket
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
+import java.util.UUID
+import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- * Real Fighters Mobile 0.9.25 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
+ * Real Fighters Mobile 0.9.28 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
  * magia das trevas), Batuta, O Barbudo (personagem do Rodolpho, Tank lento
  * de golpes fortes, tipo Hugo do SFIII: 3rd Strike), Nuscas Samambaia
  * (atacante e meio Tank, serio de computador: janela de erro e lag),
@@ -44,7 +79,11 @@ import kotlin.random.Random
  * pratica com grade, barras de vida/energia, timer, rounds, CPU simples,
  * Sprites em assets/sprites/<personagem>/skin<N>/<pose>.png, das
  * folhas de poses aprovadas por ele; cenario/HUD desenhados por codigo.
- * Sem INTERNET, pt-BR.
+ * pt-BR. 0.9.28: modo 2 JOGADORES (PvP) local sem internet via
+ * Wi-Fi Direct ou Bluetooth (RFCOMM) e online via TCP na porta
+ * 7777, host autoritativo
+ * (quem cria a sala e o PLAYER 1 e simula a luta; o convidado,
+ * PLAYER 2, manda os comandos e recebe o estado da luta).
  */
 class MainActivity : Activity() {
     private lateinit var jogo: JogoView
@@ -70,10 +109,128 @@ class MainActivity : Activity() {
         super.onResume()
         jogo.retomarLoop()
     }
+
+    override fun onDestroy() {
+        jogo.encerrarRede()
+        super.onDestroy()
+    }
+
+    /** Permissao do Wi-Fi Direct (PvP local): Android 13+ usa
+     *  NEARBY_WIFI_DEVICES; abaixo, localizacao precisa. */
+    fun pedirPermissaoWifi() {
+        val permissao = if (Build.VERSION.SDK_INT >= 33)
+            Manifest.permission.NEARBY_WIFI_DEVICES
+        else Manifest.permission.ACCESS_FINE_LOCATION
+        if (checkSelfPermission(permissao) ==
+                PackageManager.PERMISSION_GRANTED) {
+            jogo.pvpPermissaoResultado(true)
+        } else {
+            requestPermissions(arrayOf(permissao), 777)
+        }
+    }
+
+    /** Permissoes do Bluetooth (PvP local): Android 12+ usa
+     *  BLUETOOTH_CONNECT/SCAN/ADVERTISE; abaixo, localizacao. */
+    fun pedirPermissaoBluetooth() {
+        val permissoes = if (Build.VERSION.SDK_INT >= 31) arrayOf(
+            Manifest.permission.BLUETOOTH_CONNECT,
+            Manifest.permission.BLUETOOTH_SCAN,
+            Manifest.permission.BLUETOOTH_ADVERTISE)
+        else arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
+        if (permissoes.all { checkSelfPermission(it) ==
+                PackageManager.PERMISSION_GRANTED }) {
+            jogo.pvpPermissaoBluetoothResultado(true)
+        } else requestPermissions(permissoes, 778)
+    }
+
+    /** Pede pra ligar o Bluetooth (se estiver desligado). */
+    fun pedirLigarBluetooth() {
+        try {
+            @Suppress("DEPRECATION")
+            startActivityForResult(
+                Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), 779)
+        } catch (e: Exception) {
+            jogo.pvpBluetoothLigadoResultado(false)
+        }
+    }
+
+    /** Quem cria a sala fica visivel pro amigo achar (3 min). */
+    fun pedirBluetoothVisivel() {
+        try {
+            val intent = Intent(
+                BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE)
+            intent.putExtra(
+                BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, 180)
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, 780)
+        } catch (e: Exception) {
+            jogo.pvpBluetoothVisivelResultado(false)
+        }
+    }
+
+    /** Lista de aparelhos Bluetooth pro convidado escolher. */
+    fun mostrarAparelhosBluetooth(nomes: List<String>,
+            aoEscolher: (Int) -> Unit) {
+        AlertDialog.Builder(this)
+            .setTitle("Escolha o celular do amigo")
+            .setItems(nomes.toTypedArray()) { _, indice ->
+                aoEscolher(indice)
+            }
+            .setNegativeButton("CANCELAR") { _, _ ->
+                aoEscolher(-1)
+            }
+            .show()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int,
+            resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        when (requestCode) {
+            779 -> jogo.pvpBluetoothLigadoResultado(
+                resultCode == RESULT_OK)
+            // Visivel: resultado e a duracao (>0) ou cancelado
+            780 -> jogo.pvpBluetoothVisivelResultado(resultCode > 0)
+        }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int,
+            permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions,
+            grantResults)
+        if (requestCode == 777) {
+            jogo.pvpPermissaoResultado(grantResults.isNotEmpty() &&
+                grantResults[0] == PackageManager.PERMISSION_GRANTED)
+        } else if (requestCode == 778) {
+            jogo.pvpPermissaoBluetoothResultado(
+                grantResults.isNotEmpty() &&
+                    grantResults.all {
+                        it == PackageManager.PERMISSION_GRANTED
+                    })
+        }
+    }
+
+    /** Dialogo pra digitar o IP do amigo (PvP online, entrar). */
+    fun pedirIpAmigo(aoConfirmar: (String) -> Unit) {
+        val campo = EditText(this)
+        campo.hint = "Ex.: 192.168.0.10"
+        campo.inputType = InputType.TYPE_CLASS_TEXT
+        campo.setSingleLine(true)
+        AlertDialog.Builder(this)
+            .setTitle("Entrar na sala do amigo")
+            .setMessage("Digite o IP que aparece na tela de quem " +
+                "criou a sala:")
+            .setView(campo)
+            .setPositiveButton("ENTRAR") { _, _ ->
+                aoConfirmar(campo.text.toString().trim())
+            }
+            .setNegativeButton("CANCELAR", null)
+            .show()
+    }
 }
 
-enum class Tela { TITULO, MENU, SELECAO, LUTA, OPCOES, CREDITOS }
-enum class Modo { ARCADE, VERSUS, TREINO }
+enum class Tela { TITULO, MENU, SELECAO, LUTA, OPCOES, CREDITOS, PVP }
+enum class Modo { ARCADE, VERSUS, TREINO, PVP }
 
 data class LutadorDef(
     val nome: String,
@@ -397,6 +554,23 @@ class Lutador(val def: LutadorDef, var x: Float, val lado: Int, val skin: Int = 
     fun noChao(): Boolean = y <= 0.5f
 }
 
+/** Estado do toque duplo (dash), segurar pra frente (corrida) e
+ *  pulo baixo/alto de UM jogador. Cada lutador controlado por
+ *  gente tem o seu: o jogador local e, no PvP, o amigo remoto
+ *  (cujos comandos chegam pela rede e sao aplicados no host). */
+class EstadoEntrada {
+    var prevEsq = false
+    var prevDir = false
+    var prevCima = false
+    var ultimoToqueDir = 0
+    var ultimoToqueT = -1f
+    var segurandoFrenteT = 0f
+    fun reiniciar() {
+        prevEsq = false; prevDir = false; prevCima = false
+        ultimoToqueDir = 0; ultimoToqueT = -1f; segurandoFrenteT = 0f
+    }
+}
+
 class JogoView(context: Context) : View(context) {
 
     // Resolucao virtual: tudo e desenhado em 960x540 e escalado pra tela.
@@ -432,7 +606,7 @@ class JogoView(context: Context) : View(context) {
     private var tom: ToneGenerator? = null
 
     // Menu / selecao
-    private val opcoesMenu = listOf("ARCADE", "VERSUS", "TREINO", "OPÇÕES", "CRÉDITOS")
+    private val opcoesMenu = listOf("ARCADE", "VERSUS", "2 JOGADORES", "TREINO", "OPÇÕES", "CRÉDITOS")
     private var selJogador = 0
     private var selCpu = 1
     // Roleta do "?" flamejante no centro da grade: cicla os lutadores
@@ -463,18 +637,15 @@ class JogoView(context: Context) : View(context) {
     private var cpuT = 0f
     private var cpuAcao = 0
     private var cpuReacaoT = 0f // intervalo entre checagens taticas da CPU
-    // Toque duplo (dash) e segurar (corrida/pulo alto) do jogador
-    private var prevEsq = false
-    private var prevDir = false
-    private var prevCima = false
+    // Toque duplo (dash) e segurar (corrida/pulo alto): um estado
+    // pro jogador local e outro pro amigo remoto no PvP
+    private val entradaLocal = EstadoEntrada()
+    private val entradaRemota = EstadoEntrada()
     // Buffer de comando: toque durante golpe/hitstun nao se perde,
     // executa assim que libera (e cancela soco em soco/chute)
     private var bufferNome: String? = null
     private var bufferTipo = 0 // tipo ja resolvido (frente/tras etc)
     private var bufferT = 0f
-    private var ultimoToqueDir = 0
-    private var ultimoToqueT = -1f
-    private var segurandoFrenteT = 0f
 
     // Entrada (botoes virtuais): nome -> apertado
     private val botoes = mutableMapOf<String, RectF>()
@@ -484,6 +655,73 @@ class JogoView(context: Context) : View(context) {
     // segurar direcao com um dedo enquanto aperta acao com outro)
     private val direcoesPorPonteiro = mutableMapOf<Int, MutableSet<String>>()
     private var toqueMenu: Pair<Float, Float>? = null
+
+    // ---- PvP 2 jogadores (0.9.28) ----
+    // Local sem internet: Wi-Fi Direct (WifiP2pManager); o dono do
+    // grupo hospeda o TCP e o outro conecta nele. Online: TCP
+    // direto na porta 7777. Quem cria a sala e o PLAYER 1 (host,
+    // esquerda, simula a luta); quem entra e o PLAYER 2 (direita,
+    // manda comandos e recebe o estado). Mesma tela nos dois.
+    private val PVP_PORTA = 7777
+    private var pvpEtapa = 0 // 0 tipo, 1 criar/entrar, 2 aguardando
+    private var pvpLocal = true
+    private var pvpBluetooth = false // local via Bluetooth (0.9.28)
+    private var pvpHost = true
+    @Volatile private var pvpConectado = false
+    @Volatile private var pvpStatus = ""
+    @Volatile private var pvpDetalhe = ""
+    @Volatile private var pvpGeracao = 0 // invalida threads velhas
+    // Socket TCP ou BluetoothSocket: os dois sao Closeable e
+    // falam o mesmo protocolo em linhas de texto
+    @Volatile private var pvpSocket: Closeable? = null
+    @Volatile private var pvpServidor: Closeable? = null
+    @Volatile private var pvpSaida: PrintWriter? = null
+    @Volatile private var pvpTcpIniciado = false
+    private val pvpMensagens = ConcurrentLinkedQueue<String>()
+    private val pvpAcoesRemotas = ConcurrentLinkedQueue<Int>()
+    @Volatile private var pvpSnapshotPendente: String? = null
+    @Volatile private var pvpDirsRemotas = 0 // bits esq/dir/cima/baixo
+    private var pvpProntoEu = false
+    private var pvpProntoAmigo = false
+    private var pvpSelAmigo = 1
+    private var pvpSkinAmigo = 1
+    private var pvpDenovoEu = false
+    private var pvpDenovoAmigo = false
+    private var pvpPausaAmigo = false
+    @Volatile private var pvpConexaoPerdida = false
+    @Volatile private var pvpMotivoPerda = ""
+    // Escolhas finais da partida PvP (P1 = host, P2 = convidado)
+    private var pvpSelP1 = 0; private var pvpSkinP1 = 1
+    private var pvpSelP2 = 1; private var pvpSkinP2 = 1
+    private var pvpCenario = 1
+    private var pvpTempoRound = 60
+    private var pvpSnapshotT = 0f
+    private var pvpSelT = 0f
+    private var pvpInputT = 0f
+    private var pvpUltimoInput = -1
+    private var pvpBufferRemotoTipo = 0
+    private var pvpBufferRemotoT = 0f
+    private var pvpVidaAnterior1 = -1f
+    private var pvpVidaAnterior2 = -1f
+    private val pvpHandler = Handler(Looper.getMainLooper())
+    // Wi-Fi Direct
+    private var wifiManager: WifiP2pManager? = null
+    private var wifiCanal: WifiP2pManager.Channel? = null
+    private var wifiReceiver: BroadcastReceiver? = null
+    @Volatile private var wifiConectando = false
+    @Volatile private var wifiGrupoFormado = false
+    // Bluetooth classico (RFCOMM/SPP), mesmo protocolo do TCP
+    private val PVP_BT_UUID: UUID = UUID.fromString(
+        "8f3a2c10-7b4d-4e6a-9c1f-2d5e8a0b6c47")
+    private var btAdapter: BluetoothAdapter? = null
+    private var btReceiver: BroadcastReceiver? = null
+    @Volatile private var btConectando = false
+    private val btEncontrados =
+        linkedMapOf<String, BluetoothDevice>()
+    private var btListaEscolha = listOf<BluetoothDevice>()
+
+    private fun ehPvp(): Boolean = modo == Modo.PVP
+    private fun ehConvidadoPvp(): Boolean = ehPvp() && !pvpHost
 
     // Sprites por personagem/skin/pose, carregados sob demanda e em cache
     // (10 skins x 10 poses nao precisam ficar todas na memoria)
@@ -629,6 +867,25 @@ class JogoView(context: Context) : View(context) {
     // ---------------- logica ----------------
 
     private fun comecarPartida() {
+        if (ehPvp()) {
+            // PvP: j1 = host (PLAYER 1, esquerda) e j2 = convidado
+            // (PLAYER 2, direita) nos DOIS aparelhos, com o lutador
+            // e a skin que cada um escolheu (pode ser o mesmo dos
+            // dois lados) e o cenario/tempo decididos pelo host.
+            j1 = Lutador(LUTADORES[pvpSelP1], 280f, 0, pvpSkinP1)
+            j2 = Lutador(LUTADORES[pvpSelP2], 680f, 1, pvpSkinP2)
+            round = 1
+            cenario = pvpCenario
+            pvpDenovoEu = false; pvpDenovoAmigo = false
+            pvpPausaAmigo = false
+            pvpVidaAnterior1 = -1f; pvpVidaAnterior2 = -1f
+            comboHits = 0; comboSeq.clear(); comboT = 0f; campeao = false
+            projeteis.clear(); particulas.clear(); efeitos.clear(); rastros.clear()
+            comecarRound()
+            tela = Tela.LUTA
+            pausado = false
+            return
+        }
         val defCpu = LUTADORES[selCpu]
         val skinCpu = Random.nextInt(defCpu.skins.size) + 1
         j1 = Lutador(LUTADORES[selJogador], 280f, 0, skinEscolhida[selJogador])
@@ -662,9 +919,13 @@ class JogoView(context: Context) : View(context) {
             l.energia = max(l.energia, 30f)
         }
         j1.virado = 1; j2.virado = -1
-        prevEsq = false; prevDir = false; prevCima = false
-        ultimoToqueDir = 0; ultimoToqueT = -1f; segurandoFrenteT = 0f
-        timer = if (modo == Modo.TREINO) 999f else tempoRound.toFloat()
+        entradaLocal.reiniciar(); entradaRemota.reiniciar()
+        pvpBufferRemotoTipo = 0; pvpBufferRemotoT = 0f
+        timer = when (modo) {
+            Modo.TREINO -> 999f
+            Modo.PVP -> pvpTempoRound.toFloat()
+            else -> tempoRound.toFloat()
+        }
         projeteis.clear(); efeitos.clear(); rastros.clear()
         vencedorRound = null; hitstopT = 0f; bufferNome = null; bufferTipo = 0; bufferT = 0f
         fase = 0; faseT = 0.9f
@@ -673,6 +934,9 @@ class JogoView(context: Context) : View(context) {
 
     /** Mantem CPU/oponentes coerentes com o lutador escolhido. */
     private fun sincronizarSelecao() {
+        // No PvP o outro lado e a escolha do amigo (vem da rede):
+        // pode ser o mesmo lutador dos dois lados, sem sincronizar
+        if (ehPvp()) return
         if (modo == Modo.ARCADE) {
             arcadeOponentes = LUTADORES.indices.filter { it != selJogador }
             arcadeEtapa = 0; selCpu = arcadeOponentes[0]
@@ -683,6 +947,7 @@ class JogoView(context: Context) : View(context) {
         tempoGlobal += dt
         if (tremor > 0f) tremor = max(0f, tremor - dt * 55f)
         atualizarParticulas(dt)
+        if (ehPvp()) pvpAtualizarRede(dt)
         if (tela == Tela.SELECAO && roletaAtiva) {
             roletaT -= dt
             roletaPassoT -= dt
@@ -691,6 +956,10 @@ class JogoView(context: Context) : View(context) {
                 roletaAtiva = false
                 selJogador = Random.nextInt(LUTADORES.size)
                 sincronizarSelecao()
+                if (ehPvp()) {
+                    pvpProntoEu = false
+                    pvpEnviarSelecao()
+                }
                 bip(ToneGenerator.TONE_PROP_ACK, 150)
             } else if (roletaPassoT <= 0f) {
                 roletaPassoT = 0.06f
@@ -698,7 +967,11 @@ class JogoView(context: Context) : View(context) {
                 bip(ToneGenerator.TONE_PROP_BEEP, 40)
             }
         }
-        if (tela != Tela.LUTA || pausado) return
+        if (tela != Tela.LUTA || pausado || pvpPausaAmigo ||
+            pvpConexaoPerdida) return
+        // Convidado PvP nao simula a luta: so renderiza o estado
+        // que o host manda (snapshot) + particulas locais
+        if (ehConvidadoPvp()) return
         // Hitstop curto estilo KOF: impacto congela so por instantes
         // (particulas/tremor acima seguem), sem travar o ritmo.
         if (hitstopT > 0f) { hitstopT -= dt; return }
@@ -719,7 +992,7 @@ class JogoView(context: Context) : View(context) {
             }
         }
         if (fase != 1 && fase != 0) return
-        if (fase == 1 && modo != Modo.TREINO) {
+        if (fase == 1 && modo != Modo.TREINO) { // PvP: host conta o tempo
             timer -= dt
             if (timer <= 0f) { timer = 0f; fimDoRound(tempoEsgotado = true); return }
         }
@@ -736,8 +1009,16 @@ class JogoView(context: Context) : View(context) {
             bufferNome = null; bufferTipo = 0; bufferT = 0f
             executarAcao(nomeBuffer, forcado = true, tipoEspecial = tipoBuffer)
         }
-        entradaJogador(dt)
-        entradaCpu(dt)
+        entradaLutador(j1, j2, apertados, entradaLocal, dt, som = true)
+        if (ehPvp()) {
+            // Host aplica os comandos do amigo no j2 com a MESMA
+            // movimentacao do jogador (dash/corrida/pulo baixo-alto)
+            pvpAplicarAcoesRemotas(dt)
+            entradaLutador(j2, j1, pvpDirsDoBits(pvpDirsRemotas),
+                entradaRemota, dt, som = false)
+        } else {
+            entradaCpu(dt)
+        }
         fisica(j1, j2, dt)
         fisica(j2, j1, dt)
         // Empurrao entre corpos
@@ -804,106 +1085,112 @@ class JogoView(context: Context) : View(context) {
      *   momento horizontal; pousar segurando pra frente retoma a
      *   corrida na hora, sem esperar (0.9.23)
      */
-    private fun entradaJogador(dt: Float) {
-        val esq = apertados.contains("esq")
-        val dir = apertados.contains("dir")
-        val cima = apertados.contains("cima")
+    /** Entrada de um lutador controlado por gente: o jogador
+     *  local (direcoes dos botoes virtuais) ou, no PvP, o amigo
+     *  remoto (direcoes vindas da rede, aplicadas pelo host no
+     *  j2). Mesmo dash/corrida/pulo baixo-alto pros dois. */
+    private fun entradaLutador(l: Lutador, outro: Lutador,
+            dirs: Set<String>, estado: EstadoEntrada, dt: Float,
+            som: Boolean) {
+        val esq = dirs.contains("esq")
+        val dir = dirs.contains("dir")
+        val cima = dirs.contains("cima")
         if (fase != 1) {
-            j1.andando = 0; j1.correndo = false
-            prevEsq = esq; prevDir = dir; prevCima = cima
+            l.andando = 0; l.correndo = false
+            estado.prevEsq = esq; estado.prevDir = dir; estado.prevCima = cima
             return
         }
-        if (ultimoToqueT > 0f) ultimoToqueT -= dt
+        if (estado.ultimoToqueT > 0f) estado.ultimoToqueT -= dt
         // Borda de subida: comecou a apertar a direcao agora
         val apertou = when {
-            esq && !prevEsq -> -1
-            dir && !prevDir -> 1
+            esq && !estado.prevEsq -> -1
+            dir && !estado.prevDir -> 1
             else -> 0
         }
-        if (apertou != 0 && j1.noChao() && !j1.ocupado() && !j1.agachado) {
-            if (ultimoToqueDir == apertou && ultimoToqueT > 0f) {
+        if (apertou != 0 && l.noChao() && !l.ocupado() && !l.agachado) {
+            if (estado.ultimoToqueDir == apertou && estado.ultimoToqueT > 0f) {
                 // Toque duplo: dash na direcao apertada; pra tras
                 // e evasivo, invulneravel por instantes (janela
                 // conforme o estilo: Darkness foge melhor, Batuta
                 // pesado tem janela curta)
-                val paraFrente = apertou == j1.virado
-                val estilo = estiloMecanica(j1.def)
-                j1.dashDir = apertou
-                j1.dashT = if (paraFrente) estilo.dashFrenteT
+                val paraFrente = apertou == l.virado
+                val estilo = estiloMecanica(l.def)
+                l.dashDir = apertou
+                l.dashT = if (paraFrente) estilo.dashFrenteT
                     else estilo.dashTrasT
-                j1.correndo = false
+                l.correndo = false
                 if (!paraFrente)
-                    j1.invulnT = max(j1.invulnT, estilo.dashTrasInvuln)
-                ultimoToqueDir = 0; ultimoToqueT = -1f
-                bip(ToneGenerator.TONE_PROP_BEEP, 50)
+                    l.invulnT = max(l.invulnT, estilo.dashTrasInvuln)
+                estado.ultimoToqueDir = 0; estado.ultimoToqueT = -1f
+                if (som) bip(ToneGenerator.TONE_PROP_BEEP, 50)
             } else {
-                ultimoToqueDir = apertou; ultimoToqueT = 0.32f
+                estado.ultimoToqueDir = apertou; estado.ultimoToqueT = 0.32f
             }
         }
-        j1.agachado = apertados.contains("baixo") && j1.noChao()
+        l.agachado = dirs.contains("baixo") && l.noChao()
         val segurandoDirFrente =
-            (j1.virado == 1 && dir) || (j1.virado == -1 && esq)
+            (l.virado == 1 && dir) || (l.virado == -1 && esq)
         // Na recuperacao curta do pouso segurando pra frente, a
         // corrida fica armada e retoma assim que o pouso libera
-        val pousoArmado = j1.pousoRecuperacao > 0f && segurandoDirFrente &&
-            j1.ataque == 0 && j1.hitstun <= 0f && j1.blockstun <= 0f
-        j1.andando = when {
-            (j1.ocupado() && !pousoArmado) || j1.agachado -> 0
+        val pousoArmado = l.pousoRecuperacao > 0f && segurandoDirFrente &&
+            l.ataque == 0 && l.hitstun <= 0f && l.blockstun <= 0f
+        l.andando = when {
+            (l.ocupado() && !pousoArmado) || l.agachado -> 0
             esq -> -1
             dir -> 1
             else -> 0
         }
         // Defender: segurar pra tras (longe do oponente); no
         // blockstun segue defendendo mesmo se soltar pra tras
-        val paraTras = (j1.virado == 1 && esq) || (j1.virado == -1 && dir)
-        j1.defendendo = j1.noChao() && j1.ataque == 0 &&
-            j1.dashT <= 0f && j1.puloPreT <= 0f &&
-            (paraTras || j1.blockstun > 0f)
+        val paraTras = (l.virado == 1 && esq) || (l.virado == -1 && dir)
+        l.defendendo = l.noChao() && l.ataque == 0 &&
+            l.dashT <= 0f && l.puloPreT <= 0f &&
+            (paraTras || l.blockstun > 0f)
         // Corrida: segurar pra frente (depois do dash ou de longe)
-        val segurandoFrente = j1.andando == j1.virado && j1.noChao() &&
-            (!j1.ocupado() || pousoArmado)
+        val segurandoFrente = l.andando == l.virado && l.noChao() &&
+            (!l.ocupado() || pousoArmado)
         if (segurandoFrente) {
-            segurandoFrenteT += dt
-            val longe = abs(j2.x - j1.x) > 210f
-            if ((j1.dashT > 0f && j1.dashDir == j1.virado) ||
-                (longe && segurandoFrenteT > 0.25f)) {
-                j1.correndo = true
+            estado.segurandoFrenteT += dt
+            val longe = abs(outro.x - l.x) > 210f
+            if ((l.dashT > 0f && l.dashDir == l.virado) ||
+                (longe && estado.segurandoFrenteT > 0.25f)) {
+                l.correndo = true
             }
         } else {
-            segurandoFrenteT = 0f
-            if (j1.andando != j1.virado && !pousoArmado) j1.correndo = false
+            estado.segurandoFrenteT = 0f
+            if (l.andando != l.virado && !pousoArmado) l.correndo = false
         }
-        if ((j1.ocupado() && !pousoArmado) || j1.agachado ||
-            !j1.noChao()) j1.correndo = false
+        if ((l.ocupado() && !pousoArmado) || l.agachado ||
+            !l.noChao()) l.correndo = false
         // Pulo (0.9.24): apertar cima agacha rapidinho (pre-pulo
         // squash de 0,055s) e impulsiona; o momento horizontal
         // da corrida/dash vai guardado e sai junto no impulso.
-        if (cima && !prevCima && j1.noChao() && !j1.ocupado() && !j1.agachado) {
+        if (cima && !estado.prevCima && l.noChao() && !l.ocupado() && !l.agachado) {
             val vxPulo = when {
-                j1.dashT > 0f -> j1.dashDir * j1.def.velocidade * 2.45f
-                j1.correndo -> j1.virado * j1.def.velocidade * 2.2f
-                else -> j1.andando * j1.def.velocidade * 1.05f
+                l.dashT > 0f -> l.dashDir * l.def.velocidade * 2.45f
+                l.correndo -> l.virado * l.def.velocidade * 2.2f
+                else -> l.andando * l.def.velocidade * 1.05f
             }
-            iniciarPulo(j1, j1.def.puloVy, vxPulo,
-                corrida = j1.correndo || (j1.dashT > 0f && j1.dashDir == j1.virado),
+            iniciarPulo(l, l.def.puloVy, vxPulo,
+                corrida = l.correndo || (l.dashT > 0f && l.dashDir == l.virado),
                 cortado = false)
-            bip(ToneGenerator.TONE_PROP_BEEP2, 60)
+            if (som) bip(ToneGenerator.TONE_PROP_BEEP2, 60)
         }
         // Soltou cima cedo: corta o impulso = pulo baixo (hop),
         // valendo ja no pre-pulo (toque rapido) e na subida.
         // Segurar cima mantem o pulo alto inteiro. Altura do hop
         // conforme o estilo (Piu saltitante pula mais alto).
-        if (!cima && prevCima && !j1.puloCortado) {
-            val vyHop = j1.def.puloVy * estiloMecanica(j1.def).hopFator
-            if (j1.puloPreT > 0f && j1.puloPreVy > vyHop * 1.07f) {
-                j1.puloPreVy = vyHop * 1.07f
-                j1.puloCortado = true
-            } else if (!j1.noChao() && j1.vy > vyHop) {
-                j1.vy = vyHop
-                j1.puloCortado = true
+        if (!cima && estado.prevCima && !l.puloCortado) {
+            val vyHop = l.def.puloVy * estiloMecanica(l.def).hopFator
+            if (l.puloPreT > 0f && l.puloPreVy > vyHop * 1.07f) {
+                l.puloPreVy = vyHop * 1.07f
+                l.puloCortado = true
+            } else if (!l.noChao() && l.vy > vyHop) {
+                l.vy = vyHop
+                l.puloCortado = true
             }
         }
-        prevEsq = esq; prevDir = dir; prevCima = cima
+        estado.prevEsq = esq; estado.prevDir = dir; estado.prevCima = cima
     }
 
     /**
@@ -1884,6 +2171,1055 @@ class JogoView(context: Context) : View(context) {
         }
     }
 
+    // ---------------- PvP 2 jogadores (0.9.28) ----------------
+    // Protocolo simples em linhas de texto (UTF-8):
+    //   HELLO 1 | SEL lutador skin pronto | START p1 skin1 p2
+    //   skin2 cenario tempo | INPUT bits | ACT tipo | SNAP|...
+    //   PAUSA 0/1 | DENOVO 0/1 | SAIR
+    // Host (quem cria a sala, PLAYER 1) simula a luta e manda
+    // SNAP ~30x/s; convidado (PLAYER 2) manda INPUT (direcoes
+    // seguradas) e ACT (golpe ja resolvido: soco/chute/especial/
+    // taunt e frente/tras/baixo/cima). Toda a rede fica em
+    // try/catch e threads daemon: erro vira aviso, nunca crash.
+
+    fun encerrarRede() { pvpFecharConexao(avisar = false) }
+
+    private fun pvpEnviar(linha: String) {
+        try { pvpSaida?.println(linha) } catch (e: Exception) { }
+    }
+
+    private fun pvpFecharSockets() {
+        try { pvpSaida?.close() } catch (e: Exception) { }
+        try { pvpSocket?.close() } catch (e: Exception) { }
+        try { pvpServidor?.close() } catch (e: Exception) { }
+        pvpSaida = null; pvpSocket = null; pvpServidor = null
+    }
+
+    /** Encerra a conexao PvP (e o Wi-Fi Direct) sem crashar. */
+    private fun pvpFecharConexao(avisar: Boolean) {
+        pvpGeracao++ // threads antigas passam a ser ignoradas
+        if (avisar && pvpConectado) pvpEnviar("SAIR")
+        pvpConectado = false
+        pvpFecharSockets()
+        pvpTcpIniciado = false
+        wifiConectando = false
+        val manager = wifiManager; val canal = wifiCanal
+        if (manager != null && canal != null) {
+            val nada = object : WifiP2pManager.ActionListener {
+                override fun onSuccess() { }
+                override fun onFailure(motivo: Int) { }
+            }
+            try { manager.cancelConnect(canal, nada) } catch (e: Exception) { }
+            try { manager.stopPeerDiscovery(canal, nada) } catch (e: Exception) { }
+            if (wifiGrupoFormado) {
+                try { manager.removeGroup(canal, nada) } catch (e: Exception) { }
+            }
+        }
+        wifiGrupoFormado = false
+        btConectando = false
+        try { btAdapter?.cancelDiscovery() } catch (e: Exception) { }
+        btReceiver?.let {
+            try { context.unregisterReceiver(it) } catch (e: Exception) { }
+        }
+        btReceiver = null
+        btEncontrados.clear(); btListaEscolha = emptyList()
+        wifiReceiver?.let {
+            try { context.unregisterReceiver(it) } catch (e: Exception) { }
+        }
+        wifiReceiver = null
+        pvpProntoEu = false; pvpProntoAmigo = false
+        pvpDenovoEu = false; pvpDenovoAmigo = false
+        pvpPausaAmigo = false
+        pvpSnapshotPendente = null
+        pvpMensagens.clear(); pvpAcoesRemotas.clear()
+    }
+
+    /** Volta pro menu encerrando o PvP (cancelar/sair/perda). */
+    private fun pvpVoltarMenu(avisar: Boolean) {
+        pvpFecharConexao(avisar)
+        pvpConexaoPerdida = false
+        pausado = false; mostrandoComandos = false
+        pvpEtapa = 0
+        tela = Tela.MENU
+    }
+
+    private fun pvpErroSimples(e: Exception): String = when (e) {
+        is ConnectException ->
+            "Não consegui conectar: a sala do amigo não está aberta " +
+                "ou ele recusou. Confira se ele criou a sala."
+        is SocketTimeoutException ->
+            "Tempo esgotado esperando o amigo. Confira o IP e se " +
+                "vocês estão na mesma rede."
+        is UnknownHostException ->
+            "Esse IP não foi encontrado. Confira os números e " +
+                "tente de novo."
+        else -> "Erro de conexão. Confira a rede e tente de novo."
+    }
+
+    private fun ipsLocais(): List<String> {
+        val lista = mutableListOf<String>()
+        try {
+            val interfaces = NetworkInterface.getNetworkInterfaces()
+            while (interfaces != null && interfaces.hasMoreElements()) {
+                val ni = interfaces.nextElement()
+                if (!ni.isUp || ni.isLoopback) continue
+                val enderecos = ni.inetAddresses
+                while (enderecos.hasMoreElements()) {
+                    val addr = enderecos.nextElement()
+                    if (addr is Inet4Address && !addr.isLoopbackAddress) {
+                        addr.hostAddress?.let { lista.add(it) }
+                    }
+                }
+            }
+        } catch (e: Exception) { }
+        return lista
+    }
+
+    /** Comeca o fluxo PvP (criar ou entrar, local Wi-Fi Direct,
+     *  local Bluetooth ou online). */
+    private fun pvpIniciarFluxo(local: Boolean, host: Boolean,
+            bluetooth: Boolean = false) {
+        pvpFecharConexao(avisar = false)
+        modo = Modo.PVP
+        pvpLocal = local; pvpHost = host; pvpBluetooth = bluetooth
+        pvpEtapa = 2
+        pvpConexaoPerdida = false
+        pvpDetalhe = ""
+        if (local && bluetooth) {
+            pvpStatus = "Pedindo permissão do Bluetooth..."
+            val activity = context as? MainActivity
+            if (activity == null) {
+                pvpStatus = "Não consegui pedir a permissão do " +
+                    "Bluetooth neste aparelho."
+            } else activity.pedirPermissaoBluetooth()
+        } else if (local) {
+            pvpStatus = "Pedindo permissão do Wi-Fi..."
+            val activity = context as? MainActivity
+            if (activity == null) {
+                pvpStatus = "Não consegui pedir a permissão do " +
+                    "Wi-Fi neste aparelho."
+            } else activity.pedirPermissaoWifi()
+        } else if (host) {
+            val ips = ipsLocais()
+            pvpStatus = "Sala online criada. Aguardando o amigo " +
+                "entrar..."
+            pvpDetalhe = (if (ips.isEmpty())
+                "Não achei o IP deste aparelho. Confira se o " +
+                    "Wi-Fi está ligado."
+            else "Passe este IP pro amigo: " + ips.joinToString("  ·  ")) +
+                "\nNa mesma rede Wi-Fi funciona direto. Pela " +
+                "internet, pode precisar liberar a porta " +
+                "$PVP_PORTA no roteador."
+            pvpServidorTcp(pvpGeracao)
+        }
+    }
+
+    private fun pvpEntrarOnline(ip: String) {
+        pvpFecharConexao(avisar = false)
+        modo = Modo.PVP
+        pvpLocal = false; pvpHost = false; pvpBluetooth = false
+        pvpEtapa = 2
+        pvpConexaoPerdida = false
+        pvpDetalhe = ""
+        if (ip.isEmpty()) {
+            pvpStatus = "Digite o IP do amigo pra entrar na sala."
+            return
+        }
+        pvpStatus = "Conectando no amigo ($ip)..."
+        pvpConectarTcp(ip, pvpGeracao)
+    }
+
+    fun pvpPermissaoResultado(concedida: Boolean) {
+        if (tela != Tela.PVP || pvpEtapa != 2 || !pvpLocal ||
+            pvpBluetooth) return
+        if (concedida) {
+            pvpIniciarLocal()
+        } else {
+            pvpStatus = "Sem permissão do Wi-Fi o modo local não " +
+                "funciona. Toque em CANCELAR, tente de novo e " +
+                "permita o acesso a aparelhos próximos (nos " +
+                "Android antigos, a localização)."
+            pvpDetalhe = "Nada foi conectado."
+        }
+    }
+
+    private fun temPermissaoWifi(): Boolean {
+        val permissao = if (Build.VERSION.SDK_INT >= 33)
+            Manifest.permission.NEARBY_WIFI_DEVICES
+        else Manifest.permission.ACCESS_FINE_LOCATION
+        return context.checkSelfPermission(permissao) ==
+            PackageManager.PERMISSION_GRANTED
+    }
+
+    // ---- PvP local via Bluetooth (0.9.28) ----
+    // Mesma UX do Wi-Fi Direct: CRIAR SALA / ENTRAR NA SALA,
+    // status em pt-BR e CANCELAR. Quem cria fica visivel e
+    // escuta no RFCOMM (SPP); quem entra procura aparelhos,
+    // escolhe o do amigo na lista e conecta. Conectado, e o
+    // mesmo protocolo em linhas do TCP/Wi-Fi Direct.
+
+    fun pvpPermissaoBluetoothResultado(concedida: Boolean) {
+        if (tela != Tela.PVP || pvpEtapa != 2 || !pvpLocal ||
+            !pvpBluetooth) return
+        if (!concedida) {
+            pvpStatus = "Sem permissão do Bluetooth o modo " +
+                "Bluetooth não funciona. Toque em CANCELAR, " +
+                "tente de novo e permita o acesso a aparelhos " +
+                "próximos (nos Android antigos, a localização)."
+            pvpDetalhe = "Nada foi conectado."
+            return
+        }
+        val manager = context.getSystemService(
+            Context.BLUETOOTH_SERVICE) as? BluetoothManager
+        val adapter = manager?.adapter
+        if (adapter == null) {
+            pvpStatus = "Este aparelho não tem Bluetooth, " +
+                "então esse modo não funciona nele."
+            return
+        }
+        btAdapter = adapter
+        if (!adapter.isEnabled) {
+            pvpStatus = "O Bluetooth está desligado. " +
+                "Pedindo pra ligar..."
+            val activity = context as? MainActivity
+            if (activity == null) pvpBluetoothLigadoResultado(false)
+            else activity.pedirLigarBluetooth()
+        } else pvpIniciarBluetooth()
+    }
+
+    fun pvpBluetoothLigadoResultado(ligado: Boolean) {
+        if (tela != Tela.PVP || pvpEtapa != 2 || !pvpBluetooth) return
+        if (ligado) pvpIniciarBluetooth()
+        else pvpStatus = "Bluetooth desligado. Ligue o " +
+            "Bluetooth dos dois celulares e tente de novo."
+    }
+
+    fun pvpBluetoothVisivelResultado(visivel: Boolean) {
+        if (tela != Tela.PVP || pvpEtapa != 2 || !pvpBluetooth ||
+            !pvpHost || pvpConectado) return
+        pvpDetalhe = if (visivel)
+            "Este celular está visível por 3 minutos: o amigo " +
+                "toca em BLUETOOTH → ENTRAR NA SALA e escolhe " +
+                "este aparelho na lista. Se o Android pedir " +
+                "pareamento, aceite nos dois."
+        else "Você não deixou o celular visível: só entra " +
+            "quem já estiver pareado com este aparelho. Pra " +
+            "deixar visível, toque em CANCELAR e crie a sala " +
+            "de novo aceitando o pedido."
+    }
+
+    private fun pvpIniciarBluetooth() {
+        val adapter = btAdapter ?: return
+        val gen = pvpGeracao
+        if (pvpHost) {
+            pvpStatus = "Sala Bluetooth criada. Aguardando o " +
+                "amigo entrar (ele toca em ENTRAR NA SALA)..."
+            pvpDetalhe = "Sem roteador e sem internet: os dois " +
+                "celulares se ligam direto pelo Bluetooth, " +
+                "lado a lado."
+            val activity = context as? MainActivity
+            activity?.pedirBluetoothVisivel()
+            pvpServidorBluetooth(gen)
+        } else {
+            btEncontrados.clear()
+            // Ja pareados entram na lista de cara
+            try {
+                adapter.bondedDevices?.forEach { aparelho ->
+                    btEncontrados[aparelho.address] = aparelho
+                }
+            } catch (e: Exception) { }
+            val receiver = object : BroadcastReceiver() {
+                override fun onReceive(ctx: Context?,
+                        intent: Intent?) {
+                    if (gen != pvpGeracao || intent == null) return
+                    when (intent.action) {
+                        BluetoothDevice.ACTION_FOUND -> {
+                            @Suppress("DEPRECATION")
+                            val aparelho: BluetoothDevice? =
+                                if (Build.VERSION.SDK_INT >= 33)
+                                    intent.getParcelableExtra(
+                                        BluetoothDevice.EXTRA_DEVICE,
+                                        BluetoothDevice::class.java)
+                                else intent.getParcelableExtra(
+                                    BluetoothDevice.EXTRA_DEVICE)
+                            if (aparelho != null) {
+                                btEncontrados[aparelho.address] =
+                                    aparelho
+                                pvpStatus = "Procurando o celular " +
+                                    "do amigo... (" +
+                                    "${btEncontrados.size} " +
+                                    "aparelho(s) por perto)"
+                            }
+                        }
+                        BluetoothAdapter.ACTION_DISCOVERY_FINISHED ->
+                            pvpBluetoothMostrarLista(gen)
+                    }
+                }
+            }
+            btReceiver = receiver
+            val filtro = IntentFilter().apply {
+                addAction(BluetoothDevice.ACTION_FOUND)
+                addAction(
+                    BluetoothAdapter.ACTION_DISCOVERY_FINISHED)
+            }
+            try {
+                if (Build.VERSION.SDK_INT >= 33) {
+                    context.registerReceiver(receiver, filtro,
+                        Context.RECEIVER_EXPORTED)
+                } else {
+                    context.registerReceiver(receiver, filtro)
+                }
+            } catch (e: Exception) {
+                pvpStatus = "Não consegui preparar o " +
+                    "Bluetooth. Tente de novo."
+                return
+            }
+            pvpStatus = "Procurando o celular do amigo por " +
+                "perto..."
+            pvpDetalhe = "O amigo precisa ter tocado em " +
+                "BLUETOOTH → CRIAR SALA e deixado o celular " +
+                "visível. A lista aparece quando a procura " +
+                "terminar (uns 12 segundos)."
+            try {
+                if (!adapter.startDiscovery()) {
+                    pvpBluetoothMostrarLista(gen)
+                }
+            } catch (e: SecurityException) {
+                pvpPermissaoBluetoothResultado(false)
+            } catch (e: Exception) {
+                pvpStatus = "Erro no Bluetooth. Confira se " +
+                    "ele está ligado e tente de novo."
+            }
+        }
+    }
+
+    private fun nomeBluetooth(aparelho: BluetoothDevice): String {
+        val nome = try { aparelho.name } catch (e: Exception) { null }
+        val pareado = try {
+            aparelho.bondState == BluetoothDevice.BOND_BONDED
+        } catch (e: Exception) { false }
+        return (nome?.takeIf { it.isNotBlank() }
+            ?: "aparelho sem nome") +
+            if (pareado) " (pareado)" else ""
+    }
+
+    private fun pvpBluetoothMostrarLista(gen: Int) {
+        if (gen != pvpGeracao || pvpHost || btConectando ||
+            pvpConectado) return
+        btListaEscolha = btEncontrados.values.toList()
+        if (btListaEscolha.isEmpty()) {
+            pvpStatus = "Não achei nenhum aparelho Bluetooth " +
+                "por perto. Confira se o amigo criou a sala, " +
+                "deixou o celular visível e tente de novo."
+            return
+        }
+        pvpStatus = "Escolha o celular do amigo na lista..."
+        val activity = context as? MainActivity
+        if (activity == null) {
+            pvpStatus = "Não consegui abrir a lista de " +
+                "aparelhos Bluetooth."
+            return
+        }
+        activity.mostrarAparelhosBluetooth(
+            btListaEscolha.map { nomeBluetooth(it) }) { indice ->
+            if (gen != pvpGeracao) return@mostrarAparelhosBluetooth
+            val aparelho = btListaEscolha.getOrNull(indice)
+            if (aparelho == null) {
+                pvpStatus = "Nenhum aparelho escolhido. Toque " +
+                    "em CANCELAR e tente de novo pra procurar " +
+                    "outra vez."
+            } else pvpConectarBluetooth(aparelho, gen)
+        }
+    }
+
+    private fun pvpServidorBluetooth(gen: Int) {
+        if (pvpTcpIniciado || pvpConectado) return
+        pvpTcpIniciado = true
+        Thread {
+            var servidor: BluetoothServerSocket? = null
+            try {
+                val adapter = btAdapter
+                    ?: throw IllegalStateException("sem adapter")
+                servidor = adapter.listenUsingRfcommWithServiceRecord(
+                    "Real Fighters", PVP_BT_UUID)
+                if (gen != pvpGeracao) {
+                    try { servidor.close() } catch (e: Exception) { }
+                    return@Thread
+                }
+                pvpServidor = servidor
+                val socket = servidor.accept()
+                if (gen != pvpGeracao) {
+                    try { socket.close() } catch (e: Exception) { }
+                    return@Thread
+                }
+                pvpSocketPronto(socket, socket.inputStream,
+                    socket.outputStream, gen)
+            } catch (e: Exception) {
+                if (gen == pvpGeracao && !pvpConectado) {
+                    pvpTcpIniciado = false
+                    pvpStatus = "Não consegui abrir a sala " +
+                        "Bluetooth neste aparelho. Confira se o " +
+                        "Bluetooth está ligado e tente de novo."
+                }
+            }
+        }.apply { isDaemon = true }.start()
+    }
+
+    private fun pvpConectarBluetooth(aparelho: BluetoothDevice,
+            gen: Int) {
+        if (btConectando || pvpConectado) return
+        btConectando = true
+        val nome = nomeBluetooth(aparelho)
+        pvpStatus = "Conectando em $nome... Se o Android " +
+            "pedir pareamento, aceite nos dois aparelhos."
+        try { btAdapter?.cancelDiscovery() } catch (e: Exception) { }
+        Thread {
+            try {
+                val socket = aparelho
+                    .createRfcommSocketToServiceRecord(PVP_BT_UUID)
+                socket.connect()
+                if (gen != pvpGeracao) {
+                    try { socket.close() } catch (e: Exception) { }
+                    return@Thread
+                }
+                pvpSocketPronto(socket, socket.inputStream,
+                    socket.outputStream, gen)
+            } catch (e: Exception) {
+                btConectando = false
+                if (gen == pvpGeracao && !pvpConectado) {
+                    pvpStatus = "Não consegui conectar em " +
+                        "$nome. Confira se o amigo criou a sala " +
+                        "Bluetooth, se vocês estão lado a lado " +
+                        "e tente de novo."
+                }
+            }
+        }.apply { isDaemon = true }.start()
+    }
+
+    /** PvP local sem internet/roteador: Wi-Fi Direct. Quem cria
+     *  a sala cria o grupo; quem entra descobre e conecta no
+     *  primeiro aparelho encontrado. Formado o grupo, o dono
+     *  hospeda o TCP na porta 7777 e o outro conecta nele
+     *  (o PLAYER 1 continua sendo quem criou a sala). */
+    private fun pvpIniciarLocal() {
+        if (!temPermissaoWifi()) {
+            pvpPermissaoResultado(false)
+            return
+        }
+        val manager = context.getSystemService(
+            Context.WIFI_P2P_SERVICE) as? WifiP2pManager
+        if (manager == null) {
+            pvpStatus = "Este aparelho não tem Wi-Fi Direct, " +
+                "então o modo local não funciona nele."
+            return
+        }
+        wifiManager = manager
+        val canal = manager.initialize(context,
+            Looper.getMainLooper(), null)
+        wifiCanal = canal
+        if (canal == null) {
+            pvpStatus = "Não consegui ligar o Wi-Fi Direct. " +
+                "Confira se o Wi-Fi está ligado e tente de novo."
+            return
+        }
+        val gen = pvpGeracao
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(ctx: Context?, intent: Intent?) {
+                if (gen != pvpGeracao || intent == null) return
+                when (intent.action) {
+                    WifiP2pManager.WIFI_P2P_STATE_CHANGED_ACTION -> {
+                        val estado = intent.getIntExtra(
+                            WifiP2pManager.EXTRA_WIFI_STATE, -1)
+                        if (estado !=
+                                WifiP2pManager.WIFI_P2P_STATE_ENABLED &&
+                            !pvpConectado) {
+                            pvpStatus = "O Wi-Fi está desligado. " +
+                                "Ligue o Wi-Fi dos dois aparelhos " +
+                                "(não precisa de internet) e " +
+                                "tente de novo."
+                        }
+                    }
+                    WifiP2pManager.WIFI_P2P_PEERS_CHANGED_ACTION -> {
+                        if (!pvpHost && !wifiConectando &&
+                            !pvpConectado) {
+                            try {
+                                manager.requestPeers(canal) { peers ->
+                                    pvpAparelhosEncontrados(
+                                        peers.deviceList.toList(), gen)
+                                }
+                            } catch (e: Exception) { }
+                        }
+                    }
+                    WifiP2pManager.WIFI_P2P_CONNECTION_CHANGED_ACTION -> {
+                        try {
+                            manager.requestConnectionInfo(canal) { info ->
+                                if (gen != pvpGeracao) return@requestConnectionInfo
+                                if (info != null && info.groupFormed) {
+                                    wifiGrupoFormado = true
+                                    if (info.isGroupOwner) {
+                                        if (!pvpConectado) pvpStatus =
+                                            "Grupo local criado. " +
+                                                "Aguardando o amigo " +
+                                                "entrar..."
+                                        pvpServidorTcp(gen)
+                                    } else {
+                                        val ip = info.groupOwnerAddress
+                                            ?.hostAddress
+                                        if (ip != null) {
+                                            pvpStatus = "Amigo " +
+                                                "encontrado. " +
+                                                "Conectando..."
+                                            pvpConectarTcp(ip, gen)
+                                        }
+                                    }
+                                }
+                            }
+                        } catch (e: Exception) { }
+                    }
+                }
+            }
+        }
+        wifiReceiver = receiver
+        val filtro = IntentFilter().apply {
+            addAction(WifiP2pManager.WIFI_P2P_STATE_CHANGED_ACTION)
+            addAction(WifiP2pManager.WIFI_P2P_PEERS_CHANGED_ACTION)
+            addAction(WifiP2pManager.WIFI_P2P_CONNECTION_CHANGED_ACTION)
+            addAction(WifiP2pManager.WIFI_P2P_THIS_DEVICE_CHANGED_ACTION)
+        }
+        try {
+            if (Build.VERSION.SDK_INT >= 33) {
+                context.registerReceiver(receiver, filtro,
+                    Context.RECEIVER_EXPORTED)
+            } else {
+                context.registerReceiver(receiver, filtro)
+            }
+        } catch (e: Exception) {
+            pvpStatus = "Não consegui preparar o Wi-Fi Direct. " +
+                "Tente de novo."
+            return
+        }
+        val listener = object : WifiP2pManager.ActionListener {
+            override fun onSuccess() {
+                if (gen != pvpGeracao) return
+                pvpStatus = if (pvpHost)
+                    "Sala local criada. Aguardando o amigo " +
+                        "entrar (ele toca em ENTRAR NA SALA)..."
+                else "Procurando o aparelho do amigo por perto..."
+                pvpDetalhe = "Sem roteador e sem internet: os " +
+                    "dois celulares se ligam direto pelo Wi-Fi. " +
+                    "Se o Android pedir confirmação, aceite nos " +
+                    "dois aparelhos. Se não encontrar, ligue a " +
+                    "localização dos dois celulares."
+            }
+            override fun onFailure(motivo: Int) {
+                if (gen != pvpGeracao) return
+                pvpStatus = "Não consegui " +
+                    (if (pvpHost) "criar a sala local"
+                     else "procurar aparelhos por perto") +
+                    ". Confira se o Wi-Fi está ligado nos dois " +
+                    "celulares e tente de novo."
+            }
+        }
+        try {
+            if (pvpHost) {
+                // Remove grupo antigo (se sobrou de outra sessao)
+                // e cria o novo em seguida, de qualquer jeito
+                val criar = object : WifiP2pManager.ActionListener {
+                    override fun onSuccess() {
+                        try { manager.createGroup(canal, listener) }
+                        catch (e: Exception) { listener.onFailure(0) }
+                    }
+                    override fun onFailure(motivo: Int) {
+                        try { manager.createGroup(canal, listener) }
+                        catch (e: Exception) { listener.onFailure(0) }
+                    }
+                }
+                manager.removeGroup(canal, criar)
+            } else manager.discoverPeers(canal, listener)
+        } catch (e: SecurityException) {
+            pvpPermissaoResultado(false)
+        } catch (e: Exception) {
+            pvpStatus = "Erro no Wi-Fi Direct. Confira se o " +
+                "Wi-Fi está ligado e tente de novo."
+        }
+    }
+
+    private fun pvpAparelhosEncontrados(
+            aparelhos: List<WifiP2pDevice>, gen: Int) {
+        if (gen != pvpGeracao || pvpHost || wifiConectando ||
+            pvpConectado) return
+        if (aparelhos.isEmpty()) {
+            pvpStatus = "Procurando o aparelho do amigo por perto..."
+            return
+        }
+        // Conecta no primeiro encontrado e mostra qual foi
+        val aparelho = aparelhos[0]
+        wifiConectando = true
+        val nome = aparelho.deviceName?.takeIf { it.isNotBlank() }
+            ?: "aparelho sem nome"
+        pvpStatus = "Encontrado: $nome. Conectando..."
+        val manager = wifiManager; val canal = wifiCanal
+        if (manager == null || canal == null) {
+            wifiConectando = false
+            return
+        }
+        val config = WifiP2pConfig()
+        config.deviceAddress = aparelho.deviceAddress
+        config.groupOwnerIntent = 0 // prefere o amigo como dono do grupo
+        try {
+            manager.connect(canal, config,
+                object : WifiP2pManager.ActionListener {
+                    override fun onSuccess() {
+                        if (gen != pvpGeracao) return
+                        pvpStatus = "Conectando em $nome... Se o " +
+                            "Android pedir confirmação, aceite " +
+                            "nos dois aparelhos."
+                    }
+                    override fun onFailure(motivo: Int) {
+                        if (gen != pvpGeracao) return
+                        wifiConectando = false
+                        pvpStatus = "Não consegui conectar em " +
+                            "$nome. Confira se o amigo criou a " +
+                            "sala e tente de novo."
+                    }
+                })
+        } catch (e: SecurityException) {
+            wifiConectando = false
+            pvpPermissaoResultado(false)
+        } catch (e: Exception) {
+            wifiConectando = false
+            pvpStatus = "Erro ao conectar no aparelho do amigo. " +
+                "Tente de novo."
+        }
+    }
+
+    private fun pvpServidorTcp(gen: Int) {
+        if (pvpTcpIniciado || pvpConectado) return
+        pvpTcpIniciado = true
+        Thread {
+            try {
+                val servidor = ServerSocket()
+                servidor.reuseAddress = true
+                servidor.bind(InetSocketAddress(PVP_PORTA))
+                if (gen != pvpGeracao) {
+                    try { servidor.close() } catch (e: Exception) { }
+                    return@Thread
+                }
+                pvpServidor = servidor
+                val socket = servidor.accept()
+                if (gen != pvpGeracao) {
+                    try { socket.close() } catch (e: Exception) { }
+                    return@Thread
+                }
+                pvpSocketPronto(socket, socket.getInputStream(),
+                    socket.getOutputStream(), gen)
+            } catch (e: Exception) {
+                if (gen == pvpGeracao && !pvpConectado) {
+                    pvpTcpIniciado = false
+                    pvpStatus = "Não consegui abrir a porta " +
+                        "$PVP_PORTA neste aparelho. Ela pode estar " +
+                        "ocupada; feche e tente de novo."
+                }
+            }
+        }.apply { isDaemon = true }.start()
+    }
+
+    private fun pvpConectarTcp(ip: String, gen: Int) {
+        if (pvpTcpIniciado || pvpConectado) return
+        pvpTcpIniciado = true
+        Thread {
+            try {
+                val socket = Socket()
+                socket.connect(InetSocketAddress(ip, PVP_PORTA), 9000)
+                if (gen != pvpGeracao) {
+                    try { socket.close() } catch (e: Exception) { }
+                    return@Thread
+                }
+                pvpSocketPronto(socket, socket.getInputStream(),
+                    socket.getOutputStream(), gen)
+            } catch (e: Exception) {
+                if (gen == pvpGeracao && !pvpConectado) {
+                    pvpTcpIniciado = false
+                    pvpStatus = pvpErroSimples(e)
+                }
+            }
+        }.apply { isDaemon = true }.start()
+    }
+
+    /** Conexao pronta (TCP ou Bluetooth): mesmo protocolo. */
+    private fun pvpSocketPronto(socket: Closeable,
+            entradaFluxo: InputStream, saidaFluxo: OutputStream,
+            gen: Int) {
+        if (socket is Socket) {
+            try { socket.tcpNoDelay = true } catch (e: Exception) { }
+        }
+        pvpSocket = socket
+        try {
+            pvpSaida = PrintWriter(saidaFluxo, true)
+        } catch (e: Exception) {
+            pvpStatus = "Erro ao abrir a conexão com o amigo."
+            return
+        }
+        pvpConectado = true
+        pvpEnviar("HELLO 1")
+        Thread {
+            try {
+                val entrada = BufferedReader(InputStreamReader(
+                    entradaFluxo, "UTF-8"))
+                while (true) {
+                    val linha = entrada.readLine() ?: break
+                    when {
+                        linha.startsWith("SNAP|") ->
+                            pvpSnapshotPendente = linha
+                        linha.startsWith("INPUT ") ->
+                            pvpDirsRemotas =
+                                linha.substring(6).trim()
+                                    .toIntOrNull() ?: 0
+                        linha.startsWith("ACT ") ->
+                            linha.substring(4).trim().toIntOrNull()
+                                ?.let { pvpAcoesRemotas.add(it) }
+                        else -> pvpMensagens.add(linha)
+                    }
+                }
+                pvpCaiu(gen, "A conexão com o amigo caiu.")
+            } catch (e: Exception) {
+                pvpCaiu(gen, "A conexão com o amigo caiu.")
+            }
+        }.apply { isDaemon = true }.start()
+        pvpHandler.post {
+            if (gen != pvpGeracao) return@post
+            modo = Modo.PVP
+            pvpConexaoPerdida = false
+            pvpProntoEu = false; pvpProntoAmigo = false
+            pvpDenovoEu = false; pvpDenovoAmigo = false
+            pvpPausaAmigo = false
+            pvpSelAmigo = outroLutador(selJogador)
+            pvpSkinAmigo = 1
+            selCpu = pvpSelAmigo
+            pvpStatus = "Conectado!"
+            tela = Tela.SELECAO
+            pvpEnviarSelecao()
+            bip(ToneGenerator.TONE_PROP_ACK, 150)
+        }
+    }
+
+    private fun pvpCaiu(gen: Int, motivo: String) {
+        if (gen != pvpGeracao) return
+        pvpHandler.post {
+            if (gen != pvpGeracao) return@post
+            val estavaJogando = tela == Tela.LUTA ||
+                tela == Tela.SELECAO
+            pvpFecharConexao(avisar = false)
+            if (estavaJogando) {
+                // Pausa com aviso; o botao volta pro menu
+                pvpConexaoPerdida = true
+                pvpMotivoPerda = motivo
+            } else if (tela == Tela.PVP) {
+                pvpStatus = motivo + " Toque em CANCELAR e " +
+                    "tente de novo."
+            }
+        }
+    }
+
+    private fun pvpEnviarSelecao() {
+        pvpEnviar("SEL $selJogador ${skinEscolhida[selJogador]} " +
+            if (pvpProntoEu) "1" else "0")
+    }
+
+    private fun pvpEnviarStart() {
+        pvpEnviar("START $pvpSelP1 $pvpSkinP1 $pvpSelP2 " +
+            "$pvpSkinP2 $pvpCenario $pvpTempoRound")
+    }
+
+    /** Host: os dois prontos na selecao, ele decide cenario e
+     *  tempo (opcoes dele) e manda comecar. */
+    private fun pvpHostComecar() {
+        pvpSelP1 = selJogador
+        pvpSkinP1 = skinEscolhida[selJogador]
+        pvpSelP2 = pvpSelAmigo
+        pvpSkinP2 = pvpSkinAmigo
+        pvpCenario = if (cenarioOpcao == 0) Random.nextInt(1, 4)
+            else cenarioOpcao
+        pvpTempoRound = tempoRound
+        pvpProntoEu = false; pvpProntoAmigo = false
+        pvpEnviarStart()
+        comecarPartida()
+    }
+
+    private fun pvpProcessarMensagens() {
+        while (true) {
+            val linha = pvpMensagens.poll() ?: break
+            try {
+                val partes = linha.split(" ")
+                when (partes[0]) {
+                    "SEL" -> {
+                        val idx = partes[1].toInt()
+                            .coerceIn(0, LUTADORES.size - 1)
+                        pvpSelAmigo = idx
+                        pvpSkinAmigo = partes[2].toInt().coerceIn(
+                            1, LUTADORES[idx].skins.size)
+                        pvpProntoAmigo = partes.getOrNull(3) == "1"
+                        if (tela == Tela.SELECAO) selCpu = idx
+                    }
+                    "START" -> if (!pvpHost) {
+                        pvpSelP1 = partes[1].toInt()
+                            .coerceIn(0, LUTADORES.size - 1)
+                        pvpSkinP1 = partes[2].toInt().coerceIn(
+                            1, LUTADORES[pvpSelP1].skins.size)
+                        pvpSelP2 = partes[3].toInt()
+                            .coerceIn(0, LUTADORES.size - 1)
+                        pvpSkinP2 = partes[4].toInt().coerceIn(
+                            1, LUTADORES[pvpSelP2].skins.size)
+                        pvpCenario = partes[5].toInt().coerceIn(1, 3)
+                        pvpTempoRound = partes[6].toInt()
+                            .coerceIn(10, 999)
+                        pvpProntoEu = false; pvpProntoAmigo = false
+                        comecarPartida()
+                    }
+                    "PAUSA" -> pvpPausaAmigo =
+                        partes.getOrNull(1) == "1"
+                    "DENOVO" -> {
+                        pvpDenovoAmigo =
+                            partes.getOrNull(1) == "1"
+                        if (pvpHost && pvpDenovoEu &&
+                            pvpDenovoAmigo && tela == Tela.LUTA &&
+                            fase == 3) {
+                            // Revanche: os dois apertaram DENOVO
+                            pvpEnviarStart()
+                            comecarPartida()
+                        }
+                    }
+                    "SAIR" -> {
+                        val estavaJogando = tela == Tela.LUTA ||
+                            tela == Tela.SELECAO
+                        pvpFecharConexao(avisar = false)
+                        if (estavaJogando) {
+                            pvpConexaoPerdida = true
+                            pvpMotivoPerda =
+                                "O amigo saiu da partida."
+                        }
+                    }
+                    else -> { } // HELLO e desconhecidas: ignora
+                }
+            } catch (e: Exception) { }
+        }
+    }
+
+    /** Rede no loop do jogo (thread da tela): selecao, snapshot
+     *  do host e comandos do convidado. */
+    private fun pvpAtualizarRede(dt: Float) {
+        pvpProcessarMensagens()
+        if (!pvpConectado) return
+        if (tela == Tela.SELECAO) {
+            pvpSelT -= dt
+            if (pvpSelT <= 0f) {
+                pvpSelT = 0.5f
+                pvpEnviarSelecao()
+            }
+            if (pvpHost && pvpProntoEu && pvpProntoAmigo &&
+                !pvpConexaoPerdida) {
+                pvpHostComecar()
+            }
+        } else if (tela == Tela.LUTA) {
+            if (pvpHost) {
+                pvpSnapshotT -= dt
+                if (pvpSnapshotT <= 0f) {
+                    pvpSnapshotT = 1f / 30f
+                    pvpEnviar(pvpMontarSnapshot())
+                }
+            } else {
+                val snapshot = pvpSnapshotPendente
+                if (snapshot != null) {
+                    pvpSnapshotPendente = null
+                    pvpAplicarSnapshot(snapshot)
+                }
+                pvpInputT -= dt
+                val bits = pvpBitsLocais()
+                if (bits != pvpUltimoInput || pvpInputT <= 0f) {
+                    pvpUltimoInput = bits
+                    pvpInputT = 0.1f
+                    pvpEnviar("INPUT $bits")
+                }
+            }
+        }
+    }
+
+    private fun pvpBitsLocais(): Int {
+        var bits = 0
+        if (apertados.contains("esq")) bits = bits or 1
+        if (apertados.contains("dir")) bits = bits or 2
+        if (apertados.contains("cima")) bits = bits or 4
+        if (apertados.contains("baixo")) bits = bits or 8
+        return bits
+    }
+
+    private fun pvpDirsDoBits(bits: Int): Set<String> {
+        val dirs = mutableSetOf<String>()
+        if (bits and 1 != 0) dirs.add("esq")
+        if (bits and 2 != 0) dirs.add("dir")
+        if (bits and 4 != 0) dirs.add("cima")
+        if (bits and 8 != 0) dirs.add("baixo")
+        return dirs
+    }
+
+    /** Host aplica o golpe do amigo assim que couber (livre ou
+     *  na janela de cancelamento), com buffer curto igual ao
+     *  do jogador local. Simples e honesto: sem rollback. */
+    private fun pvpAplicarAcoesRemotas(dt: Float) {
+        if (pvpBufferRemotoT > 0f) {
+            pvpBufferRemotoT -= dt
+            if (pvpBufferRemotoT <= 0f) pvpBufferRemotoTipo = 0
+        }
+        while (true) {
+            val tipo = pvpAcoesRemotas.poll() ?: break
+            if (tipo in 1..8) {
+                pvpBufferRemotoTipo = tipo
+                pvpBufferRemotoT = 0.25f
+            }
+        }
+        val tipo = pvpBufferRemotoTipo
+        if (tipo > 0 && fase == 1 &&
+            (!j2.ocupado() || podeCancelar(j2, tipo))) {
+            pvpBufferRemotoTipo = 0; pvpBufferRemotoT = 0f
+            atacar(j2, tipo, forcado = true)
+        }
+    }
+
+    private fun pvpCodificarLutador(l: Lutador): String {
+        fun b(v: Boolean) = if (v) "1" else "0"
+        return listOf(
+            LUTADORES.indexOf(l.def).toString(), l.skin.toString(),
+            l.x.toString(), l.y.toString(), l.vx.toString(),
+            l.vy.toString(), l.virado.toString(), l.vida.toString(),
+            l.energia.toString(), l.andando.toString(),
+            b(l.agachado), b(l.defendendo), l.ataque.toString(),
+            l.ataqueT.toString(), l.ataqueDur.toString(),
+            l.hitstun.toString(), l.blockstun.toString(),
+            b(l.caido), l.vitorias.toString(), l.piscar.toString(),
+            l.lagT.toString(), l.invulnT.toString(),
+            l.dancaT.toString(), l.escudoT.toString(),
+            l.overclockT.toString(), l.dashT.toString(),
+            l.dashDir.toString(), b(l.correndo),
+            l.agachamento.toString(), l.puloPreT.toString(),
+            l.impulsoT.toString(), l.pousoT.toString(),
+            l.pousoForca.toString(), l.reacaoT.toString(),
+            l.reacaoDur.toString(), l.reacaoTipo.toString(),
+            l.reacaoForca.toString(), l.bloqueioT.toString(),
+            l.recuoT.toString(), l.caidoT.toString(),
+            l.levantarT.toString(), l.ataqueStartup.toString(),
+            l.ataqueAtivoT.toString(),
+            l.ataqueRecuperacao.toString(), b(l.jaAcertou),
+            b(l.puloCortado), b(l.puloCorrida),
+            l.pousoRecuperacao.toString(), b(l.ataqueConectou)
+        ).joinToString(",")
+    }
+
+    private fun pvpMontarSnapshot(): String {
+        val vencedorIdx = when (vencedorRound) {
+            j1 -> 0; j2 -> 1; else -> -1
+        }
+        val projeteisTxt = if (projeteis.isEmpty()) "-"
+            else projeteis.joinToString(";") { pr ->
+                var flags = 0
+                if (pr.folhaTech) flags = flags or 1
+                if (pr.notaMusical) flags = flags or 2
+                if (pr.raioCibernetico) flags = flags or 4
+                "${pr.x},${pr.y},${pr.vx},${pr.dono},${pr.dano},$flags"
+            }
+        val pausa = if (pausado || pvpPausaAmigo) 1 else 0
+        return "SNAP|$fase|$timer|$round|$cenario|$pausa|$tremor|" +
+            "$comboHits|$comboT|$comboTextoT|$vencedorIdx|$anuncio|" +
+            pvpCodificarLutador(j1) + "|" +
+            pvpCodificarLutador(j2) + "|" + projeteisTxt
+    }
+
+    private fun pvpAplicarLutador(atual: Lutador, texto: String,
+            lado: Int): Lutador {
+        val v = texto.split(",")
+        fun f(i: Int) = v[i].toFloat()
+        fun b(i: Int) = v[i] == "1"
+        val defIdx = v[0].toInt().coerceIn(0, LUTADORES.size - 1)
+        val skin = v[1].toInt().coerceIn(
+            1, LUTADORES[defIdx].skins.size)
+        val l = if (atual.def != LUTADORES[defIdx] ||
+            atual.skin != skin) {
+            Lutador(LUTADORES[defIdx], f(2), lado, skin)
+        } else atual
+        l.x = f(2); l.y = f(3); l.vx = f(4); l.vy = f(5)
+        l.virado = v[6].toInt(); l.vida = f(7); l.energia = f(8)
+        l.andando = v[9].toInt(); l.agachado = b(10)
+        l.defendendo = b(11); l.ataque = v[12].toInt()
+        l.ataqueT = f(13); l.ataqueDur = f(14)
+        l.hitstun = f(15); l.blockstun = f(16); l.caido = b(17)
+        l.vitorias = v[18].toInt(); l.piscar = f(19)
+        l.lagT = f(20); l.invulnT = f(21); l.dancaT = f(22)
+        l.escudoT = f(23); l.overclockT = f(24); l.dashT = f(25)
+        l.dashDir = v[26].toInt(); l.correndo = b(27)
+        l.agachamento = f(28); l.puloPreT = f(29)
+        l.impulsoT = f(30); l.pousoT = f(31); l.pousoForca = f(32)
+        l.reacaoT = f(33); l.reacaoDur = f(34)
+        l.reacaoTipo = v[35].toInt(); l.reacaoForca = f(36)
+        l.bloqueioT = f(37); l.recuoT = f(38); l.caidoT = f(39)
+        l.levantarT = f(40); l.ataqueStartup = f(41)
+        l.ataqueAtivoT = f(42); l.ataqueRecuperacao = f(43)
+        l.jaAcertou = b(44); l.puloCortado = b(45)
+        l.puloCorrida = b(46); l.pousoRecuperacao = f(47)
+        l.ataqueConectou = b(48)
+        return l
+    }
+
+    /** Convidado aplica o estado que o host mandou. Particulas
+     *  de impacto sao locais (faísca quando a vida cai). */
+    private fun pvpAplicarSnapshot(linha: String) {
+        try {
+            val campos = linha.split("|")
+            if (campos.size < 15) return
+            fase = campos[1].toInt()
+            timer = campos[2].toFloat()
+            round = campos[3].toInt()
+            cenario = campos[4].toInt().coerceIn(1, 3)
+            pvpPausaAmigo = campos[5] == "1" && !pausado
+            tremor = max(tremor, campos[6].toFloat())
+            comboHits = campos[7].toInt()
+            comboT = campos[8].toFloat()
+            comboTextoT = campos[9].toFloat()
+            vencedorRound = when (campos[10].toInt()) {
+                0 -> j1; 1 -> j2; else -> null
+            }
+            anuncio = campos[11]
+            j1 = pvpAplicarLutador(j1, campos[12], 0)
+            j2 = pvpAplicarLutador(j2, campos[13], 1)
+            if (vencedorRound != null && campos[10].toInt() == 0)
+                vencedorRound = j1
+            if (vencedorRound != null && campos[10].toInt() == 1)
+                vencedorRound = j2
+            projeteis.clear()
+            val projeteisTxt = campos[14]
+            if (projeteisTxt != "-") {
+                for (item in projeteisTxt.split(";")) {
+                    val v = item.split(",")
+                    val flags = v[5].toInt()
+                    projeteis.add(Projetil(v[0].toFloat(),
+                        v[1].toFloat(), v[2].toFloat(),
+                        v[3].toInt(), v[4].toFloat(),
+                        folhaTech = flags and 1 != 0,
+                        notaMusical = flags and 2 != 0,
+                        raioCibernetico = flags and 4 != 0))
+                }
+            }
+            if (pvpVidaAnterior1 >= 0f &&
+                j1.vida < pvpVidaAnterior1 - 0.5f) {
+                faiscas(j1.x, CHAO - 130f - j1.y, j2.def.aura)
+            }
+            if (pvpVidaAnterior2 >= 0f &&
+                j2.vida < pvpVidaAnterior2 - 0.5f) {
+                faiscas(j2.x, CHAO - 130f - j2.y, j1.def.aura)
+            }
+            pvpVidaAnterior1 = j1.vida
+            pvpVidaAnterior2 = j2.vida
+        } catch (e: Exception) { }
+    }
+
     // ---------------- desenho ----------------
 
     override fun onDraw(canvas: Canvas) {
@@ -1905,6 +3241,7 @@ class JogoView(context: Context) : View(context) {
             Tela.SELECAO -> desenharSelecao(canvas)
             Tela.OPCOES -> desenharOpcoes(canvas)
             Tela.CREDITOS -> desenharCreditos(canvas)
+            Tela.PVP -> desenharPvp(canvas)
             Tela.LUTA -> desenharLuta(canvas)
         }
         canvas.restore()
@@ -2139,6 +3476,9 @@ class JogoView(context: Context) : View(context) {
         }
     }
 
+    // 0.9.26: cenario em proporcao KOF (bar 88%, letreiro fora do
+    // HUD, balcao/bancos menores que os lutadores, pes em CHAO=452;
+    // lutador 252px = 47% da tela, nem gigante nem longe demais).
     private fun desenharCenario(c: Canvas) {
         val bmp = obterCenario()
         if (bmp != null) {
@@ -2226,22 +3566,24 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.9.25", 480f, 524f, 17f,
+        texto(c, "versão 0.9.28", 480f, 524f, 17f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
     private fun desenharMenu(c: Canvas) {
         desenharGrade(c)
         desenharChamas(c, 0.72f)
-        desenharLogo(c, 94f, 172f)
-        texto(c, "By DarknessMetal7", 480f, 196f, 19f,
+        desenharLogo(c, 80f, 146f)
+        texto(c, "By DarknessMetal7", 480f, 168f, 18f,
             Color.rgb(216, 180, 254), negrito = false)
         // Opcoes em paineis inclinados, mesmo estilo do titulo
+        // (6 itens com o 2 JOGADORES: logo menor e passo menor)
         val descricoes = listOf("escada: vença todos", "escolha o oponente",
-            "aprenda os golpes", "tempo, som e cenário", "quem fez o jogo")
+            "contra um amigo", "aprenda os golpes",
+            "tempo, som e cenário", "quem fez o jogo")
         for ((i, nome) in opcoesMenu.withIndex()) {
-            val y = 212f + i * 58f
-            val r = RectF(262f, y, 698f, y + 50f)
+            val y = 182f + i * 52f
+            val r = RectF(232f, y, 728f, y + 44f)
             botoes["menu$i"] = r
             val caminho = Path()
             caminho.moveTo(r.left + 22f, r.top)
@@ -2260,13 +3602,144 @@ class JogoView(context: Context) : View(context) {
             // Faixa roxa na esquerda + seta
             p.color = Color.rgb(109, 40, 217)
             c.drawRect(r.left + 14f, r.top + 6f, r.left + 24f, r.bottom - 6f, p)
-            texto(c, "▶", r.left + 52f, y + 36f, 26f, Color.rgb(250, 204, 21))
-            texto(c, nome, 345f, y + 36f, 32f, Color.WHITE, Paint.Align.LEFT)
-            texto(c, descricoes[i], r.right - 30f, y + 34f, 16f,
+            texto(c, "▶", r.left + 52f, y + 31f, 24f, Color.rgb(250, 204, 21))
+            texto(c, nome, 345f, y + 31f, 29f, Color.WHITE, Paint.Align.LEFT)
+            texto(c, descricoes[i], r.right - 30f, y + 29f, 15f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.9.25 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.9.28 - toque numa opção", 480f, 524f, 17f,
             Color.rgb(180, 160, 210), negrito = false)
+    }
+
+
+    /** Quebra texto longo em linhas pra caber na tela PvP. */
+    private fun quebrarTexto(textoLongo: String,
+            maxChars: Int): List<String> {
+        val linhas = mutableListOf<String>()
+        for (paragrafo in textoLongo.split("\n")) {
+            var resto = paragrafo.trim()
+            while (resto.length > maxChars) {
+                var corte = resto.lastIndexOf(' ', maxChars)
+                if (corte <= 0) corte = maxChars
+                linhas.add(resto.substring(0, corte).trim())
+                resto = resto.substring(corte).trim()
+            }
+            if (resto.isNotEmpty()) linhas.add(resto)
+        }
+        return linhas
+    }
+
+    private fun botaoPvp(c: Canvas, chave: String, y: Float,
+            titulo: String, descricao: String,
+            destaque: Boolean = false, altura: Float = 74f) {
+        val r = RectF(212f, y, 748f, y + altura)
+        botoes[chave] = r
+        caixa(c, r, if (destaque) Color.rgb(109, 40, 217)
+            else Color.argb(225, 20, 10, 38),
+            if (destaque) Color.rgb(250, 204, 21)
+            else Color.rgb(139, 92, 246), 14f)
+        texto(c, titulo, 480f, y + altura / 2f -
+            if (descricao.isEmpty()) -10f else 1f, 30f, Color.WHITE)
+        if (descricao.isNotEmpty()) {
+            texto(c, descricao, 480f, y + altura - 13f, 16f,
+                Color.rgb(216, 180, 254), negrito = false)
+        }
+    }
+
+    /** Tela 2 JOGADORES: LOCAL SEM INTERNET / BLUETOOTH /
+     *  ONLINE, depois
+     *  CRIAR SALA / ENTRAR NA SALA e o status da conexao. */
+    private fun desenharPvp(c: Canvas) {
+        desenharGrade(c)
+        desenharChamas(c, 0.6f)
+        desenharLogo(c, 74f, 134f)
+        texto(c, "2 JOGADORES", 480f, 176f, 44f, Color.WHITE)
+        when (pvpEtapa) {
+            0 -> {
+                texto(c, "jogue contra um amigo, cada um no seu celular",
+                    480f, 206f, 18f, Color.rgb(200, 180, 230),
+                    negrito = false)
+                botaoPvp(c, "pvpLocal", 214f, "LOCAL SEM INTERNET",
+                    "Wi-Fi Direct, lado a lado, sem roteador",
+                    destaque = true, altura = 62f)
+                botaoPvp(c, "pvpBluetooth", 284f, "BLUETOOTH",
+                    "lado a lado pelo Bluetooth, sem internet",
+                    altura = 62f)
+                botaoPvp(c, "pvpOnline", 354f, "ONLINE",
+                    "pela rede Wi-Fi ou pela internet (porta $PVP_PORTA)",
+                    altura = 62f)
+                botaoPvp(c, "pvpVoltar", 424f, "VOLTAR", "",
+                    altura = 62f)
+            }
+            1 -> {
+                texto(c, when {
+                    pvpBluetooth -> "BLUETOOTH: um cria a sala e " +
+                        "o outro entra, celulares lado a lado"
+                    pvpLocal -> "LOCAL SEM INTERNET: um cria a " +
+                        "sala e o outro entra, celulares por perto"
+                    else -> "ONLINE: um cria a sala e passa o " +
+                        "IP pro outro"
+                },
+                    480f, 206f, 18f, Color.rgb(200, 180, 230),
+                    negrito = false)
+                botaoPvp(c, "pvpCriar", 228f, "CRIAR SALA",
+                    "você é o PLAYER 1 e escolhe cenário e tempo",
+                    destaque = true)
+                botaoPvp(c, "pvpEntrar", 318f, "ENTRAR NA SALA",
+                    "você é o PLAYER 2")
+                botaoPvp(c, "pvpVoltar", 408f, "VOLTAR", "")
+            }
+            else -> {
+                texto(c, when {
+                    pvpBluetooth -> "BLUETOOTH"
+                    pvpLocal -> "LOCAL SEM INTERNET"
+                    else -> "ONLINE"
+                }, 480f, 206f, 18f,
+                    Color.rgb(250, 204, 21))
+                // Status claro em pt-BR + detalhe (IP, aparelho...)
+                var y = 248f
+                for (linhaTxt in quebrarTexto(pvpStatus, 46)) {
+                    texto(c, linhaTxt, 480f, y, 25f, Color.WHITE)
+                    y += 33f
+                }
+                if (pvpDetalhe.isNotEmpty()) {
+                    y += 8f
+                    for (linhaTxt in quebrarTexto(pvpDetalhe, 58)) {
+                        texto(c, linhaTxt, 480f, y, 17f,
+                            Color.rgb(200, 180, 230), negrito = false)
+                        y += 24f
+                    }
+                }
+                if ((tempoGlobal * 1.4f) % 1f < 0.68f &&
+                    !pvpConectado) {
+                    texto(c, "• • •", 480f, 424f, 26f,
+                        Color.rgb(250, 204, 21))
+                }
+                botaoPvp(c, "pvpCancelar", 440f, "CANCELAR",
+                    "encerra a conexão e volta ao menu")
+            }
+        }
+    }
+
+    /** Aviso de conexao perdida (pausa a luta/selecao). */
+    private fun desenharConexaoPerdida(c: Canvas) {
+        p.color = Color.argb(185, 0, 0, 0)
+        c.drawRect(0f, 0f, VW, VH, p)
+        caixa(c, RectF(190f, 150f, 770f, 400f),
+            Color.argb(245, 20, 10, 38), Color.rgb(239, 68, 68), 18f)
+        texto(c, "CONEXÃO PERDIDA", 480f, 212f, 42f,
+            Color.rgb(248, 113, 113))
+        var y = 254f
+        for (linhaTxt in quebrarTexto(pvpMotivoPerda, 44)) {
+            texto(c, linhaTxt, 480f, y, 22f, Color.WHITE,
+                negrito = false)
+            y += 30f
+        }
+        val r = RectF(310f, 318f, 650f, 374f)
+        botoes["pvpMenuPerda"] = r
+        caixa(c, r, Color.rgb(109, 40, 217),
+            Color.rgb(250, 204, 21), 14f)
+        texto(c, "VOLTAR AO MENU", 480f, 354f, 27f, Color.WHITE)
     }
 
     /** Retrato: recorte do rosto/ombros do sprite idle da skin. */
@@ -2418,7 +3891,17 @@ class JogoView(context: Context) : View(context) {
         val defJogador = LUTADORES[selJogador]
         val defCpu = LUTADORES[selCpu]
         val skin = skinEscolhida[selJogador]
-        val skinCpu = skinEscolhida[selCpu]
+        val skinCpu = if (ehPvp()) pvpSkinAmigo
+            else skinEscolhida[selCpu]
+        // PvP: esquerda e sempre o host (PLAYER 1) e direita o
+        // convidado (PLAYER 2), igual nos dois aparelhos. Cada
+        // um edita o seu lado (selJogador = minha escolha,
+        // selCpu = escolha do amigo vinda da rede).
+        val euEsquerda = !ehPvp() || pvpHost
+        val defEsq = if (euEsquerda) defJogador else defCpu
+        val defDir = if (euEsquerda) defCpu else defJogador
+        val skinEsqValor = if (euEsquerda) skin else skinCpu
+        val skinDirValor = if (euEsquerda) skinCpu else skin
 
         // Imagem grande dos selecionados dos lados, atras da grade
         p.color = Color.argb(76, 168, 85, 247)
@@ -2432,11 +3915,11 @@ class JogoView(context: Context) : View(context) {
         // esquerda olha pra direita (virado=1), direita pra esquerda
         // (virado=-1). A correcao do idle que nasce pra esquerda
         // (Darkness skin 1) fica centralizada em desenharSprite.
-        desenharLutador(c, Lutador(defJogador, 138f, 0, skin),
-            138f, 542f, 1, 1.92f / defJogador.alturaEscala,
+        desenharLutador(c, Lutador(defEsq, 138f, 0, skinEsqValor),
+            138f, 542f, 1, 1.92f / defEsq.alturaEscala,
             idleForcado = true)
-        desenharLutador(c, Lutador(defCpu, 822f, 1, skinCpu),
-            822f, 542f, -1, 1.92f / defCpu.alturaEscala,
+        desenharLutador(c, Lutador(defDir, 822f, 1, skinDirValor),
+            822f, 542f, -1, 1.92f / defDir.alturaEscala,
             idleForcado = true)
 
         // Topo centro: menu/voltar e o infinito, como na referencia
@@ -2454,36 +3937,58 @@ class JogoView(context: Context) : View(context) {
             Modo.ARCADE -> "ARCADE"
             Modo.VERSUS -> "MODO VERSUS"
             Modo.TREINO -> "MODO TREINO"
+            Modo.PVP -> if (pvpHost) "2 JOGADORES · VOCÊ É O PLAYER 1"
+                else "2 JOGADORES · VOCÊ É O PLAYER 2"
         }, 480f, 102f, 15f, Color.rgb(216, 180, 254), negrito = false)
 
-        // Costume no topo: jogador a esquerda (setas tocam), CPU a direita
-        texto(c, "COSTUME", 14f, 24f, 15f, Color.rgb(250, 204, 21), Paint.Align.LEFT)
-        texto(c, defJogador.skins[skin - 1], 250f, 24f, 13f,
+        // Costume no topo: setas no MEU lado (no PvP o convidado
+        // edita o lado direito, PLAYER 2); o outro lado mostra a
+        // skin do amigo/CPU, sem setas
+        texto(c, if (euEsquerda) "COSTUME" else "COSTUME AMIGO",
+            14f, 24f, 15f, Color.rgb(250, 204, 21), Paint.Align.LEFT)
+        texto(c, defEsq.skins[skinEsqValor - 1], 250f, 24f, 13f,
             Color.rgb(216, 180, 254), Paint.Align.RIGHT, negrito = false)
         p.color = Color.rgb(250, 204, 21)
         c.drawRect(14f, 30f, 250f, 52f, p)
         val rEsq = RectF(14f, 30f, 52f, 52f)
         val rDir = RectF(212f, 30f, 250f, 52f)
-        botoes["skinEsq"] = rEsq
-        botoes["skinDir"] = rDir
         p.color = Color.rgb(109, 40, 217)
         c.drawRect(rEsq, p); c.drawRect(rDir, p)
-        texto(c, "◀", rEsq.centerX(), 47f, 18f, Color.WHITE)
-        texto(c, "▶", rDir.centerX(), 47f, 18f, Color.WHITE)
-        texto(c, "%02d / %02d".format(skin, defJogador.skins.size),
+        if (euEsquerda) {
+            botoes["skinEsq"] = rEsq
+            botoes["skinDir"] = rDir
+            texto(c, "◀", rEsq.centerX(), 47f, 18f, Color.WHITE)
+            texto(c, "▶", rDir.centerX(), 47f, 18f, Color.WHITE)
+        } else {
+            texto(c, "1P", rEsq.centerX(), 47f, 14f, Color.WHITE)
+            texto(c, "1P", rDir.centerX(), 47f, 14f, Color.WHITE)
+        }
+        texto(c, "%02d / %02d".format(skinEsqValor, defEsq.skins.size),
             132f, 47f, 18f, Color.rgb(30, 16, 8))
-        texto(c, defCpu.skins[skinCpu - 1], 710f, 24f, 13f,
+        texto(c, defDir.skins[skinDirValor - 1], 710f, 24f, 13f,
             Color.rgb(216, 180, 254), Paint.Align.LEFT, negrito = false)
-        texto(c, "COSTUME CPU", 946f, 24f, 15f,
-            Color.rgb(248, 113, 113), Paint.Align.RIGHT)
+        texto(c, when {
+            ehPvp() && !euEsquerda -> "COSTUME"
+            ehPvp() -> "COSTUME AMIGO"
+            else -> "COSTUME CPU"
+        }, 946f, 24f, 15f, Color.rgb(248, 113, 113), Paint.Align.RIGHT)
         p.color = Color.rgb(220, 38, 38)
         c.drawRect(710f, 30f, 946f, 52f, p)
+        val rDirEsq = RectF(710f, 30f, 748f, 52f)
+        val rDirDir = RectF(908f, 30f, 946f, 52f)
         p.color = Color.rgb(60, 16, 30)
-        c.drawRect(710f, 30f, 748f, 52f, p)
-        c.drawRect(908f, 30f, 946f, 52f, p)
-        texto(c, "2P", 729f, 47f, 14f, Color.WHITE)
-        texto(c, "2P", 927f, 47f, 14f, Color.WHITE)
-        texto(c, "%02d / %02d".format(skinCpu, defCpu.skins.size),
+        c.drawRect(rDirEsq, p)
+        c.drawRect(rDirDir, p)
+        if (ehPvp() && !euEsquerda) {
+            botoes["skinEsq"] = rDirEsq
+            botoes["skinDir"] = rDirDir
+            texto(c, "◀", rDirEsq.centerX(), 47f, 18f, Color.WHITE)
+            texto(c, "▶", rDirDir.centerX(), 47f, 18f, Color.WHITE)
+        } else {
+            texto(c, "2P", 729f, 47f, 14f, Color.WHITE)
+            texto(c, "2P", 927f, 47f, 14f, Color.WHITE)
+        }
+        texto(c, "%02d / %02d".format(skinDirValor, defDir.skins.size),
             828f, 47f, 18f, Color.WHITE)
 
         // Nome grande embaixo, na direcao da canela de cada selecionado
@@ -2497,13 +4002,13 @@ class JogoView(context: Context) : View(context) {
             c.drawRect(faixa.left, faixa.top, faixa.right, faixa.top + 3f, p)
             c.drawRect(faixa.left, faixa.bottom - 3f, faixa.right, faixa.bottom, p)
         }
-        textoContornoSelecao(c, defJogador.nome, 138f, 442f, 38f,
+        textoContornoSelecao(c, defEsq.nome, 138f, 442f, 38f,
             Color.WHITE, Color.rgb(109, 40, 217))
-        textoContornoSelecao(c, defCpu.nome, 822f, 442f, 38f,
+        textoContornoSelecao(c, defDir.nome, 822f, 442f, 38f,
             Color.WHITE, Color.rgb(185, 28, 28))
-        texto(c, "${defJogador.apelido} · ${defJogador.titulo}", 138f, 470f, 14f,
+        texto(c, "${defEsq.apelido} · ${defEsq.titulo}", 138f, 470f, 14f,
             Color.rgb(216, 180, 254), negrito = false)
-        texto(c, "${defCpu.apelido} · ${defCpu.titulo}", 822f, 470f, 14f,
+        texto(c, "${defDir.apelido} · ${defDir.titulo}", 822f, 470f, 14f,
             Color.rgb(216, 180, 254), negrito = false)
 
         // Grade grande no centro: 6 + 10 + 10 + 6 quadrinhos; so os
@@ -2523,6 +4028,22 @@ class JogoView(context: Context) : View(context) {
                     val def = LUTADORES[indice]
                     botoes["lutador$indice"] = r
                     desenharCelulaSelecao(c, def, skinEscolhida[indice], r)
+                    if (indice == selCpu && indice != selJogador ||
+                        ehPvp() && indice == selCpu) {
+                        // Amigo/CPU: contorno vermelho por fora
+                        // (no PvP pode ser o mesmo lutador que o meu)
+                        val margem = if (indice == selJogador) 5f else 2f
+                        p.style = Paint.Style.STROKE; p.strokeWidth = 3f
+                        p.color = Color.rgb(248, 113, 113)
+                        c.drawRect(RectF(r.left - margem, r.top - margem,
+                            r.right + margem, r.bottom + margem), p)
+                        p.style = Paint.Style.FILL
+                        p.color = Color.rgb(220, 38, 38)
+                        c.drawRect(r.right - 20f, r.top, r.right, r.top + 16f, p)
+                        texto(c, if (ehPvp() && pvpHost) "2P"
+                            else if (ehPvp()) "1P" else "2P",
+                            r.right - 10f, r.top + 13f, 11f, Color.WHITE)
+                    }
                     if (indice == selJogador) {
                         val aceso = (tempoGlobal * 2.5f) % 1f < 0.65f
                         p.style = Paint.Style.STROKE; p.strokeWidth = 4f
@@ -2533,17 +4054,9 @@ class JogoView(context: Context) : View(context) {
                         p.style = Paint.Style.FILL
                         p.color = Color.rgb(250, 204, 21)
                         c.drawRect(r.left, r.top, r.left + 20f, r.top + 16f, p)
-                        texto(c, "1P", r.left + 10f, r.top + 13f, 11f,
+                        texto(c, if (ehPvp() && !pvpHost) "2P" else "1P",
+                            r.left + 10f, r.top + 13f, 11f,
                             Color.rgb(30, 16, 8))
-                    } else if (indice == selCpu) {
-                        p.style = Paint.Style.STROKE; p.strokeWidth = 3f
-                        p.color = Color.rgb(248, 113, 113)
-                        c.drawRect(RectF(r.left - 2f, r.top - 2f,
-                            r.right + 2f, r.bottom + 2f), p)
-                        p.style = Paint.Style.FILL
-                        p.color = Color.rgb(220, 38, 38)
-                        c.drawRect(r.right - 20f, r.top, r.right, r.top + 16f, p)
-                        texto(c, "2P", r.right - 10f, r.top + 13f, 11f, Color.WHITE)
                     }
                 } else {
                     // Quadrinho vazio, esperando personagem futuro
@@ -2573,7 +4086,7 @@ class JogoView(context: Context) : View(context) {
 
         // Caixa larga do canto esquerdo so no Versus/Treino (trocar
         // oponente); no Arcade ela nao existe, sem quadrado vazio.
-        if (modo != Modo.ARCADE) {
+        if (modo == Modo.VERSUS || modo == Modo.TREINO) {
             val rEsquerda = RectF(281f, 348f, 353f, 412f)
             caixa(c, rEsquerda, Color.argb(235, 12, 6, 28),
                 Color.rgb(139, 92, 246), 4f)
@@ -2590,6 +4103,13 @@ class JogoView(context: Context) : View(context) {
             Color.rgb(250, 204, 21), Color.rgb(109, 40, 217))
         texto(c, when {
             roletaAtiva -> "ROLETA GIRANDO..."
+            ehPvp() && pvpProntoEu && pvpProntoAmigo ->
+                "os dois prontos, começando..."
+            ehPvp() && pvpProntoEu ->
+                "você está pronto! aguardando o amigo..."
+            ehPvp() && pvpProntoAmigo ->
+                "o amigo está pronto! escolha e aperte PRONTO"
+            ehPvp() -> "escolha seu lutador e aperte PRONTO"
             modo == Modo.ARCADE -> "Oponentes: " +
                 arcadeOponentes.joinToString(" → ") { LUTADORES[it].nome }
             modo == Modo.VERSUS -> "toque num retrato ou no ? de chamas"
@@ -2597,9 +4117,16 @@ class JogoView(context: Context) : View(context) {
         }, 480f, 460f, 15f, Color.rgb(200, 180, 230), negrito = false)
         val rLutar = RectF(370f, 472f, 590f, 518f)
         botoes["lutar"] = rLutar
-        caixa(c, rLutar, Color.rgb(109, 40, 217), Color.rgb(250, 204, 21), 4f)
-        texto(c, "LUTAR! ▶", rLutar.centerX(), 503f, 24f, Color.WHITE)
-        texto(c, "versão 0.9.25", 480f, 533f, 12f,
+        caixa(c, rLutar,
+            if (ehPvp() && pvpProntoEu) Color.rgb(22, 101, 52)
+            else Color.rgb(109, 40, 217),
+            Color.rgb(250, 204, 21), 4f)
+        texto(c, when {
+            ehPvp() && pvpProntoEu -> "PRONTO ✓"
+            ehPvp() -> "PRONTO! ▶"
+            else -> "LUTAR! ▶"
+        }, rLutar.centerX(), 503f, 24f, Color.WHITE)
+        texto(c, "versão 0.9.28", 480f, 533f, 12f,
             Color.rgb(150, 130, 185), negrito = false)
 
         // Player 1 / Player 2 nos cantos de baixo, como na referencia
@@ -2609,13 +4136,20 @@ class JogoView(context: Context) : View(context) {
         caixa(c, p2, Color.argb(240, 12, 6, 28), Color.rgb(248, 113, 113), 6f)
         texto(c, "PLAYER", 20f, 508f, 13f, Color.WHITE, Paint.Align.LEFT)
         texto(c, "1", 30f, 531f, 30f, Color.rgb(250, 204, 21), Paint.Align.LEFT)
-        desenharRetrato(c, defJogador, skin, RectF(78f, 495f, 118f, 529f))
-        texto(c, "VOCÊ", 126f, 522f, 15f, Color.rgb(250, 204, 21), Paint.Align.LEFT)
+        desenharRetrato(c, defEsq, skinEsqValor, RectF(78f, 495f, 118f, 529f))
+        texto(c, if (!ehPvp() || pvpHost) "VOCÊ" else "AMIGO" +
+            if (ehPvp() && pvpProntoAmigo) " ✓" else "",
+            126f, 522f, 15f, Color.rgb(250, 204, 21), Paint.Align.LEFT)
         texto(c, "PLAYER", 940f, 508f, 13f, Color.WHITE, Paint.Align.RIGHT)
         texto(c, "2", 930f, 531f, 30f, Color.rgb(248, 113, 113), Paint.Align.RIGHT)
-        desenharRetrato(c, defCpu, skinCpu, RectF(842f, 495f, 882f, 529f))
-        texto(c, if (modo == Modo.TREINO) "OPONENTE" else "CPU",
-            834f, 522f, 15f, Color.rgb(248, 113, 113), Paint.Align.RIGHT)
+        desenharRetrato(c, defDir, skinDirValor, RectF(842f, 495f, 882f, 529f))
+        texto(c, when {
+            ehPvp() && !pvpHost -> "VOCÊ"
+            ehPvp() -> "AMIGO" + if (pvpProntoAmigo) " ✓" else ""
+            modo == Modo.TREINO -> "OPONENTE"
+            else -> "CPU"
+        }, 834f, 522f, 15f, Color.rgb(248, 113, 113), Paint.Align.RIGHT)
+        if (ehPvp() && pvpConexaoPerdida) desenharConexaoPerdida(c)
     }
 
     private fun desenharOpcoes(c: Canvas) {
@@ -2855,9 +4389,28 @@ class JogoView(context: Context) : View(context) {
             texto(c, if (campeao) "🏆 CAMPEÃO DO REAL FIGHTERS!" else "VITÓRIA", 480f, 112f, 40f, Color.rgb(250,204,21))
             texto(c, venc.def.nomeCompleto, 480f, 152f, 36f, Color.WHITE)
             val proxima = modo == Modo.ARCADE && j1.vitorias >= 2 && !campeao
+            if (ehPvp()) {
+                texto(c, when {
+                    pvpDenovoEu && pvpDenovoAmigo ->
+                        "os dois querem revanche, começando..."
+                    pvpDenovoEu ->
+                        "aguardando o amigo apertar DENOVO..."
+                    pvpDenovoAmigo ->
+                        "o amigo quer revanche! aperte DENOVO"
+                    else -> "revanche só se os dois apertarem DENOVO"
+                }, 480f, 326f, 19f, Color.rgb(200, 180, 230),
+                    negrito = false)
+            }
             val r = RectF(280f, 336f, 680f, 398f); botoes["denovo"] = r
-            caixa(c, r, Color.rgb(109,40,217), Color.rgb(250,204,21), 16f)
-            texto(c, if (proxima) "PRÓXIMO OPONENTE ▶" else "REVANCHE", 480f, 377f, 32f, Color.WHITE)
+            caixa(c, r, if (ehPvp() && pvpDenovoEu)
+                Color.rgb(22, 101, 52) else Color.rgb(109,40,217),
+                Color.rgb(250,204,21), 16f)
+            texto(c, when {
+                proxima -> "PRÓXIMO OPONENTE ▶"
+                ehPvp() && pvpDenovoEu -> "DENOVO ✓"
+                ehPvp() -> "DENOVO ▶"
+                else -> "REVANCHE"
+            }, 480f, 377f, 32f, Color.WHITE)
             val r2 = RectF(340f, 412f, 620f, 466f); botoes["menu"] = r2
             caixa(c, r2, Color.argb(220,20,10,38), Color.rgb(139,92,246))
             texto(c, "MENU", 480f, 449f, 30f, Color.WHITE)
@@ -2869,15 +4422,34 @@ class JogoView(context: Context) : View(context) {
                 desenharComandos(c)
             } else {
                 texto(c, "PAUSADO", 480f, 118f, 54f, Color.WHITE)
-                val itens = listOf("continuar" to "CONTINUAR", "comandos" to "COMANDOS", "reiniciar" to "REINICIAR LUTA", "opcoesPausa" to "OPÇÕES", "sair" to "SAIR PRO MENU")
+                // PvP: sem reiniciar/opcoes (dessincroniza); sair
+                // avisa o amigo antes de fechar a conexao
+                val itens = if (ehPvp()) listOf(
+                    "continuar" to "CONTINUAR",
+                    "comandos" to "COMANDOS",
+                    "sair" to "SAIR PRO MENU")
+                else listOf("continuar" to "CONTINUAR", "comandos" to "COMANDOS", "reiniciar" to "REINICIAR LUTA", "opcoesPausa" to "OPÇÕES", "sair" to "SAIR PRO MENU")
+                val y0 = if (ehPvp()) 190f else 140f
                 for ((i, item) in itens.withIndex()) {
-                    val r = RectF(320f, 140f + i * 62f, 640f, 194f + i * 62f)
+                    val r = RectF(320f, y0 + i * 62f, 640f, y0 + 54f + i * 62f)
                     botoes[item.first] = r
                     caixa(c, r, Color.argb(220, 20, 10, 38), Color.rgb(139, 92, 246))
-                    texto(c, item.second, 480f, 176f + i * 62f, 27f, Color.WHITE)
+                    texto(c, item.second, 480f, y0 + 36f + i * 62f, 27f, Color.WHITE)
                 }
             }
+        } else if (ehPvp() && pvpPausaAmigo && !pvpConexaoPerdida) {
+            p.color = Color.argb(150, 0, 0, 0)
+            c.drawRect(0f, 0f, VW, VH, p)
+            texto(c, "PAUSADO PELO AMIGO", 480f, 230f, 44f, Color.WHITE)
+            texto(c, "aguardando ele continuar...", 480f, 272f, 22f,
+                Color.rgb(200, 180, 230), negrito = false)
+            val r = RectF(330f, 310f, 630f, 364f)
+            botoes["sair"] = r
+            caixa(c, r, Color.argb(220, 20, 10, 38),
+                Color.rgb(139, 92, 246))
+            texto(c, "SAIR PRO MENU", 480f, 346f, 26f, Color.WHITE)
         }
+        if (ehPvp() && pvpConexaoPerdida) desenharConexaoPerdida(c)
     }
 
     /** Ajuda de comandos (pausa > COMANDOS), pt-BR. */
@@ -3008,6 +4580,9 @@ class JogoView(context: Context) : View(context) {
         texto(c, if (modo == Modo.TREINO) "∞" else max(0, timer.toInt() + 1).toString(),
             480f, 60f, 40f, Color.WHITE)
         if (modo == Modo.ARCADE) texto(c, "ARCADE ${arcadeEtapa+1}/${arcadeOponentes.size}", 92f, 122f, 18f, Color.rgb(250,204,21), Paint.Align.LEFT)
+        if (ehPvp()) texto(c, if (pvpHost) "2 JOGADORES · PLAYER 1"
+            else "2 JOGADORES · PLAYER 2", 92f, 122f, 18f,
+            Color.rgb(250,204,21), Paint.Align.LEFT)
         if (comboHits >= 2 && comboT > 0f) texto(c, "${comboHits} HITS!", 120f, 150f, 34f, Color.rgb(250,204,21), Paint.Align.LEFT)
         if (comboTextoT > 0f) texto(c, "COMBO SOCO-SOCO-CHUTE +4!", 480f, 150f, 28f, Color.rgb(216,180,254))
         // Retratos estilo KOF nas pontas das barras
@@ -3089,7 +4664,8 @@ class JogoView(context: Context) : View(context) {
         desenharDirecionalArcade(c)
         botaoRedondo(c, "soco", 690f, 408f, 46f, "SOCO", Color.rgb(239, 68, 68))
         botaoRedondo(c, "chute", 795f, 408f, 46f, "CHUTE", Color.rgb(56, 189, 248))
-        botaoRedondo(c, "especial", 900f, 408f, 46f, j1.def.botaoEspecial, Color.rgb(168, 85, 247))
+        val defLocal = if (ehConvidadoPvp()) j2.def else j1.def
+        botaoRedondo(c, "especial", 900f, 408f, 46f, defLocal.botaoEspecial, Color.rgb(168, 85, 247))
         botaoRedondo(c, "taunt", 480f, 460f, 40f, "TAUNT", Color.rgb(250, 204, 21))
     }
 
@@ -3815,7 +5391,15 @@ class JogoView(context: Context) : View(context) {
             MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> {
                 val idx = event.actionIndex
                 val (vx, vy) = converter(event.getX(idx), event.getY(idx))
-                val nome = if (tela == Tela.LUTA && !pausado && pontoNoDirecional(vx, vy)) {
+                val overlay = listOf("pvpMenuPerda", "denovo", "menu",
+                    "voltarComandos", "continuar", "comandos",
+                    "reiniciar", "opcoesPausa", "sair")
+                    .firstOrNull { chave ->
+                        botoes[chave]?.contains(vx, vy) == true
+                    }
+                val nome = if (overlay != null) {
+                    overlay
+                } else if (tela == Tela.LUTA && !pausado && pontoNoDirecional(vx, vy)) {
                     "direcional"
                 } else {
                     botoes.entries.firstOrNull {
@@ -3858,17 +5442,18 @@ class JogoView(context: Context) : View(context) {
      *  Prioridade do especial: cima (unico) > baixo (forte) >
      *  frente (7) > tras (8) > especial normal. Frente = direcao
      *  do oponente (virado). */
-    private fun tipoAcaoAtual(nome: String): Int = when (nome) {
+    private fun tipoAcaoAtual(nome: String,
+            l: Lutador = j1): Int = when (nome) {
         "soco" -> 1
         "chute" -> 2
         "taunt" -> 4
         else -> when {
             apertados.contains("cima") -> 6
             apertados.contains("baixo") -> 5
-            (j1.virado == 1 && apertados.contains("dir")) ||
-                (j1.virado == -1 && apertados.contains("esq")) -> 7
-            (j1.virado == 1 && apertados.contains("esq")) ||
-                (j1.virado == -1 && apertados.contains("dir")) -> 8
+            (l.virado == 1 && apertados.contains("dir")) ||
+                (l.virado == -1 && apertados.contains("esq")) -> 7
+            (l.virado == 1 && apertados.contains("esq")) ||
+                (l.virado == -1 && apertados.contains("dir")) -> 8
             else -> 3
         }
     }
@@ -3894,16 +5479,69 @@ class JogoView(context: Context) : View(context) {
                     when (nome) {
                         "menu0" -> { modo = Modo.ARCADE; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
                         "menu1" -> { modo = Modo.VERSUS; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
-                        "menu2" -> { modo = Modo.TREINO; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
-                        "menu3" -> { opcoesDeLuta=false; tela = Tela.OPCOES }
-                        "menu4" -> tela = Tela.CREDITOS
+                        "menu2" -> { modo = Modo.PVP; pvpEtapa = 0; tela = Tela.PVP }
+                        "menu3" -> { modo = Modo.TREINO; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
+                        "menu4" -> { opcoesDeLuta=false; tela = Tela.OPCOES }
+                        "menu5" -> tela = Tela.CREDITOS
                     }
                 }
             }
+            Tela.PVP -> {
+                bip(ToneGenerator.TONE_PROP_BEEP, 80)
+                when (nome) {
+                    "pvpLocal" -> {
+                        pvpLocal = true; pvpBluetooth = false
+                        pvpEtapa = 1
+                    }
+                    "pvpBluetooth" -> {
+                        pvpLocal = true; pvpBluetooth = true
+                        pvpEtapa = 1
+                    }
+                    "pvpOnline" -> {
+                        pvpLocal = false; pvpBluetooth = false
+                        pvpEtapa = 1
+                    }
+                    "pvpCriar" -> pvpIniciarFluxo(pvpLocal,
+                        host = true, bluetooth = pvpBluetooth)
+                    "pvpEntrar" -> {
+                        if (pvpLocal) {
+                            pvpIniciarFluxo(local = true,
+                                host = false,
+                                bluetooth = pvpBluetooth)
+                        } else {
+                            val activity = context as? MainActivity
+                            if (activity == null) {
+                                pvpEtapa = 2
+                                pvpStatus = "Não consegui abrir a " +
+                                    "caixa pra digitar o IP."
+                            } else {
+                                activity.pedirIpAmigo { ip ->
+                                    pvpEntrarOnline(ip)
+                                }
+                            }
+                        }
+                    }
+                    "pvpVoltar" -> {
+                        if (pvpEtapa == 1) pvpEtapa = 0
+                        else tela = Tela.MENU
+                    }
+                    // Cancelar volta ao menu e encerra a conexao
+                    "pvpCancelar" -> pvpVoltarMenu(avisar = true)
+                }
+            }
             Tela.SELECAO -> {
+                if (ehPvp() && pvpConexaoPerdida) {
+                    if (nome == "pvpMenuPerda")
+                        pvpVoltarMenu(avisar = false)
+                    return
+                }
                 if (roletaAtiva) {
                     // Durante o giro so o voltar responde (cancela)
-                    if (nome == "voltar") { roletaAtiva = false; tela = Tela.MENU }
+                    if (nome == "voltar") {
+                        roletaAtiva = false
+                        if (ehPvp()) pvpVoltarMenu(avisar = true)
+                        else tela = Tela.MENU
+                    }
                     return
                 }
                 when {
@@ -3913,6 +5551,10 @@ class JogoView(context: Context) : View(context) {
                         skinEscolhida[selJogador] =
                             (skinEscolhida[selJogador] - 1 + delta + def.skins.size) %
                                 def.skins.size + 1
+                        if (ehPvp()) {
+                            pvpProntoEu = false
+                            pvpEnviarSelecao()
+                        }
                         bip(ToneGenerator.TONE_PROP_BEEP, 70)
                     }
                     nome == "trocarCpu" -> {
@@ -3920,6 +5562,7 @@ class JogoView(context: Context) : View(context) {
                         bip(ToneGenerator.TONE_PROP_BEEP, 80)
                     }
                     nome == "aleatorio" -> {
+                        if (ehPvp()) pvpProntoEu = false
                         roletaAtiva = true
                         roletaT = 1.0f
                         roletaPassoT = 0f
@@ -3928,16 +5571,34 @@ class JogoView(context: Context) : View(context) {
                     nome.startsWith("lutador") -> {
                         selJogador = nome.removePrefix("lutador").toInt()
                         sincronizarSelecao()
+                        if (ehPvp()) {
+                            // Trocar de lutador desfaz o PRONTO e
+                            // o amigo ve a nova escolha na hora
+                            pvpProntoEu = false
+                            pvpEnviarSelecao()
+                        }
                         bip(ToneGenerator.TONE_PROP_BEEP, 80)
                     }
                     nome == "lutar" -> {
+                        if (ehPvp()) {
+                            // PRONTO! (tocar de novo desfaz); a
+                            // luta comeca quando os dois estiverem
+                            // prontos e o host mandar comecar
+                            pvpProntoEu = !pvpProntoEu
+                            pvpEnviarSelecao()
+                            bip(ToneGenerator.TONE_PROP_ACK, 150)
+                            return
+                        }
                         if (modo == Modo.ARCADE) {
                             arcadeOponentes = LUTADORES.indices.filter { it != selJogador }
                             arcadeEtapa = 0; selCpu = arcadeOponentes[0]
                         }
                         bip(ToneGenerator.TONE_PROP_ACK, 150); comecarPartida()
                     }
-                    nome == "voltar" -> tela = Tela.MENU
+                    nome == "voltar" -> {
+                        if (ehPvp()) pvpVoltarMenu(avisar = true)
+                        else tela = Tela.MENU
+                    }
                 }
             }
             Tela.CREDITOS -> { if (nome == "voltar") tela = Tela.MENU }
@@ -3954,27 +5615,81 @@ class JogoView(context: Context) : View(context) {
                 bip(ToneGenerator.TONE_PROP_BEEP, 70)
             }
             Tela.LUTA -> {
+                if (ehPvp() && pvpConexaoPerdida) {
+                    if (nome == "pvpMenuPerda")
+                        pvpVoltarMenu(avisar = false)
+                    return
+                }
                 if (pausado) {
                     when (nome) {
                         "comandos" -> mostrandoComandos = true
                         "voltarComandos" -> mostrandoComandos = false
-                        "continuar" -> { pausado = false; mostrandoComandos = false }
-                        "reiniciar" -> { pausado = false; comecarPartida() }
-                        "opcoesPausa" -> { opcoesDeLuta = true; tela = Tela.OPCOES }
-                        "sair" -> { pausado = false; mostrandoComandos = false; tela = Tela.MENU }
+                        "continuar" -> {
+                            pausado = false; mostrandoComandos = false
+                            if (ehPvp()) pvpEnviar("PAUSA 0")
+                        }
+                        "reiniciar" -> if (!ehPvp()) {
+                            pausado = false; comecarPartida()
+                        }
+                        "opcoesPausa" -> if (!ehPvp()) {
+                            opcoesDeLuta = true; tela = Tela.OPCOES
+                        }
+                        "sair" -> {
+                            if (ehPvp()) pvpVoltarMenu(avisar = true)
+                            else {
+                                pausado = false
+                                mostrandoComandos = false
+                                tela = Tela.MENU
+                            }
+                        }
                     }
                     return
                 }
+                if (ehPvp() && pvpPausaAmigo) {
+                    if (nome == "sair") pvpVoltarMenu(avisar = true)
+                    return
+                }
                 when (nome) {
-                    "pausa" -> pausado = true
+                    "pausa" -> {
+                        pausado = true
+                        if (ehPvp()) pvpEnviar("PAUSA 1")
+                    }
                     "denovo" -> {
+                        if (ehPvp()) {
+                            // Revanche so com os dois apertando
+                            pvpDenovoEu = !pvpDenovoEu
+                            pvpEnviar("DENOVO " +
+                                if (pvpDenovoEu) "1" else "0")
+                            if (pvpHost && pvpDenovoEu &&
+                                pvpDenovoAmigo && fase == 3) {
+                                pvpEnviarStart()
+                                comecarPartida()
+                            }
+                            bip(ToneGenerator.TONE_PROP_BEEP, 80)
+                            return
+                        }
                         if (modo == Modo.ARCADE && j1.vitorias >= 2 && !campeao) {
                             arcadeEtapa++; selCpu = arcadeOponentes[arcadeEtapa]
                         }
                         comecarPartida()
                     }
-                    "menu" -> tela = Tela.MENU
+                    "menu" -> {
+                        if (ehPvp()) pvpVoltarMenu(avisar = true)
+                        else tela = Tela.MENU
+                    }
                     "soco", "chute", "especial", "taunt" -> {
+                        if (ehConvidadoPvp()) {
+                            // Manda na hora, com frente/tras/
+                            // baixo/cima ja resolvidos pelo meu
+                            // lutador (j2); o host aplica quando
+                            // couber, com buffer curto
+                            if (fase == 1) {
+                                pvpEnviar("ACT " +
+                                    tipoAcaoAtual(nome, j2))
+                                bip(ToneGenerator.TONE_PROP_BEEP, 40)
+                            }
+                            return
+                        }
                         // Buffer de comando (0.9.25): se esta no meio
                         // de golpe, hitstun, blockstun ou pouso,
                         // guarda o toque (com a direcao do momento)
