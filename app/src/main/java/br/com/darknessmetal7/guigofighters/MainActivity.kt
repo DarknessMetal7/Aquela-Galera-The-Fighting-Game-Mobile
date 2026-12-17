@@ -38,6 +38,7 @@ import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.ToneGenerator
 import android.os.Bundle
+import android.view.Choreographer
 import android.view.MotionEvent
 import android.view.View
 import android.view.WindowManager
@@ -67,7 +68,13 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- * Real Fighters Mobile 0.9.32 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
+ * Real Fighters Mobile 0.10.0 (edicao profissional: vsync +
+ * timestep fixo de 60Hz, camera dinamica, mais quadros de animacao
+ * com movimento secundario em faixas, cenario vivo em camadas,
+ * som estereo com pan pela posicao e musica mais rica; mesmos
+ * personagens aprovados, mecanicas KOF, PvP, 3 contra 3 e
+ * Assombrado, sem asset/codigo copiado de terceiros).
+ * Antes: 0.9.33 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
  * magia das trevas), Batuta, O Barbudo (personagem do Rodolpho, Tank lento
  * de golpes fortes, tipo Hugo do SFIII: 3rd Strike), Nuscas Samambaia
  * (atacante e meio Tank, serio de computador: janela de erro e lag),
@@ -424,51 +431,63 @@ data class QuadroAnim(val pose: String, val dx: Float = 0f,
     val dy: Float = 0f, val escX: Float = 1f,
     val escY: Float = 1f, val rot: Float = 0f)
 
-// Idle/guarda: 6 quadros, respiracao e balanco da guarda
+// Idle/guarda: 8 quadros, respiracao e balanco da guarda (0.10.0)
 val QUADROS_IDLE = listOf(
     QuadroAnim("idle", dy = 0f),
     QuadroAnim("idle", dy = -2f, escY = 1.01f),
     QuadroAnim("andar", dy = -3f, rot = 1f),
+    QuadroAnim("andar", dy = -2f, rot = 1.5f),
     QuadroAnim("idle", dy = -2f, escY = 1.01f),
     QuadroAnim("idle", dy = 0f, escY = 0.99f),
-    QuadroAnim("andar", dy = -1f, rot = -1f))
-// Andar pra frente: 8 quadros, passo completo com sobe-e-desce
+    QuadroAnim("andar", dy = -1f, rot = -1f),
+    QuadroAnim("idle", dy = -1f, rot = -0.5f))
+// Andar pra frente: 10 quadros, passo completo com sobe-e-desce
 val QUADROS_ANDAR = listOf(
     QuadroAnim("andar", dy = 0f, rot = 2f),
-    QuadroAnim("andar", dy = -4f, rot = 3f),
+    QuadroAnim("andar", dy = -3f, rot = 2.5f),
+    QuadroAnim("andar", dy = -5f, rot = 3f),
     QuadroAnim("idle", dy = -6f, rot = 2f),
     QuadroAnim("idle", dy = -3f, rot = 1f),
     QuadroAnim("andar", dy = 0f, rot = 2f),
-    QuadroAnim("andar", dy = -4f, rot = 3f),
+    QuadroAnim("andar", dy = -3f, rot = 2.5f),
+    QuadroAnim("andar", dy = -5f, rot = 3f),
     QuadroAnim("idle", dy = -6f, rot = 2f),
     QuadroAnim("idle", dy = -3f, rot = 1f))
-// Recuar: 6 quadros, passo curto e tronco pra tras
+// Recuar: 8 quadros, passo curto e tronco pra tras
 val QUADROS_RECUAR = listOf(
     QuadroAnim("andar", dy = 0f, rot = -3f),
+    QuadroAnim("andar", dy = -2f, rot = -3.5f),
     QuadroAnim("idle", dy = -3f, rot = -4f),
     QuadroAnim("idle", dy = -1f, rot = -3f),
     QuadroAnim("andar", dy = 0f, rot = -3f),
+    QuadroAnim("andar", dy = -2f, rot = -3.5f),
     QuadroAnim("idle", dy = -3f, rot = -4f),
     QuadroAnim("idle", dy = -1f, rot = -3f))
-// Correr/dash: 6 quadros rapidos, tronco inclinado, passada larga
+// Correr/dash: 8 quadros rapidos, tronco inclinado, passada larga
 val QUADROS_CORRER = listOf(
     QuadroAnim("andar", dy = 0f, escX = 1.03f, escY = 0.97f, rot = 6f),
-    QuadroAnim("andar", dy = -7f, escY = 1.02f, rot = 8f),
+    QuadroAnim("andar", dy = -5f, escY = 1.0f, rot = 7f),
+    QuadroAnim("andar", dy = -8f, escY = 1.02f, rot = 8f),
     QuadroAnim("idle", dy = -10f, escY = 1.03f, rot = 7f),
     QuadroAnim("idle", dy = -5f, rot = 6f),
     QuadroAnim("andar", dy = 0f, escX = 1.03f, escY = 0.97f, rot = 6f),
+    QuadroAnim("andar", dy = -6f, escY = 1.01f, rot = 8f),
     QuadroAnim("idle", dy = -8f, escY = 1.02f, rot = 8f))
-// Vitoria: 4 quadros de comemoracao; taunt: 4 de provocacao
+// Vitoria: 6 quadros; taunt: 6 de provocacao (0.10.0)
 val QUADROS_VITORIA = listOf(
     QuadroAnim("vitoria", dy = 0f),
-    QuadroAnim("vitoria", dy = -5f, escY = 1.02f),
+    QuadroAnim("vitoria", dy = -4f, escY = 1.02f),
+    QuadroAnim("vitoria", dy = -6f, rot = -1f),
     QuadroAnim("idle", dy = -2f),
-    QuadroAnim("vitoria", dy = -3f, rot = -2f))
+    QuadroAnim("vitoria", dy = -3f, rot = -2f),
+    QuadroAnim("vitoria", dy = -1f))
 val QUADROS_TAUNT = listOf(
     QuadroAnim("taunt", dy = 0f, rot = 2f),
+    QuadroAnim("taunt", dy = -2f, rot = 3f),
     QuadroAnim("taunt", dy = -3f, rot = 4f),
     QuadroAnim("idle", dy = -1f),
-    QuadroAnim("taunt", dy = -2f, rot = 3f))
+    QuadroAnim("taunt", dy = -2f, rot = 3f),
+    QuadroAnim("taunt", dy = 0f, rot = 1f))
 
 /**
  * Estilo mecanico de cada lutador (0.9.25), inspirado na logica
@@ -691,7 +710,15 @@ class JogoView(context: Context) : View(context) {
     // Resolucao virtual: tudo e desenhado em 960x540 e escalado pra tela.
     private val VW = 960f
     private val VH = 540f
-    private val CHAO = 452f
+    // 0.9.33: lutador GRANDE tipo video de luta 2D - 330px de base
+    // (61% da altura da tela, antes 252px/47%) e chao mais baixo
+    // (468) pra cabeca nao colar no HUD. So visual: mecanicas,
+    // alcances, hitboxes, PvP e sons nao mudam.
+    private val CHAO = 468f
+    private val ALTURA_LUTADOR = 330f
+    // Fator 330/252: escala os offsets em px do desenho (smear,
+    // escudo, aura, deslocamentos) junto com o sprite maior
+    private val FATOR_TAMANHO = 1.31f
 
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     private var tela = Tela.TITULO
@@ -747,6 +774,14 @@ class JogoView(context: Context) : View(context) {
     private var comboT = 0f
     private var comboSeq = mutableListOf<Int>()
     private var comboTextoT = 0f
+    // 0.10.0: camera dinamica (zoom suave quando os lutadores
+    // se aproximam, seguindo o ponto medio), aviso de
+    // contra-ataque, pop do contador de combo e duck da musica
+    private var cameraZoom = 1f
+    private var cameraMeio = 480f
+    private var contraT = 0f
+    private var comboPopT = 0f
+    private var musicaDuckT = 0f
     private var opcoesDeLuta = false
     private var tom: ToneGenerator? = null
 
@@ -892,26 +927,46 @@ class JogoView(context: Context) : View(context) {
         }
     }
 
-    fun pausarLoop() { rodando = false; pararMusica() }
+    fun pausarLoop() {
+        rodando = false
+        Choreographer.getInstance().removeFrameCallback(loop)
+        pararMusica()
+    }
     fun retomarLoop() {
         if (!rodando) {
             rodando = true
-            ultimoMs = System.currentTimeMillis()
-            post(loop)
+            ultimoMs = 0L
+            acumulador = 0f
+            Choreographer.getInstance().postFrameCallback(loop)
             iniciarMusica()
         }
     }
 
-    private val loop = object : Runnable {
-        override fun run() {
+    // 0.10.0: loop no vsync (Choreographer) + simulacao em
+    // timestep FIXO de 60Hz com acumulador: a luta roda igual
+    // em tela de 60/90/120Hz, sem acelerar nem engasgar, e o
+    // host do PvP simula sempre no mesmo ritmo. No maximo 4
+    // passos por frame; atraso maior e descartado (sem espiral).
+    private var acumulador = 0f
+    private val loop = object : Choreographer.FrameCallback {
+        override fun doFrame(frameTimeNanos: Long) {
             if (!rodando) return
-            val agora = System.currentTimeMillis()
-            var dt = (agora - ultimoMs) / 1000f
-            ultimoMs = agora
-            if (dt > 0.04f) dt = 0.04f
-            atualizar(dt)
+            Choreographer.getInstance().postFrameCallback(this)
+            val agoraMs = frameTimeNanos / 1_000_000L
+            if (ultimoMs == 0L) ultimoMs = agoraMs
+            var dt = (agoraMs - ultimoMs) / 1000f
+            ultimoMs = agoraMs
+            if (dt > 0.10f) dt = 0.10f
+            acumulador += dt
+            val passo = 1f / 60f
+            var passos = 0
+            while (acumulador >= passo && passos < 4) {
+                atualizar(passo)
+                acumulador -= passo
+                passos++
+            }
+            if (passos == 4) acumulador = 0f
             invalidate()
-            postDelayed(this, 10)
         }
     }
 
@@ -1103,7 +1158,11 @@ class JogoView(context: Context) : View(context) {
 
     /** Toca um PCM curto numa AudioTrack estatica e libera no
      *  fim. Limite de trilhas simultaneas pra nao estourar. */
-    private fun tocarPcm(dados: ShortArray, volume: Float): Boolean {
+    // 0.10.0: saida ESTEREO com pan (posicao do lutador na tela
+    // vira posicao no fone). O PCM gerado continua mono; o pan
+    // e aplicado ao intercalar L/R, com lei de potencia igual.
+    private fun tocarPcm(dados: ShortArray, volume: Float,
+            pan: Float = 0f): Boolean {
         val itTrilhas = trilhasEfeito.iterator()
         while (itTrilhas.hasNext()) {
             val velha = itTrilhas.next()
@@ -1124,11 +1183,21 @@ class JogoView(context: Context) : View(context) {
                 .setAudioFormat(AudioFormat.Builder()
                     .setSampleRate(sr)
                     .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
                     .build())
-                .setBufferSizeInBytes(dados.size * 2)
+                .setBufferSizeInBytes(dados.size * 4)
                 .setTransferMode(AudioTrack.MODE_STATIC).build()
-            track.write(dados, 0, dados.size)
+            val panOk = pan.coerceIn(-1f, 1f)
+            val ganhoL = kotlin.math.sqrt((1f - panOk) / 2f) * 1.414f
+            val ganhoR = kotlin.math.sqrt((1f + panOk) / 2f) * 1.414f
+            val estereo = ShortArray(dados.size * 2)
+            for (i in dados.indices) {
+                estereo[i * 2] = (dados[i] * ganhoL)
+                    .toInt().coerceIn(-32767, 32767).toShort()
+                estereo[i * 2 + 1] = (dados[i] * ganhoR)
+                    .toInt().coerceIn(-32767, 32767).toShort()
+            }
+            track.write(estereo, 0, estereo.size)
             track.setVolume(volume.coerceIn(0f, 1f))
             trilhasEfeito.add(track)
             track.setNotificationMarkerPosition(dados.size)
@@ -1150,7 +1219,8 @@ class JogoView(context: Context) : View(context) {
     /** Som de efeito com cache + freio anti-spam por chave.
      *  Se a sintese falhar, cai pro bip de reserva. */
     private fun somEfeito(nome: String, tipo: String,
-            volume: Float, forca: Float = 0.5f) {
+            volume: Float, forca: Float = 0.5f,
+            pan: Float = 0f) {
         if (!somLigado) return
         val chave = "$nome|$tipo|" +
             (forca * 3f).toInt().coerceIn(0, 3)
@@ -1165,7 +1235,7 @@ class JogoView(context: Context) : View(context) {
             val dados = cacheEfeitos.getOrPut(chave) {
                 gerarEfeito(nome, tipo, forca)
             }
-            if (!tocarPcm(dados, volume))
+            if (!tocarPcm(dados, volume, pan))
                 bip(ToneGenerator.TONE_PROP_BEEP, 50)
         } catch (e: Exception) {
             bip(ToneGenerator.TONE_PROP_BEEP, 50)
@@ -1183,7 +1253,9 @@ class JogoView(context: Context) : View(context) {
 
     private fun somLutador(l: Lutador, tipo: String,
             forca: Float = 0.5f) =
-        somEfeito(l.def.nome, tipo, volumeDe(l), forca)
+        // Pan pela posicao na tela: esquerda soa na esquerda
+        somEfeito(l.def.nome, tipo, volumeDe(l), forca,
+            ((l.x / VW) * 1.5f - 0.75f).coerceIn(-0.8f, 0.8f))
 
     /** Som de menu/anuncio (mover, confirmar, voltar, erro,
      *  roleta, pronto, lutem, ko), sem timbre de lutador. */
@@ -1210,7 +1282,7 @@ class JogoView(context: Context) : View(context) {
      *  de volume pra nao clipar nem cobrir os efeitos). */
     private fun gerarMusica(tema: Int): ShortArray {
         val sr = 22050
-        val segundos = if (tema == 3) 12 else 8
+        val segundos = 16 // 0.10.0: loop de 16s (4 compassos)
         val total = sr * segundos
         val dados = ShortArray(total)
         var semente = 987654L + tema * 131L
@@ -1313,10 +1385,54 @@ class JogoView(context: Context) : View(context) {
                         v += ruido() * 0.18
                 }
             }
+            // 0.10.0: cama de acordes (pad) seguindo a harmonia
+            // do tema + frase de lead na segunda metade do loop,
+            // pra musica nao repetir igual a cada 8 segundos.
+            // Terror fica so no drone (sem pad/lead).
+            if (tema != 3) {
+                val compasso = (t / 4.0).toInt() % 4
+                val raiz = when (tema) {
+                    1 -> doubleArrayOf(110.0, 87.3, 130.8, 98.0)
+                    2 -> doubleArrayOf(82.4, 82.4, 73.4, 98.0)
+                    else -> doubleArrayOf(82.4, 65.4, 98.0, 73.4)
+                }[compasso]
+                val respiroPad = 0.55 + 0.45 *
+                    sin(2.0 * Math.PI * (t % 4.0) / 4.0)
+                v += (sin(2.0 * Math.PI * raiz * 2.0 * t) * 0.055 +
+                    sin(2.0 * Math.PI * raiz * 2.52 * t) * 0.040 +
+                    sin(2.0 * Math.PI * raiz * 3.0 * t) * 0.045) *
+                    respiroPad
+                if (t >= 8.0) { // lead: frase curta por compasso
+                    val passoLead = ((t - 8.0) * 2).toInt() % 16
+                    val escalaLead = doubleArrayOf(4.0, 4.76, 6.0,
+                        4.76, 4.0, 3.0, 3.56, 4.0, 4.0, 4.76, 6.0,
+                        7.13, 6.0, 4.76, 4.0, 3.0)
+                    val fLead = raiz * escalaLead[passoLead]
+                    val noLead = ((t - 8.0) * 2) % 1.0
+                    val envLead = Math.pow(1.0 - noLead, 1.2)
+                    v += (sin(2.0 * Math.PI * fLead * t) * 0.085 +
+                        sin(2.0 * Math.PI * fLead * 2.0 * t) *
+                            0.030) * envLead
+                }
+                // Virada de bateria no fim de cada 8s
+                val virada = t % 8.0
+                if (virada > 7.5 && (t * 16).toInt() % 2 == 0)
+                    v += ruido() * 0.10 * (virada - 7.5) * 2.0
+            }
             dados[i] = (v.coerceIn(-0.80, 0.80) * 32767.0)
                 .toInt().toShort()
         }
-        return dados
+        // 0.10.0: abre em estereo com atraso curto no canal
+        // direito (12ms) - largura de palco sem eco exagerado.
+        // O retorno ja vem intercalado L/R.
+        val atraso = sr * 12 / 1000
+        val estereo = ShortArray(total * 2)
+        for (i in 0 until total) {
+            estereo[i * 2] = dados[i]
+            val j = if (i >= atraso) i - atraso else i - atraso + total
+            estereo[i * 2 + 1] = (dados[j] * 0.92f).toInt().toShort()
+        }
+        return estereo
     }
 
     private fun tocarMusica(tema: Int, dados: ShortArray) {
@@ -1330,12 +1446,13 @@ class JogoView(context: Context) : View(context) {
                 .setAudioFormat(AudioFormat.Builder()
                     .setSampleRate(sr)
                     .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
                     .build())
                 .setBufferSizeInBytes(dados.size * 2)
                 .setTransferMode(AudioTrack.MODE_STATIC).build()
             track.write(dados, 0, dados.size)
-            track.setLoopPoints(0, dados.size, -1)
+            // dados ja intercalados L/R: loop em frames
+            track.setLoopPoints(0, dados.size / 2, -1)
             // Terror mais baixo (ambiente), resto equilibrado
             track.setVolume(if (tema == 3) 0.42f else 0.50f)
             track.play()
@@ -1403,22 +1520,28 @@ class JogoView(context: Context) : View(context) {
     }
 
     /**
-     * Tratamento pixel-art estilo SNK/KOF (0.9.32), pra nao parecer
-     * PNG colado nem joguinho de crianca: reduz com nearest pra
-     * 210px de altura (pixel crocante ao ampliar, mas sem achatar o
+     * Tratamento pixel-art estilo SNK/KOF (0.9.32, detalhe maior
+     * na 0.9.33), pra nao parecer PNG colado nem joguinho de
+     * crianca: reduz com nearest pra 300px de altura (a fonte tem
+     * 340px; pixel crocante ao ampliar pro lutador de 330px, mas
+     * sem achatar o
      * rosto), saturacao +22% e contraste leve (cores de arcade),
      * paleta em degraus finos de 24 (sombreado continua legivel) e
      * alfa duro (sem halo suave). Uma vez no carregamento, em cache.
      */
     private fun tratarPixelArt(original: Bitmap): Bitmap {
-        val alturaAlvo = 210
+        // 0.10.0: resolucao NATIVA da fonte (340px), sem
+        // reduzir - o lutador grande mostra todo o detalhe
+        // desenhado; degraus de paleta mais finos (16) pra
+        // sombreado suave continuar legivel
+        val alturaAlvo = original.height
         val larguraAlvo = max(1, original.width * alturaAlvo / original.height)
         val reduzido = Bitmap.createScaledBitmap(original, larguraAlvo, alturaAlvo, false)
         val pixels = IntArray(larguraAlvo * alturaAlvo)
         reduzido.getPixels(pixels, 0, larguraAlvo, 0, 0, larguraAlvo, alturaAlvo)
         fun canal(v: Float): Int {
-            val contraste = ((v - 128f) * 1.12f + 128f)
-            return (((contraste + 12f) / 24f).toInt() * 24).coerceIn(0, 255)
+            val contraste = ((v - 128f) * 1.08f + 128f)
+            return (((contraste + 8f) / 16f).toInt() * 16).coerceIn(0, 255)
         }
         for (i in pixels.indices) {
             val px = pixels[i]
@@ -1429,9 +1552,26 @@ class JogoView(context: Context) : View(context) {
             val b = Color.blue(px).toFloat()
             val media = (r + g + b) / 3f
             pixels[i] = Color.argb(255,
-                canal(media + (r - media) * 1.22f),
-                canal(media + (g - media) * 1.22f),
-                canal(media + (b - media) * 1.22f))
+                canal(media + (r - media) * 1.18f),
+                canal(media + (g - media) * 1.18f),
+                canal(media + (b - media) * 1.18f))
+        }
+        // Luz de contorno (rim light): pixel da borda de cima/
+        // esquerda ganha brilho sutil da luz da cena, separando
+        // o lutador do fundo sem mudar a arte aprovada
+        val copia = pixels.copyOf()
+        for (y in 0 until alturaAlvo) for (x in 0 until larguraAlvo) {
+            val i = y * larguraAlvo + x
+            if (copia[i] == 0) continue
+            val bordaCima = y == 0 || copia[i - larguraAlvo] == 0
+            val bordaEsq = x == 0 || copia[i - 1] == 0
+            if (bordaCima || bordaEsq) {
+                val px = copia[i]
+                pixels[i] = Color.argb(255,
+                    min(255, Color.red(px) + 26),
+                    min(255, Color.green(px) + 22),
+                    min(255, Color.blue(px) + 30))
+            }
         }
         val tratado = Bitmap.createBitmap(larguraAlvo, alturaAlvo, Bitmap.Config.ARGB_8888)
         tratado.setPixels(pixels, 0, larguraAlvo, 0, 0, larguraAlvo, alturaAlvo)
@@ -1683,8 +1823,8 @@ class JogoView(context: Context) : View(context) {
             l.estiloIdx = novo
             l.def = LUTADORES[novo]
             avisarEstiloAssombrado(l)
-            faiscas(l.x, CHAO - 140f - l.y, corOlhosAssombrado(l.skin))
-            faiscas(l.x, CHAO - 90f - l.y, Color.rgb(239, 68, 68))
+            faiscas(l.x, CHAO - 184f - l.y, corOlhosAssombrado(l.skin))
+            faiscas(l.x, CHAO - 118f - l.y, Color.rgb(239, 68, 68))
             somMenu("pronto")
         }
     }
@@ -1770,6 +1910,15 @@ class JogoView(context: Context) : View(context) {
             }
         }
         atualizarMusica() // menu x cenario da luta (0.9.29)
+        // Ducking: volume da musica cai no K.O. e volta suave
+        if (musicaDuckT > 0f) musicaDuckT -= dt
+        musicaTrack?.let { tr ->
+            val base = if (musicaTema == 3) 0.42f else 0.50f
+            val fator = if (musicaDuckT > 0f)
+                0.35f + 0.65f * (1f - musicaDuckT / 1.4f)
+                    .coerceIn(0f, 1f) else 1f
+            try { tr.setVolume(base * fator) } catch (e: Exception) { }
+        }
         if (tremor > 0f) tremor = max(0f, tremor - dt * 55f)
         atualizarParticulas(dt)
         if (ehPvp()) pvpAtualizarRede(dt)
@@ -1807,6 +1956,8 @@ class JogoView(context: Context) : View(context) {
         faseT -= dt
         if (comboT > 0f) { comboT -= dt; if (comboT <= 0f) { comboHits = 0; comboSeq.clear() } }
         if (comboTextoT > 0f) comboTextoT -= dt
+        if (contraT > 0f) contraT -= dt
+        if (comboPopT > 0f) comboPopT -= dt
         if (avisoAssombradoT > 0f) avisoAssombradoT -= dt
         when (fase) {
             0 -> if (faseT <= 0f) { fase = 1; anuncio = "LUTEM!"; faseT = 0.4f; somMenu("lutem") }
@@ -1832,6 +1983,18 @@ class JogoView(context: Context) : View(context) {
                     round++; comecarRound()
                 }
             }
+        }
+        if (fase == 2) {
+            // 0.10.0: no K.O. a fisica continua em camera lenta
+            // no comeco (queda animada de verdade, vencedor em
+            // pose) - antes a fase 2 retornava e a queda
+            // congelava no primeiro quadro. Sem entrada nem dano
+            // novo (aplicarDano so vale na fase 1).
+            val dtKo = dt * if (faseT > 1.05f) 0.35f else 1f
+            fisica(j1, j2, dtKo)
+            fisica(j2, j1, dtKo)
+            atualizarProjeteis(dtKo)
+            return
         }
         if (fase != 1 && fase != 0) return
         if (fase == 1 && modo != Modo.TREINO) { // PvP: host conta o tempo
@@ -1914,6 +2077,7 @@ class JogoView(context: Context) : View(context) {
             tremor = max(tremor, 8f)
         }
         anuncio = if (tempoEsgotado) "TEMPO ESGOTADO" else "K.O.!"
+        musicaDuckT = 1.4f // 0.10.0: musica abaixa pro impacto
         somMenu("ko")
     }
 
@@ -2259,8 +2423,8 @@ class JogoView(context: Context) : View(context) {
             l.def = LUTADORES[l.estiloIdx]
             l.trocaEstiloT = 8f // nao troca de novo logo em seguida
             avisarEstiloAssombrado(l)
-            faiscas(l.x, CHAO - 140f - l.y, corOlhosAssombrado(l.skin))
-            faiscas(l.x, CHAO - 90f - l.y, Color.rgb(239, 68, 68))
+            faiscas(l.x, CHAO - 184f - l.y, corOlhosAssombrado(l.skin))
+            faiscas(l.x, CHAO - 118f - l.y, Color.rgb(239, 68, 68))
         }
         l.dashT = 0f; l.correndo = false
         l.golpeDano = 0f; l.golpeAlcance = 0f; l.golpeEmpurrao = 0f
@@ -2297,7 +2461,7 @@ class JogoView(context: Context) : View(context) {
             l.golpeAlcance = 104f
             l.golpeEmpurrao = if (forte) 620f else 460f
             l.jaAcertou = false
-            faiscas(l.x + l.virado * 40f, CHAO - 130f - l.y,
+            faiscas(l.x + l.virado * 40f, CHAO - 170f - l.y,
                 Color.rgb(249, 115, 22))
             somLutador(l, "especial", if (forte) 1f else 0.7f)
         } else if (tipo == 3 || tipo == 5) {
@@ -2379,13 +2543,13 @@ class JogoView(context: Context) : View(context) {
         val outro = if (l === j1) j2 else j1
         when (l.def.nome) {
             "DARKNESS" -> {
-                faiscas(l.x, CHAO - 130f, Color.rgb(168, 85, 247))
+                faiscas(l.x, CHAO - 170f, Color.rgb(168, 85, 247))
                 // Teleporte curto: surge atras do oponente
                 l.x = (outro.x - outro.virado * 92f).coerceIn(50f, VW - 50f)
                 l.virado = if (outro.x >= l.x) 1 else -1
                 l.invulnT = 0.32f
                 l.ataque = 3; l.jaAcertou = true
-                faiscas(l.x, CHAO - 130f, Color.rgb(216, 180, 254))
+                faiscas(l.x, CHAO - 170f, Color.rgb(216, 180, 254))
                 somLutador(l, "unico")
             }
             "BATUTA" -> {
@@ -2405,7 +2569,7 @@ class JogoView(context: Context) : View(context) {
                 // Lag proposital: oponente fica lento (carregando...)
                 outro.lagT = 2.0f
                 aplicarDano(outro, l, 4f, 6)
-                faiscas(outro.x, CHAO - 210f, Color.rgb(74, 222, 128))
+                faiscas(outro.x, CHAO - 275f, Color.rgb(74, 222, 128))
                 somLutador(l, "unico")
             }
             "PIU" -> { // dança cômica musical (pose de taunt)
@@ -2414,14 +2578,14 @@ class JogoView(context: Context) : View(context) {
                 l.energia = min(100f, l.energia + 26f)
                 l.vida = min(l.vidaMaxAtual(), l.vida + 4f)
                 for (i in 0 until 10) particulas.add(floatArrayOf(
-                    l.x + Random.nextFloat() * 90f - 45f, CHAO - 150f - Random.nextFloat() * 70f,
+                    l.x + Random.nextFloat() * 90f - 45f, CHAO - 196f - Random.nextFloat() * 92f,
                     Random.nextFloat() * 60f - 30f, -90f, 0.7f, Color.rgb(56, 189, 248).toFloat()))
                 somLutador(l, "unico")
             }
             "ALEX" -> { // cabecada/upper impulsivo: avanca saltando de cabeca
                 l.vx = l.virado * 860f
                 l.vy = 340f; l.y = 1f; l.impulsoT = 0.09f; l.puloCorrida = false
-                faiscas(l.x, CHAO - 150f, Color.rgb(249, 115, 22))
+                faiscas(l.x, CHAO - 196f, Color.rgb(249, 115, 22))
                 somLutador(l, "unico")
             }
             else -> { // MUSHI: escudo cibernetico + overclock
@@ -2430,8 +2594,8 @@ class JogoView(context: Context) : View(context) {
                 // hitstun). Overclock: anda/corre e bate mais forte.
                 l.escudoT = 2.2f
                 l.overclockT = 3.2f
-                faiscas(l.x, CHAO - 150f, Color.rgb(34, 211, 238))
-                faiscas(l.x, CHAO - 90f, Color.rgb(125, 211, 252))
+                faiscas(l.x, CHAO - 196f, Color.rgb(34, 211, 238))
+                faiscas(l.x, CHAO - 118f, Color.rgb(125, 211, 252))
                 somLutador(l, "unico")
             }
         }
@@ -2518,7 +2682,7 @@ class JogoView(context: Context) : View(context) {
         l.ataqueStartup = tempos.startup
         l.ataqueAtivoT = tempos.ativo
         l.ataqueRecuperacao = tempos.recuperacao
-        faiscas(l.x, CHAO - 130f - l.y, l.def.aura)
+        faiscas(l.x, CHAO - 170f - l.y, l.def.aura)
         somLutador(l, if (tipo == 7) "especial" else "dash", 0.65f)
     }
 
@@ -2599,7 +2763,7 @@ class JogoView(context: Context) : View(context) {
                 -14f - Random.nextFloat() * 34f * forca,
                 0.30f + Random.nextFloat() * 0.22f, 0.5f,
                 Color.rgb(203, 190, 220),
-                (7f + Random.nextFloat() * 9f) * forca, 0))
+                (10f + Random.nextFloat() * 13f) * forca, 0))
         }
         if (efeitos.size > 140) efeitos.subList(0, efeitos.size - 140).clear()
     }
@@ -2608,21 +2772,22 @@ class JogoView(context: Context) : View(context) {
     // direcao do golpe e linhas de velocidade (0.9.24)
     private fun impactoEfeitos(x: Float, y: Float, dir: Int, cor: Int,
                                forca: Float) {
-        efeitos.add(Efeito(x, y, 0f, 0f, 0.20f, 0.20f, cor,
-            12f * forca, 1))
-        for (i in 0 until 10) {
+        // 0.9.33: impacto maior, no tamanho do lutador novo
+        efeitos.add(Efeito(x, y, 0f, 0f, 0.22f, 0.22f, cor,
+            17f * forca, 1))
+        for (i in 0 until 14) {
             val ang = (Random.nextFloat() - 0.5f) * 1.7f
-            val v = (240f + Random.nextFloat() * 340f) * forca
+            val v = (300f + Random.nextFloat() * 430f) * forca
             efeitos.add(Efeito(x, y, dir * kotlin.math.cos(ang) * v,
                 kotlin.math.sin(ang) * v - 40f,
                 0.16f + Random.nextFloat() * 0.14f, 0.3f, cor,
-                3.2f * forca, 4))
+                4.4f * forca, 4))
         }
-        for (i in 0 until 4) {
-            efeitos.add(Efeito(x - dir * 8f,
-                y + (Random.nextFloat() - 0.5f) * 56f * forca,
-                dir * (520f + Random.nextFloat() * 260f), 0f,
-                0.13f, 0.13f, Color.WHITE, 3f * forca, 2))
+        for (i in 0 until 6) {
+            efeitos.add(Efeito(x - dir * 10f,
+                y + (Random.nextFloat() - 0.5f) * 74f * forca,
+                dir * (620f + Random.nextFloat() * 320f), 0f,
+                0.14f, 0.14f, Color.WHITE, 4f * forca, 2))
         }
     }
 
@@ -2659,7 +2824,7 @@ class JogoView(context: Context) : View(context) {
             // Fagulhas eletricas do overclock/escudo do Mushi
             if (Random.nextFloat() < 0.45f) particulas.add(floatArrayOf(
                 l.x + Random.nextFloat() * 90f - 45f,
-                CHAO - l.y - 30f - Random.nextFloat() * 190f,
+                CHAO - l.y - 40f - Random.nextFloat() * 250f,
                 Random.nextFloat() * 80f - 40f, -60f, 0.2f,
                 Color.rgb(34, 211, 238).toFloat()))
         }
@@ -2781,7 +2946,7 @@ class JogoView(context: Context) : View(context) {
             l.vx = 0f
             // Linhas de velocidade do dash
             if (Random.nextFloat() < 0.8f) efeitos.add(Efeito(
-                l.x - l.dashDir * 40f, CHAO - 30f - Random.nextFloat() * 130f,
+                l.x - l.dashDir * 40f, CHAO - 40f - Random.nextFloat() * 170f,
                 -l.dashDir * 60f, 0f, 0.14f, 0.14f, l.def.aura, 3f, 2))
         } else if (l.noChao() && !l.ocupado()) {
             val mult = if (l.correndo && l.andando == l.virado)
@@ -2800,7 +2965,7 @@ class JogoView(context: Context) : View(context) {
                         0.75f * movimentoPers(l.def).poeira)
                 }
                 if (Random.nextFloat() < 0.55f) efeitos.add(Efeito(
-                    l.x - l.virado * 44f, CHAO - 40f - Random.nextFloat() * 120f,
+                    l.x - l.virado * 44f, CHAO - 52f - Random.nextFloat() * 157f,
                     -l.virado * 50f, 0f, 0.13f, 0.13f, l.def.aura, 2.6f, 2))
             }
         } else if (!l.noChao()) {
@@ -2880,10 +3045,23 @@ class JogoView(context: Context) : View(context) {
     }
 
     private fun aplicarDano(alvo: Lutador, atacante: Lutador, danoBase: Float, tipo: Int = 0) {
+        if (fase != 1) return // sem dano fora da luta (K.O./anuncio)
         // So o chefao forte bate mais forte que o estilo copiado;
         // o Assombrado jogavel tem o dano normal do estilo
         var dano = danoBase * if (atacante.chefeForte) 1.25f else 1f
         if (alvo.caido || alvo.invulnT > 0f) return
+        // Contra-ataque (0.10.0, logica KOF): acertar quem esta
+        // na preparacao (startup) do proprio golpe da +20% de
+        // dano, mais hitstun e o aviso na tela. Host decide no
+        // PvP; o convidado ve a vida pelo snapshot.
+        val contraAtaque = alvo.ataque in 1..8 && alvo.ataque != 4 &&
+            alvo.ataqueDur > 0f &&
+            alvo.decorridoAtaque() < alvo.ataqueStartup &&
+            alvo.hitstun <= 0f && !alvo.defendendo
+        if (contraAtaque) {
+            dano *= 1.20f
+            contraT = 0.9f
+        }
         // Defende segurando pra tras no chao, ou ja em blockstun
         // (sequencia defendida); em hitstun nao defende (0.9.25)
         val defendeu = alvo.noChao() && alvo.hitstun <= 0f &&
@@ -2895,10 +3073,11 @@ class JogoView(context: Context) : View(context) {
         // deixa travar no hitstun (mas defender ainda e melhor: 1)
         val escudado = !defendeu && alvo.escudoT > 0f
         if (!defendeu && !escudado && atacante === j1) {
-            comboHits++; comboT = 0.85f; comboSeq.add(tipo)
+            comboHits++; comboT = 0.85f; comboPopT = 0.18f
+            comboSeq.add(tipo)
             if (comboSeq.takeLast(3) == listOf(1, 1, 2)) {
                 dano += 4f; comboTextoT = 1.0f
-                faiscas(alvo.x, CHAO - 170f, Color.rgb(168, 85, 247))
+                faiscas(alvo.x, CHAO - 223f, Color.rgb(168, 85, 247))
             }
         }
         val danoFinal2 = when {
@@ -2928,7 +3107,8 @@ class JogoView(context: Context) : View(context) {
         // golpe mais forte trava mais; defender trava ~60% do
         // tempo de apanhar, entao defender e melhor que apanhar
         // mas nao da pra agir no meio da sequencia
-        val trava = (0.15f + dano * 0.012f).coerceIn(0.18f, 0.42f)
+        val trava = ((0.15f + dano * 0.012f) *
+            if (contraAtaque) 1.25f else 1f).coerceIn(0.18f, 0.48f)
         if (!defendeu && !escudado) {
             alvo.hitstun = trava
             alvo.blockstun = 0f
@@ -2981,7 +3161,7 @@ class JogoView(context: Context) : View(context) {
             else -> Color.rgb(250, 204, 21)
         }
         val alturaImpacto = when (tipo) {
-            1 -> 145f; 2 -> 95f; else -> 125f
+            1 -> 190f; 2 -> 125f; else -> 164f
         } * alvo.def.alturaEscala
         impactoEfeitos(alvo.x - atacante.virado * 34f,
             CHAO - alturaImpacto - alvo.y, atacante.virado, corImpacto,
@@ -2991,7 +3171,7 @@ class JogoView(context: Context) : View(context) {
                 tipo == 2 || tipo == 3 -> 1.1f
                 else -> 0.9f
             })
-        faiscas(alvo.x, CHAO - 120f - alvo.y, corImpacto)
+        faiscas(alvo.x, CHAO - 157f - alvo.y, corImpacto)
         if (defendeu || escudado) somLutador(alvo, "defesa",
             (dano / 14f).coerceIn(0.2f, 1f))
         else somLutador(atacante, "acerto",
@@ -3024,9 +3204,9 @@ class JogoView(context: Context) : View(context) {
     }
 
     private fun faiscas(x: Float, y: Float, cor: Int) {
-        for (i in 0 until 14) {
+        for (i in 0 until 20) {
             val ang = Random.nextFloat() * 6.28f
-            val v = 130f + Random.nextFloat() * 300f
+            val v = 170f + Random.nextFloat() * 390f
             particulas.add(floatArrayOf(x, y, kotlin.math.cos(ang) * v, kotlin.math.sin(ang) * v - 60f,
                 0.24f + Random.nextFloat() * 0.18f, cor.toFloat()))
         }
@@ -4199,11 +4379,11 @@ class JogoView(context: Context) : View(context) {
             }
             if (pvpVidaAnterior1 >= 0f &&
                 j1.vida < pvpVidaAnterior1 - 0.5f) {
-                faiscas(j1.x, CHAO - 130f - j1.y, j2.def.aura)
+                faiscas(j1.x, CHAO - 170f - j1.y, j2.def.aura)
             }
             if (pvpVidaAnterior2 >= 0f &&
                 j2.vida < pvpVidaAnterior2 - 0.5f) {
-                faiscas(j2.x, CHAO - 130f - j2.y, j1.def.aura)
+                faiscas(j2.x, CHAO - 170f - j2.y, j1.def.aura)
             }
             pvpSonsDoSnapshot()
             pvpVidaAnterior1 = j1.vida
@@ -4467,12 +4647,13 @@ class JogoView(context: Context) : View(context) {
         }
     }
 
-    // Cenario em proporcao KOF (lutador 252px = 47% da tela, pes
-    // em CHAO=452). 0.9.32: parallax leve (o fundo anda poucos px
-    // contra o ponto medio dos lutadores, com zoom de 3% pra nao
-    // abrir borda), chao com grade de perspectiva sutil, vinheta
-    // nas bordas e faixa escura atras do HUD pra barra/nome/timer
-    // lerem por cima de qualquer cenario (Usina do Metal inclusa).
+    // Cenario 0.9.33: ZOOM de 12% ancorado no chao (a linha do
+    // piso da imagem cai em CHAO=468), parallax mais presente
+    // contra o ponto medio dos lutadores, pocao de luz no piso
+    // onde a luta acontece, brilho/reflexo no chao, grade de
+    // perspectiva, vinheta e faixa escura atras do HUD. O fundo
+    // maior + lutador de 330px dao a sensacao de camera perto,
+    // tipo video de luta 2D. (0.9.32: parallax leve, zoom 3%.)
     private fun desenharCenario(c: Canvas) {
         val bmp = obterCenario()
         if (bmp != null) {
@@ -4480,21 +4661,51 @@ class JogoView(context: Context) : View(context) {
             p.colorFilter = null
             val meio = if (this::j1.isInitialized &&
                 this::j2.isInitialized) (j1.x + j2.x) / 2f else 480f
-            val dx = ((480f - meio) * 0.035f).coerceIn(-14f, 14f)
+            val dx = ((480f - meio) * 0.06f).coerceIn(-26f, 26f)
+            // Zoom 1,12x: 960x540 -> 1075x605, piso da imagem
+            // (y=452) ancorado em CHAO=468: topo = 468-452*1,12
             c.drawBitmap(bmp, null,
-                RectF(-16f + dx, -8f, VW + 16f + dx, VH + 8f), p)
+                RectF(-58f + dx, -38f, VW + 58f + dx, VH + 27f), p)
+            // Luz da cena: feixe suave do alto + pocao de luz no
+            // piso (cor por cenario), pra destacar os lutadores
+            val corLuz = when (cenario) {
+                2 -> intArrayOf(250, 180, 90)   // bar: quente
+                3 -> intArrayOf(150, 190, 230)  // terror: frio
+                else -> intArrayOf(190, 140, 255) // pratica: roxo
+            }
+            val feixe = android.graphics.RadialGradient(
+                480f + dx * 0.5f, CHAO - 190f, 520f,
+                Color.argb(52, corLuz[0], corLuz[1], corLuz[2]),
+                Color.argb(0, corLuz[0], corLuz[1], corLuz[2]),
+                android.graphics.Shader.TileMode.CLAMP)
+            p.shader = feixe
+            c.drawRect(0f, 0f, VW, VH, p)
+            p.shader = null
+            p.color = Color.argb(34, corLuz[0], corLuz[1], corLuz[2])
+            c.drawOval(RectF(90f + dx, CHAO - 26f,
+                VW - 90f + dx, CHAO + 58f), p)
+            // Reflexo/brilho do piso: clareia logo abaixo do chao
+            // e escurece ate a borda de baixo (profundidade)
+            val brilhoPiso = android.graphics.LinearGradient(
+                0f, CHAO, 0f, VH,
+                Color.argb(46, 255, 255, 255),
+                Color.argb(120, 0, 0, 0),
+                android.graphics.Shader.TileMode.CLAMP)
+            p.shader = brilhoPiso
+            c.drawRect(0f, CHAO, VW, VH, p)
+            p.shader = null
             p.isFilterBitmap = true
             // Grade de perspectiva sutil no chao (profundidade)
             p.style = Paint.Style.STROKE
             p.strokeWidth = 1.5f
-            p.color = Color.argb(46, 255, 255, 255)
+            p.color = Color.argb(58, 255, 255, 255)
             var gx = -7
             while (gx <= 7) {
-                c.drawLine(480f + gx * 64f + dx * 1.6f, CHAO,
-                    480f + gx * 150f + dx * 1.6f, VH, p)
+                c.drawLine(480f + gx * 72f + dx * 1.8f, CHAO,
+                    480f + gx * 175f + dx * 1.8f, VH, p)
                 gx++
             }
-            for (gy in listOf(CHAO + 14f, CHAO + 36f, CHAO + 66f))
+            for (gy in listOf(CHAO + 12f, CHAO + 30f, CHAO + 54f))
                 c.drawLine(0f, gy, VW, gy, p)
             p.style = Paint.Style.FILL
             // Linha do chao marcada, onde os pes ancoram
@@ -4529,14 +4740,14 @@ class JogoView(context: Context) : View(context) {
         c.drawRect(0f, 0f, VW, VH, p)
         p.shader = null
         // Faixa escura atras do HUD (barras/nomes/timer legiveis)
-        val faixa = android.graphics.LinearGradient(0f, 0f, 0f, 132f,
-            Color.argb(205, 4, 2, 12), Color.argb(0, 4, 2, 12),
+        val faixa = android.graphics.LinearGradient(0f, 0f, 0f, 150f,
+            Color.argb(190, 4, 2, 12), Color.argb(0, 4, 2, 12),
             android.graphics.Shader.TileMode.CLAMP)
         p.shader = faixa
-        c.drawRect(0f, 0f, VW, 132f, p)
+        c.drawRect(0f, 0f, VW, 150f, p)
         p.shader = null
         val nome = when (cenario) { 2 -> "USINA DO METAL"; 3 -> "CORREDOR DO TERROR"; else -> "PRÁTICA" }
-        texto(c, nome, 480f, 532f, 14f, Color.argb(170,255,255,255), negrito=false)
+        texto(c, nome, 480f, 522f, 13f, Color.argb(170,255,255,255), negrito=false)
     }
     private fun desenharBar(c: Canvas) {
         c.drawColor(Color.rgb(26,14,20))
@@ -4596,7 +4807,7 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.9.32", 480f, 524f, 17f,
+        texto(c, "versão 0.10.0", 480f, 524f, 17f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
@@ -4638,7 +4849,7 @@ class JogoView(context: Context) : View(context) {
             texto(c, descricoes[i], r.right - 30f, y + 26f, 15f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.9.32 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.10.0 - toque numa opção", 480f, 524f, 17f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
@@ -5063,7 +5274,7 @@ class JogoView(context: Context) : View(context) {
         val lutadorEsq = Lutador(defEsq, 138f, 0, skinEsqValor)
         if (defEsq.nome == "ASSOMBRADO") lutadorEsq.assombrado = true
         desenharLutador(c, lutadorEsq,
-            138f, 542f, 1, 1.92f / defEsq.alturaEscala,
+            138f, 542f, 1, 1.466f / defEsq.alturaEscala,
             idleForcado = true)
         // No 3 contra 3 o lado direito e o time da CPU ainda nao
         // sorteado: silhueta misteriosa, sem revelar quem vem
@@ -5072,7 +5283,7 @@ class JogoView(context: Context) : View(context) {
         if (defDir.nome == "ASSOMBRADO" && modo != Modo.TIMES)
             lutadorDir.assombrado = true
         desenharLutador(c, lutadorDir,
-            822f, 542f, -1, 1.92f / defDir.alturaEscala,
+            822f, 542f, -1, 1.466f / defDir.alturaEscala,
             idleForcado = true)
 
         // Topo centro: menu/voltar e o infinito, como na referencia
@@ -5321,7 +5532,7 @@ class JogoView(context: Context) : View(context) {
             else -> "LUTAR! ▶"
         }, rLutar.centerX(), 503f,
             if (modo == Modo.TIMES) 21f else 24f, Color.WHITE)
-        texto(c, "versão 0.9.32", 480f, 533f, 12f,
+        texto(c, "versão 0.10.0", 480f, 533f, 12f,
             Color.rgb(150, 130, 185), negrito = false)
 
         // Player 1 / Player 2 nos cantos de baixo, como na referencia
@@ -5390,8 +5601,8 @@ class JogoView(context: Context) : View(context) {
                     c.drawCircle(e.x, e.y, e.tamanho * (1.7f - frac * 0.7f), p)
                 }
                 3 -> { // anel no chao (impulso/pouso/queda)
-                    val rx = e.tamanho + prog * 76f
-                    p.style = Paint.Style.STROKE; p.strokeWidth = 3.5f * frac + 0.5f
+                    val rx = e.tamanho + prog * 110f
+                    p.style = Paint.Style.STROKE; p.strokeWidth = 4.5f * frac + 0.5f
                     p.color = Color.argb((130 * frac).toInt(),
                         Color.red(e.cor), Color.green(e.cor), Color.blue(e.cor))
                     c.drawOval(RectF(e.x - rx, e.y - rx * 0.20f,
@@ -5399,13 +5610,13 @@ class JogoView(context: Context) : View(context) {
                     p.style = Paint.Style.FILL
                 }
                 1 -> { // anel de impacto expandindo
-                    val r = e.tamanho + prog * 62f
+                    val r = e.tamanho + prog * 95f
                     p.style = Paint.Style.STROKE
-                    p.strokeWidth = 5f * frac + 1f
+                    p.strokeWidth = 7f * frac + 1f
                     p.color = Color.argb((215 * frac).toInt(),
                         Color.red(e.cor), Color.green(e.cor), Color.blue(e.cor))
                     c.drawCircle(e.x, e.y, r, p)
-                    p.strokeWidth = 2.5f * frac + 0.5f
+                    p.strokeWidth = 3.5f * frac + 0.5f
                     p.color = Color.argb((190 * frac).toInt(), 255, 255, 255)
                     c.drawCircle(e.x, e.y, r * 0.62f, p)
                     p.style = Paint.Style.FILL
@@ -5416,7 +5627,7 @@ class JogoView(context: Context) : View(context) {
                     p.strokeWidth = e.tamanho
                     p.color = Color.argb((170 * frac).toInt(),
                         Color.red(e.cor), Color.green(e.cor), Color.blue(e.cor))
-                    c.drawLine(e.x, e.y, e.x - dir * 48f, e.y, p)
+                    c.drawLine(e.x, e.y, e.x - dir * 72f, e.y, p)
                     p.style = Paint.Style.FILL
                 }
                 else -> { // faisca em linha, na direcao do golpe
@@ -5424,7 +5635,7 @@ class JogoView(context: Context) : View(context) {
                     p.strokeWidth = e.tamanho
                     p.color = Color.argb((235 * frac).toInt(),
                         Color.red(e.cor), Color.green(e.cor), Color.blue(e.cor))
-                    c.drawLine(e.x, e.y, e.x - e.vx * 0.035f, e.y - e.vy * 0.035f, p)
+                    c.drawLine(e.x, e.y, e.x - e.vx * 0.05f, e.y - e.vy * 0.05f, p)
                     p.style = Paint.Style.FILL
                 }
             }
@@ -5436,7 +5647,7 @@ class JogoView(context: Context) : View(context) {
         for (r in rastros) {
             val bmp = obterSprite(r.def, r.skin, r.pose) ?: continue
             val frac = (r.vida / r.vidaMax).coerceIn(0f, 1f)
-            val altura = 252f * r.def.alturaEscala * fatorPose(r.pose)
+            val altura = ALTURA_LUTADOR * r.def.alturaEscala * fatorPose(r.pose)
             val largura = altura * bmp.width / bmp.height
             p.isFilterBitmap = false
             p.colorFilter = ColorMatrixColorFilter(ColorMatrix(floatArrayOf(
@@ -5455,20 +5666,94 @@ class JogoView(context: Context) : View(context) {
         p.colorFilter = null
     }
 
+    /** Ambiente vivo em camadas (0.10.0): particulas do ar por
+     *  cenario - brasas/poeira quente no bar, neblina fria e
+     *  poeira no terror, motas roxas na pratica. Deterministico
+     *  pelo tempoGlobal, leve (~36 pontos), atras ou na frente
+     *  dos lutadores conforme [frente]. */
+    private fun desenharAmbiente(c: Canvas, frente: Boolean) {
+        val t = tempoGlobal
+        val n = if (frente) 14 else 22
+        for (i in 0 until n) {
+            val semente = i * 173.3f + if (frente) 57f else 0f
+            val vel = 12f + (i % 5) * 5f
+            val x = (semente * 3.7f + t * vel *
+                if (cenario == 3) 1.6f else 0.7f) % (VW + 60f) - 30f
+            val yBase = (semente * 1.31f) % 430f + 40f
+            val y = yBase + sin(t * (0.7f + (i % 4) * 0.23f) +
+                semente) * 14f -
+                if (cenario == 2) (t * 9f + semente) % 60f else 0f
+            val alfa = (if (frente) 46 else 70) +
+                (34 * (0.5f + 0.5f * sin(t * 2.1f + i * 1.7f))).toInt()
+            p.color = when (cenario) {
+                2 -> Color.argb(alfa, 255, 190, 110) // brasa quente
+                3 -> Color.argb(alfa, 175, 200, 230) // poeira fria
+                else -> Color.argb(alfa, 200, 160, 255) // mota roxa
+            }
+            val r = (if (frente) 2.6f else 1.8f) + (i % 3) * 0.8f
+            c.drawCircle(x, y, r, p)
+        }
+        if (frente && cenario == 3) {
+            // Neblina baixa na frente dos pes (profundidade)
+            for (i in 0 until 6) {
+                val x = ((i * 211f + t * 34f) % (VW + 320f)) - 160f
+                p.color = Color.argb(26, 180, 200, 230)
+                c.drawOval(RectF(x, CHAO - 30f - (i % 3) * 12f,
+                    x + 300f, CHAO + 26f), p)
+            }
+        }
+        if (frente && cenario == 2) {
+            // Fumaca quente subindo nas bordas do bar
+            for (lado in 0..1) for (i in 0 until 4) {
+                val ciclo = (t * 0.10f + i * 0.27f + lado * 0.5f) % 1f
+                val x = if (lado == 0) 40f + i * 26f
+                    else VW - 40f - i * 26f
+                p.color = Color.argb((40 * (1f - ciclo)).toInt(),
+                    255, 200, 150)
+                c.drawOval(RectF(x - 34f - ciclo * 30f,
+                    CHAO - 60f - ciclo * 300f,
+                    x + 34f + ciclo * 30f,
+                    CHAO - ciclo * 300f), p)
+            }
+        }
+    }
+
     private fun desenharLuta(c: Canvas) {
+        // Camera dinamica (0.10.0): zoom suave de ate 1,12x
+        // quando os lutadores estao perto e seguindo o ponto
+        // medio deles, ancorada no chao - sensacao de video de
+        // luta 2D profissional. HUD/controles ficam fora da
+        // camera (desenhados depois do restore).
+        val distCam = abs(j2.x - j1.x)
+        val zoomAlvo = (1.12f - (distCam - 130f) / 570f * 0.12f)
+            .coerceIn(1.0f, 1.12f)
+        val meioAlvo = ((j1.x + j2.x) / 2f).coerceIn(360f, 600f)
+        cameraZoom += (zoomAlvo - cameraZoom) * 0.06f
+        cameraMeio += (meioAlvo - cameraMeio) * 0.06f
+        c.save()
+        c.translate(480f, CHAO)
+        c.scale(cameraZoom, cameraZoom)
+        c.translate(-480f - (cameraMeio - 480f) * 0.45f, -CHAO)
         desenharCenario(c)
+        desenharAmbiente(c, frente = false)
         // Sombras
         for (l in listOf(j1, j2)) {
             // Sombra eliptica estilo SNK (0.9.24): encolhe e
             // clareia com a altura do pulo, alarga e escurece no
             // agachamento do impulso e na compressao do pouso
-            val alt = min(1f, l.y / 190f)
+            val alt = min(1f, l.y / 240f)
             val contato = if (l.puloPreT > 0f || l.pousoT > 0f) 1.14f else 1f
-            val larg = 74f * (1f - alt * 0.48f) * contato * l.def.alturaEscala
+            val larg = 98f * (1f - alt * 0.48f) * contato * l.def.alturaEscala
             p.color = Color.argb((150 - alt * 105).toInt(), 0, 0, 0)
             c.drawOval(RectF(l.x - larg, CHAO - 9f, l.x + larg, CHAO + 11f), p)
             p.color = Color.argb((72 - alt * 52).toInt(), 0, 0, 0)
             c.drawOval(RectF(l.x - larg * 0.62f, CHAO - 6f, l.x + larg * 0.62f, CHAO + 8f), p)
+            // Pocao de luz da aura no piso (0.10.0)
+            p.color = Color.argb((30 - alt * 20).toInt().coerceAtLeast(0),
+                Color.red(l.def.aura), Color.green(l.def.aura),
+                Color.blue(l.def.aura))
+            c.drawOval(RectF(l.x - larg * 1.5f, CHAO - 14f,
+                l.x + larg * 1.5f, CHAO + 20f), p)
             // Nucleo de contato bem escuro sob os pes (some no alto)
             p.color = Color.argb((175 - alt * 150).toInt(), 0, 0, 0)
             c.drawOval(RectF(l.x - larg * 0.38f, CHAO - 4f, l.x + larg * 0.38f, CHAO + 6f), p)
@@ -5485,11 +5770,11 @@ class JogoView(context: Context) : View(context) {
             if (pr.notaMusical) {
                 val dir = if (pr.vx >= 0f) 1f else -1f
                 p.color = Color.argb(90, 56, 189, 248)
-                c.drawCircle(pr.x, cy, 30f, p)
+                c.drawCircle(pr.x, cy, 39f, p)
                 // Nota musical: cabeca oval, haste e bandeira
                 p.color = Color.rgb(250, 204, 21)
                 c.save(); c.rotate(-18f * dir, pr.x, cy)
-                c.drawOval(RectF(pr.x - 15f, cy - 4f, pr.x + 13f, cy + 14f), p)
+                c.drawOval(RectF(pr.x - 20f, cy - 5f, pr.x + 17f, cy + 18f), p)
                 c.restore()
                 p.style = Paint.Style.STROKE; p.strokeWidth = 5f
                 p.color = Color.rgb(56, 189, 248)
@@ -5506,7 +5791,7 @@ class JogoView(context: Context) : View(context) {
                 val dir = if (pr.vx >= 0f) 1f else -1f
                 val tremula = (Random.nextFloat() - 0.5f) * 10f
                 p.color = Color.argb(90, 34, 211, 238)
-                c.drawCircle(pr.x, cy, 34f, p)
+                c.drawCircle(pr.x, cy, 44f, p)
                 val raio = Path()
                 raio.moveTo(pr.x - dir * 38f, cy + 14f + tremula)
                 raio.lineTo(pr.x - dir * 12f, cy - 6f - tremula)
@@ -5531,7 +5816,7 @@ class JogoView(context: Context) : View(context) {
             } else if (pr.folhaTech) {
                 // Janela de codigo/erro verde (computador hardware/software)
                 p.color = Color.argb(90, 74, 222, 128)
-                c.drawCircle(pr.x, cy, 34f, p)
+                c.drawCircle(pr.x, cy, 44f, p)
                 p.color = Color.rgb(8, 32, 20)
                 c.drawRoundRect(RectF(pr.x - 34f, cy - 26f, pr.x + 34f, cy + 26f), 6f, 6f, p)
                 p.style = Paint.Style.STROKE; p.strokeWidth = 3f
@@ -5555,19 +5840,34 @@ class JogoView(context: Context) : View(context) {
                 texto(c, "ERRO", pr.x + 20f, cy + 21f, 13f, Color.WHITE)
             } else {
                 p.color = Color.argb(90, 168, 85, 247)
-                c.drawCircle(pr.x, cy, 30f, p)
+                c.drawCircle(pr.x, cy, 39f, p)
                 p.color = Color.rgb(88, 28, 135)
-                c.drawCircle(pr.x, cy, 19f, p)
+                c.drawCircle(pr.x, cy, 25f, p)
                 p.color = Color.rgb(216, 180, 254)
-                c.drawCircle(pr.x - 5f, cy - 5f, 7f, p)
+                c.drawCircle(pr.x - 7f, cy - 7f, 9f, p)
             }
         }
         // Particulas
         for (pt in particulas) {
             p.color = pt[5].toInt()
-            c.drawCircle(pt[0], pt[1], 4f, p)
+            c.drawCircle(pt[0], pt[1], 5.5f, p)
         }
+        desenharAmbiente(c, frente = true)
         if (modo == Modo.TREINO && hitboxTreino) desenharHitboxes(c)
+        c.restore() // fim da camera dinamica
+        // Vida baixa: vinheta vermelha pulsante nas bordas
+        val meuLutador = if (ehConvidadoPvp()) j2 else j1
+        if (fase == 1 && meuLutador.vida > 0f &&
+            meuLutador.vida < meuLutador.vidaMaxAtual() * 0.25f) {
+            val pulsoVida = 0.5f + 0.5f * sin(tempoGlobal * 5.2f)
+            val vinhetaVida = android.graphics.RadialGradient(
+                480f, 270f, 540f, Color.argb(0, 180, 0, 0),
+                Color.argb((52 + pulsoVida * 46).toInt(), 180, 0, 0),
+                android.graphics.Shader.TileMode.CLAMP)
+            p.shader = vinhetaVida
+            c.drawRect(0f, 0f, VW, VH, p)
+            p.shader = null
+        }
         desenharHud(c)
         desenharControles(c)
         if (anuncio.isNotEmpty()) {
@@ -5576,10 +5876,21 @@ class JogoView(context: Context) : View(context) {
                 anuncio.length > 10 -> 54f
                 else -> 84f
             }
-            texto(c, anuncio, 480f, 250f, tam, Color.rgb(250, 204, 21))
+            // Anuncio entra com pop (escala estourando e assentando)
+            val popAnuncio = if (fase == 0)
+                1f + 0.35f * (faseT / 0.9f).coerceIn(0f, 1f)
+                else 1f + 0.18f * (faseT / 0.4f).coerceIn(0f, 1f)
+            textoContornoSelecao(c, anuncio, 480f, 250f,
+                tam * popAnuncio, Color.rgb(250, 204, 21),
+                Color.rgb(90, 40, 0))
             if (chefeAtivo && fase == 0) texto(c,
                 "O Chefão — ele copia o estilo dos outros lutadores!",
                 480f, 296f, 24f, Color.rgb(216, 180, 254))
+        }
+        if (contraT > 0f) {
+            textoContornoSelecao(c, "CONTRA-ATAQUE!", 480f, 196f,
+                34f + 8f * (contraT / 0.9f).coerceIn(0f, 1f),
+                Color.rgb(248, 113, 113), Color.rgb(80, 0, 0))
         }
         if (avisoAssombradoT > 0f) {
             // Aviso breve de qual estilo o chefao acabou de copiar
@@ -5610,7 +5921,7 @@ class JogoView(context: Context) : View(context) {
                     val x = 320f + i * 160f
                     desenharLutador(c,
                         criarLutador(indice, x, 0, skinsVenc[i]),
-                        x, 332f, 1, 0.62f, idleForcado = true)
+                        x, 332f, 1, 0.474f, idleForcado = true)
                     if (i < idxVenc || equipeVencedora == 2) {
                         p.color = Color.argb(150, 0, 0, 0)
                         c.drawRect(x - 52f, 168f, x + 52f, 332f, p)
@@ -5620,7 +5931,7 @@ class JogoView(context: Context) : View(context) {
                 }
             } else {
                 val venc = if (j1.vitorias >= 2) j1 else j2
-                desenharLutador(c, venc, 480f, 332f, 1, 0.78f, idleForcado=true)
+                desenharLutador(c, venc, 480f, 332f, 1, 0.596f, idleForcado=true)
                 texto(c, if (campeao) "🏆 CAMPEÃO DO REAL FIGHTERS!" else "VITÓRIA", 480f, 112f, 40f, Color.rgb(250,204,21))
                 texto(c, when {
                     venc.chefeForte -> "ASSOMBRADO · O Chefão"
@@ -5709,7 +6020,7 @@ class JogoView(context: Context) : View(context) {
             "Toque duplo ▶▶ + segurar = corrida · ◀◀ = dash pra trás (KOF)",
             "Corrida + ▲ rápido = pulo baixo longo · segurar ▲ = pulo alto",
             "Pousar segurando ▶ retoma a corrida · dash + ▲ = pulo bem longo",
-            "SOCO cancela em CHUTE/ESPECIAL ao acertar · CHUTE em ESPECIAL",
+            "SOCO cancela em CHUTE/ESPECIAL · contra-ataque no startup +20%",
             "Defesa trava um pouco (blockstun) e empurra · pouso recupera",
             "Toque durante golpe/defesa/pouso fica no buffer e sai depois",
             "TREINO: OPÇÕES > Hitbox mostra quadros e tempos do golpe",
@@ -5866,7 +6177,8 @@ class JogoView(context: Context) : View(context) {
             Color.rgb(250,204,21), Paint.Align.LEFT)
         if (comboHits >= 2 && comboT > 0f) textoContornoSelecao(c,
             "${comboHits} HITS!", 150f,
-            if (modo == Modo.TIMES) 202f else 158f, 36f,
+            if (modo == Modo.TIMES) 202f else 158f,
+            36f + 14f * (comboPopT / 0.18f).coerceIn(0f, 1f),
             Color.rgb(250, 204, 21), Color.rgb(120, 40, 0))
         if (comboTextoT > 0f) texto(c, "COMBO SOCO-SOCO-CHUTE +4!", 480f, 150f, 28f, Color.rgb(216,180,254))
         // Retratos estilo KOF nas pontas das barras
@@ -6126,64 +6438,73 @@ class JogoView(context: Context) : View(context) {
      * sem atrapalhar o multi-toque com os botoes de acao.
      */
     private fun desenharControles(c: Canvas) {
+        // 0.9.33: mesmo layout aprovado (D-pad esquerda, SOCO/
+        // CHUTE/ESPECIAL em linha, TAUNT no meio), so menores e
+        // mais translucidos pra nao cobrir o lutador grande.
+        // A area de toque continua generosa (raio + 9).
         desenharDirecionalArcade(c)
-        botaoRedondo(c, "soco", 690f, 408f, 46f, "SOCO", Color.rgb(239, 68, 68))
-        botaoRedondo(c, "chute", 795f, 408f, 46f, "CHUTE", Color.rgb(56, 189, 248))
+        botaoRedondo(c, "soco", 690f, 424f, 40f, "SOCO", Color.rgb(239, 68, 68))
+        botaoRedondo(c, "chute", 795f, 424f, 40f, "CHUTE", Color.rgb(56, 189, 248))
         val defLocal = if (ehConvidadoPvp()) j2.def else j1.def
-        botaoRedondo(c, "especial", 900f, 408f, 46f, defLocal.botaoEspecial, Color.rgb(168, 85, 247))
-        botaoRedondo(c, "taunt", 480f, 460f, 40f, "TAUNT", Color.rgb(250, 204, 21))
+        botaoRedondo(c, "especial", 900f, 424f, 40f, defLocal.botaoEspecial, Color.rgb(168, 85, 247))
+        botaoRedondo(c, "taunt", 480f, 472f, 34f, "TAUNT", Color.rgb(250, 204, 21))
     }
 
     private fun desenharDirecionalArcade(c: Canvas) {
-        // Cruz unica: centro (120,394), braco de 66px, total 198x198.
+        // Cruz unica menor/translucida (0.9.33): centro (120,404),
+        // total visual 170x170; area de toque segue a antiga.
         botoes["direcional"] = RectF(21f, 295f, 219f, 493f)
         val cruz = Path().apply {
-            moveTo(87f, 295f); lineTo(153f, 295f); lineTo(153f, 361f)
-            lineTo(219f, 361f); lineTo(219f, 427f); lineTo(153f, 427f)
-            lineTo(153f, 493f); lineTo(87f, 493f); lineTo(87f, 427f)
-            lineTo(21f, 427f); lineTo(21f, 361f); lineTo(87f, 361f); close()
+            moveTo(91f, 319f); lineTo(149f, 319f); lineTo(149f, 375f)
+            lineTo(205f, 375f); lineTo(205f, 433f); lineTo(149f, 433f)
+            lineTo(149f, 489f); lineTo(91f, 489f); lineTo(91f, 433f)
+            lineTo(35f, 433f); lineTo(35f, 375f); lineTo(91f, 375f); close()
         }
         // Sombra + corpo da cruz
-        c.save(); c.translate(0f, 5f)
-        p.style = Paint.Style.FILL; p.color = Color.argb(130, 0, 0, 0)
+        c.save(); c.translate(0f, 4f)
+        p.style = Paint.Style.FILL; p.color = Color.argb(100, 0, 0, 0)
         c.drawPath(cruz, p); c.restore()
-        p.color = Color.argb(175, 20, 10, 38); c.drawPath(cruz, p)
+        p.color = Color.argb(118, 20, 10, 38); c.drawPath(cruz, p)
         // Braco aceso conforme a direcao segurada (diagonal acende dois)
-        p.color = Color.argb(225, 109, 40, 217)
-        if (apertados.contains("cima")) c.drawRect(87f, 295f, 153f, 394f, p)
-        if (apertados.contains("baixo")) c.drawRect(87f, 394f, 153f, 493f, p)
-        if (apertados.contains("esq")) c.drawRect(21f, 361f, 120f, 427f, p)
-        if (apertados.contains("dir")) c.drawRect(120f, 361f, 219f, 427f, p)
+        p.color = Color.argb(200, 109, 40, 217)
+        if (apertados.contains("cima")) c.drawRect(91f, 319f, 149f, 404f, p)
+        if (apertados.contains("baixo")) c.drawRect(91f, 404f, 149f, 489f, p)
+        if (apertados.contains("esq")) c.drawRect(35f, 375f, 120f, 433f, p)
+        if (apertados.contains("dir")) c.drawRect(120f, 375f, 205f, 433f, p)
         p.style = Paint.Style.STROKE; p.strokeWidth = 3f
-        p.color = Color.rgb(168, 85, 247); c.drawPath(cruz, p)
+        p.color = Color.argb(210, 168, 85, 247); c.drawPath(cruz, p)
         p.style = Paint.Style.FILL
         // Miolo da manete
-        p.color = Color.argb(230, 46, 16, 101); c.drawCircle(120f, 394f, 27f, p)
+        p.color = Color.argb(200, 46, 16, 101); c.drawCircle(120f, 404f, 24f, p)
         p.style = Paint.Style.STROKE; p.strokeWidth = 3f
-        p.color = Color.rgb(216, 180, 254); c.drawCircle(120f, 394f, 27f, p)
+        p.color = Color.argb(220, 216, 180, 254); c.drawCircle(120f, 404f, 24f, p)
         p.style = Paint.Style.FILL
-        p.color = Color.argb(180, 255, 255, 255); c.drawCircle(111f, 385f, 8f, p)
-        texto(c, "▲", 120f, 338f, 34f, Color.WHITE)
-        texto(c, "▼", 120f, 468f, 34f, Color.WHITE)
-        texto(c, "◀", 58f, 406f, 34f, Color.WHITE)
-        texto(c, "▶", 182f, 406f, 34f, Color.WHITE)
+        p.color = Color.argb(160, 255, 255, 255); c.drawCircle(112f, 396f, 7f, p)
+        texto(c, "▲", 120f, 356f, 30f, Color.WHITE)
+        texto(c, "▼", 120f, 472f, 30f, Color.WHITE)
+        texto(c, "◀", 63f, 416f, 30f, Color.WHITE)
+        texto(c, "▶", 177f, 416f, 30f, Color.WHITE)
     }
 
     private fun botaoRedondo(c: Canvas, nome: String, cx: Float, cy: Float,
                              raio: Float, rotulo: String, cor: Int) {
-        botoes[nome] = RectF(cx - raio, cy - raio, cx + raio, cy + raio)
+        // Toque um pouco maior que o desenho (botao menor, dedo igual)
+        botoes[nome] = RectF(cx - raio - 9f, cy - raio - 9f,
+            cx + raio + 9f, cy + raio + 9f)
         val ativo = apertados.contains(nome) || ponteiros.containsValue(nome)
-        // Sombra, aro colorido e miolo (apertado acende e "afunda")
-        p.style = Paint.Style.FILL; p.color = Color.argb(130, 0, 0, 0)
-        c.drawCircle(cx, cy + 5f, raio, p)
-        p.color = if (ativo) cor else Color.argb(175, 20, 10, 38)
+        // Sombra, aro colorido e miolo translucido (apertado acende)
+        p.style = Paint.Style.FILL; p.color = Color.argb(100, 0, 0, 0)
+        c.drawCircle(cx, cy + 4f, raio, p)
+        p.color = if (ativo) cor else Color.argb(118, 20, 10, 38)
         c.drawCircle(cx, cy, raio, p)
-        p.style = Paint.Style.STROKE; p.strokeWidth = 4f; p.color = cor
+        p.style = Paint.Style.STROKE; p.strokeWidth = 3.5f
+        p.color = Color.argb(215, Color.red(cor), Color.green(cor),
+            Color.blue(cor))
         c.drawCircle(cx, cy, raio - 2f, p)
         p.style = Paint.Style.FILL
         p.color = Color.argb(if (ativo) 90 else 55, 255, 255, 255)
         c.drawCircle(cx - raio * 0.32f, cy - raio * 0.36f, raio * 0.34f, p)
-        texto(c, rotulo, cx, cy + 6f, if (rotulo.length > 5) 15f else 18f, Color.WHITE)
+        texto(c, rotulo, cx, cy + 5f, if (rotulo.length > 5) 14f else 16f, Color.WHITE)
     }
 
     /** Ponto dentro da cruz do direcional (cantos vazios nao contam). */
@@ -6196,7 +6517,7 @@ class JogoView(context: Context) : View(context) {
         // Fora da area expandida da manete, solta a direcao
         if (x in -10f..250f && y in 264f..524f) {
             val dx = x - 120f
-            val dy = y - 394f
+            val dy = y - 404f
             if (dx < -26f) dirs.add("esq") else if (dx > 26f) dirs.add("dir")
             if (dy < -26f) dirs.add("cima") else if (dy > 26f) dirs.add("baixo")
         }
@@ -6296,41 +6617,65 @@ class JogoView(context: Context) : View(context) {
                 val fimStartup = l.ataqueStartup / l.ataqueDur
                 val fimAtivo = (l.ataqueStartup + l.ataqueAtivoT) /
                     l.ataqueDur
+                // 6 quadros (0.10.0): 2 antecipacao, 2 impacto,
+                // 2 recuperacao, seguindo os tempos reais
                 when {
+                    prog < fimStartup * 0.5f -> QuadroAnim("idle",
+                        dx = -4f, dy = 1f, escX = 1.01f,
+                        escY = 0.98f, rot = -2f)
                     prog < fimStartup -> QuadroAnim("idle",
-                        dx = -7f, dy = 2f, escX = 1.02f,
-                        escY = 0.97f, rot = -3f)
+                        dx = -8f, dy = 2f, escX = 1.02f,
+                        escY = 0.96f, rot = -4f)
+                    prog < fimStartup + (fimAtivo - fimStartup) * 0.5f ->
+                        QuadroAnim(poseBase, dx = 11f,
+                            escX = 1.04f, escY = 0.99f, rot = 4f)
                     prog < fimAtivo -> QuadroAnim(poseBase,
-                        dx = 9f, escX = 1.03f, rot = 3f)
-                    prog < fimAtivo + (1f - fimAtivo) * 0.55f ->
+                        dx = 8f, escX = 1.02f, rot = 3f)
+                    prog < fimAtivo + (1f - fimAtivo) * 0.45f ->
                         QuadroAnim(poseBase, dx = 3f, rot = 1f)
-                    else -> QuadroAnim("idle")
+                    else -> QuadroAnim("idle", dx = 1f)
                 }
             }
             poseBase == "andar" && (correndoAgora || l.dashT > 0f) ->
-                ciclo(QUADROS_CORRER, 13f * ritmo)
+                ciclo(QUADROS_CORRER, 14f * ritmo)
             poseBase == "andar" && recuando ->
                 ciclo(QUADROS_RECUAR, 7f * ritmo)
-            poseBase == "andar" -> ciclo(QUADROS_ANDAR, 9f * ritmo)
+            poseBase == "andar" -> ciclo(QUADROS_ANDAR, 10f * ritmo)
             poseBase == "pular" -> when {
-                // Pulo em quadros: subida esticada, apice neutro,
-                // queda inclinada preparando o pouso
-                l.vy > 260f -> QuadroAnim("pular",
-                    escX = 0.97f, escY = 1.04f, rot = -2f)
-                l.vy < -260f -> QuadroAnim("pular",
-                    escX = 1.02f, escY = 0.98f, rot = 4f)
+                // Pulo em 5 quadros pela velocidade vertical
+                l.vy > 420f -> QuadroAnim("pular",
+                    escX = 0.96f, escY = 1.05f, rot = -3f)
+                l.vy > 140f -> QuadroAnim("pular",
+                    escX = 0.98f, escY = 1.02f, rot = -1f)
+                l.vy < -420f -> QuadroAnim("pular",
+                    escX = 1.03f, escY = 0.97f, rot = 5f)
+                l.vy < -140f -> QuadroAnim("pular",
+                    escX = 1.01f, escY = 0.99f, rot = 3f)
                 else -> QuadroAnim("pular", rot = 1f)
             }
-            poseBase == "hit" -> QuadroAnim("hit",
-                dx = -4f, escY = 0.98f, rot = -4f)
+            poseBase == "hit" -> {
+                // Reacao em 3 quadros: impacto, dobra, volta
+                val progHit = if (l.reacaoDur > 0f)
+                    1f - (l.reacaoT / l.reacaoDur).coerceIn(0f, 1f)
+                    else 1f
+                when {
+                    progHit < 0.3f -> QuadroAnim("hit",
+                        dx = -6f, escY = 0.97f, rot = -5f)
+                    progHit < 0.7f -> QuadroAnim("hit",
+                        dx = -4f, escY = 0.98f, rot = -4f)
+                    else -> QuadroAnim("hit",
+                        dx = -2f, rot = -2f)
+                }
+            }
             poseBase == "agachar" ->
                 ciclo(listOf(QuadroAnim("agachar"),
-                    QuadroAnim("agachar", dy = -2f, escY = 0.99f)),
+                    QuadroAnim("agachar", dy = -2f, escY = 0.99f),
+                    QuadroAnim("agachar", dy = -1f, rot = 1f)),
                     6f * ritmo)
             poseBase == "taunt" -> ciclo(QUADROS_TAUNT, 7f * ritmo)
             poseBase == "vitoria" -> ciclo(QUADROS_VITORIA, 6f)
             poseBase == "idle" && fase == 1 ->
-                ciclo(QUADROS_IDLE, 5.5f * ritmo)
+                ciclo(QUADROS_IDLE, 6f * ritmo)
             else -> QuadroAnim(poseBase)
         }
         val pose = quadro.pose
@@ -6342,10 +6687,12 @@ class JogoView(context: Context) : View(context) {
         val viradoEfetivo = virado *
             if (l.def.pasta == "guigo" && l.skin == 1 && pose == "idle") -1 else 1
         val t = tempoGlobal
-        // Altura KOF: 252px = 47% da tela (x escala do lutador),
-        // pes ancorados na base; bob vem do quadro (px inteiro)
-        val altura = 252f * s * l.def.alturaEscala * fatorPose(pose)
-        var bob = quadro.dy * s
+        // Altura 0.9.33: 330px = 61% da tela (x escala do
+        // lutador), pes ancorados na base; bob do quadro em px.
+        // sv escala os offsets em px junto com o sprite maior.
+        val altura = ALTURA_LUTADOR * s * l.def.alturaEscala * fatorPose(pose)
+        val sv = s * FATOR_TAMANHO
+        var bob = quadro.dy * sv
         // Transformacao fluida estilo KOF (0.9.24): squash no
         // agachamento do pulo e no pouso, stretch na subida,
         // tronco inclinado na corrida, reacao por tipo de golpe.
@@ -6354,7 +6701,7 @@ class JogoView(context: Context) : View(context) {
         var escalaX = quadro.escX
         var escalaY = quadro.escY
         var rotacao = quadro.rot
-        var deslocX = virado * quadro.dx * s
+        var deslocX = virado * quadro.dx * sv
         var progressoGolpe = -1f
         if (!idleForcado) {
             // Agachar/defender com transicao suave
@@ -6417,7 +6764,7 @@ class JogoView(context: Context) : View(context) {
             }
             // Nuscas: travadinha de computador de vez em quando
             if (l.def.nome == "NUSCAS" && poseBase == "idle" &&
-                (t * 1.4f) % 1f < 0.06f) deslocX += 2.5f * s
+                (t * 1.4f) % 1f < 0.06f) deslocX += 2.5f * sv
         }
         // Golpe fluido: antecipacao (recua e carrega), arco rapido
         // pro impacto e recuperacao suave de volta pra guarda
@@ -6425,13 +6772,13 @@ class JogoView(context: Context) : View(context) {
         if (l.ataque > 0 && l.ataqueDur > 0f && !idleForcado) {
             progressoGolpe = (1f - l.ataqueT / l.ataqueDur).coerceIn(0f, 1f)
             val maxAvanco = when (l.ataque) {
-                1 -> 13f; 2 -> 10f; 3, 5, 6, 7 -> 18f; else -> 0f
+                1 -> 17f; 2 -> 13f; 3, 5, 6, 7 -> 24f; else -> 0f
             } * if (l.def.nome == "ALEX") 1.15f else 1f
             val avancoLocal = when {
-                progressoGolpe < 0.12f -> -9f * (progressoGolpe / 0.12f)
+                progressoGolpe < 0.12f -> -12f * (progressoGolpe / 0.12f)
                 progressoGolpe < 0.38f -> {
                     val u = (progressoGolpe - 0.12f) / 0.26f
-                    -9f + (maxAvanco + 9f) * (1f - (1f - u) * (1f - u))
+                    -12f + (maxAvanco + 12f) * (1f - (1f - u) * (1f - u))
                 }
                 else -> {
                     val u = (progressoGolpe - 0.38f) / 0.62f
@@ -6448,7 +6795,7 @@ class JogoView(context: Context) : View(context) {
         }
         // Recuo visual de quem acertou (impacto empurra os dois)
         if (l.recuoT > 0f && !idleForcado)
-            deslocX -= virado * 7f * s * (l.recuoT / 0.10f).coerceIn(0f, 1f)
+            deslocX -= virado * 9f * sv * (l.recuoT / 0.10f).coerceIn(0f, 1f)
         // Reacao ao golpe recebido, diferente por tipo: soco
         // estala cabeca/tronco, chute dobra o corpo pra tras,
         // poder joga com aura; depois levanta de volta pra guarda
@@ -6459,7 +6806,7 @@ class JogoView(context: Context) : View(context) {
             rotacao -= reacaoInt * when (l.reacaoTipo) {
                 1 -> 8f; 2 -> 15f; 3, 5 -> 12f; else -> 10f
             }
-            deslocX -= virado * reacaoInt * s * when (l.reacaoTipo) {
+            deslocX -= virado * reacaoInt * sv * when (l.reacaoTipo) {
                 1 -> 9f; 2 -> 17f; 3, 5 -> 14f; else -> 11f
             }
             escalaY -= 0.05f * reacaoInt
@@ -6470,7 +6817,7 @@ class JogoView(context: Context) : View(context) {
         if (l.bloqueioT > 0f && !idleForcado) {
             bloqueioInt = (l.bloqueioT / 0.16f).coerceIn(0f, 1f)
             rotacao -= 5f * bloqueioInt
-            deslocX -= virado * 8f * s * bloqueioInt
+            deslocX -= virado * 8f * sv * bloqueioInt
             escalaY -= 0.04f * bloqueioInt
             escalaX += 0.03f * bloqueioInt
         }
@@ -6509,14 +6856,14 @@ class JogoView(context: Context) : View(context) {
         if (correndoAgora) {
             p.style = Paint.Style.STROKE; p.strokeCap = Paint.Cap.ROUND
             for (i in 0 until 3) {
-                val balanco = sin(t * pers.correrFreq + i * 1.1f) * 12f * s
+                val balanco = sin(t * pers.correrFreq + i * 1.1f) * 16f * s
                 val yy = -altura * (0.52f + i * 0.13f)
-                p.strokeWidth = 3.5f * s
+                p.strokeWidth = 4.5f * s
                 p.color = if (l.assombrado)
                     Color.argb(95, 185, 28, 28)
                     else Color.argb(95, Color.red(l.def.aura),
                         Color.green(l.def.aura), Color.blue(l.def.aura))
-                c.drawLine(-62f * s + balanco, yy, -20f * s + balanco, yy - 7f * s, p)
+                c.drawLine(-81f * s + balanco, yy, -26f * s + balanco, yy - 9f * s, p)
             }
             p.style = Paint.Style.FILL
         }
@@ -6538,7 +6885,7 @@ class JogoView(context: Context) : View(context) {
                 0f, 0f, 0f, 0f, Color.green(corFantasma).toFloat(),
                 0f, 0f, 0f, 0f, Color.blue(corFantasma).toFloat(),
                 0f, 0f, 0f, 0.35f * min(1f, reacaoInt), 0f)))
-            val recuoFantasma = -17f * reacaoInt * s
+            val recuoFantasma = -22f * reacaoInt * s
             c.drawBitmap(bmp, null, RectF(destino.left + recuoFantasma,
                 destino.top - 4f * s, destino.right + recuoFantasma,
                 destino.bottom - 4f * s), p)
@@ -6553,7 +6900,7 @@ class JogoView(context: Context) : View(context) {
                 0f, 0f, 0f, 0f, if (emSilhueta) 40f else 4f,
                 0f, 0f, 0f, 0f, if (emSilhueta) 150f else 18f,
                 0f, 0f, 0f, if (emSilhueta) 0.8f else 0.85f, 0f)))
-            val contorno = 2f * s
+            val contorno = 3f * s
             for ((ox, oy) in listOf(-contorno to 0f, contorno to 0f, 0f to -contorno,
                     0f to contorno, -contorno to -contorno, contorno to -contorno,
                     -contorno to contorno, contorno to contorno)) {
@@ -6568,13 +6915,13 @@ class JogoView(context: Context) : View(context) {
         if (emSilhueta) {
             val pulso = 0.5f + 0.5f * sin(tempoGlobal * 6f)
             p.color = Color.argb((95 + pulso * 60).toInt(), 8, 3, 18)
-            c.drawOval(RectF(destino.left - 20f * s, destino.top - 10f * s,
-                destino.right + 20f * s, destino.bottom + 4f * s), p)
+            c.drawOval(RectF(destino.left - 26f * s, destino.top - 13f * s,
+                destino.right + 26f * s, destino.bottom + 5f * s), p)
             p.color = Color.argb((45 + pulso * 35).toInt(),
                 Color.red(corOlhos) / 3, Color.green(corOlhos) / 3,
                 Color.blue(corOlhos) / 3)
-            c.drawOval(RectF(destino.left - 10f * s, destino.top - 4f * s,
-                destino.right + 10f * s, destino.bottom + 2f * s), p)
+            c.drawOval(RectF(destino.left - 13f * s, destino.top - 5f * s,
+                destino.right + 13f * s, destino.bottom + 3f * s), p)
         }
         p.colorFilter = when {
             piscando && emSilhueta ->
@@ -6589,7 +6936,67 @@ class JogoView(context: Context) : View(context) {
                 0f, 0f, 0f, 0f, 14f, 0f, 0f, 0f, 1f, 0f)))
             else -> null
         }
-        c.drawBitmap(bmp, null, destino, p)
+        // Fantasma de velocidade no impacto do golpe (0.10.0):
+        // copia translucida na cor da aura atras do corpo
+        if (progressoGolpe in 0.15f..0.55f && !idleForcado &&
+            l.ataque in 1..8 && l.ataque != 4) {
+            val salvoFiltro = p.colorFilter
+            p.colorFilter = ColorMatrixColorFilter(ColorMatrix(floatArrayOf(
+                0f, 0f, 0f, 0f, Color.red(l.def.aura).toFloat(),
+                0f, 0f, 0f, 0f, Color.green(l.def.aura).toFloat(),
+                0f, 0f, 0f, 0f, Color.blue(l.def.aura).toFloat(),
+                0f, 0f, 0f, 0.20f, 0f)))
+            c.drawBitmap(bmp, null, RectF(destino.left - 26f * s,
+                destino.top, destino.right - 26f * s,
+                destino.bottom), p)
+            p.colorFilter = salvoFiltro
+        }
+        // Movimento secundario em faixas (0.10.0): o sprite e
+        // desenhado em 6 faixas horizontais; as de cima
+        // (cabelo, colete, bracos) atrasam alguns px em relacao
+        // aos pes conforme o movimento - sensacao de animacao
+        // desenhada quadro a quadro, sem arte nova e sem mudar
+        // o personagem aprovado (deslocamento maximo ~4px).
+        run {
+            val ampFaixa = when {
+                idleForcado || l.caido -> 0f
+                correndoAgora || l.dashT > 0f -> 4f
+                poseBase == "andar" -> 2.6f
+                !l.noChao() -> 3f
+                l.ataque > 0 -> 2f
+                else -> 1.3f // idle: respiracao do cabelo/roupa
+            } * s
+            if (ampFaixa <= 0f) {
+                c.drawBitmap(bmp, null, destino, p)
+            } else {
+                val freqFaixa = when {
+                    correndoAgora -> pers.correrFreq
+                    poseBase == "andar" -> pers.andarFreq
+                    else -> pers.idleFreq * 2.2f
+                }
+                val faixas = 6
+                val altSrc = bmp.height / faixas
+                val altDst = (destino.bottom - destino.top) / faixas
+                for (f in 0 until faixas) {
+                    // f=0 topo (mais atraso), f=5 pes (ancorados)
+                    val peso = (faixas - 1 - f).toFloat() /
+                        (faixas - 1)
+                    val dxFaixa = sin(t * freqFaixa -
+                        f * 0.75f) * ampFaixa * peso * peso
+                    val srcTopo = max(0, f * altSrc - 1)
+                    val srcBase = min(bmp.height,
+                        (f + 1) * altSrc + 1)
+                    val dstTopo = destino.top + f * altDst -
+                        altDst / altSrc
+                    val dstBase = destino.top + (f + 1) * altDst +
+                        altDst / altSrc
+                    c.drawBitmap(bmp,
+                        Rect(0, srcTopo, bmp.width, srcBase),
+                        RectF(destino.left + dxFaixa, dstTopo,
+                            destino.right + dxFaixa, dstBase), p)
+                }
+            }
+        }
         p.colorFilter = null
         if (emSilhueta && !l.caido) {
             // Olhos em fenda na altura do rosto, olhar zangado
@@ -6598,16 +7005,16 @@ class JogoView(context: Context) : View(context) {
             val sep = largura * 0.05f
             p.color = Color.argb(80, Color.red(corOlhos),
                 Color.green(corOlhos), Color.blue(corOlhos))
-            c.drawCircle(olhoX - sep, olhoY, 4f * s, p)
-            c.drawCircle(olhoX + sep, olhoY, 4f * s, p)
+            c.drawCircle(olhoX - sep, olhoY, 5.5f * s, p)
+            c.drawCircle(olhoX + sep, olhoY, 5.5f * s, p)
             p.style = Paint.Style.STROKE
             p.strokeCap = Paint.Cap.ROUND
-            p.strokeWidth = 3.2f * s
+            p.strokeWidth = 4.2f * s
             p.color = corOlhos
-            c.drawLine(olhoX - sep - 6f * s, olhoY - 3.5f * s,
-                olhoX - sep + 6f * s, olhoY + 1.5f * s, p)
-            c.drawLine(olhoX + sep + 6f * s, olhoY - 3.5f * s,
-                olhoX + sep - 6f * s, olhoY + 1.5f * s, p)
+            c.drawLine(olhoX - sep - 8f * s, olhoY - 4.5f * s,
+                olhoX - sep + 8f * s, olhoY + 2f * s, p)
+            c.drawLine(olhoX + sep + 8f * s, olhoY - 4.5f * s,
+                olhoX + sep - 8f * s, olhoY + 2f * s, p)
             p.style = Paint.Style.FILL
         }
         // Arco de movimento (motion smear) do golpe, na janela
@@ -6620,32 +7027,32 @@ class JogoView(context: Context) : View(context) {
                 1 -> { // soco: cunha horizontal na altura do ombro
                     val yy = -altura * 0.74f
                     val cunha = Path()
-                    cunha.moveTo(14f * s, yy - 13f * s)
-                    cunha.lineTo(122f * s, yy - 3f * s)
-                    cunha.lineTo(122f * s, yy + 9f * s)
-                    cunha.lineTo(14f * s, yy + 17f * s)
+                    cunha.moveTo(18f * s, yy - 17f * s)
+                    cunha.lineTo(160f * s, yy - 4f * s)
+                    cunha.lineTo(160f * s, yy + 12f * s)
+                    cunha.lineTo(18f * s, yy + 22f * s)
                     cunha.close()
                     p.style = Paint.Style.FILL
                     p.color = Color.argb(alfa, 255, 255, 255)
                     c.drawPath(cunha, p)
                     p.style = Paint.Style.STROKE; p.strokeCap = Paint.Cap.ROUND
-                    p.strokeWidth = 3f * s
+                    p.strokeWidth = 4f * s
                     p.color = Color.argb(alfa, Color.red(l.def.aura),
                         Color.green(l.def.aura), Color.blue(l.def.aura))
-                    for (dy in listOf(-22f, 0f, 22f))
-                        c.drawLine(30f * s, yy + dy * s, 118f * s, yy + dy * 0.7f * s, p)
+                    for (dy in listOf(-29f, 0f, 29f))
+                        c.drawLine(39f * s, yy + dy * s, 155f * s, yy + dy * 0.7f * s, p)
                     p.style = Paint.Style.FILL
                 }
                 2, 6 -> { // chute/cabecada: arco varrendo
-                    val raio = 108f * s
+                    val raio = 142f * s
                     val centroY = -altura * 0.46f
                     p.style = Paint.Style.STROKE; p.strokeCap = Paint.Cap.ROUND
-                    p.strokeWidth = 17f * s
+                    p.strokeWidth = 22f * s
                     p.color = Color.argb(alfa, Color.red(l.def.aura),
                         Color.green(l.def.aura), Color.blue(l.def.aura))
                     c.drawArc(RectF(-raio, centroY - raio, raio, centroY + raio),
                         -58f, 98f, false, p)
-                    p.strokeWidth = 6f * s
+                    p.strokeWidth = 8f * s
                     p.color = Color.argb(alfa, 255, 255, 255)
                     c.drawArc(RectF(-raio * 0.82f, centroY - raio * 0.82f,
                         raio * 0.82f, centroY + raio * 0.82f), -52f, 90f, false, p)
@@ -6654,20 +7061,20 @@ class JogoView(context: Context) : View(context) {
                 else -> { // poder/avanco: rastro alongado de aura
                     val yy = -altura * 0.66f
                     val rastroGolpe = Path()
-                    rastroGolpe.moveTo(-58f * s, yy + 16f * s)
-                    rastroGolpe.lineTo(46f * s, yy - 20f * s)
-                    rastroGolpe.lineTo(126f * s, yy - 4f * s)
-                    rastroGolpe.lineTo(46f * s, yy + 24f * s)
+                    rastroGolpe.moveTo(-76f * s, yy + 21f * s)
+                    rastroGolpe.lineTo(60f * s, yy - 26f * s)
+                    rastroGolpe.lineTo(165f * s, yy - 5f * s)
+                    rastroGolpe.lineTo(60f * s, yy + 31f * s)
                     rastroGolpe.close()
                     p.style = Paint.Style.FILL
                     p.color = Color.argb(alfa, Color.red(l.def.aura),
                         Color.green(l.def.aura), Color.blue(l.def.aura))
                     c.drawPath(rastroGolpe, p)
                     p.style = Paint.Style.STROKE; p.strokeCap = Paint.Cap.ROUND
-                    p.strokeWidth = 3f * s
+                    p.strokeWidth = 4f * s
                     p.color = Color.argb(alfa, 255, 255, 255)
-                    for (dy in listOf(-16f, 4f, 22f))
-                        c.drawLine(-40f * s, yy + dy * s, 112f * s, yy + dy * 0.6f * s, p)
+                    for (dy in listOf(-21f, 5f, 29f))
+                        c.drawLine(-52f * s, yy + dy * s, 147f * s, yy + dy * 0.6f * s, p)
                     p.style = Paint.Style.FILL
                 }
             }
@@ -6676,14 +7083,14 @@ class JogoView(context: Context) : View(context) {
         p.colorFilter = null
         // Marca de ansiedade no taunt (estalando os dedos)
         if (pose == "taunt") {
-            texto(c, "💢", x + 44f * s * viradoEfetivo, baseY - altura - 8f * s, 22f * s, Color.WHITE)
+            texto(c, "💢", x + 58f * s * viradoEfetivo, baseY - altura - 10f * s, 29f * s, Color.WHITE)
         }
         // Escudo azul ao defender (a pose ja e a de agachar/guarda);
         // no impacto do bloqueio ele pulsa e expande (0.9.24)
         if ((l.defendendo || bloqueioInt > 0f) && !idleForcado) {
-            val raioEscudo = (58f + 12f * bloqueioInt) * s
+            val raioEscudo = (76f + 16f * bloqueioInt) * s
             p.style = Paint.Style.STROKE
-            p.strokeWidth = (4f + 5f * bloqueioInt) * s
+            p.strokeWidth = (5f + 7f * bloqueioInt) * s
             p.color = Color.argb((180 + 75 * bloqueioInt).toInt(), 56, 189, 248)
             c.drawArc(RectF(x + deslocX - raioEscudo, baseY - altura * 0.92f,
                             x + deslocX + raioEscudo, baseY - altura * 0.08f),
@@ -6695,19 +7102,19 @@ class JogoView(context: Context) : View(context) {
             (l.energia >= 50f || l.invulnT > 0f) && !idleForcado) {
             val pulso = 0.5f + 0.5f * sin(tempoGlobal * 8f)
             p.color = Color.argb((46 + pulso * 44).toInt(), 168, 85, 247)
-            c.drawOval(RectF(x - 58f * s, baseY - altura * 1.02f, x + 58f * s, baseY), p)
+            c.drawOval(RectF(x - 76f * s, baseY - altura * 1.02f, x + 76f * s, baseY), p)
         }
         // Janela CARREGANDO do lag do Nuscas
         if (l.lagT > 0f && !idleForcado) {
-            caixa(c, RectF(x - 62f * s, baseY - altura - 52f * s, x + 62f * s, baseY - altura - 18f * s),
+            caixa(c, RectF(x - 81f * s, baseY - altura - 68f * s, x + 81f * s, baseY - altura - 24f * s),
                 Color.argb(225, 8, 32, 20), Color.rgb(74, 222, 128), 6f)
             val pontos = ".".repeat(1 + (tempoGlobal * 3f).toInt() % 3)
-            texto(c, "CARREGANDO$pontos", x, baseY - altura - 28f * s, 15f * s, Color.rgb(134, 239, 172))
+            texto(c, "CARREGANDO$pontos", x, baseY - altura - 37f * s, 20f * s, Color.rgb(134, 239, 172))
         }
         // Escudo cibernetico do Mushi: hexagono ciano pulsante
         if (l.escudoT > 0f && !idleForcado) {
             val pulso = 0.5f + 0.5f * sin(tempoGlobal * 12f)
-            val rx = 66f * s; val ry = altura * 0.54f
+            val rx = 86f * s; val ry = altura * 0.54f
             val cyEscudo = baseY - altura * 0.5f
             val hex = Path()
             for (i in 0..5) {
@@ -6719,18 +7126,18 @@ class JogoView(context: Context) : View(context) {
             hex.close()
             p.color = Color.argb((34 + pulso * 30).toInt(), 34, 211, 238)
             c.drawPath(hex, p)
-            p.style = Paint.Style.STROKE; p.strokeWidth = 4f * s
+            p.style = Paint.Style.STROKE; p.strokeWidth = 5f * s
             p.color = Color.argb((190 + pulso * 65).toInt(), 34, 211, 238)
             c.drawPath(hex, p)
             p.style = Paint.Style.FILL
         }
         if (l.overclockT > 0f && !idleForcado) {
-            texto(c, "⚡ OVERCLOCK", x, baseY - altura - 22f * s,
-                19f * s, Color.rgb(34, 211, 238))
+            texto(c, "⚡ OVERCLOCK", x, baseY - altura - 29f * s,
+                25f * s, Color.rgb(34, 211, 238))
         }
         if (l.dancaT > 0f && !idleForcado) {
-            texto(c, "♪ ♫ ♪", x, baseY - altura - 24f * s + sin(tempoGlobal * 11f) * 6f,
-                30f * s, Color.rgb(56, 189, 248))
+            texto(c, "♪ ♫ ♪", x, baseY - altura - 31f * s + sin(tempoGlobal * 11f) * 8f,
+                39f * s, Color.rgb(56, 189, 248))
         }
         return true
     }
@@ -6742,12 +7149,12 @@ class JogoView(context: Context) : View(context) {
             // Reserva sem sprite: mesma silhueta de pessoa
             c.save(); c.translate(x, baseY)
             c.scale(virado.toFloat(), 1f)
-            desenharAssombradoForma(c, 262f * s0,
+            desenharAssombradoForma(c, 343f * s0,
                 corOlhosAssombrado(l.skin))
             c.restore()
             return
         }
-        val s = s0 * l.def.alturaEscala
+        val s = s0 * l.def.alturaEscala * FATOR_TAMANHO
         // Reserva sem sprite: silhueta continua preta
         val def = if (l.assombrado || l.silhuetaVisual) l.def.copy(
             pele = Color.BLACK, cabelo = Color.BLACK,
