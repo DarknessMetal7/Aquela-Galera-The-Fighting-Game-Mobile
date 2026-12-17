@@ -6968,24 +6968,20 @@ class JogoView(context: Context) : View(context) {
             // soca e recupera; Mushi respira no idle, apanha
             // em 2 quadros desenhados e se recupera
             val poseAlex = when {
-                t < 1.1f -> listOf("idle", "idle2", "idle3")
-                    [(t * 3f).toInt() % 3]
+                t < 1.1f -> listOf("idle", "idle2", "idle3")[(t * 3f).toInt() % 3]
                 t < 2.2f -> listOf("andar", "andar3", "andar2",
                     "andar3")[((t - 1.1f) * 7f).toInt() % 4]
                 t < 2.5f -> "soco2"
                 t < 2.95f -> "soco"
                 t < 3.4f -> "idle2"
-                else -> listOf("idle", "idle2", "idle3")
-                    [(t * 3f).toInt() % 3]
+                else -> listOf("idle", "idle2", "idle3")[(t * 3f).toInt() % 3]
             }
             val poseMushi = when {
-                t < 2.5f -> listOf("idle3", "idle2", "idle")
-                    [(t * 3f).toInt() % 3]
+                t < 2.5f -> listOf("idle3", "idle2", "idle")[(t * 3f).toInt() % 3]
                 t < 2.8f -> "hit2"
                 t < 3.4f -> "hit"
                 t < 4.0f -> "idle2"
-                else -> listOf("idle", "idle2", "idle3")
-                    [(t * 3f).toInt() % 3]
+                else -> listOf("idle", "idle2", "idle3")[(t * 3f).toInt() % 3]
             }
             p.color = Color.argb(145, 0, 0, 0)
             c.drawOval(RectF(alexX - 62f, chao - 6f, alexX + 62f,
