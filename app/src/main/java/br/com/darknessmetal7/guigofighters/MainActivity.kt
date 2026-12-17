@@ -73,7 +73,23 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- *  Aquela Galera The Fighting Game Mobile 0.27.0 (AUDITORIA KOF:
+ *  Aquela Galera The Fighting Game Mobile 0.28.0 (ANIMACAO
+ *  FLUIDA PROFISSIONAL, so visual: INBETWEENS por codigo entre os
+ *  quadros desenhados -- dx/dy/escala/rotacao/ghost/smear
+ *  interpolados com hold+ease estilo KOF (segura a pose, transita
+ *  no fim do quadro) em idle/andar/correr/bloquear/agachar/
+ *  apanhar/levantar/taunt/vitoria; andar/correr interpolam pela
+ *  FASE DA DISTANCIA com dx=0 (pe de apoio ancorado, sem deslize)
+ *  e o movimento secundario das faixas (cabelo/roupa) e as linhas
+ *  da corrida agora seguem a mesma fase do passo, nao o relogio;
+ *  golpe mantem o SNAP do impacto (sem interpolar atravessando
+ *  startup->ativo: punho/pe nunca passa da hitbox), com rampa de
+ *  smear na antecipacao, follow-through ativo e recuperacao
+ *  assentando suave ate a guarda; pulo ganha inclinacao continua
+ *  pela velocidade vertical; quantizacao mais fina (rotacao 0,5
+ *  grau, deslocamento 1px). Hitbox/hurtbox/pushbox/frame data/
+ *  dano/PvP IDENTICOS a 0.27.0 -- caixa continua discreta por
+ *  quadro, contato = faisca no mesmo ponto). 0.27.0 (AUDITORIA KOF:
  *  baixo+soco = soco baixo, baixo+chute = rasteira que derruba,
  *  levantar com invulnerabilidade curta; combo dos DOIS lados com
  *  dano decrescente e empurrao crescente, so continua se o alvo
@@ -516,7 +532,7 @@ val LUTADORES = listOf(
         skins = listOf("Clássico", "Rock", "Metal", "Rua", "Bar da Praia"),
         vidaMax = 130f, velocidade = 285f, puloVy = 720f, gravidade = 3150f,
         danoSoco = 8f, danoChute = 13f, danoEspecial = 18f, velEspecial = 625f,
-        durSoco = 0.3667f, durChute = 0.5333f, durEspecial = 0.6000f, alturaEscala = 1.06f,), // 0.26.0: tamanho do Mushi (era 1.20, grande demais),
+        durSoco = 0.3667f, durChute = 0.5333f, durEspecial = 0.6000f, alturaEscala = 1.06f), // 0.26.0: tamanho do Mushi (era 1.20, grande demais)
     // Atacante meio Tank: vida 115, dano alto, velocidade media;
     // serio, lerdo, mexe com computador (hardware/software),
     // carregando; Samambaia porque e lerdo/fala lento
@@ -1457,7 +1473,17 @@ class JogoView(context: Context) : View(context) {
     // (10 skins x 10 poses nao precisam ficar todas na memoria)
     private var logoBmp: Bitmap? = null
     private var logoTentou = false
-    private val sprites = mutableMapOf<String, Bitmap>()
+    // 0.28.1 (crash Redmi): cache com TETO LRU. Antes era sem
+    // limite: 900 sprites tratados (~0,5MB cada) passariam de
+    // 300MB e o Android matava o app (fecha sozinho). Mesma
+    // correcao ja feita no R36S 1.3.0. Na tela sao poucos
+    // sprites por vez, entao nada visivel sai do cache.
+    private val sprites = object : LinkedHashMap<String, Bitmap>(
+            64, 0.75f, true) {
+        override fun removeEldestEntry(
+                eldest: MutableMap.MutableEntry<String, Bitmap>):
+                Boolean = size > 96
+    }
     private val spritesFaltando = mutableSetOf<String>()
 
     init {
@@ -1465,7 +1491,7 @@ class JogoView(context: Context) : View(context) {
         carregarRecordes()
         try {
             tom = ToneGenerator(AudioManager.STREAM_MUSIC, 55)
-        } catch (e: Exception) {
+        } catch (e: Throwable) { // 0.28.1
             tom = null
         }
     }
@@ -1504,13 +1530,38 @@ class JogoView(context: Context) : View(context) {
             val passo = 1f / 60f
             var passos = 0
             while (acumulador >= passo && passos < 4) {
-                atualizar(passo)
+                // 0.28.1: um quadro com erro nao fecha o jogo;
+                // registra e segue (rede de seguranca pos-crash).
+                try { atualizar(passo) }
+                catch (e: Throwable) { registrarErroQuadro(e) }
                 acumulador -= passo
                 passos++
             }
             if (passos == 4) acumulador = 0f
             invalidate()
         }
+    }
+
+    // 0.28.1: contador de erros de quadro; se algo quebrar sem
+    // parar, volta pra tela de titulo em vez de fechar o app.
+    private var errosQuadro = 0
+    private fun registrarErroQuadro(e: Throwable) {
+        errosQuadro++
+        if (errosQuadro > 1) {
+            if (errosQuadro >= 30) {
+                errosQuadro = 0
+                sprites.clear()
+                irPara(Tela.TITULO)
+            }
+            return
+        }
+        try {
+            context.getSharedPreferences("real_fighters",
+                Context.MODE_PRIVATE).edit()
+                .putString("ultimo_erro",
+                    e.javaClass.simpleName + ": " + e.message)
+                .apply()
+        } catch (t: Throwable) { }
     }
 
     /** Bip de reserva (ToneGenerator): so se a sintese PCM
@@ -2368,8 +2419,10 @@ class JogoView(context: Context) : View(context) {
                     BitmapFactory.Options().apply { inScaled = false })
             }?.let { tratarPixelArt(it) }?.also { sprites[chave] = it }
                 ?: run { spritesFaltando.add(chave); null }
-        } catch (e: Exception) {
-            // Sem sprite, cai pro desenho por codigo (reserva)
+        } catch (e: Throwable) {
+            // 0.28.1: Throwable, nao so Exception -- falta de
+            // memoria (OutOfMemoryError) tambem cai pro desenho
+            // por codigo em vez de fechar o app.
             spritesFaltando.add(chave)
             null
         }
@@ -2390,6 +2443,10 @@ class JogoView(context: Context) : View(context) {
         val reduzido = Bitmap.createScaledBitmap(original, larguraAlvo, alturaAlvo, false)
         val pixels = IntArray(larguraAlvo * alturaAlvo)
         reduzido.getPixels(pixels, 0, larguraAlvo, 0, 0, larguraAlvo, alturaAlvo)
+        // 0.28.1: libera os bitmaps temporarios na hora (pressao
+        // de memoria no Redmi); o tratado e o que fica em cache.
+        if (reduzido !== original) reduzido.recycle()
+        original.recycle()
         fun canal(v: Float): Int {
             val contraste = ((v - 128f) * 1.08f + 128f)
             return contraste.toInt().coerceIn(0, 255)
@@ -2419,14 +2476,17 @@ class JogoView(context: Context) : View(context) {
         // Luz de contorno (rim light): pixel da borda de cima/
         // esquerda ganha brilho sutil da luz da cena, separando
         // o lutador do fundo sem mudar a arte aprovada
-        val copia = pixels.copyOf()
+        // 0.28.1: so o mapa de alfa (1 byte/px) em vez de copiar
+        // o array inteiro de pixels (4 bytes/px).
+        val alfaMapa = ByteArray(pixels.size) {
+            if (pixels[it] == 0) 0 else 1 }
         for (y in 0 until alturaAlvo) for (x in 0 until larguraAlvo) {
             val i = y * larguraAlvo + x
-            if (copia[i] == 0) continue
-            val bordaCima = y == 0 || copia[i - larguraAlvo] == 0
-            val bordaEsq = x == 0 || copia[i - 1] == 0
+            if (alfaMapa[i].toInt() == 0) continue
+            val bordaCima = y == 0 || alfaMapa[i - larguraAlvo].toInt() == 0
+            val bordaEsq = x == 0 || alfaMapa[i - 1].toInt() == 0
             if (bordaCima || bordaEsq) {
-                val px = copia[i]
+                val px = pixels[i]
                 pixels[i] = Color.argb(255,
                     min(255, Color.red(px) + 22),
                     min(255, Color.green(px) + 18),
@@ -2458,7 +2518,7 @@ class JogoView(context: Context) : View(context) {
                 BitmapFactory.decodeStream(it, null,
                     BitmapFactory.Options().apply { inScaled = false })
             }
-        } catch (e: Exception) { null }
+        } catch (e: Throwable) { null } // 0.28.1: incl. OOM
         val bmp = bruto?.let { original ->
             val saida = Bitmap.createBitmap(original.width,
                 original.height, Bitmap.Config.ARGB_8888)
@@ -2472,6 +2532,7 @@ class JogoView(context: Context) : View(context) {
             matriz.postConcat(escurece)
             pincel.colorFilter = ColorMatrixColorFilter(matriz)
             Canvas(saida).drawBitmap(original, 0f, 0f, pincel)
+            original.recycle() // 0.28.1
             saida
         }
         cenariosBmp[cenario] = bmp
@@ -3831,15 +3892,20 @@ class JogoView(context: Context) : View(context) {
         "ALEX" -> 1.25f; "MUSHI" -> 0.95f; else -> 1f
     }
 
-    private fun indiceLoop(clip: ClipAnim, ritmo: Float): Int {
+    /** Indice do loop + fracao 0..1 DENTRO do quadro (0.28.0:
+     *  a fracao alimenta os inbetweens visuais; o indice continua
+     *  o mesmo de sempre pra colisao/treino). */
+    private fun indiceLoopFrac(clip: ClipAnim, ritmo: Float):
+            Pair<Int, Float> {
         val total = clip.ticksTotal
         var pos = (tempoGlobal * 60f * ritmo) % total
         if (pos < 0f) pos += total
         for ((i, q) in clip.quadros.withIndex()) {
-            if (pos < q.ticks) return i
+            if (pos < q.ticks)
+                return i to (pos / q.ticks).coerceIn(0f, 1f)
             pos -= q.ticks
         }
-        return clip.quadros.lastIndex
+        return clip.quadros.lastIndex to 1f
     }
 
     /** Passada do ciclo completo (2 passos) em px do mundo,
@@ -3881,97 +3947,155 @@ class JogoView(context: Context) : View(context) {
 
     /** Quadro do clip de passo pela FASE (0..1 do ciclo), com os
      * ticks desiguais como peso -- nao pelo relogio. */
-    private fun indicePasso(clip: ClipAnim, fase: Float): Int {
+    private fun indicePassoFrac(clip: ClipAnim, fase: Float):
+            Pair<Int, Float> {
         val total = clip.ticksTotal
         var pos = ((fase % 1f) + 1f) % 1f * total
         for ((i, q) in clip.quadros.withIndex()) {
-            if (pos < q.ticks) return i
+            if (pos < q.ticks)
+                return i to (pos / q.ticks).coerceIn(0f, 1f)
             pos -= q.ticks
         }
-        return clip.quadros.lastIndex
+        return clip.quadros.lastIndex to 1f
     }
 
     /** Indice dentro de [inicio, fim) pelo progresso 0..1 da fase,
      *  com os ticks de cada quadro como peso (timing desigual). */
-    private fun indiceFase(clip: ClipAnim, inicio: Int, fim: Int,
-                           prog: Float): Int {
+    private fun indiceFaseFrac(clip: ClipAnim, inicio: Int, fim: Int,
+                               prog: Float): Pair<Int, Float> {
         val fatia = clip.quadros.subList(inicio, fim)
         val total = fatia.sumOf { it.ticks }.toFloat()
         var pos = prog.coerceIn(0f, 0.999f) * total
         for ((i, q) in fatia.withIndex()) {
-            if (pos < q.ticks) return inicio + i
+            if (pos < q.ticks)
+                return (inicio + i) to (pos / q.ticks).coerceIn(0f, 1f)
             pos -= q.ticks
         }
-        return fim - 1
+        return (fim - 1) to 1f
     }
 
-    private fun quadroAtual(l: Lutador,
-                            idleForcado: Boolean = false):
-            Pair<ClipAnim, Int> {
+    /** Quadro atual + fracao dentro dele (0.28.0). O par
+     *  (clip, indice) e EXATAMENTE o de antes -- hitbox, hurtbox,
+     *  pushbox e treino leem so ele; a fracao e so pro desenho
+     *  interpolar as transformacoes entre quadros (inbetween). */
+    private fun quadroAtualFrac(l: Lutador,
+                                idleForcado: Boolean = false):
+            Triple<ClipAnim, Int, Float> {
         val ritmo = ritmoAnim(l)
-        if (idleForcado) return CLIP_IDLE to indiceLoop(CLIP_IDLE, ritmo)
+        if (idleForcado) {
+            val (i, f) = indiceLoopFrac(CLIP_IDLE, ritmo)
+            return Triple(CLIP_IDLE, i, f)
+        }
         if (l.caido) {
             var pos = l.caidoT * 60f
             for ((i, q) in CLIP_CAIR.quadros.withIndex()) {
-                if (pos < q.ticks) return CLIP_CAIR to i
+                if (pos < q.ticks)
+                    return Triple(CLIP_CAIR, i,
+                        (pos / q.ticks).coerceIn(0f, 1f))
                 pos -= q.ticks
             }
-            return CLIP_CAIR to CLIP_CAIR.quadros.lastIndex
+            return Triple(CLIP_CAIR, CLIP_CAIR.quadros.lastIndex, 1f)
         }
-        if (fase >= 2 && vencedorRound === l)
-            return CLIP_VITORIA to indiceLoop(CLIP_VITORIA, ritmo)
+        if (fase >= 2 && vencedorRound === l) {
+            val (i, f) = indiceLoopFrac(CLIP_VITORIA, ritmo)
+            return Triple(CLIP_VITORIA, i, f)
+        }
         if (l.ataque in 1..8 && l.ataque != 4 && l.ataqueDur > 0f) {
             val clip = when (l.ataque) {
                 1 -> CLIP_SOCO; 2 -> CLIP_CHUTE; else -> CLIP_ESPECIAL
             }
             val dec = l.decorridoAtaque()
-            return clip to when {
-                dec < l.ataqueStartup -> indiceFase(clip, 0, 2,
+            val (i, f) = when {
+                dec < l.ataqueStartup -> indiceFaseFrac(clip, 0, 2,
                     if (l.ataqueStartup > 0f) dec / l.ataqueStartup
                     else 1f)
                 dec < l.ataqueStartup + l.ataqueAtivoT ->
-                    indiceFase(clip, 2, 4,
+                    indiceFaseFrac(clip, 2, 4,
                         (dec - l.ataqueStartup) /
                             max(0.001f, l.ataqueAtivoT))
-                else -> 4 // recuperacao: volta pra guarda
+                else -> 4 to ((dec - l.ataqueStartup -
+                    l.ataqueAtivoT) /
+                    max(0.001f, l.ataqueRecuperacao))
+                    .coerceIn(0f, 1f) // recuperacao: volta pra guarda
             }
+            return Triple(clip, i, f)
         }
-        if (l.ataque == 4 && l.ataqueDur > 0f)
-            return CLIP_TAUNT to indiceFase(CLIP_TAUNT, 0, 4,
+        if (l.ataque == 4 && l.ataqueDur > 0f) {
+            val (i, f) = indiceFaseFrac(CLIP_TAUNT, 0, 4,
                 l.decorridoAtaque() / l.ataqueDur)
+            return Triple(CLIP_TAUNT, i, f)
+        }
         if (l.hitstun > 0f) {
             val prog = if (l.reacaoDur > 0f)
                 1f - (l.reacaoT / l.reacaoDur).coerceIn(0f, 1f)
                 else 0.5f
-            return CLIP_APANHAR to indiceFase(CLIP_APANHAR, 0, 4, prog)
+            val (i, f) = indiceFaseFrac(CLIP_APANHAR, 0, 4, prog)
+            return Triple(CLIP_APANHAR, i, f)
         }
-        if (l.levantarT > 0.02f)
-            return CLIP_LEVANTAR to indiceFase(CLIP_LEVANTAR, 0, 5,
+        if (l.levantarT > 0.02f) {
+            val (i, f) = indiceFaseFrac(CLIP_LEVANTAR, 0, 5,
                 1f - (l.levantarT / 0.42f).coerceIn(0f, 1f))
-        if (l.bloqueioT > 0f)
-            return CLIP_BLOQUEAR to indiceFase(CLIP_BLOQUEAR, 0, 3,
+            return Triple(CLIP_LEVANTAR, i, f)
+        }
+        if (l.bloqueioT > 0f) {
+            val (i, f) = indiceFaseFrac(CLIP_BLOQUEAR, 0, 3,
                 1f - (l.bloqueioT / 0.16f).coerceIn(0f, 1f))
-        if (l.defendendo)
-            return CLIP_BLOQUEAR to indiceLoop(CLIP_BLOQUEAR, ritmo * 0.7f)
-        if (l.puloPreT > 0f)
-            return CLIP_AGACHAR to indiceFase(CLIP_AGACHAR, 0, 2,
+            return Triple(CLIP_BLOQUEAR, i, f)
+        }
+        if (l.defendendo) {
+            val (i, f) = indiceLoopFrac(CLIP_BLOQUEAR, ritmo * 0.7f)
+            return Triple(CLIP_BLOQUEAR, i, f)
+        }
+        if (l.puloPreT > 0f) {
+            val (i, f) = indiceFaseFrac(CLIP_AGACHAR, 0, 2,
                 1f - (l.puloPreT / movimentoPers(l.def).prePulo)
                     .coerceIn(0f, 1f))
+            return Triple(CLIP_AGACHAR, i, f)
+        }
         if (l.pousoT > 0.03f && !l.correndo && l.andando == 0)
-            return CLIP_AGACHAR to 1
-        if (!l.noChao()) return CLIP_PULAR to when {
+            return Triple(CLIP_AGACHAR, 1, 0.5f)
+        if (!l.noChao()) return Triple(CLIP_PULAR, when {
             l.vy > 420f -> 0; l.vy > 140f -> 1; l.vy < -420f -> 4
             l.vy < -140f -> 3; else -> 2
+        }, 0f) // no ar quem suaviza e a inclinacao continua por vy
+        if (l.agachado) {
+            val (i, f) = indiceLoopFrac(CLIP_AGACHAR, ritmo * 0.6f)
+            return Triple(CLIP_AGACHAR, i, f)
         }
-        if (l.agachado)
-            return CLIP_AGACHAR to indiceLoop(CLIP_AGACHAR, ritmo * 0.6f)
         // Andar/correr pela FASE da distancia (0.23.0), nao pelo
         // relogio: recuar ja vem com fase decrescente da fisica.
-        if (l.correndo || (l.dashT > 0f && l.dashDir == l.virado))
-            return CLIP_CORRER to indicePasso(CLIP_CORRER, l.fasePasso)
-        if (l.andando != 0 || l.dashT > 0f)
-            return CLIP_ANDAR to indicePasso(CLIP_ANDAR, l.fasePasso)
-        return CLIP_IDLE to indiceLoop(CLIP_IDLE, ritmo)
+        if (l.correndo || (l.dashT > 0f && l.dashDir == l.virado)) {
+            val (i, f) = indicePassoFrac(CLIP_CORRER, l.fasePasso)
+            return Triple(CLIP_CORRER, i, f)
+        }
+        if (l.andando != 0 || l.dashT > 0f) {
+            val (i, f) = indicePassoFrac(CLIP_ANDAR, l.fasePasso)
+            return Triple(CLIP_ANDAR, i, f)
+        }
+        val (i, f) = indiceLoopFrac(CLIP_IDLE, ritmo)
+        return Triple(CLIP_IDLE, i, f)
+    }
+
+    private fun quadroAtual(l: Lutador,
+                            idleForcado: Boolean = false):
+            Pair<ClipAnim, Int> {
+        val (clip, idx, _) = quadroAtualFrac(l, idleForcado)
+        return clip to idx
+    }
+
+    /** Ease dos inbetweens (0.28.0): HOLD + transicao estilo
+     *  KOF -- segura a pose desenhada no comeco do quadro (timing
+     *  de arcade, pe plantado nao desliza) e transita suave no
+     *  restante ate o proximo quadro. Idle respira sem hold. */
+    private fun easeInbetween(clip: ClipAnim, frac: Float): Float {
+        val hold = when (clip.nome) {
+            "idle", "vitoria" -> 0f
+            "andar", "correr" -> 0.30f
+            "soco", "chute", "especial" -> 0.18f
+            else -> 0.15f
+        }
+        val u = ((frac - hold) / (1f - hold)).coerceIn(0f, 1f)
+        return u * u * (3f - 2f * u) // smoothstep
     }
 
     /** Caixa do quadro em coordenadas do mundo (tela virtual):
@@ -6226,6 +6350,7 @@ class JogoView(context: Context) : View(context) {
             telaDesenhadaAnterior = tela
             tempoTela = 0f
         }
+        try {
         when (tela) {
             Tela.SPLASH -> desenharSplash(canvas)
             Tela.INTRO -> desenharIntro(canvas)
@@ -6241,6 +6366,7 @@ class JogoView(context: Context) : View(context) {
             Tela.PONTUACOES -> desenharPontuacoes(canvas)
             Tela.ENDING -> desenharEnding(canvas)
         }
+        } catch (e: Throwable) { registrarErroQuadro(e) }
         canvas.restore()
         // Moldura roxa fina na area de jogo quando a tela do
         // aparelho nao e 16:9 (fecha o visual de fliperama)
@@ -6689,7 +6815,7 @@ class JogoView(context: Context) : View(context) {
                 context.assets.open("logo.png").use {
                     BitmapFactory.decodeStream(it)
                 }
-            } catch (e: Exception) { null }
+            } catch (e: Throwable) { null } // 0.28.1: incl. OOM
         }
         return logoBmp
     }
@@ -7990,7 +8116,7 @@ class JogoView(context: Context) : View(context) {
         c.drawRoundRect(retTemp, 8f, 8f, p)
         texto(c, "sem tocar, a demonstração começa sozinha", 480f,
             471f, 15f, Color.rgb(200, 180, 230), negrito = false)
-        texto(c, "versão 0.25.0", 36f, 34f, 15f,
+        texto(c, "versão 0.28.1", 36f, 34f, 15f,
             Color.rgb(200, 180, 230), Paint.Align.LEFT,
             negrito = false)
     }
@@ -8027,7 +8153,7 @@ class JogoView(context: Context) : View(context) {
                 else Color.rgb(200, 180, 230), Paint.Align.RIGHT,
                 negrito = false)
         }
-        texto(c, "versão 0.25.0 · toque numa opção", 52f, 532f,
+        texto(c, "versão 0.28.1 · toque numa opção", 52f, 532f,
             14f, Color.rgb(200, 180, 230), Paint.Align.LEFT,
             negrito = false)
     }
@@ -8843,7 +8969,7 @@ class JogoView(context: Context) : View(context) {
                 "${min(formatoN, equipeJogador.size + 1)}º ▶"
         }, rLutar.centerX(), 503f,
             if (ehEliminacao()) 21f else 24f, Color.WHITE)
-        texto(c, "versão 0.25.0", 480f, 533f, 12f,
+        texto(c, "versão 0.28.1", 480f, 533f, 12f,
             Color.rgb(150, 130, 185), negrito = false)
 
         // Player 1 / Player 2 nos cantos de baixo, como na referencia
@@ -10301,8 +10427,57 @@ class JogoView(context: Context) : View(context) {
             l.andando != l.virado && !correndoAgora && !idleForcado
         // Quadro do clip MUGEN (0.15.0): offset/escala/rotacao/
         // smear/ghost proprios do quadro, ticks desiguais
-        val (clipAtual, idxQuadro) = quadroAtual(l, idleForcado)
+        val (clipAtual, idxQuadro, fracQuadro) =
+            quadroAtualFrac(l, idleForcado)
         val quadro = clipAtual.quadros[idxQuadro]
+        // INBETWEEN visual (0.28.0): interpola SO as transformacoes
+        // (dx/dy/escala/rotacao/ghost/smear) do quadro atual pro
+        // proximo do MESMO clip, com hold+ease. A pose desenhada e
+        // as caixas (hit/hurt/push) continuam discretas por quadro:
+        // gameplay, contato e PvP nao mudam. Regras de contato:
+        // golpe NAO interpola atravessando startup->ativo (snap do
+        // impacto KOF, punho/pe nunca passa da hitbox) e nos
+        // quadros ativos dx/escX ficam travados no quadro (so
+        // rotacao/dy/smear/ghost fazem o follow-through); andar/
+        // correr/idle tem dx=0 em todo quadro e giram em torno dos
+        // pes, entao interpolar nao desliza o pe de apoio.
+        val ehGolpe = clipAtual.nome == "soco" ||
+            clipAtual.nome == "chute" || clipAtual.nome == "especial"
+        val proxQuadro = when {
+            clipAtual.loop -> clipAtual.quadros[
+                (idxQuadro + 1) % clipAtual.quadros.size]
+            idxQuadro + 1 < clipAtual.quadros.size ->
+                clipAtual.quadros[idxQuadro + 1]
+            else -> null
+        }
+        val snapImpacto = ehGolpe && idxQuadro == 1
+        val ease = if (snapImpacto) 0f
+            else easeInbetween(clipAtual, fracQuadro)
+        fun interp(a: Float, b: Float) = a + (b - a) * ease
+        // Fim da recuperacao do golpe: assenta ate a guarda neutra
+        val alvoDx = proxQuadro?.dx ?: if (ehGolpe) 0f else quadro.dx
+        val alvoDy = proxQuadro?.dy ?: if (ehGolpe) 0f else quadro.dy
+        val alvoEscX = proxQuadro?.escX
+            ?: if (ehGolpe) 1f else quadro.escX
+        val alvoEscY = proxQuadro?.escY
+            ?: if (ehGolpe) 1f else quadro.escY
+        val alvoRot = proxQuadro?.rot ?: if (ehGolpe) 0f else quadro.rot
+        val ativoTravado = ehGolpe && idxQuadro in 2..3
+        val dxAnim = if (ativoTravado) quadro.dx
+            else interp(quadro.dx, alvoDx)
+        val dyAnim = interp(quadro.dy, alvoDy)
+        val escXAnim = if (ativoTravado) quadro.escX
+            else interp(quadro.escX, alvoEscX)
+        val escYAnim = interp(quadro.escY, alvoEscY)
+        val rotAnim = interp(quadro.rot, alvoRot)
+        var smearAtual = interp(quadro.smear, proxQuadro?.smear ?: 0f)
+        var ghostAtual = interp(quadro.ghost, proxQuadro?.ghost ?: 0f)
+        // Rampa de smear no fim da antecipacao: o arco nasce
+        // crescendo antes do snap, sem avancar o corpo/punho
+        if (snapImpacto && fracQuadro > 0.6f) {
+            val rampa = (fracQuadro - 0.6f) / 0.4f
+            smearAtual = max(smearAtual, rampa * rampa * 0.45f)
+        }
         val pose = quadro.pose
         val bmp = obterSprite(l.def, l.skin, pose) ?: return false
         // Frente a frente sempre: todos os sprites nascem olhando pra
@@ -10316,7 +10491,7 @@ val viradoEfetivo = virado // folhas v0.11: todos olham pra direita
         // sv escala os offsets em px junto com o sprite maior.
         val altura = ALTURA_LUTADOR * s * l.def.alturaEscala * fatorPose(pose)
         val sv = s * FATOR_TAMANHO
-        var bob = quadro.dy * sv
+        var bob = dyAnim * sv
         // Transformacao fluida estilo KOF (0.9.24): squash no
         // agachamento do pulo e no pouso, stretch na subida,
         // tronco inclinado na corrida, reacao por tipo de golpe.
@@ -10324,11 +10499,11 @@ val viradoEfetivo = virado // folhas v0.11: todos olham pra direita
         // ja espelhada pelo virado), negativa = recuando.
         // 0.26.0 Batuta menos musculoso: sprite 12% mais estreito
         // (mesma altura do Mushi, rosto/barba intactos)
-        var escalaX = quadro.escX *
+        var escalaX = escXAnim *
             (if (l.def.nome == "BATUTA") 0.88f else 1f)
-        var escalaY = quadro.escY
-        var rotacao = quadro.rot
-        var deslocX = virado * quadro.dx * sv
+        var escalaY = escYAnim
+        var rotacao = rotAnim
+        var deslocX = virado * dxAnim * sv
         var progressoGolpe = -1f
         if (!idleForcado) {
             // Agachar/defender com transicao suave
@@ -10351,6 +10526,14 @@ val viradoEfetivo = virado // folhas v0.11: todos olham pra direita
             if (!l.noChao() && l.def.nome == "PIU") {
                 // Pulo em 5 quadros do clip; so o Piu gira comico
                 rotacao += sin(t * 14f) * 4f
+            }
+            if (!l.noChao() && l.ataque == 0 && !l.caido) {
+                // Inclinacao continua do arco (0.28.0): tronco
+                // sobe ereto, passa pelo apice e inclina pra
+                // queda conforme vy -- sem degrau entre os
+                // quadros do clip de pular
+                rotacao += (-l.vy / 900f).coerceIn(-1f, 1f) * 2.6f
+                escalaY += (abs(l.vy) / 900f).coerceIn(0f, 1f) * 0.018f
             }
             if (l.pousoT > 0f) {
                 // Compressao breve do pouso, na forca da queda
@@ -10378,10 +10561,9 @@ val viradoEfetivo = virado // folhas v0.11: todos olham pra direita
             if (l.def.nome == "NUSCAS" && poseBase == "idle" &&
                 (t * 1.4f) % 1f < 0.06f) deslocX += 2.5f * sv
         }
-        // Golpe frame a frame (0.15.0): o avanco e o dx DISCRETO
-        // de cada quadro do clip (antecipacao recua, golpe pula
-        // pra frente, recuperacao volta) - sem deslize suave
-        // entre quadros, igual sprite MUGEN.
+        // Golpe (0.28.0): antecipacao recua com inbetween, o
+        // ativo entra em SNAP (sem deslize atravessando o
+        // impacto) e a recuperacao assenta suave -- timing KOF.
         val avancoVisual = 0f
         if (l.ataque > 0 && l.ataqueDur > 0f && !idleForcado)
             progressoGolpe = (1f - l.ataqueT / l.ataqueDur).coerceIn(0f, 1f)
@@ -10421,14 +10603,16 @@ val viradoEfetivo = virado // folhas v0.11: todos olham pra direita
             escalaY -= 0.04f * bloqueioInt
             escalaX += 0.03f * bloqueioInt
         }
-        // Pixel-perfect (0.9.32): transformacao em degraus, como
-        // sprite de arcade - rotacao de 1,5 em 1,5 grau, escala de
-        // 0,01 em 0,01, deslocamento de 2 em 2px. Sem deslize suave.
+        // Pixel-perfect com inbetween (0.28.0): degraus FINOS --
+        // rotacao de 0,5 em 0,5 grau, escala de 0,005 em 0,005,
+        // deslocamento de 1 em 1px. Continua sprite de arcade
+        // (nearest, sem borrao), mas a transicao entre quadros
+        // nao pula mais em degrau grosso.
         if (!idleForcado) {
-            rotacao = (rotacao / 1.5f).roundToInt() * 1.5f
-            escalaX = (escalaX * 100f).roundToInt() / 100f
-            escalaY = (escalaY * 100f).roundToInt() / 100f
-            deslocX = (deslocX / 2f).roundToInt() * 2f
+            rotacao = (rotacao / 0.5f).roundToInt() * 0.5f
+            escalaX = (escalaX * 200f).roundToInt() / 200f
+            escalaY = (escalaY * 200f).roundToInt() / 200f
+            deslocX = deslocX.roundToInt().toFloat()
             bob = bob.roundToInt().toFloat()
         }
         val largura = altura * bmp.width / bmp.height
@@ -10483,7 +10667,11 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
         if (correndoAgora) {
             p.style = Paint.Style.STROKE; p.strokeCap = Paint.Cap.ROUND
             for (i in 0 until 3) {
-                val balanco = sin(t * pers.correrFreq + i * 1.1f) * 16f * s
+                // 0.28.0: balanco preso a FASE do passo (2 passos
+                // por ciclo), nao ao relogio -- nao dessincroniza
+                // das pernas com lag/overclock/velocidade
+                val balanco = sin(l.fasePasso * 12.566f +
+                    i * 1.1f) * 16f * s
                 val yy = -altura * (0.52f + i * 0.13f)
                 p.strokeWidth = 4.5f * s
                 p.color = if (l.assombrado)
@@ -10566,15 +10754,16 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
         // Ghost do quadro (0.15.0): copia translucida na cor da
         // aura atras do corpo, forca definida quadro a quadro
         // no clip (golpe, corrida, apanhar, cair)
-        if (quadro.ghost > 0.01f && !idleForcado) {
+        if (ghostAtual > 0.01f && !idleForcado) {
             val salvoFiltro = p.colorFilter
             p.colorFilter = ColorMatrixColorFilter(ColorMatrix(floatArrayOf(
                 0f, 0f, 0f, 0f, Color.red(l.def.aura).toFloat(),
                 0f, 0f, 0f, 0f, Color.green(l.def.aura).toFloat(),
                 0f, 0f, 0f, 0f, Color.blue(l.def.aura).toFloat(),
-                0f, 0f, 0f, quadro.ghost, 0f)))
-            c.drawBitmap(bmp, null, RectF(destino.left - 26f * s,
-                destino.top, destino.right - 26f * s,
+                0f, 0f, 0f, ghostAtual, 0f)))
+            val recuoGhost = (14f + 34f * ghostAtual) * s
+            c.drawBitmap(bmp, null, RectF(destino.left - recuoGhost,
+                destino.top, destino.right - recuoGhost,
                 destino.bottom), p)
             p.colorFilter = salvoFiltro
         }
@@ -10596,10 +10785,14 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
             if (ampFaixa <= 0f) {
                 c.drawBitmap(bmp, null, destino, p)
             } else {
-                val freqFaixa = when {
-                    correndoAgora -> pers.correrFreq
-                    poseBase == "andar" -> pers.andarFreq
-                    else -> pers.idleFreq * 2.2f
+                // 0.28.0: andando/correndo, a fase das faixas e a
+                // MESMA do ciclo de passo (distancia), entao o
+                // cabelo/roupa balanca junto com as pernas e
+                // inverte ao recuar; parado, respira pelo relogio
+                val faseFaixa = when {
+                    correndoAgora || poseBase == "andar" ->
+                        l.fasePasso * 12.566f
+                    else -> t * pers.idleFreq * 2.2f
                 }
                 val faixas = 6
                 val altSrc = bmp.height / faixas
@@ -10608,7 +10801,7 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                     // f=0 topo (mais atraso), f=5 pes (ancorados)
                     val peso = (faixas - 1 - f).toFloat() /
                         (faixas - 1)
-                    val dxFaixa = sin(t * freqFaixa -
+                    val dxFaixa = sin(faseFaixa -
                         f * 0.75f) * ampFaixa * peso * peso
                     val srcTopo = max(0, f * altSrc - 1)
                     val srcBase = min(bmp.height,
@@ -10647,8 +10840,8 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
         // Arco de movimento (motion smear) do golpe, na janela
         // ativa: soco risca reto, chute varre em arco, poder e
         // avanco deixam rastro de aura (0.9.24)
-        if (quadro.smear > 0.01f && l.ataque in listOf(1, 2, 3, 5, 6, 7)) {
-            val intSmear = quadro.smear
+        if (smearAtual > 0.01f && l.ataque in listOf(1, 2, 3, 5, 6, 7)) {
+            val intSmear = smearAtual
             val alfa = (115 * intSmear).toInt().coerceIn(0, 255)
             when (l.ataque) {
                 1 -> { // soco: cunha horizontal na altura do ombro
