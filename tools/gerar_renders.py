@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders fieis das telas do Real Fighters Mobile 0.9.6 (mesmo layout/
+"""Renders fieis das telas do Real Fighters Mobile 0.9.11 (mesmo layout/
 cores do Canvas do app, sprites das skins de assets/sprites). Rotulo honesto: render, nao captura do aparelho."""
 import math, os
 from PIL import Image, ImageDraw, ImageFont
@@ -263,7 +263,7 @@ d = ImageDraw.Draw(img, "RGBA")
 texto(d, "By DarknessMetal7", 480, 430, 22, (216, 180, 254), bold=False)
 # TOQUE PARA COMECAR aceso (no app pisca)
 texto(d, "TOQUE PARA COMEÇAR", 480, 472, 40, (250, 204, 21))
-texto(d, "versão 0.9.6", 480, 516, 17, (150, 130, 185), bold=False)
+texto(d, "versão 0.9.11", 480, 516, 17, (150, 130, 185), bold=False)
 img.save(os.path.join(RENDERS, "00-titulo.png"))
 
 # ---- MENU ----
@@ -285,52 +285,178 @@ for i, nome in enumerate(["ARCADE", "VERSUS", "TREINO", "OPÇÕES", "CRÉDITOS"]
     texto(d, nome, 345, y + 28, 34, (255, 255, 255), anchor="lm")
     texto(d, descricoes[i], r[2] - 30, y + 28, 16, (200, 180, 230),
           anchor="rm", bold=False)
-texto(d, "versão 0.9.6 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
+texto(d, "versão 0.9.11 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
 img.save(os.path.join(RENDERS, "01-menu.png"))
 
-# ---- SELECAO (estilo KOF 2000, preto/roxo metal) ----
-img = Image.new("RGB", (W, H)); d = grade(img)
-texto(d, "ESCOLHA SEU LUTADOR", 480, 32, 40, (255, 255, 255))
-texto(d, "Arcade em escada - vença os outros 3", 480, 68, 20, (216, 180, 254), bold=False)
-# Paineis laterais: jogador a esquerda, CPU a direita, nome grande
-caixa(d, [36, 88, 396, 362], (16, 8, 32, 230), (250, 204, 21), 16)
-caixa(d, [564, 88, 924, 362], (16, 8, 32, 230), (248, 113, 113), 16)
-texto(d, "VOCÊ", 56, 106, 20, (250, 204, 21), anchor="lm")
-texto(d, "CPU", 904, 106, 20, (248, 113, 113), anchor="rm")
-sprite(img, "idle", 216, 306, 1, 0.88, personagem="guigo", skin=1)
-sprite(img, "idle", 744, 306, -1, 0.88, personagem="rodolpho", skin=1)
-d = ImageDraw.Draw(img, "RGBA")
-texto(d, "DARKNESS", 216, 324, 40, (255, 255, 255))
-texto(d, "BATUTA", 744, 324, 40, (255, 255, 255))
-texto(d, "Of The Moon · Magia das Trevas", 216, 349, 15, (200, 180, 230), bold=False)
-texto(d, "O Barbudo · Tank", 744, 349, 15, (200, 180, 230), bold=False)
-texto(d, "VS", 480, 214, 54, (250, 204, 21))
-texto(d, "toque no retrato", 480, 252, 16, (200, 180, 230), bold=False)
-# Setas de skin acima da grade
-for r, seta in [([268, 372, 324, 416], "◀"), ([636, 372, 692, 416], "▶")]:
-    caixa(d, r, (109, 40, 217), (250, 204, 21), 10)
-    texto(d, seta, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2, 28, (255, 255, 255))
-texto(d, "SKIN 1/5 · Trevas Profundas", 480, 394, 18, (250, 204, 21))
-# Grade de retratos embaixo, cursor aceso no selecionado (no app pisca)
-defs = [("DARKNESS", "guigo", 1), ("BATUTA", "rodolpho", 1), ("NUSCAS", "nuscas", 1), ("PIU", "piu", 1)]
-retrato_tam = 92
-x_grade = 480 - (len(defs) * retrato_tam + (len(defs) - 1) * 8) / 2
-for i, (nome, personagem, skin) in enumerate(defs):
-    r = [x_grade + i * (retrato_tam + 8), 424,
-         x_grade + i * (retrato_tam + 8) + retrato_tam, 424 + retrato_tam]
-    retrato(img, personagem, skin, r)
+# ---- SELECAO (igualzinha ao layout da referencia, cores nossas) ----
+def fundo_selecao(img):
+    """Arena com trelica, holofotes e brilho roxo/azul, igual ao
+    desenharFundoSelecao do app."""
     d = ImageDraw.Draw(img, "RGBA")
-    d.rectangle([r[0] + 4, r[3] - 24, r[2] - 4, r[3] - 4], fill=(10, 5, 24, 215))
-    texto(d, nome, (r[0] + r[2]) / 2, r[3] - 14, 14, (255, 255, 255))
-    if i == 0:  # cursor do jogador (aceso; no app pisca)
-        d.rounded_rectangle([r[0] - 3, r[1] - 3, r[2] + 3, r[3] + 3],
-                            radius=12, outline=(250, 204, 21), width=6)
-    elif i == 1:  # marca da CPU (proximo da lista)
-        d.rounded_rectangle(r, radius=10, outline=(248, 113, 113), width=3)
-caixa(d, [36, 440, 220, 512], (20, 10, 38, 220), (139, 92, 246))
-texto(d, "VOLTAR", 128, 476, 26, (255, 255, 255))
-caixa(d, [700, 432, 924, 516], (109, 40, 217), (250, 204, 21), 16)
-texto(d, "LUTAR!", 812, 474, 42, (255, 255, 255))
+    for y in range(H):
+        t = y / H
+        d.line([(0, y), (W, y)],
+               fill=(int(18 - 13 * t), int(14 - 11 * t), int(48 - 32 * t)))
+    d.ellipse([225, 35, 735, 475], fill=(88, 28, 135, 64))
+    for yy in (24, 54):
+        d.line([(0, yy), (W, yy)], fill=(125, 211, 252, 90), width=2)
+    x = -40
+    while x < W:
+        d.line([(x, 0), (x + 70, 58)], fill=(125, 211, 252, 90), width=2)
+        d.line([(x + 70, 0), (x, 58)], fill=(125, 211, 252, 90), width=2)
+        x += 80
+    for hx in (300, 480, 660):
+        d.polygon([(hx, 66), (hx - 115, 435), (hx + 115, 435)],
+                  fill=(125, 211, 252, 26))
+        d.ellipse([hx - 30, 52, hx + 30, 112], fill=(125, 211, 252, 70))
+        d.ellipse([hx - 15, 67, hx + 15, 97], fill=(205, 242, 255, 205))
+    d.rectangle([0, 452, W, H], fill=(10, 5, 26, 130))
+    d.rectangle([0, 452, W, 455], fill=(168, 85, 247, 150))
+    return d
+
+def celula_selecao(img, personagem, skin, r):
+    """Quadrinho da grade: rosto/ombros preenchendo a celula alta,
+    igual ao desenharCelulaSelecao do app."""
+    d = ImageDraw.Draw(img, "RGBA")
+    d.rectangle(r, fill=(24, 10, 46))
+    bmp = tratar_pixel_art(Image.open(os.path.join(
+        SPRITES, personagem, f"skin{skin}", "idle.png")).convert("RGBA"))
+    recorte = bmp.crop((int(bmp.width * 0.16), 0,
+                        int(bmp.width * 0.84), int(bmp.height * 0.38)))
+    recorte = recorte.resize((int(r[2] - r[0] - 2), int(r[3] - r[1] - 2)),
+                             Image.NEAREST)
+    img.paste(recorte, (int(r[0] + 1), int(r[1] + 1)), recorte)
+    d = ImageDraw.Draw(img, "RGBA")
+    d.rectangle(r, outline=(220, 228, 255, 220), width=2)
+
+def texto_contorno(d, s, x, y, tam, cor, contorno):
+    for dx, dy in [(-2,0),(2,0),(0,-2),(0,2),(-2,-2),(2,-2),(-2,2),(2,2)]:
+        texto(d, s, x + dx, y + dy, tam, contorno)
+    texto(d, s, x, y, tam, cor)
+
+img = Image.new("RGB", (W, H)); d = fundo_selecao(img)
+# Imagem grande dos selecionados dos lados, atras da grade
+d.ellipse([16, 66, 260, 524], fill=(168, 85, 247, 76))
+d.ellipse([700, 66, 944, 524], fill=(239, 68, 68, 64))
+d.ellipse([52, 516, 224, 538], fill=(0, 0, 0, 150))
+d.ellipse([736, 516, 908, 538], fill=(0, 0, 0, 150))
+sprite(img, "idle", 138, 542, 1, 1.92, personagem="guigo", skin=1)
+sprite(img, "idle", 822, 542, -1, 1.92, personagem="rodolpho", skin=1)
+d = ImageDraw.Draw(img, "RGBA")
+# Topo centro: menu/voltar e o infinito
+caixa(d, [424, 8, 536, 38], (12, 6, 28, 245), (139, 92, 246), 6)
+texto(d, "≡ VOLTAR", 480, 23, 17, (255, 255, 255))
+d.ellipse([456, 56, 480, 76], outline=(165, 220, 255), width=4)
+d.ellipse([480, 56, 504, 76], outline=(165, 220, 255), width=4)
+texto(d, "ARCADE", 480, 94, 15, (216, 180, 254), bold=False)
+# Costume no topo: jogador a esquerda, CPU a direita
+texto(d, "COSTUME", 14, 16, 15, (250, 204, 21), anchor="lm")
+texto(d, "Trevas Profundas", 250, 16, 13, (216, 180, 254),
+      anchor="rm", bold=False)
+d.rectangle([14, 30, 250, 52], fill=(250, 204, 21))
+d.rectangle([14, 30, 52, 52], fill=(109, 40, 217))
+d.rectangle([212, 30, 250, 52], fill=(109, 40, 217))
+texto(d, "◀", 33, 41, 18, (255, 255, 255))
+texto(d, "▶", 231, 41, 18, (255, 255, 255))
+texto(d, "01 / 05", 132, 41, 18, (30, 16, 8))
+texto(d, "Classic", 710, 16, 13, (216, 180, 254), anchor="lm", bold=False)
+texto(d, "COSTUME CPU", 946, 16, 15, (248, 113, 113), anchor="rm")
+d.rectangle([710, 30, 946, 52], fill=(220, 38, 38))
+d.rectangle([710, 30, 748, 52], fill=(60, 16, 30))
+d.rectangle([908, 30, 946, 52], fill=(60, 16, 30))
+texto(d, "2P", 729, 41, 14, (255, 255, 255))
+texto(d, "2P", 927, 41, 14, (255, 255, 255))
+texto(d, "01 / 05", 828, 41, 18, (255, 255, 255))
+# Nome grande embaixo, na direcao da canela de cada selecionado
+for faixa, cor in [([6, 408, 270, 452], (250, 204, 21)),
+                   ([690, 408, 954, 452], (248, 113, 113))]:
+    d.rectangle(faixa, fill=(8, 4, 24, 185))
+    d.rectangle([faixa[0], faixa[1], faixa[2], faixa[1] + 3], fill=cor)
+    d.rectangle([faixa[0], faixa[3] - 3, faixa[2], faixa[3]], fill=cor)
+texto_contorno(d, "DARKNESS", 138, 430, 38, (255, 255, 255), (109, 40, 217))
+texto_contorno(d, "BATUTA", 822, 430, 38, (255, 255, 255), (185, 28, 28))
+texto(d, "Of The Moon · Magia das Trevas", 138, 466, 14,
+      (216, 180, 254), bold=False)
+texto(d, "O Barbudo · Tank", 822, 466, 14, (216, 180, 254), bold=False)
+# Grade grande no centro: 6 + 10 + 10 + 6; so os primeiros 4
+# quadrinhos tem personagem, todos os outros ficam vazios
+defs = [("guigo", 1), ("rodolpho", 1), ("nuscas", 1), ("piu", 1)]
+indice = 0
+for linha, colunas in enumerate([6, 10, 10, 6]):
+    largura_grade = colunas * 38 + (colunas - 1) * 2
+    x0 = 480 - largura_grade / 2
+    y0 = 150 + linha * 66
+    for coluna in range(colunas):
+        r = [x0 + coluna * 40, y0, x0 + coluna * 40 + 38, y0 + 64]
+        if indice < len(defs):
+            personagem, skin = defs[indice]
+            celula_selecao(img, personagem, skin, r)
+            d = ImageDraw.Draw(img, "RGBA")
+            if indice == 0:
+                d.rectangle([r[0]-2, r[1]-2, r[2]+2, r[3]+2],
+                            outline=(250, 204, 21), width=4)
+                d.rectangle([r[0], r[1], r[0] + 20, r[1] + 16],
+                            fill=(250, 204, 21))
+                texto(d, "1P", r[0] + 10, r[1] + 8, 11, (30, 16, 8))
+            elif indice == 1:
+                d.rectangle([r[0]-2, r[1]-2, r[2]+2, r[3]+2],
+                            outline=(248, 113, 113), width=3)
+                d.rectangle([r[2] - 20, r[1], r[2], r[1] + 16],
+                            fill=(220, 38, 38))
+                texto(d, "2P", r[2] - 10, r[1] + 8, 11, (255, 255, 255))
+        else:
+            d.rectangle(r, fill=(10, 8, 30, 225),
+                        outline=(180, 190, 255, 140), width=2)
+            d.rectangle([r[0] + 4, r[1] + 4, r[2] - 4, r[3] - 4],
+                        outline=(139, 92, 246, 45), width=1)
+            texto(d, "?", (r[0] + r[2]) / 2, (r[1] + r[3]) / 2,
+                  30, (167, 139, 250, 200))
+        indice += 1
+# "?" preto/vermelho com chamas no centro da grade (roleta aleatoria):
+# celula 2x2 preenchendo exatamente os quatro quadrinhos atras dela
+import math
+rc = [441, 216, 519, 346]
+d.ellipse([rc[0] - 14, rc[1] - 14, rc[2] + 14, rc[3] + 14],
+          fill=(220, 38, 38, 90))
+caixa(d, rc, (5, 2, 2), (220, 38, 38), 6)
+for camada, cor in enumerate([(185, 28, 28), (234, 88, 12), (250, 204, 21)]):
+    altura_base = (rc[3] - rc[1]) * (0.78 - camada * 0.18)
+    for i in range(7):
+        cx = rc[0] + 8 + i * (rc[2] - rc[0] - 16) / 6
+        tremula = math.sin(i * 1.7 + camada) * 7
+        altura = altura_base + tremula - abs(i - 3) * 5
+        largura = 11 - camada * 2.5
+        base_y = rc[3] - 2
+        d.polygon([(cx - largura, base_y),
+                   (cx - largura, base_y - altura * 0.55),
+                   (cx + tremula * 0.4, base_y - altura),
+                   (cx + largura, base_y - altura * 0.55),
+                   (cx + largura, base_y)], fill=cor)
+texto_contorno(d, "?", 480, 272, 72, (0, 0, 0), (220, 38, 38))
+texto(d, "ALEATÓRIO", 480, 330, 12, (255, 255, 255))
+# Caixas largas dos cantos da ultima linha
+caixa(d, [281, 348, 353, 412], (12, 6, 28, 250), (139, 92, 246), 4)
+caixa(d, [607, 348, 679, 412], (109, 40, 217), (250, 204, 21), 4)
+texto(d, "LUTAR!", 643, 376, 17, (255, 255, 255))
+texto(d, "▶", 643, 398, 15, (250, 204, 21))
+# Centro embaixo da grade
+texto_contorno(d, "VS", 480, 432, 28, (250, 204, 21), (109, 40, 217))
+texto(d, "Oponentes: BATUTA → NUSCAS → PIU", 480, 460, 15,
+      (200, 180, 230), bold=False)
+texto(d, "versão 0.9.11", 480, 514, 14, (150, 130, 185), bold=False)
+# Player 1 / Player 2 nos cantos de baixo
+caixa(d, [10, 490, 196, 534], (12, 6, 28, 255), (250, 204, 21), 6)
+caixa(d, [764, 490, 950, 534], (12, 6, 28, 255), (248, 113, 113), 6)
+texto(d, "PLAYER", 20, 500, 13, (255, 255, 255), anchor="lm")
+texto(d, "1", 30, 520, 30, (250, 204, 21), anchor="lm")
+retrato(img, "guigo", 1, [78, 495, 118, 529])
+d = ImageDraw.Draw(img, "RGBA")
+texto(d, "VOCÊ", 126, 514, 15, (250, 204, 21), anchor="lm")
+texto(d, "PLAYER", 940, 500, 13, (255, 255, 255), anchor="rm")
+texto(d, "2", 930, 520, 30, (248, 113, 113), anchor="rm")
+retrato(img, "rodolpho", 1, [842, 495, 882, 529])
+d = ImageDraw.Draw(img, "RGBA")
+texto(d, "CPU", 834, 514, 15, (248, 113, 113), anchor="rm")
 img.save(os.path.join(RENDERS, "02-selecao.png"))
 
 # ---- LUTA ----
