@@ -1,7 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Sem permissao de INTERNET: o jogo e 100% offline. -->
+    <!-- PvP 2 jogadores: INTERNET/rede pro modo online
+         (TCP porta 7777), Wi-Fi Direct pro modo local sem
+         internet/roteador e Bluetooth classico (RFCOMM) pro
+         modo local Bluetooth (0.9.28). NEARBY_WIFI_DEVICES e a
+         permissao do Android 13+ (neverForLocation: nao usamos
+         localizacao); BLUETOOTH_CONNECT/SCAN/ADVERTISE sao as
+         do Android 12+ (SCAN tambem neverForLocation);
+         BLUETOOTH/BLUETOOTH_ADMIN e ACCESS_FINE_LOCATION so
+         nos Android antigos, onde Wi-Fi Direct/Bluetooth
+         exigiam. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission
+        android:name="android.permission.NEARBY_WIFI_DEVICES"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="32" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <uses-feature
+        android:name="android.hardware.wifi.direct"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
