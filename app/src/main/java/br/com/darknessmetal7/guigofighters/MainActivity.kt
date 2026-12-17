@@ -70,7 +70,18 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- * Aquela Galera The Fighting Game Mobile 0.15.0 (nome novo do
+ * Aquela Galera The Fighting Game Mobile 0.17.0 (formatos
+ * 1 VS 1 SOLO / 2 VS 2 DUPLA / 3 VS 3 TEAM no ARCADE e no
+ * VS: menu ARCADE/VS abre a escolha do formato; no VS as
+ * setas laterais alternam VS CPU / VS JOGADOR e, sendo
+ * jogador, aparecem Bluetooth local, Wireless/Wi-Fi Direct
+ * sem internet e Wi-Fi com internet (IP). Eliminacao
+ * sequencial estilo KOF generalizada pra N=1..3 (vencedor
+ * fica com a vida restante +15%): Arcade com escada de
+ * times da CPU + time do chefao Assombrado no final,
+ * pontos e ending; VS CPU escolhendo os dois times/skins;
+ * VS Jogador com protocolo PvP v2 trocando formato e times
+ * dos dois (ver comentario do protocolo). 0.16.0 (nome novo do
  * jogo, logo/titulo/menu/app; pacote e repos mantidos. Sistema
  * de animacao frame a frame estilo MUGEN: clips com ticks
  * desiguais, hitbox vermelha/hurtbox azul por quadro usadas na
@@ -348,9 +359,12 @@ class MainActivity : Activity() {
     }
 }
 
-enum class Tela { SPLASH, INTRO, TITULO, MENU, SELECAO, LUTA,
-    OPCOES, CREDITOS, PVP, ATTRACT, PONTUACOES, ENDING }
-enum class Modo { ARCADE, TIMES, VERSUS, TREINO, PVP }
+enum class Tela { SPLASH, INTRO, TITULO, MENU, FORMATO, SELECAO,
+    LUTA, OPCOES, CREDITOS, PVP, ATTRACT, PONTUACOES, ENDING }
+// TIMES virou formato (0.17.0): ARCADE/VERSUS/PVP lutam em
+// eliminacao sequencial com formatoN lutadores por lado
+// (1 SOLO, 2 DUPLA, 3 TEAM); TREINO segue 1 contra 1 parado.
+enum class Modo { ARCADE, VERSUS, TREINO, PVP }
 
 data class LutadorDef(
     val nome: String,
@@ -1003,6 +1017,10 @@ class JogoView(context: Context) : View(context) {
     private var musicaGeracao = 0 // invalida geracao antiga
     private var arcadeEtapa = 0
     private var arcadeOponentes = listOf<Int>()
+    // Escada do Arcade 0.17.0: times da CPU por etapa (sem o
+    // chefao, que e a etapa final); arcadeEtapa indexa aqui e
+    // a etapa == size e o time do chefao.
+    private var arcadeTimesCpu = listOf<List<Int>>()
     private var campeao = false
     // ---- fluxo arcade 0.12.0 (splash/intro/attract/pontos/final) ----
     private var tempoTela = 0f      // tempo na tela atual do fluxo
@@ -1044,9 +1062,20 @@ class JogoView(context: Context) : View(context) {
     private var chefeAtivo = false
     private var avisoAssombradoT = 0f // aviso "ASSOMBRADO COPIA: ..."
     private var avisoAssombradoTexto = ""
-    // Modo 3 CONTRA 3 (0.9.30): times em ordem, eliminacao
-    // sequencial estilo KOF. O vencedor fica com a vida restante
-    // (+15% de recuperacao) e o proximo do time perdedor entra.
+    // Formatos 0.17.0 (generaliza o 3 CONTRA 3 da 0.9.30):
+    // formatoN lutadores por lado em eliminacao sequencial
+    // estilo KOF. O vencedor fica com a vida restante (+15% de
+    // recuperacao) e o proximo do time perdedor entra; com
+    // N=1 e uma luta so por etapa/partida (sem rounds).
+    // equipeJogador = meu time na selecao e time da ESQUERDA
+    // na luta; equipeCpu = time da DIREITA na luta (no VS CPU
+    // e o time que voce monta pra CPU; no Arcade, o time da
+    // etapa; no PvP, o time do amigo/P2 depois do START).
+    private var formatoN = 1
+    private var formatoParaArcade = true // tela FORMATO veio do ARCADE?
+    private var vsContraJogador = false // VS: false CPU, true JOGADOR
+    private var selFase = 0 // VS CPU: 0 meu time, 1 time da CPU
+    private var salvoFormatoN = 1 // attract nao bagunca o formato
     private val equipeJogador = mutableListOf<Int>()
     private val equipeSkinsJogador = mutableListOf<Int>()
     private val equipeCpu = mutableListOf<Int>()
@@ -1083,8 +1112,8 @@ class JogoView(context: Context) : View(context) {
     private var tom: ToneGenerator? = null
 
     // Menu / selecao
-    private val opcoesMenu = listOf("ARCADE", "3 CONTRA 3", "VERSUS",
-        "2 JOGADORES", "TREINO", "PONTUAÇÕES", "OPÇÕES", "CRÉDITOS")
+    private val opcoesMenu = listOf("ARCADE", "VS",
+        "TREINO", "PONTUAÇÕES", "OPÇÕES", "CRÉDITOS")
     private var selJogador = 0
     private var selCpu = 1
     // Roleta do "?" flamejante no centro da grade: cicla os lutadores
@@ -1163,6 +1192,14 @@ class JogoView(context: Context) : View(context) {
     private var pvpProntoAmigo = false
     private var pvpSelAmigo = 1
     private var pvpSkinAmigo = 1
+    // PvP v2 (0.17.0): time do amigo na selecao (ordem/skins
+    // que ele ja confirmou) e times finais P1/P2 da partida
+    private val pvpTimeAmigo = mutableListOf<Int>()
+    private val pvpSkinsAmigo = mutableListOf<Int>()
+    private val pvpTimeP1 = mutableListOf<Int>()
+    private val pvpSkinsP1 = mutableListOf<Int>()
+    private val pvpTimeP2 = mutableListOf<Int>()
+    private val pvpSkinsP2 = mutableListOf<Int>()
     private var pvpDenovoEu = false
     private var pvpDenovoAmigo = false
     private var pvpPausaAmigo = false
@@ -1207,6 +1244,20 @@ class JogoView(context: Context) : View(context) {
 
     private fun ehPvp(): Boolean = modo == Modo.PVP
     private fun ehConvidadoPvp(): Boolean = ehPvp() && !pvpHost
+    /** Eliminacao sequencial (formatos): tudo menos TREINO. */
+    private fun ehEliminacao(): Boolean = modo != Modo.TREINO
+    private fun nomeFormato(n: Int = formatoN): String = when (n) {
+        2 -> "DUPLA"; 3 -> "TEAM"; else -> "SOLO" }
+    private fun rotuloFormato(n: Int = formatoN): String =
+        "$n VS $n · ${nomeFormato(n)}"
+    /** VS CPU, segunda fase da selecao: montando o time da CPU. */
+    private fun escolhendoCpu(): Boolean =
+        modo == Modo.VERSUS && selFase == 1
+    /** Time sendo montado agora na selecao (meu ou o da CPU). */
+    private fun timeEmMontagem(): MutableList<Int> =
+        if (escolhendoCpu()) equipeCpu else equipeJogador
+    private fun skinsEmMontagem(): MutableList<Int> =
+        if (escolhendoCpu()) equipeSkinsCpu else equipeSkinsJogador
 
     // Sprites por personagem/skin/pose, carregados sob demanda e em cache
     // (10 skins x 10 poses nao precisam ficar todas na memoria)
@@ -2264,59 +2315,65 @@ class JogoView(context: Context) : View(context) {
         avisoAssombradoT = 1.6f
     }
 
+    /** Completa um time ate formatoN com quem nao esta nele
+     *  (reserva de seguranca; a selecao ja monta o time cheio). */
+    private fun completarTime(time: MutableList<Int>,
+            skins: MutableList<Int>) {
+        for (i in LUTADORES.indices) {
+            if (time.size >= formatoN) break
+            if (i !in time) {
+                time.add(i); skins.add(skinEscolhida[i])
+            }
+        }
+        while (skins.size < time.size)
+            skins.add(skinEscolhida[time[skins.size]])
+    }
+
+    /** Monta a escada do Arcade pro formato atual (0.17.0):
+     *  times da CPU de N amigos (sem repetir dentro do time e
+     *  sem ninguem do seu time), depois o chefao. N=1: um por
+     *  amigo que sobrou (5 ou 6 etapas); N=2: 3 duplas rodando
+     *  o elenco que sobrou; N=3: 2 times rodando o elenco. */
+    private fun montarEscadaArcade() {
+        val pool = (0 until ASSOMBRADO_IDX)
+            .filter { it !in equipeJogador }.shuffled()
+        arcadeOponentes = pool
+        arcadeTimesCpu = when (formatoN) {
+            1 -> pool.map { listOf(it) }
+            2 -> (0 until 3).map { etapa ->
+                listOf(pool[(etapa * 2) % pool.size],
+                    pool[(etapa * 2 + 1) % pool.size]) }
+            else -> (0 until 2).map { etapa ->
+                (0 until 3).map { k ->
+                    pool[(etapa + k) % pool.size] } }
+        }
+        arcadeEtapa = 0
+        chefeAtivo = false
+    }
+
+    /** Time do chefao (etapa final do Arcade): N Assombrados
+     *  em sequencia - os primeiros sao sombras normais (vida
+     *  110, dano normal) e o ULTIMO e o Assombrado forte de
+     *  sempre (vida 170, dano +25%, CPU agressiva). Com N=1 e
+     *  so o forte, igual ao Arcade classico. */
+    private fun timeChefao(): List<Int> =
+        List(formatoN) { ASSOMBRADO_IDX }
+
+    /** O lutador da direita atual e o chefao forte? (ultimo do
+     *  time do chefao na etapa final do Arcade) */
+    private fun cpuEhChefaoForte(): Boolean =
+        modo == Modo.ARCADE && chefeAtivo &&
+            idxEquipeCpu >= equipeCpu.size - 1
+
     private fun comecarPartida(comVs: Boolean = false) {
         vsPendente = comVs
-        if (ehPvp()) {
-            // PvP: j1 = host (PLAYER 1, esquerda) e j2 = convidado
-            // (PLAYER 2, direita) nos DOIS aparelhos, com o lutador
-            // e a skin que cada um escolheu (pode ser o mesmo dos
-            // dois lados) e o cenario/tempo decididos pelo host.
-            j1 = criarLutador(pvpSelP1, 280f, 0, pvpSkinP1)
-            j2 = criarLutador(pvpSelP2, 680f, 1, pvpSkinP2)
-            round = 1
-            cenario = pvpCenario
-            pvpDenovoEu = false; pvpDenovoAmigo = false
-            pvpPausaAmigo = false
-            pvpVidaAnterior1 = -1f; pvpVidaAnterior2 = -1f
-            pvpSomAtaque1 = -1; pvpSomAtaque2 = -1
-            pvpSomY1 = -1f; pvpSomY2 = -1f; pvpSomFase = -1
-            pvpSomAnuncio = ""; pvpSomDash1 = 0f; pvpSomDash2 = 0f
-            comboHits = 0; comboSeq.clear(); comboT = 0f; campeao = false
-            projeteis.clear(); particulas.clear(); efeitos.clear(); rastros.clear()
-            comecarRound()
-            tela = Tela.LUTA
-            pausado = false
-            return
-        }
-        if (modo == Modo.TIMES) {
-            // 3 CONTRA 3: seu time na ordem escolhida (com a skin
-            // de cada escolha). A CPU monta o time dela sorteado
-            // com 3 dos que sobraram (ordem e skins aleatorias),
-            // mantendo a regra de nao enfrentar o mesmo lutador.
+        if (modo == Modo.TREINO) {
             chefeAtivo = false
-            if (equipeJogador.size < 3) {
-                // Reserva: completa com quem nao esta no time
-                for (i in LUTADORES.indices) {
-                    if (equipeJogador.size >= 3) break
-                    if (i !in equipeJogador) {
-                        equipeJogador.add(i)
-                        equipeSkinsJogador.add(skinEscolhida[i])
-                    }
-                }
-            }
-            val restantes = LUTADORES.indices
-                .filter { it !in equipeJogador }.shuffled().take(3)
-            equipeCpu.clear(); equipeCpu.addAll(restantes)
-            equipeSkinsCpu.clear()
-            for (i in equipeCpu) equipeSkinsCpu.add(
-                Random.nextInt(LUTADORES[i].skins.size) + 1)
-            idxEquipeJogador = 0; idxEquipeCpu = 0
-            equipeVencedora = -1
-            selJogador = equipeJogador[0]; selCpu = equipeCpu[0]
             j1 = criarLutador(selJogador, 280f, 0,
-                equipeSkinsJogador[0])
+                skinEscolhida[selJogador])
+            val defCpu = LUTADORES[selCpu]
             j2 = criarLutador(selCpu, 680f, 1,
-                equipeSkinsCpu[0])
+                Random.nextInt(defCpu.skins.size) + 1)
             avisarEstiloAssombrado(j1); avisarEstiloAssombrado(j2)
             round = 1
             cenario = if (cenarioOpcao == 0) Random.nextInt(1, 4)
@@ -2324,7 +2381,6 @@ class JogoView(context: Context) : View(context) {
             comboHits = 0; comboSeq.clear(); comboT = 0f
             campeao = false
             vidaInicialJ1 = -1f; vidaInicialJ2 = -1f
-            anuncioProximaLuta = "3 CONTRA 3!"
             projeteis.clear(); particulas.clear()
             efeitos.clear(); rastros.clear()
             comecarRound()
@@ -2332,59 +2388,118 @@ class JogoView(context: Context) : View(context) {
             pausado = false
             return
         }
-        if (modo != Modo.ARCADE) chefeAtivo = false
-        if (modo == Modo.ARCADE && chefeAtivo) {
-            // Chefao final: Assombrado forte (olhos vermelhos),
-            // mesmo se voce estiver jogando com o Assombrado
-            // (espelho: o seu e o jogavel normal, o dele e o
-            // forte). Vida 170, dano +25% e CPU mais agressiva.
-            selCpu = ASSOMBRADO_IDX
-            j1 = criarLutador(selJogador, 280f, 0,
-                skinEscolhida[selJogador])
-            j2 = criarLutador(ASSOMBRADO_IDX, 680f, 1, 1,
-                forte = true)
-            avisoAssombradoT = 0f
-            anuncioProximaLuta = "⚠ ASSOMBRADO ⚠"
-        } else {
-            val defCpu = LUTADORES[selCpu]
-            val skinCpu = Random.nextInt(defCpu.skins.size) + 1
-            j1 = criarLutador(selJogador, 280f, 0,
-                skinEscolhida[selJogador])
-            j2 = criarLutador(selCpu, 680f, 1, skinCpu)
-            avisarEstiloAssombrado(j1); avisarEstiloAssombrado(j2)
+        // Eliminacao N contra N (Arcade / VS CPU / VS Jogador):
+        // esquerda = equipeJogador, direita = equipeCpu, na
+        // ordem escolhida, com a skin de cada escolha.
+        when {
+            ehPvp() -> {
+                // Times finais decididos no START do host:
+                // esquerda P1 (host), direita P2 (convidado),
+                // igual nos dois aparelhos.
+                equipeJogador.clear()
+                equipeJogador.addAll(pvpTimeP1)
+                equipeSkinsJogador.clear()
+                equipeSkinsJogador.addAll(pvpSkinsP1)
+                equipeCpu.clear(); equipeCpu.addAll(pvpTimeP2)
+                equipeSkinsCpu.clear()
+                equipeSkinsCpu.addAll(pvpSkinsP2)
+                chefeAtivo = false
+                cenario = pvpCenario
+                pvpDenovoEu = false; pvpDenovoAmigo = false
+                pvpPausaAmigo = false
+                pvpVidaAnterior1 = -1f; pvpVidaAnterior2 = -1f
+                pvpSomAtaque1 = -1; pvpSomAtaque2 = -1
+                pvpSomY1 = -1f; pvpSomY2 = -1f; pvpSomFase = -1
+                pvpSomAnuncio = ""; pvpSomDash1 = 0f
+                pvpSomDash2 = 0f
+                anuncioProximaLuta = rotuloFormato() + "!"
+            }
+            modo == Modo.ARCADE -> {
+                // Etapa da escada (ou chefao na etapa final):
+                // time da CPU da etapa, skins sorteadas. Seu
+                // time continua o mesmo a escada inteira.
+                chefeAtivo = arcadeEtapa >= arcadeTimesCpu.size
+                val timeEtapa = if (chefeAtivo) timeChefao()
+                    else arcadeTimesCpu[arcadeEtapa]
+                equipeCpu.clear(); equipeCpu.addAll(timeEtapa)
+                equipeSkinsCpu.clear()
+                for (i in equipeCpu) equipeSkinsCpu.add(
+                    if (i == ASSOMBRADO_IDX) 1
+                    else Random.nextInt(LUTADORES[i].skins.size) + 1)
+                cenario = if (cenarioOpcao == 0)
+                    Random.nextInt(1, 4) else cenarioOpcao
+                anuncioProximaLuta = if (chefeAtivo)
+                    "⚠ ASSOMBRADO ⚠" else rotuloFormato() + "!"
+            }
+            else -> { // VS CPU (e attract N=1): times montados
+                chefeAtivo = false
+                cenario = if (cenarioOpcao == 0)
+                    Random.nextInt(1, 4) else cenarioOpcao
+                anuncioProximaLuta = rotuloFormato() + "!"
+            }
         }
+        completarTime(equipeJogador, equipeSkinsJogador)
+        completarTime(equipeCpu, equipeSkinsCpu)
+        idxEquipeJogador = 0; idxEquipeCpu = 0
+        equipeVencedora = -1
+        selJogador = equipeJogador[0]; selCpu = equipeCpu[0]
+        j1 = criarLutador(selJogador, 280f, 0,
+            equipeSkinsJogador[0])
+        j2 = criarLutador(selCpu, 680f, 1, equipeSkinsCpu[0],
+            forte = cpuEhChefaoForte())
+        avisarEstiloAssombrado(j1); avisarEstiloAssombrado(j2)
         round = 1
-        cenario = if (cenarioOpcao == 0) Random.nextInt(1, 4) else cenarioOpcao
-        comboHits = 0; comboSeq.clear(); comboT = 0f; campeao = false
+        comboHits = 0; comboSeq.clear(); comboT = 0f
+        campeao = false
         vidaInicialJ1 = -1f; vidaInicialJ2 = -1f
-        projeteis.clear(); particulas.clear(); efeitos.clear(); rastros.clear()
+        projeteis.clear(); particulas.clear()
+        efeitos.clear(); rastros.clear()
         comecarRound()
         tela = Tela.LUTA
         pausado = false
     }
 
     /**
-     * Fim de uma luta do 3 CONTRA 3: quem perdeu sai e o proximo
-     * do time dele entra; quem venceu fica em campo com a vida
-     * restante +15% de recuperacao (ate o maximo), estilo KOF.
-     * Empate (tempo esgotado com a mesma fracao de vida): os dois
-     * saem. Vence o time que eliminar os 3 do outro.
+     * Fim de uma luta da eliminacao: quem perdeu sai e o
+     * proximo do time dele entra; quem venceu fica em campo
+     * com a vida restante +15% de recuperacao (ate o maximo),
+     * estilo KOF. Empate (tempo esgotado com a mesma fracao de
+     * vida): os dois saem. Vence o time que eliminar todos os
+     * N do outro. No Arcade, vencer a etapa da bonus de
+     * pontos e vencer o chefao marca campeao (ending).
      */
     private fun avancarEquipes() {
         val vencedor = vencedorRound
         if (vencedor !== j1) idxEquipeJogador++
         if (vencedor !== j2) idxEquipeCpu++
-        if (idxEquipeJogador >= 3 || idxEquipeCpu >= 3) {
+        if (idxEquipeJogador >= equipeJogador.size ||
+            idxEquipeCpu >= equipeCpu.size) {
             fase = 3; faseT = 999f
             equipeVencedora = when {
-                idxEquipeJogador >= 3 && idxEquipeCpu >= 3 -> 2
-                idxEquipeCpu >= 3 -> 0
+                idxEquipeJogador >= equipeJogador.size &&
+                    idxEquipeCpu >= equipeCpu.size -> 2
+                idxEquipeCpu >= equipeCpu.size -> 0
                 else -> 1
             }
-            anuncio = when (equipeVencedora) {
-                0 -> "SEU TIME VENCEU!"
-                1 -> "TIME DA CPU VENCEU"
-                else -> "EMPATE!"
+            campeao = modo == Modo.ARCADE && chefeAtivo &&
+                equipeVencedora == 0 && !attractAtivo
+            if (modo == Modo.ARCADE && !attractAtivo &&
+                equipeVencedora == 0) {
+                // Bonus de etapa: fechar o time + quem sobrou
+                // do seu time em pe vale pontos extras
+                val restantes = equipeJogador.size -
+                    idxEquipeJogador
+                pontuacaoArcade += 2000 + restantes * 500 +
+                    if (chefeAtivo) 5000 else 0
+            }
+            anuncio = when {
+                campeao -> "CAMPEÃO!"
+                equipeVencedora == 2 -> "EMPATE!"
+                ehPvp() && equipeVencedora == 0 ->
+                    "PLAYER 1 VENCEU!"
+                ehPvp() -> "PLAYER 2 VENCEU!"
+                equipeVencedora == 0 -> "SEU TIME VENCEU!"
+                else -> "TIME DA CPU VENCEU"
             }
             return
         }
@@ -2407,7 +2522,8 @@ class JogoView(context: Context) : View(context) {
         j1 = criarLutador(selJogador, 280f, 0,
             equipeSkinsJogador[idxEquipeJogador])
         j2 = criarLutador(selCpu, 680f, 1,
-            equipeSkinsCpu[idxEquipeCpu])
+            equipeSkinsCpu[idxEquipeCpu],
+            forte = cpuEhChefaoForte())
         if (j1.assombrado && estiloFicaJ1 >= 0) {
             j1.estiloIdx = estiloFicaJ1
             j1.def = LUTADORES[estiloFicaJ1]
@@ -2518,23 +2634,22 @@ class JogoView(context: Context) : View(context) {
         somMenu("pronto")
     }
 
-    /** Mantem CPU/oponentes coerentes com o lutador escolhido. */
+    /** Mantem os cursores coerentes com a selecao (0.17.0):
+     *  selJogador = meu cursor; selCpu = cursor do outro lado
+     *  (time da CPU no VS, amigo no PvP, silhueta no Arcade). */
     private fun sincronizarSelecao() {
-        // No PvP o outro lado e a escolha do amigo (vem da rede):
-        // pode ser o mesmo lutador dos dois lados, sem sincronizar
-        if (ehPvp()) return
+        if (ehPvp()) return // outro lado vem da rede
         if (modo == Modo.ARCADE) {
-            arcadeOponentes = LUTADORES.indices.filter {
-                it != selJogador && it != ASSOMBRADO_IDX }
-            arcadeEtapa = 0; selCpu = arcadeOponentes[0]
-            chefeAtivo = false
-        } else if (modo == Modo.TIMES) {
-            // O lado direito e so a silhueta do time da CPU (ainda
-            // nao sorteado): usa um lutador que sobrou como forma
-            selCpu = LUTADORES.indices.firstOrNull {
+            // Silhueta da direita: um amigo fora do seu time
+            selCpu = (0 until ASSOMBRADO_IDX).firstOrNull {
                 it != selJogador && it !in equipeJogador
             } ?: outroLutador(selJogador)
-        } else if (selCpu == selJogador) selCpu = outroLutador(selJogador)
+        } else if (modo == Modo.TREINO &&
+            selCpu == selJogador) {
+            selCpu = outroLutador(selJogador)
+        }
+        // VS CPU: selCpu e o cursor do time da CPU, livre
+        // (pode repetir lutador do seu time: espelho vale)
     }
 
     private fun atualizar(dt: Float) {
@@ -2574,10 +2689,12 @@ class JogoView(context: Context) : View(context) {
             if (roletaT <= 0f) {
                 // Fim da roleta: para num lutador sorteado
                 roletaAtiva = false
-                selJogador = if (modo == Modo.TIMES)
-                    LUTADORES.indices.filter { it !in equipeJogador }
-                        .random()
-                    else Random.nextInt(LUTADORES.size)
+                // Sorteia fora do time sendo montado (meu ou
+                // o da CPU no VS); no treino, qualquer um
+                val sorteado = LUTADORES.indices
+                    .filter { it !in timeEmMontagem() }.random()
+                if (escolhendoCpu()) selCpu = sorteado
+                else selJogador = sorteado
                 sincronizarSelecao()
                 if (ehPvp()) {
                     pvpProntoEu = false
@@ -2612,17 +2729,13 @@ class JogoView(context: Context) : View(context) {
                 anuncio = anuncioGuardadoVs; somMenu("pronto") }
             0 -> if (faseT <= 0f) { fase = 1; anuncio = "LUTEM!"; faseT = 0.4f; somMenu("lutem") }
             2 -> if (faseT <= 0f) {
-                if (modo == Modo.TIMES) {
+                if (ehEliminacao()) {
                     // Eliminacao: proxima luta ou vitoria do time
                     avancarEquipes()
                 } else if (j1.vitorias >= 2 || j2.vitorias >= 2) {
+                    // Treino: melhor de 3 rounds, como sempre
                     fase = 3; faseT = 999f
-                    // Campeao so depois de vencer o chefao final
-                    campeao = !attractAtivo &&
-                        modo == Modo.ARCADE && chefeAtivo &&
-                        j1.vitorias >= 2
                     anuncio = when {
-                        campeao -> "CAMPEÃO!"
                         j1.vitorias >= 2 && j1.assombrado ->
                             "ASSOMBRADO VENCEU!"
                         j1.vitorias >= 2 ->
@@ -2721,8 +2834,8 @@ class JogoView(context: Context) : View(context) {
             else -> null
         }
         vencedorRound = vencedor
-        // No 3 contra 3 quem conta e o time, sem bolinha de round
-        if (vencedor != null && modo != Modo.TIMES) vencedor.vitorias++
+        // Na eliminacao quem conta e o time, sem bolinha de round
+        if (vencedor != null && !ehEliminacao()) vencedor.vitorias++
         val perdedor = if (vencedor === j1) j2 else if (vencedor === j2) j1 else null
         if (perdedor != null && !tempoEsgotado) {
             perdedor.caido = true; perdedor.caidoT = 0f
@@ -4094,10 +4207,29 @@ class JogoView(context: Context) : View(context) {
     }
 
     // ---------------- PvP 2 jogadores (0.9.28) ----------------
-    // Protocolo simples em linhas de texto (UTF-8):
-    //   HELLO 1 | SEL lutador skin pronto | START p1 skin1 p2
-    //   skin2 cenario tempo | INPUT bits | ACT tipo | SNAP|...
-    //   PAUSA 0/1 | DENOVO 0/1 | SAIR
+    // Protocolo v2 (0.17.0, formatos) em linhas de texto UTF-8,
+    // MESMO desenho pra paridade Mobile/3DS (o 3DS implementa
+    // igual: formato+times no handshake/selecao):
+    //   HELLO 2 <formatoN>            (os dois, ao conectar;
+    //     o formato do HOST manda: o convidado adota o dele)
+    //   SEL <pronto 0/1> <cursor> <skinCursor> <timeCsv|->
+    //       <skinsCsv|->              (selecao: meu time na
+    //     ordem ja confirmado + cursor atual; ~2x/s e a cada
+    //     toque; pronto so vale com o time cheio de N)
+    //   START <formatoN> <cenario> <tempo> <timeP1Csv>
+    //       <skinsP1Csv> <timeP2Csv> <skinsP2Csv>
+    //                                 (host, os dois prontos
+    //     e na revanche; P1=host/esquerda, P2=convidado)
+    //   INPUT bits | ACT tipo | PAUSA 0/1 | DENOVO 0/1 | SAIR
+    //   SNAP|fase|timer|round|cenario|pausa|tremor|combo...|
+    //     lutador1|lutador2|projeteis|aviso|idxEsq,idxDir,
+    //     equipeVencedora,formatoN    (ultimo campo novo na
+    //     v2: estado da eliminacao pros chips do convidado;
+    //     quem simula a eliminacao e so o host)
+    // csv = indices/skins separados por virgula, na ordem de
+    // luta (ex.: "0,4,5"); "-" = time ainda vazio. Versao
+    // antiga (HELLO 1) nao e compativel: os dois aparelhos
+    // precisam estar na 0.17.0+ (Mobile e 3DS novos).
     // Host (quem cria a sala, PLAYER 1) simula a luta e manda
     // SNAP ~30x/s; convidado (PLAYER 2) manda INPUT (direcoes
     // seguradas) e ACT (golpe ja resolvido: soco/chute/especial/
@@ -4783,7 +4915,7 @@ class JogoView(context: Context) : View(context) {
             return
         }
         pvpConectado = true
-        pvpEnviar("HELLO 1")
+        pvpEnviar("HELLO 2 $formatoN")
         Thread {
             try {
                 val entrada = BufferedReader(InputStreamReader(
@@ -4817,6 +4949,9 @@ class JogoView(context: Context) : View(context) {
             pvpPausaAmigo = false
             pvpSelAmigo = outroLutador(selJogador)
             pvpSkinAmigo = 1
+            pvpTimeAmigo.clear(); pvpSkinsAmigo.clear()
+            equipeJogador.clear(); equipeSkinsJogador.clear()
+            selFase = 0
             selCpu = pvpSelAmigo
             pvpStatus = "Conectado!"
             tela = Tela.SELECAO
@@ -4844,23 +4979,46 @@ class JogoView(context: Context) : View(context) {
         }
     }
 
+    private fun csvDe(lista: List<Int>): String =
+        if (lista.isEmpty()) "-" else lista.joinToString(",")
+
+    private fun listaDeCsv(texto: String?): MutableList<Int> {
+        val lista = mutableListOf<Int>()
+        if (texto.isNullOrEmpty() || texto == "-") return lista
+        for (parte in texto.split(",")) {
+            val v = parte.toIntOrNull() ?: continue
+            lista.add(v)
+        }
+        return lista
+    }
+
+    /** Meu time confirmado + cursor atual pro amigo (v2). */
     private fun pvpEnviarSelecao() {
-        pvpEnviar("SEL $selJogador ${skinEscolhida[selJogador]} " +
-            if (pvpProntoEu) "1" else "0")
+        pvpEnviar("SEL " + if (pvpProntoEu) "1" else "0" +
+            " $selJogador ${skinEscolhida[selJogador]} " +
+            csvDe(equipeJogador) + " " +
+            csvDe(equipeSkinsJogador))
     }
 
     private fun pvpEnviarStart() {
-        pvpEnviar("START $pvpSelP1 $pvpSkinP1 $pvpSelP2 " +
-            "$pvpSkinP2 $pvpCenario $pvpTempoRound")
+        pvpEnviar("START $formatoN $pvpCenario " +
+            "$pvpTempoRound " + csvDe(pvpTimeP1) + " " +
+            csvDe(pvpSkinsP1) + " " + csvDe(pvpTimeP2) + " " +
+            csvDe(pvpSkinsP2))
     }
 
-    /** Host: os dois prontos na selecao, ele decide cenario e
-     *  tempo (opcoes dele) e manda comecar. */
+    /** Host: os dois prontos com os times cheios, ele decide
+     *  cenario e tempo (opcoes dele) e manda comecar. */
     private fun pvpHostComecar() {
-        pvpSelP1 = selJogador
-        pvpSkinP1 = skinEscolhida[selJogador]
-        pvpSelP2 = pvpSelAmigo
-        pvpSkinP2 = pvpSkinAmigo
+        pvpTimeP1.clear(); pvpTimeP1.addAll(equipeJogador)
+        pvpSkinsP1.clear()
+        pvpSkinsP1.addAll(equipeSkinsJogador)
+        pvpTimeP2.clear(); pvpTimeP2.addAll(pvpTimeAmigo)
+        pvpSkinsP2.clear(); pvpSkinsP2.addAll(pvpSkinsAmigo)
+        pvpSelP1 = pvpTimeP1.firstOrNull() ?: 0
+        pvpSkinP1 = pvpSkinsP1.firstOrNull() ?: 1
+        pvpSelP2 = pvpTimeP2.firstOrNull() ?: 1
+        pvpSkinP2 = pvpSkinsP2.firstOrNull() ?: 1
         pvpCenario = if (cenarioOpcao == 0) Random.nextInt(1, 4)
             else cenarioOpcao
         pvpTempoRound = tempoRound
@@ -4875,27 +5033,82 @@ class JogoView(context: Context) : View(context) {
             try {
                 val partes = linha.split(" ")
                 when (partes[0]) {
+                    "HELLO" -> {
+                        // Formato do host manda: convidado adota
+                        // (e recomeca a montar o time se mudou)
+                        val formatoAmigo = partes.getOrNull(2)
+                            ?.toIntOrNull()?.coerceIn(1, 3)
+                        if (!pvpHost && formatoAmigo != null &&
+                            formatoAmigo != formatoN) {
+                            formatoN = formatoAmigo
+                            equipeJogador.clear()
+                            equipeSkinsJogador.clear()
+                            pvpProntoEu = false
+                            pvpEnviarSelecao()
+                        }
+                    }
                     "SEL" -> {
-                        val idx = partes[1].toInt()
+                        // SEL pronto cursor skinCursor time skins
+                        pvpProntoAmigo = partes.getOrNull(1) == "1"
+                        val idx = (partes.getOrNull(2)
+                            ?.toIntOrNull() ?: 1)
                             .coerceIn(0, LUTADORES.size - 1)
                         pvpSelAmigo = idx
-                        pvpSkinAmigo = partes[2].toInt().coerceIn(
+                        pvpSkinAmigo = (partes.getOrNull(3)
+                            ?.toIntOrNull() ?: 1).coerceIn(
                             1, LUTADORES[idx].skins.size)
-                        pvpProntoAmigo = partes.getOrNull(3) == "1"
+                        val time = listaDeCsv(partes.getOrNull(4))
+                            .map { it.coerceIn(0,
+                                LUTADORES.size - 1) }
+                            .take(formatoN)
+                        val skins = listaDeCsv(partes.getOrNull(5))
+                        pvpTimeAmigo.clear()
+                        pvpTimeAmigo.addAll(time)
+                        pvpSkinsAmigo.clear()
+                        for ((i, lut) in time.withIndex())
+                            pvpSkinsAmigo.add(
+                                (skins.getOrNull(i) ?: 1).coerceIn(
+                                    1, LUTADORES[lut].skins.size))
                         if (tela == Tela.SELECAO) selCpu = idx
                     }
                     "START" -> if (!pvpHost) {
-                        pvpSelP1 = partes[1].toInt()
-                            .coerceIn(0, LUTADORES.size - 1)
-                        pvpSkinP1 = partes[2].toInt().coerceIn(
-                            1, LUTADORES[pvpSelP1].skins.size)
-                        pvpSelP2 = partes[3].toInt()
-                            .coerceIn(0, LUTADORES.size - 1)
-                        pvpSkinP2 = partes[4].toInt().coerceIn(
-                            1, LUTADORES[pvpSelP2].skins.size)
-                        pvpCenario = partes[5].toInt().coerceIn(1, 3)
-                        pvpTempoRound = partes[6].toInt()
-                            .coerceIn(10, 999)
+                        // START formato cenario tempo P1 skinsP1
+                        //       P2 skinsP2 (host autoritativo)
+                        formatoN = (partes.getOrNull(1)
+                            ?.toIntOrNull() ?: formatoN)
+                            .coerceIn(1, 3)
+                        pvpCenario = (partes.getOrNull(2)
+                            ?.toIntOrNull() ?: 1).coerceIn(1, 3)
+                        pvpTempoRound = (partes.getOrNull(3)
+                            ?.toIntOrNull() ?: 60).coerceIn(10, 999)
+                        fun lerTime(csv: String?,
+                                skinsCsv: String?):
+                                Pair<MutableList<Int>,
+                                    MutableList<Int>> {
+                            val time = listaDeCsv(csv).map {
+                                it.coerceIn(0,
+                                    LUTADORES.size - 1) }
+                                .take(formatoN).toMutableList()
+                            val skinsBrutas = listaDeCsv(skinsCsv)
+                            val skins = mutableListOf<Int>()
+                            for ((i, lut) in time.withIndex())
+                                skins.add((skinsBrutas
+                                    .getOrNull(i) ?: 1).coerceIn(1,
+                                    LUTADORES[lut].skins.size))
+                            return time to skins
+                        }
+                        val (t1, s1) = lerTime(partes.getOrNull(4),
+                            partes.getOrNull(5))
+                        val (t2, s2) = lerTime(partes.getOrNull(6),
+                            partes.getOrNull(7))
+                        pvpTimeP1.clear(); pvpTimeP1.addAll(t1)
+                        pvpSkinsP1.clear(); pvpSkinsP1.addAll(s1)
+                        pvpTimeP2.clear(); pvpTimeP2.addAll(t2)
+                        pvpSkinsP2.clear(); pvpSkinsP2.addAll(s2)
+                        pvpSelP1 = t1.firstOrNull() ?: 0
+                        pvpSkinP1 = s1.firstOrNull() ?: 1
+                        pvpSelP2 = t2.firstOrNull() ?: 1
+                        pvpSkinP2 = s2.firstOrNull() ?: 1
                         pvpProntoEu = false; pvpProntoAmigo = false
                         // 1a partida (veio da selecao) tem VS;
                         // revanche (fase 3) entra direto
@@ -4909,7 +5122,8 @@ class JogoView(context: Context) : View(context) {
                         if (pvpHost && pvpDenovoEu &&
                             pvpDenovoAmigo && tela == Tela.LUTA &&
                             fase == 3) {
-                            // Revanche: os dois apertaram DENOVO
+                            // Revanche: os dois apertaram DENOVO,
+                            // mesmos times/formato no START
                             pvpEnviarStart()
                             comecarPartida()
                         }
@@ -4924,7 +5138,7 @@ class JogoView(context: Context) : View(context) {
                                 "O amigo saiu da partida."
                         }
                     }
-                    else -> { } // HELLO e desconhecidas: ignora
+                    else -> { } // desconhecidas: ignora
                 }
             } catch (e: Exception) { }
         }
@@ -4942,6 +5156,8 @@ class JogoView(context: Context) : View(context) {
                 pvpEnviarSelecao()
             }
             if (pvpHost && pvpProntoEu && pvpProntoAmigo &&
+                equipeJogador.size >= formatoN &&
+                pvpTimeAmigo.size >= formatoN &&
                 !pvpConexaoPerdida) {
                 pvpHostComecar()
             }
@@ -5057,7 +5273,10 @@ class JogoView(context: Context) : View(context) {
             "$comboHits|$comboT|$comboTextoT|$vencedorIdx|$anuncio|" +
             pvpCodificarLutador(j1) + "|" +
             pvpCodificarLutador(j2) + "|" + projeteisTxt + "|" +
-            "$avisoAssombradoT;$avisoAssombradoTexto"
+            "$avisoAssombradoT;$avisoAssombradoTexto|" +
+            // v2: estado da eliminacao (chips/vitoria do guest)
+            "$idxEquipeJogador,$idxEquipeCpu," +
+            "$equipeVencedora,$formatoN"
     }
 
     private fun pvpAplicarLutador(atual: Lutador, texto: String,
@@ -5210,6 +5429,19 @@ class JogoView(context: Context) : View(context) {
                 vencedorRound = j1
             if (vencedorRound != null && campos[10].toInt() == 1)
                 vencedorRound = j2
+            // v2: estado da eliminacao vindo do host
+            val elimTxt = campos.getOrNull(16)
+            if (elimTxt != null) {
+                val ev = elimTxt.split(",")
+                idxEquipeJogador = ev.getOrNull(0)
+                    ?.toIntOrNull() ?: idxEquipeJogador
+                idxEquipeCpu = ev.getOrNull(1)?.toIntOrNull()
+                    ?: idxEquipeCpu
+                equipeVencedora = ev.getOrNull(2)?.toIntOrNull()
+                    ?: equipeVencedora
+                formatoN = (ev.getOrNull(3)?.toIntOrNull()
+                    ?: formatoN).coerceIn(1, 3)
+            }
             // Aviso de troca de estilo do Assombrado (host manda)
             val avisoTxt = campos.getOrNull(15)
             if (avisoTxt != null) {
@@ -5299,6 +5531,7 @@ class JogoView(context: Context) : View(context) {
             Tela.INTRO -> desenharIntro(canvas)
             Tela.TITULO -> desenharTitulo(canvas)
             Tela.MENU -> desenharMenu(canvas)
+            Tela.FORMATO -> desenharFormato(canvas)
             Tela.SELECAO -> desenharSelecao(canvas)
             Tela.OPCOES -> desenharOpcoes(canvas)
             Tela.CREDITOS -> desenharCreditos(canvas)
@@ -5739,122 +5972,26 @@ class JogoView(context: Context) : View(context) {
             p.color = Color.argb(36, 216, 80, 255)
             c.drawRect(0f, 0f, VW, 300f, p)
         }
-        // Plateia diferenciada (parallax mais forte: dx * 3)
-        val peles = listOf(Color.rgb(232, 190, 160),
-            Color.rgb(198, 138, 96), Color.rgb(160, 105, 70),
-            Color.rgb(245, 205, 180), Color.rgb(120, 78, 52))
-        val roupas = listOf(Color.rgb(20, 20, 26),
-            Color.rgb(120, 20, 30), Color.rgb(30, 60, 110),
-            Color.rgb(70, 30, 110), Color.rgb(24, 80, 50),
-            Color.rgb(200, 200, 205), Color.rgb(150, 90, 20))
-        val cabelos = listOf(Color.rgb(24, 18, 16),
-            Color.rgb(88, 28, 135), Color.rgb(120, 80, 40),
-            Color.rgb(200, 200, 200), Color.rgb(180, 40, 40))
-        for (i in 0 until 19) {
-            val semente = i * 37.7f
-            val px = 84f + i * 44f + dx * 3f +
-                sin(semente) * 7f
-            val alturaPessoa = 44f + (i * 29 % 17)
-            val comportamento = i % 5
-            val ritmo = 3.6f + (i % 4) * 0.55f
+        // Plateia no MESMO estilo dos lutadores (0.16.0, pedido
+        // do Guigo): sprites de verdade do jogo, menores e mais
+        // escuros atras da luta, pulando/headbang no ritmo,
+        // vibrando com hit/K.O. (plateiaAgitacao). Nada de
+        // bonequinho desenhado por codigo destoando do elenco.
+        for (i in 0 until 13) {
+            val idx = i % 6
+            val px = 58f + i * 72f + dx * 3f
+            val ritmo = 3.4f + (i % 4) * 0.6f
             val vibra = 1f + agit * 1.9f
-            val pulo = when (comportamento) {
-                0 -> abs(sin(t * ritmo + semente)) * 8f * vibra
-                4 -> abs(sin(t * ritmo * 1.4f + semente)) * 3f * vibra
-                else -> abs(sin(t * ritmo * 0.7f + semente)) *
-                    3.5f * vibra
-            }
-            val basePessoa = VH + 6f
-            val ombroY = basePessoa - alturaPessoa - pulo
-            val cabecaR = 10f + (i % 3)
-            val cabecaY = ombroY - cabecaR - 2f +
-                if (comportamento == 4)
-                    sin(t * ritmo * 2.2f + semente) * 4f * vibra
-                else 0f
-            // Corpo (camiseta) e cabeca com cabelo proprio
-            p.color = roupas[i % roupas.size]
-            c.drawRoundRect(RectF(px - 15f, ombroY, px + 15f,
-                basePessoa), 7f, 7f, p)
-            p.color = peles[i % peles.size]
-            c.drawCircle(px, cabecaY, cabecaR, p)
-            p.color = cabelos[(i * 2) % cabelos.size]
-            if (i % 4 == 3) { // careca: so brilho
-                p.color = Color.argb(90, 255, 255, 255)
-                c.drawCircle(px - 3f, cabecaY - 4f, 3.5f, p)
-            } else {
-                c.drawArc(RectF(px - cabecaR, cabecaY - cabecaR - 2f,
-                    px + cabecaR, cabecaY + cabecaR * 0.4f),
-                    180f, 180f, true, p)
-                if (i % 4 == 1) // cabelao descendo
-                    c.drawRect(px - cabecaR, cabecaY - 4f,
-                        px - cabecaR + 6f, ombroY + 12f, p)
-            }
-            p.style = Paint.Style.STROKE
-            p.strokeCap = Paint.Cap.ROUND
-            p.strokeWidth = 5.5f
-            p.color = peles[i % peles.size]
-            when (comportamento) {
-                1 -> { // bracos pra cima, chifres do metal
-                    val bal = sin(t * ritmo + semente) * 5f * vibra
-                    c.drawLine(px - 12f, ombroY + 6f,
-                        px - 22f + bal, ombroY - 26f - pulo, p)
-                    c.drawLine(px + 12f, ombroY + 6f,
-                        px + 22f - bal, ombroY - 26f - pulo, p)
-                    p.strokeWidth = 3f
-                    c.drawLine(px - 22f + bal, ombroY - 26f - pulo,
-                        px - 27f + bal, ombroY - 36f - pulo, p)
-                    c.drawLine(px - 22f + bal, ombroY - 26f - pulo,
-                        px - 17f + bal, ombroY - 36f - pulo, p)
-                    c.drawLine(px + 22f - bal, ombroY - 26f - pulo,
-                        px + 17f - bal, ombroY - 36f - pulo, p)
-                    c.drawLine(px + 22f - bal, ombroY - 26f - pulo,
-                        px + 27f - bal, ombroY - 36f - pulo, p)
-                }
-                2 -> { // bebendo: copo sobe ate a boca e volta
-                    val ciclo = (t * 0.22f + semente * 0.13f) % 1f
-                    val sobe = sin(ciclo * 3.14159f)
-                    val copoX = px + 16f - sobe * 8f
-                    val copoY = ombroY + 14f - sobe * (alturaPessoa * 0.55f)
-                    c.drawLine(px + 12f, ombroY + 6f, copoX, copoY, p)
-                    p.style = Paint.Style.FILL
-                    p.color = Color.argb(200, 250, 204, 21)
-                    c.drawRect(copoX - 4f, copoY - 9f, copoX + 4f, copoY, p)
-                    p.color = Color.WHITE
-                    c.drawRect(copoX - 4f, copoY - 11f, copoX + 4f,
-                        copoY - 8f, p)
-                    p.style = Paint.Style.STROKE
-                    p.color = peles[i % peles.size]
-                    c.drawLine(px - 12f, ombroY + 6f, px - 18f,
-                        ombroY + 24f, p)
-                }
-                3 -> { // filmando: celular aceso na mao erguida
-                    val bal = sin(t * 1.8f + semente) * 3f
-                    c.drawLine(px + 12f, ombroY + 6f,
-                        px + 20f + bal, ombroY - 20f, p)
-                    c.drawLine(px - 12f, ombroY + 6f, px - 18f,
-                        ombroY + 24f, p)
-                    p.style = Paint.Style.FILL
-                    p.color = Color.rgb(15, 15, 22)
-                    c.drawRoundRect(RectF(px + 14f + bal, ombroY - 34f,
-                        px + 27f + bal, ombroY - 18f), 2f, 2f, p)
-                    p.color = Color.argb(
-                        (170 + 60 * sin(t * 6f + semente)).toInt()
-                            .coerceIn(0, 255), 190, 230, 255)
-                    c.drawRect(px + 16f + bal, ombroY - 32f,
-                        px + 25f + bal, ombroY - 20f, p)
-                    p.style = Paint.Style.STROKE
-                    p.color = peles[i % peles.size]
-                }
-                else -> { // pulando/batendo cabeca: bracos balancando
-                    val bal = sin(t * ritmo + semente) * 7f * vibra
-                    c.drawLine(px - 12f, ombroY + 6f,
-                        px - 20f, ombroY + 18f + bal, p)
-                    c.drawLine(px + 12f, ombroY + 6f,
-                        px + 20f, ombroY + 18f - bal, p)
-                }
-            }
-            p.style = Paint.Style.FILL
+            val pulo = abs(sin(t * ritmo + i * 1.37f)) * 9f * vibra
+            val lut = Lutador(LUTADORES[idx], px,
+                if (px < 480f) 0 else 1, 1 + (i % 5))
+            if (i % 5 == 1) lut.ataque = 4 // bracos pra cima (taunt)
+            desenharLutador(c, lut, px, VH + 34f - pulo,
+                if (px < 480f) 1 else -1, 0.36f)
         }
+        // Veu escuro sobre a plateia: fica atras, sem roubar a luta
+        p.color = Color.argb(105, 6, 4, 16)
+        c.drawRect(0f, 392f, VW, VH, p)
     }
 
     private fun desenharBar(c: Canvas) {
@@ -5912,12 +6049,12 @@ class JogoView(context: Context) : View(context) {
         tempoTela += dt
         when (tela) {
             Tela.SPLASH -> if (tempoTela >= 2.4f) irPara(Tela.INTRO)
-            Tela.INTRO -> if (tempoTela >= 7.6f) irPara(Tela.TITULO)
+            Tela.INTRO -> if (tempoTela >= 10.6f) irPara(Tela.TITULO)
             Tela.TITULO -> {
                 tempoSemToque += dt
                 if (tempoSemToque >= 12f) comecarAttract()
             }
-            Tela.MENU -> {
+            Tela.MENU, Tela.FORMATO -> {
                 tempoSemToque += dt
                 if (tempoSemToque >= 45f) irPara(Tela.TITULO)
             }
@@ -5953,6 +6090,7 @@ class JogoView(context: Context) : View(context) {
             salvoSelCpu = selCpu
             salvoChefe = chefeAtivo
             salvoDificuldade = dificuldade
+            salvoFormatoN = formatoN
             attractDemos = 0
         } else {
             // Devolve a skin sorteada da demo anterior
@@ -5961,14 +6099,22 @@ class JogoView(context: Context) : View(context) {
         attractAtivo = true
         attractT = 0f; attractFimT = 0f; attractCpuT = 0f
         modo = Modo.VERSUS
+        formatoN = 1 // demo sempre 1 VS 1, como sempre foi
         chefeAtivo = false
         dificuldade = 1 // demo viva, sem ser impossivel
         selJogador = Random.nextInt(6)
         do { selCpu = Random.nextInt(6) } while (selCpu == selJogador)
+        equipeJogador.clear(); equipeJogador.add(selJogador)
+        equipeSkinsJogador.clear()
+        equipeCpu.clear(); equipeCpu.add(selCpu)
+        equipeSkinsCpu.clear()
+        equipeSkinsCpu.add(
+            Random.nextInt(LUTADORES[selCpu].skins.size) + 1)
         salvoSkinIdx = selJogador
         salvoSkin = skinEscolhida[selJogador]
         skinEscolhida[selJogador] =
             Random.nextInt(LUTADORES[selJogador].skins.size) + 1
+        equipeSkinsJogador.add(skinEscolhida[selJogador])
         val opcaoCenarioSalva = cenarioOpcao
         cenarioOpcao = 0 // cenario sorteado na demo
         comecarPartida(comVs = true)
@@ -5988,6 +6134,7 @@ class JogoView(context: Context) : View(context) {
             selCpu = salvoSelCpu
             chefeAtivo = salvoChefe
             dificuldade = salvoDificuldade
+            formatoN = salvoFormatoN
         }
         attractAtivo = false
         pausado = false
@@ -6151,7 +6298,9 @@ class JogoView(context: Context) : View(context) {
 
     /** Final do personagem campeao (depois do chefao). */
     private fun iniciarEnding() {
-        endingIdx = selJogador
+        // Final do lider do seu time (1o escolhido)
+        endingIdx = equipeJogador.firstOrNull() ?: selJogador
+        selJogador = endingIdx
         irPara(Tela.ENDING)
     }
 
@@ -6231,85 +6380,224 @@ class JogoView(context: Context) : View(context) {
             negrito = false)
     }
 
-    /** Abertura animada: os 6 amigos entram em cena um a um
-     *  (sprites de verdade, andando), o Assombrado espreita
-     *  no escuro e o logo cai no meio com as chamas. */
+    /** Praca a noite com show de metal (0.16.0, cena do
+     *  Guigo): ceu, estrelas, lua cheia, palco SHOW DE METAL
+     *  com truss/refletores/caixas, arvores, postes e chao de
+     *  praca. camY>0 = camera subindo: a praca desce e o ceu
+     *  ao luar toma a tela (intro e titulo). */
+    private fun desenharPracaNoite(c: Canvas, camY: Float) {
+        val oy = camY
+        for (i in 0 until 18) {
+            val f = i / 18f
+            p.color = Color.rgb(6 + (14 * f).toInt(),
+                8 + (10 * f).toInt(), 34 - (16 * f).toInt())
+            c.drawRect(0f, i * 30f, VW, i * 30f + 31f, p)
+        }
+        for (i in 0 until 90) {
+            val sx = (i * 173.3f) % 960f
+            val sy = (i * 97.7f) % 330f - oy * 0.25f
+            if (sy < -4f) continue
+            val tw = (120 + 90 * sin(tempoGlobal * 2.4f + i))
+                .toInt().coerceIn(30, 230)
+            p.color = Color.argb(tw, 230, 235, 255)
+            c.drawCircle(sx, sy, if (i % 7 == 0) 2.2f else 1.3f, p)
+        }
+        p.color = Color.argb(46, 220, 230, 255)
+        c.drawCircle(748f, 118f, 92f, p)
+        p.color = Color.argb(70, 230, 238, 255)
+        c.drawCircle(748f, 118f, 64f, p)
+        p.color = Color.rgb(238, 242, 250)
+        c.drawCircle(748f, 118f, 46f, p)
+        p.color = Color.rgb(205, 214, 230)
+        c.drawCircle(732f, 108f, 9f, p)
+        c.drawCircle(762f, 134f, 7f, p)
+        c.drawCircle(770f, 98f, 5f, p)
+        val palcoY = 150f + oy
+        if (palcoY < 620f) {
+            caixa(c, RectF(258f, palcoY, 702f, palcoY + 62f),
+                Color.argb(235, 16, 8, 34), Color.rgb(239, 68, 68),
+                8f)
+            texto(c, "SHOW DE METAL", 480f, palcoY + 44f, 40f,
+                Color.rgb(250, 204, 21))
+            p.style = Paint.Style.STROKE; p.strokeWidth = 2f
+            p.color = Color.rgb(90, 95, 115)
+            for (i in 0..10) c.drawLine(220f + i * 52f,
+                palcoY - 16f, 246f + i * 52f, palcoY + 2f, p)
+            c.drawLine(220f, palcoY - 16f, 740f, palcoY - 16f, p)
+            p.style = Paint.Style.FILL
+            for (i in 0 until 5) {
+                val fx = 290f + i * 95f
+                val varre = sin(tempoGlobal * 1.3f + i * 1.7f) * 90f
+                val feixe = Path()
+                feixe.moveTo(fx - 12f, palcoY - 12f)
+                feixe.lineTo(fx + 12f, palcoY - 12f)
+                feixe.lineTo(fx + varre + 80f, 468f + oy)
+                feixe.lineTo(fx + varre - 80f, 468f + oy)
+                feixe.close()
+                p.color = Color.argb(24, 255, 220, 160)
+                c.drawPath(feixe, p)
+                p.color = Color.rgb(255, 235, 190)
+                c.drawCircle(fx, palcoY - 14f, 8f, p)
+            }
+            for (bx in listOf(150f, 742f)) {
+                for (j in 0 until 3) {
+                    val by = palcoY + 66f + j * 62f
+                    caixa(c, RectF(bx, by, bx + 68f, by + 56f),
+                        Color.rgb(18, 18, 26), Color.rgb(70, 70, 90),
+                        5f)
+                    p.color = Color.rgb(52, 52, 68)
+                    c.drawCircle(bx + 34f, by + 28f, 17f, p)
+                    p.color = Color.rgb(28, 28, 38)
+                    c.drawCircle(bx + 34f, by + 28f, 9f, p)
+                }
+            }
+            p.color = Color.argb(120, 5, 3, 12)
+            c.drawRect(258f, palcoY + 62f, 702f, palcoY + 150f, p)
+        }
+        for (lado in 0..1) {
+            val tx = if (lado == 1) 898f else 62f
+            p.color = Color.rgb(16, 26, 20)
+            c.drawRect(tx - 7f, 300f + oy, tx + 7f, 468f + oy, p)
+            c.drawCircle(tx, 262f + oy, 58f, p)
+            c.drawCircle(tx - 40f, 292f + oy, 40f, p)
+            c.drawCircle(tx + 40f, 292f + oy, 40f, p)
+            val px = if (lado == 1) 832f else 128f
+            p.color = Color.rgb(40, 42, 54)
+            c.drawRect(px - 3f, 252f + oy, px + 3f, 468f + oy, p)
+            p.color = Color.argb(60, 255, 220, 150)
+            c.drawCircle(px, 244f + oy, 34f, p)
+            p.color = Color.rgb(255, 226, 160)
+            c.drawCircle(px, 244f + oy, 10f, p)
+        }
+        p.color = Color.rgb(30, 32, 46)
+        c.drawRect(0f, 468f + oy, VW, 540f + oy, p)
+        p.style = Paint.Style.STROKE; p.strokeWidth = 1.5f
+        p.color = Color.argb(70, 170, 185, 220)
+        for (gx in -7..7) c.drawLine(480f + gx * 64f, 468f + oy,
+            480f + gx * 160f, 540f + oy, p)
+        for (gy in listOf(482f, 502f, 526f))
+            c.drawLine(0f, gy + oy, VW, gy + oy, p)
+        p.style = Paint.Style.FILL
+        p.color = Color.argb(36, 220, 232, 255)
+        c.drawOval(RectF(300f, 460f + oy, 660f, 512f + oy), p)
+    }
+
+    /** Sprite numa pose/altura direto (intro): pes em baseY. */
+    private fun desenharPoseIntro(c: Canvas, idx: Int,
+            pose: String, cx: Float, baseY: Float,
+            altura: Float, flip: Boolean) {
+        val bmp = obterSprite(LUTADORES[idx], 1, pose) ?: return
+        val largura = altura * bmp.width / bmp.height
+        c.save()
+        c.translate(cx, baseY)
+        if (flip) c.scale(-1f, 1f)
+        p.isFilterBitmap = false
+        p.colorFilter = null
+        c.drawBitmap(bmp, null,
+            RectF(-largura / 2f, -altura, largura / 2f, 0f), p)
+        c.restore()
+    }
+
+    private fun desenharBalao(c: Canvas, x: Float, y: Float,
+            fala: String) {
+        caixa(c, RectF(x - 62f, y - 26f, x + 62f, y + 8f),
+            Color.argb(232, 245, 245, 250), Color.rgb(30, 27, 45),
+            10f)
+        val rabo = Path()
+        rabo.moveTo(x - 8f, y + 8f); rabo.lineTo(x + 10f, y + 8f)
+        rabo.lineTo(x, y + 24f); rabo.close()
+        p.color = Color.argb(232, 245, 245, 250)
+        c.drawPath(rabo, p)
+        texto(c, fala, x, y - 2f, 17f, Color.rgb(30, 27, 45))
+    }
+
+    /** Abertura (0.16.0, cena do Guigo): noite numa praca com
+     *  show de metal, Alex da um soco no Mushi, os outros
+     *  olham preocupados (baloes), camera sobe ate o ceu ao
+     *  luar com o nome do jogo e TOQUE PARA COMECAR. */
     private fun desenharIntro(c: Canvas) {
-        desenharGrade(c)
-        desenharChamas(c, 0.8f)
         botoes["pularIntro"] = RectF(0f, 0f, VW, VH)
         val t = tempoTela
         fun suavizar(u: Float): Float {
             val x = u.coerceIn(0f, 1f)
             return 1f - (1f - x) * (1f - x) * (1f - x)
         }
-        // Assombrado espreitando atras, so os olhos no escuro
-        val alfaOlhos = (suavizar((t - 2.6f) / 1.2f) *
-            (1f - suavizar((t - 5.4f) / 1.0f) * 0.55f))
-        if (alfaOlhos > 0.02f) {
-            p.color = Color.argb((alfaOlhos * 190f).toInt(),
-                8, 4, 16)
-            c.drawOval(RectF(408f, 26f, 552f, 196f), p)
-            p.color = Color.argb((alfaOlhos * 255f).toInt(),
-                255, 60, 60)
-            c.drawCircle(452f, 96f, 7f, p)
-            c.drawCircle(508f, 96f, 7f, p)
-            p.color = Color.argb((alfaOlhos * 90f).toInt(),
-                255, 60, 60)
-            c.drawCircle(452f, 96f, 16f, p)
-            c.drawCircle(508f, 96f, 16f, p)
-        }
-        // Os 6 amigos entrando, um a um, dos dois lados
-        val posicoes = listOf(105f, 252f, 398f, 562f, 708f, 855f)
-        for (i in 0..5) {
-            val def = LUTADORES[i]
-            val alvoX = posicoes[i]
-            val daEsquerda = alvoX < 480f
-            val inicioX = if (daEsquerda) -95f else VW + 95f
-            val progresso = suavizar((t - 0.25f - i * 0.38f) / 1.55f)
-            if (progresso <= 0f) continue
-            val x = inicioX + (alvoX - inicioX) * progresso
-            val lut = Lutador(def, x, if (daEsquerda) 0 else 1,
-                skinEscolhida[i])
-            if (progresso < 1f)
-                lut.andando = if (daEsquerda) 1 else -1
-            else if (t > 5.2f && i % 2 == 0) lut.ataque = 4
-            // Sombra no chao
-            p.color = Color.argb(130, 0, 0, 0)
-            c.drawOval(RectF(x - 58f, CHAO - 6f, x + 58f,
-                CHAO + 10f), p)
-            desenharLutador(c, lut, x, CHAO + 4f,
-                if (daEsquerda) 1 else -1, 0.68f)
-            // Nome quando chega (some no final da abertura)
-            val alfaNome = (progresso *
-                (1f - suavizar((t - 5.8f) / 0.7f)))
-            if (alfaNome > 0.05f) {
-                texto(c, def.nome, alvoX, 498f, 18f,
-                    Color.argb((alfaNome * 255f).toInt(),
-                        255, 255, 255))
-                texto(c, def.apelido, alvoX, 518f, 13f,
-                    Color.argb((alfaNome * 255f).toInt(),
-                        216, 180, 254), negrito = false)
+        val camY = suavizar((t - 3.9f) / 3.2f) * 360f
+        desenharPracaNoite(c, camY)
+        val chao = 468f + camY
+        if (camY < 330f) {
+            val amigos = listOf(0, 1, 2, 3)
+            val posicoes = listOf(118f, 232f, 730f, 848f)
+            val falas = listOf("Alex, calma!", "Eita!",
+                "Carregando...", "Qua?!")
+            for (k in 0 until 4) {
+                val ax = posicoes[k]
+                p.color = Color.argb(130, 0, 0, 0)
+                c.drawOval(RectF(ax - 52f, chao - 5f, ax + 52f,
+                    chao + 9f), p)
+                desenharPoseIntro(c, amigos[k],
+                    if (t > 2.55f) "bloquear" else "idle",
+                    ax, chao + 4f, 196f, ax > 480f)
+                if (t > 2.7f && t < 5.6f)
+                    desenharBalao(c, ax, chao - 238f, falas[k])
+            }
+            val alexX = 356f + suavizar((t - 1.1f) / 1.1f) * 62f
+            val mushiX = 566f + suavizar((t - 2.55f) / 0.45f) * 46f
+            val poseAlex = when {
+                t < 1.1f -> "idle"
+                t < 2.2f -> "andar"
+                t < 2.95f -> "soco"
+                else -> "idle"
+            }
+            val poseMushi = if (t >= 2.55f) "hit" else "idle"
+            p.color = Color.argb(145, 0, 0, 0)
+            c.drawOval(RectF(alexX - 62f, chao - 6f, alexX + 62f,
+                chao + 11f), p)
+            c.drawOval(RectF(mushiX - 62f, chao - 6f,
+                mushiX + 62f, chao + 11f), p)
+            desenharPoseIntro(c, 5, poseAlex, alexX, chao + 4f,
+                242f, false)
+            desenharPoseIntro(c, 4, poseMushi, mushiX, chao + 4f,
+                242f, true)
+            if (t > 2.5f && t < 3.15f) {
+                val k = 1f - (t - 2.5f) / 0.65f
+                val ix = mushiX - 58f; val iy = chao - 218f
+                p.style = Paint.Style.STROKE; p.strokeWidth = 5f
+                p.color = Color.argb((k * 255f).toInt(),
+                    255, 236, 150)
+                for (i in 0 until 8) {
+                    val ang = i * 0.7854f + 0.4f
+                    c.drawLine(ix + cos(ang) * 14f,
+                        iy + sin(ang) * 14f,
+                        ix + cos(ang) * (14f + 44f * k),
+                        iy + sin(ang) * (14f + 44f * k), p)
+                }
+                p.style = Paint.Style.FILL
+                c.drawCircle(ix, iy, 13f * k + 4f, p)
+                textoContornoSelecao(c, "POW!", ix - 6f, iy - 52f,
+                    34f, Color.rgb(250, 204, 21),
+                    Color.rgb(90, 40, 0))
+            }
+            if (t < 3.9f) {
+                textoContornoSelecao(c, "ALEX x MUSHI", 480f, 62f,
+                    30f, Color.WHITE, Color.rgb(60, 30, 90))
+                texto(c, "na praça, no show de metal", 480f, 90f,
+                    17f, Color.rgb(216, 180, 254), negrito = false)
             }
         }
-        // Frases da abertura, estilo trailer de arcade
-        when {
-            t < 2.3f -> texto(c, "SEIS AMIGOS.", 480f, 84f, 44f,
-                Color.WHITE)
-            t < 4.3f -> texto(c, "UMA ARENA.", 480f, 84f, 44f,
-                Color.WHITE)
+        val pl = suavizar((t - 5.6f) / 1.5f)
+        if (pl > 0f) {
+            desenharChamas(c, 0.55f * pl)
+            desenharLogo(c, 238f - (1f - pl) * 120f,
+                400f * (0.6f + 0.4f * pl))
+            texto(c, "By DarknessMetal7", 480f, 452f, 22f,
+                Color.rgb(216, 180, 254), negrito = false)
         }
-        // Logo caindo no meio com as chamas de sempre
-        val progressoLogo = suavizar((t - 4.3f) / 0.85f)
-        if (progressoLogo > 0f) {
-            val alturaLogo = 292f * (0.55f + 0.45f * progressoLogo)
-            desenharLogo(c, 150f - (1f - progressoLogo) * 90f,
-                alturaLogo)
-        }
-        if (t > 6.1f && (tempoGlobal * 1.4f) % 1f < 0.72f)
-            texto(c, "TOQUE PARA COMEÇAR", 480f, 516f, 30f,
-                Color.rgb(250, 204, 21))
-        texto(c, "toque para pular a abertura", 480f, 24f, 14f,
+        if (t > 7.4f && (tempoGlobal * 1.4f) % 1f < 0.68f)
+            textoContornoSelecao(c, "TOQUE PARA COMEÇAR", 480f,
+                502f, 38f, Color.rgb(250, 204, 21),
+                Color.rgb(90, 40, 0))
+        texto(c, "toque pula a abertura", 480f, 24f, 14f,
             Color.argb(170, 200, 180, 230), negrito = false)
     }
 
@@ -6478,22 +6766,42 @@ class JogoView(context: Context) : View(context) {
         caixa(c,r,Color.argb(200,20,10,38),Color.rgb(139,92,246));texto(c,"VOLTAR",480f,515f,26f,Color.WHITE)
     }
 
-    /** Tela de titulo estilo arcade: logo grande, TOQUE PARA COMECAR
-     *  piscando; tocar em qualquer lugar abre o menu de opcoes. */
+    /** Titulo mais legal (0.16.0): mesma praca a noite da
+     *  intro ja no ceu ao luar, logo grande moderno, fileira
+     *  dos amigos embaixo (sprites do jogo) e placa inclinada
+     *  TOQUE PARA COMECAR piscando. */
     private fun desenharTitulo(c: Canvas) {
-        desenharGrade(c)
-        desenharChamas(c)
+        desenharPracaNoite(c, 360f)
+        desenharChamas(c, 0.7f)
         botoes["comecar"] = RectF(0f, 0f, VW, VH)
-        desenharLogo(c, 215f, 435f)
-        texto(c, "By DarknessMetal7", 480f, 438f, 22f,
+        desenharLogo(c, 196f, 392f)
+        texto(c, "By DarknessMetal7", 480f, 414f, 21f,
             Color.rgb(216, 180, 254), negrito = false)
-        // Piscando de verdade (tempoGlobal avanca sempre)
-        if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
-            texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
+        p.color = Color.argb(90, 4, 2, 12)
+        c.drawRect(0f, 430f, VW, VH, p)
+        for (i in 0..5) {
+            val ax = 118f + i * 145f
+            val lut = Lutador(LUTADORES[i], ax,
+                if (ax < 480f) 0 else 1, skinEscolhida[i])
+            desenharLutador(c, lut, ax, VH + 26f,
+                if (ax < 480f) 1 else -1, 0.34f)
         }
-        texto(c, "versão 0.15.0 · sem tocar, a demonstração " +
-            "começa sozinha", 480f, 524f, 16f,
-            Color.rgb(150, 130, 185), negrito = false)
+        if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
+            val placa = Path()
+            placa.moveTo(252f, 438f); placa.lineTo(730f, 438f)
+            placa.lineTo(708f, 486f); placa.lineTo(230f, 486f)
+            placa.close()
+            p.color = Color.argb(225, 76, 18, 120)
+            c.drawPath(placa, p)
+            p.style = Paint.Style.STROKE; p.strokeWidth = 3f
+            p.color = Color.rgb(250, 204, 21); c.drawPath(placa, p)
+            p.style = Paint.Style.FILL
+            texto(c, "TOQUE PARA COMEÇAR", 480f, 474f, 38f,
+                Color.rgb(250, 204, 21))
+        }
+        texto(c, "versão 0.17.0 · sem tocar, a demonstração " +
+            "começa sozinha", 480f, 520f, 16f,
+            Color.rgb(190, 175, 220), negrito = false)
     }
 
     private fun desenharMenu(c: Canvas) {
@@ -6503,20 +6811,20 @@ class JogoView(context: Context) : View(context) {
         texto(c, "By DarknessMetal7", 480f, 162f, 15f,
             Color.rgb(216, 180, 254), negrito = false)
         // Opcoes em paineis inclinados, mesmo estilo do titulo
-        // (8 itens com PONTUACOES na 0.12.0: passo menor)
-        val descricoes = listOf("vença todos + chefão",
-            "times estilo KOF", "escolha o oponente",
-            "contra um amigo", "aprenda os golpes",
-            "recordes", "tempo, som e cenário",
-            "quem fez o jogo")
+        // (0.17.0: 6 itens - 3 CONTRA 3 e 2 JOGADORES viraram
+        // formatos dentro do ARCADE e do VS)
+        val descricoes = listOf("1v1 · 2v2 · 3v3 + chefão",
+            "CPU ou jogador · 1v1 · 2v2 · 3v3",
+            "aprenda os golpes", "recordes",
+            "tempo, som e cenário", "quem fez o jogo")
         for ((i, nome) in opcoesMenu.withIndex()) {
-            val y = 170f + i * 40f
-            val r = RectF(232f, y, 728f, y + 36f)
+            val y = 176f + i * 52f
+            val r = RectF(202f, y, 758f, y + 46f)
             botoes["menu$i"] = r
             val caminho = Path()
-            caminho.moveTo(r.left + 22f, r.top)
+            caminho.moveTo(r.left + 26f, r.top)
             caminho.lineTo(r.right, r.top)
-            caminho.lineTo(r.right - 22f, r.bottom)
+            caminho.lineTo(r.right - 26f, r.bottom)
             caminho.lineTo(r.left, r.bottom)
             caminho.close()
             p.style = Paint.Style.FILL
@@ -6527,18 +6835,110 @@ class JogoView(context: Context) : View(context) {
             p.color = Color.rgb(139, 92, 246)
             c.drawPath(caminho, p)
             p.style = Paint.Style.FILL
-            // Faixa roxa na esquerda + seta
             p.color = Color.rgb(109, 40, 217)
-            c.drawRect(r.left + 14f, r.top + 6f, r.left + 24f, r.bottom - 6f, p)
-            texto(c, "▶", r.left + 52f, y + 25f, 22f, Color.rgb(250, 204, 21))
-            texto(c, nome, 345f, y + 25f, 25f, Color.WHITE, Paint.Align.LEFT)
-            texto(c, descricoes[i], r.right - 30f, y + 24f, 16f,
+            c.drawRect(r.left + 16f, r.top + 7f, r.left + 27f, r.bottom - 7f, p)
+            texto(c, "▶", r.left + 58f, y + 32f, 24f, Color.rgb(250, 204, 21))
+            texto(c, nome, 330f, y + 32f, 29f, Color.WHITE, Paint.Align.LEFT)
+            texto(c, descricoes[i], r.right - 34f, y + 30f, 16f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.15.0 - toque numa opção", 480f, 524f, 16f,
+        texto(c, "versão 0.17.0 - toque numa opção", 480f, 524f, 16f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
+    /**
+     * Escolha do formato (0.17.0), tela do ARCADE e do VS:
+     * tres cartoes grandes 1 VS 1 SOLO / 2 VS 2 DUPLA /
+     * 3 VS 3 TEAM com os lutadores em fileira. No VS, a barra
+     * de baixo alterna VS CPU / VS JOGADOR tocando nas setas
+     * dos lados (esquerda/direita) ou no meio; escolhendo o
+     * formato com VS JOGADOR, abre as conexoes (Bluetooth /
+     * Wireless sem internet / Wi-Fi com internet).
+     */
+    private val lutadoresFormato = mutableListOf<Lutador>()
+
+    private fun desenharFormato(c: Canvas) {
+        desenharGrade(c)
+        desenharChamas(c, 0.72f)
+        desenharLogo(c, 62f, 128f)
+        textoContornoSelecao(c,
+            if (formatoParaArcade) "ARCADE" else "VS",
+            480f, 168f, 44f, Color.WHITE,
+            Color.rgb(109, 40, 217))
+        texto(c, if (formatoParaArcade)
+            "escolha o formato da escada até o chefão"
+            else "escolha o formato da luta",
+            480f, 194f, 18f, Color.rgb(200, 180, 230),
+            negrito = false)
+        val formatos = listOf(
+            Triple(1, "SOLO", "você sozinho contra um"),
+            Triple(2, "DUPLA", "dois de cada lado, na ordem"),
+            Triple(3, "TEAM", "time de três, estilo KOF"))
+        for ((i, formato) in formatos.withIndex()) {
+            val (n, nome, descricao) = formato
+            val x0 = 52f + i * 296f
+            val r = RectF(x0, 212f, x0 + 272f, 392f)
+            botoes["formato$n"] = r
+            val destaque = n == formatoN
+            caixa(c, r, if (destaque) Color.argb(235, 52, 16, 96)
+                else Color.argb(220, 20, 10, 38),
+                if (destaque) Color.rgb(250, 204, 21)
+                else Color.rgb(139, 92, 246), 16f)
+            textoContornoSelecao(c, "$n VS $n", r.centerX(),
+                262f, 40f, Color.WHITE, Color.rgb(109, 40, 217))
+            texto(c, nome, r.centerX(), 294f, 24f,
+                Color.rgb(250, 204, 21))
+            for (k in 0 until n) {
+                val ax = r.centerX() + (k - (n - 1) / 2f) * 72f
+                val idx = (i * 2 + k) % 6
+                while (lutadoresFormato.size <= idx)
+                    lutadoresFormato.add(Lutador(
+                        LUTADORES[lutadoresFormato.size], 0f, 0, 1))
+                val lut = lutadoresFormato[idx]
+                lut.skin = skinEscolhida[idx]
+                // Respiracao leve do cartao em destaque
+                val sobe = if (destaque)
+                    sin(tempoGlobal * 3.2f + k) * 3f else 0f
+                desenharLutador(c, lut, ax, 372f + sobe, 1,
+                    0.24f, idleForcado = true)
+            }
+            texto(c, descricao, r.centerX(), 386f, 14f,
+                Color.rgb(200, 180, 230), negrito = false)
+        }
+        if (!formatoParaArcade) {
+            val barra = RectF(202f, 408f, 758f, 466f)
+            botoes["vsTipo"] = barra
+            caixa(c, barra, Color.argb(235, 20, 10, 38),
+                Color.rgb(250, 204, 21), 14f)
+            val esq = RectF(barra.left, barra.top,
+                barra.left + 84f, barra.bottom)
+            val dir = RectF(barra.right - 84f, barra.top,
+                barra.right, barra.bottom)
+            botoes["vsTipoEsq"] = esq
+            botoes["vsTipoDir"] = dir
+            p.color = Color.rgb(109, 40, 217)
+            c.drawRect(esq, p); c.drawRect(dir, p)
+            texto(c, "◀", esq.centerX(), 449f, 30f, Color.WHITE)
+            texto(c, "▶", dir.centerX(), 449f, 30f, Color.WHITE)
+            texto(c, if (vsContraJogador) "VS JOGADOR"
+                else "VS CPU", 480f, 442f, 32f, Color.WHITE)
+            texto(c, if (vsContraJogador)
+                "contra um amigo, cada um no seu aparelho"
+                else "você monta os dois times",
+                480f, 462f, 14f, Color.rgb(200, 180, 230),
+                negrito = false)
+        } else {
+            texto(c, "eliminação estilo KOF: quem vence fica " +
+                "em campo com a vida restante +15%",
+                480f, 440f, 17f, Color.rgb(200, 180, 230),
+                negrito = false)
+        }
+        val rVoltar = RectF(380f, 478f, 580f, 526f)
+        botoes["voltar"] = rVoltar
+        caixa(c, rVoltar, Color.argb(220, 20, 10, 38),
+            Color.rgb(139, 92, 246), 12f)
+        texto(c, "◀ VOLTAR", 480f, 511f, 24f, Color.WHITE)
+    }
 
     /** Quebra texto longo em linhas pra caber na tela PvP. */
     private fun quebrarTexto(textoLongo: String,
@@ -6581,20 +6981,24 @@ class JogoView(context: Context) : View(context) {
         desenharGrade(c)
         desenharChamas(c, 0.6f)
         desenharLogo(c, 72f, 150f)
-        texto(c, "2 JOGADORES", 480f, 176f, 44f, Color.WHITE)
+        texto(c, "VS JOGADOR · " + rotuloFormato(), 480f, 176f,
+            38f, Color.WHITE)
         when (pvpEtapa) {
             0 -> {
                 texto(c, "jogue contra um amigo, cada um no seu celular",
                     480f, 206f, 18f, Color.rgb(200, 180, 230),
                     negrito = false)
-                botaoPvp(c, "pvpLocal", 214f, "LOCAL SEM INTERNET",
-                    "Wi-Fi Direct, lado a lado, sem roteador",
-                    destaque = true, altura = 62f)
-                botaoPvp(c, "pvpBluetooth", 284f, "BLUETOOTH",
+                botaoPvp(c, "pvpBluetooth", 214f,
+                    "BLUETOOTH (LOCAL)",
                     "lado a lado pelo Bluetooth, sem internet",
                     altura = 62f)
-                botaoPvp(c, "pvpOnline", 354f, "ONLINE",
-                    "pela rede Wi-Fi ou pela internet (porta $PVP_PORTA)",
+                botaoPvp(c, "pvpLocal", 284f,
+                    "WIRELESS / WI-FI DIRECT",
+                    "sem internet, lado a lado, sem roteador",
+                    destaque = true, altura = 62f)
+                botaoPvp(c, "pvpOnline", 354f,
+                    "WI-FI COM INTERNET",
+                    "online pelo IP do amigo (porta $PVP_PORTA)",
                     altura = 62f)
                 botaoPvp(c, "pvpVoltar", 424f, "VOLTAR", "",
                     altura = 62f)
@@ -6603,10 +7007,10 @@ class JogoView(context: Context) : View(context) {
                 texto(c, when {
                     pvpBluetooth -> "BLUETOOTH: um cria a sala e " +
                         "o outro entra, celulares lado a lado"
-                    pvpLocal -> "LOCAL SEM INTERNET: um cria a " +
-                        "sala e o outro entra, celulares por perto"
-                    else -> "ONLINE: um cria a sala e passa o " +
-                        "IP pro outro"
+                    pvpLocal -> "WIRELESS SEM INTERNET: um cria " +
+                        "a sala e o outro entra, por perto"
+                    else -> "WI-FI COM INTERNET: um cria a sala " +
+                        "e passa o IP pro outro"
                 },
                     480f, 206f, 18f, Color.rgb(200, 180, 230),
                     negrito = false)
@@ -6619,9 +7023,9 @@ class JogoView(context: Context) : View(context) {
             }
             else -> {
                 texto(c, when {
-                    pvpBluetooth -> "BLUETOOTH"
-                    pvpLocal -> "LOCAL SEM INTERNET"
-                    else -> "ONLINE"
+                    pvpBluetooth -> "BLUETOOTH (LOCAL)"
+                    pvpLocal -> "WIRELESS / WI-FI DIRECT"
+                    else -> "WI-FI COM INTERNET"
                 }, 480f, 206f, 18f,
                     Color.rgb(250, 204, 21))
                 // Status claro em pt-BR + detalhe (IP, aparelho...)
@@ -6940,6 +7344,17 @@ class JogoView(context: Context) : View(context) {
         // um edita o seu lado (selJogador = minha escolha,
         // selCpu = escolha do amigo vinda da rede).
         val euEsquerda = !ehPvp() || pvpHost
+        val silhuetaDir = modo == Modo.ARCADE ||
+            (modo == Modo.VERSUS && selFase == 0)
+        val timeOutro = when {
+            ehPvp() -> pvpTimeAmigo
+            modo == Modo.VERSUS -> equipeCpu
+            else -> emptyList()
+        }
+        fun listaTime(time: List<Int>): String =
+            (time.map { LUTADORES[it].nome } +
+                List(max(0, formatoN - time.size)) { "?" })
+                .joinToString(" → ")
         val defEsq = if (euEsquerda) defJogador else defCpu
         val defDir = if (euEsquerda) defCpu else defJogador
         val skinEsqValor = if (euEsquerda) skin else skinCpu
@@ -6965,8 +7380,8 @@ class JogoView(context: Context) : View(context) {
         // No 3 contra 3 o lado direito e o time da CPU ainda nao
         // sorteado: silhueta misteriosa, sem revelar quem vem
         val lutadorDir = Lutador(defDir, 822f, 1, skinDirValor)
-        if (modo == Modo.TIMES) lutadorDir.silhuetaVisual = true
-        if (defDir.nome == "ASSOMBRADO" && modo != Modo.TIMES)
+        if (silhuetaDir) lutadorDir.silhuetaVisual = true
+        if (defDir.nome == "ASSOMBRADO" && !silhuetaDir)
             lutadorDir.assombrado = true
         desenharLutador(c, lutadorDir,
             822f, 542f, -1, 1.466f / defDir.alturaEscala,
@@ -6984,13 +7399,18 @@ class JogoView(context: Context) : View(context) {
         c.drawOval(RectF(480f, 56f, 504f, 76f), p)
         p.style = Paint.Style.FILL
         texto(c, when (modo) {
-            Modo.TIMES -> "3 CONTRA 3 · ESCOLHA O " +
-                "${min(3, equipeJogador.size + 1)}º LUTADOR"
-            Modo.ARCADE -> "ARCADE"
-            Modo.VERSUS -> "MODO VERSUS"
+            Modo.ARCADE -> "ARCADE " + rotuloFormato() +
+                " · ESCOLHA O " +
+                "${min(formatoN, equipeJogador.size + 1)}º DO SEU TIME"
+            Modo.VERSUS -> "VS CPU " + rotuloFormato() +
+                if (selFase == 0) " · ESCOLHA O " +
+                    "${min(formatoN, equipeJogador.size + 1)}º DO SEU TIME"
+                else " · ESCOLHA O " +
+                    "${min(formatoN, equipeCpu.size + 1)}º DA CPU"
             Modo.TREINO -> "MODO TREINO"
-            Modo.PVP -> if (pvpHost) "2 JOGADORES · VOCÊ É O PLAYER 1"
-                else "2 JOGADORES · VOCÊ É O PLAYER 2"
+            Modo.PVP -> "VS JOGADOR " + rotuloFormato() +
+                if (pvpHost) " · VOCÊ É O PLAYER 1"
+                else " · VOCÊ É O PLAYER 2"
         }, 480f, 102f, 15f, Color.rgb(216, 180, 254), negrito = false)
 
         // Costume no topo: setas no MEU lado (no PvP o convidado
@@ -7006,7 +7426,7 @@ class JogoView(context: Context) : View(context) {
         val rDir = RectF(212f, 30f, 250f, 52f)
         p.color = Color.rgb(109, 40, 217)
         c.drawRect(rEsq, p); c.drawRect(rDir, p)
-        if (euEsquerda) {
+        if (euEsquerda && !escolhendoCpu()) {
             botoes["skinEsq"] = rEsq
             botoes["skinDir"] = rDir
             texto(c, "◀", rEsq.centerX(), 47f, 18f, Color.WHITE)
@@ -7017,13 +7437,14 @@ class JogoView(context: Context) : View(context) {
         }
         texto(c, "%02d / %02d".format(skinEsqValor, defEsq.skins.size),
             132f, 47f, 18f, Color.rgb(30, 16, 8))
-        texto(c, if (modo == Modo.TIMES) "sorteada"
+        texto(c, if (silhuetaDir) "sorteada"
             else defDir.skins[skinDirValor - 1], 710f, 24f, 13f,
             Color.rgb(216, 180, 254), Paint.Align.LEFT, negrito = false)
         texto(c, when {
             ehPvp() && !euEsquerda -> "COSTUME"
             ehPvp() -> "COSTUME AMIGO"
-            modo == Modo.TIMES -> "TIME DA CPU"
+            escolhendoCpu() -> "COSTUME CPU"
+            silhuetaDir -> "TIME DA CPU"
             else -> "COSTUME CPU"
         }, 946f, 24f, 15f, Color.rgb(248, 113, 113), Paint.Align.RIGHT)
         p.color = Color.rgb(220, 38, 38)
@@ -7033,7 +7454,7 @@ class JogoView(context: Context) : View(context) {
         p.color = Color.rgb(60, 16, 30)
         c.drawRect(rDirEsq, p)
         c.drawRect(rDirDir, p)
-        if (ehPvp() && !euEsquerda) {
+        if ((ehPvp() && !euEsquerda) || escolhendoCpu()) {
             botoes["skinEsq"] = rDirEsq
             botoes["skinDir"] = rDirDir
             texto(c, "◀", rDirEsq.centerX(), 47f, 18f, Color.WHITE)
@@ -7042,7 +7463,7 @@ class JogoView(context: Context) : View(context) {
             texto(c, "2P", 729f, 47f, 14f, Color.WHITE)
             texto(c, "2P", 927f, 47f, 14f, Color.WHITE)
         }
-        texto(c, if (modo == Modo.TIMES) "? / ?"
+        texto(c, if (silhuetaDir) "? / ?"
             else "%02d / %02d".format(skinDirValor, defDir.skins.size),
             828f, 47f, 18f, Color.WHITE)
 
@@ -7059,14 +7480,17 @@ class JogoView(context: Context) : View(context) {
         }
         textoContornoSelecao(c, defEsq.nome, 138f, 442f, 38f,
             Color.WHITE, Color.rgb(109, 40, 217))
-        textoContornoSelecao(c, if (modo == Modo.TIMES) "TIME DA CPU"
+        textoContornoSelecao(c, if (silhuetaDir) "TIME DA CPU"
             else defDir.nome, 822f, 442f,
-            if (modo == Modo.TIMES) 30f else 38f,
+            if (silhuetaDir) 30f else 38f,
             Color.WHITE, Color.rgb(185, 28, 28))
         texto(c, "${defEsq.apelido} · ${defEsq.titulo}", 138f, 470f,
             if ("${defEsq.apelido} · ${defEsq.titulo}".length > 34) 11.5f else 14f,
             Color.rgb(216, 180, 254), negrito = false)
-        texto(c, if (modo == Modo.TIMES) "3 sorteados dos que sobrarem"
+        texto(c, if (silhuetaDir)
+            if (modo == Modo.ARCADE)
+                "times da escada + chefão no final"
+            else "você monta o time da CPU depois"
             else "${defDir.apelido} · ${defDir.titulo}", 822f, 470f,
             if ("${defDir.apelido} · ${defDir.titulo}".length > 34) 11.5f else 14f,
             Color.rgb(216, 180, 254), negrito = false)
@@ -7088,10 +7512,10 @@ class JogoView(context: Context) : View(context) {
                     val def = LUTADORES[indice]
                     botoes["lutador$indice"] = r
                     desenharCelulaSelecao(c, def, skinEscolhida[indice], r)
-                    if (modo == Modo.TIMES && indice in equipeJogador) {
+                    if (ehEliminacao() && indice in equipeJogador) {
                         // Ja esta no seu time: apagado, com o selo
                         // da ordem em que vai lutar (1º, 2º, 3º)
-                        p.color = Color.argb(135, 0, 0, 0)
+                        p.color = Color.argb(110, 0, 0, 0)
                         c.drawRect(r, p)
                         p.color = Color.rgb(250, 204, 21)
                         c.drawRect(r.left, r.top, r.left + 22f,
@@ -7100,9 +7524,18 @@ class JogoView(context: Context) : View(context) {
                             r.left + 11f, r.top + 14f, 12f,
                             Color.rgb(30, 16, 8))
                     }
-                    if (modo != Modo.TIMES &&
+                    if (ehEliminacao() && indice in timeOutro) {
+                        p.color = Color.rgb(220, 38, 38)
+                        c.drawRect(r.right - 22f, r.bottom - 17f,
+                            r.right, r.bottom, p)
+                        texto(c, "${timeOutro.indexOf(indice) + 1}º",
+                            r.right - 11f, r.bottom - 4f, 12f,
+                            Color.WHITE)
+                    }
+                    if (!silhuetaDir &&
                         (indice == selCpu && indice != selJogador ||
-                        ehPvp() && indice == selCpu)) {
+                        ehPvp() && indice == selCpu ||
+                        escolhendoCpu() && indice == selCpu)) {
                         // Amigo/CPU: contorno vermelho por fora
                         // (no PvP pode ser o mesmo lutador que o meu)
                         val margem = if (indice == selJogador) 5f else 2f
@@ -7117,7 +7550,7 @@ class JogoView(context: Context) : View(context) {
                             else if (ehPvp()) "1P" else "2P",
                             r.right - 10f, r.top + 13f, 11f, Color.WHITE)
                     }
-                    if (indice == selJogador) {
+                    if (indice == selJogador && !escolhendoCpu()) {
                         val aceso = (tempoGlobal * 2.5f) % 1f < 0.65f
                         p.style = Paint.Style.STROKE; p.strokeWidth = 4f
                         p.color = if (aceso) Color.rgb(250, 204, 21)
@@ -7159,7 +7592,7 @@ class JogoView(context: Context) : View(context) {
 
         // Caixa larga do canto esquerdo so no Versus/Treino (trocar
         // oponente); no Arcade ela nao existe, sem quadrado vazio.
-        if (modo == Modo.VERSUS || modo == Modo.TREINO) {
+        if (modo == Modo.TREINO) {
             val rEsquerda = RectF(281f, 348f, 353f, 412f)
             caixa(c, rEsquerda, Color.argb(235, 12, 6, 28),
                 Color.rgb(139, 92, 246), 4f)
@@ -7171,14 +7604,16 @@ class JogoView(context: Context) : View(context) {
                 Color.rgb(216, 180, 254), negrito = false)
         }
         // 3 contra 3: desfazer a ultima escolha do time
-        if (modo == Modo.TIMES && equipeJogador.isNotEmpty()) {
+        if (ehEliminacao() && (timeEmMontagem().isNotEmpty() ||
+            escolhendoCpu())) {
             val rDesfazer = RectF(281f, 348f, 353f, 412f)
             caixa(c, rDesfazer, Color.argb(235, 12, 6, 28),
                 Color.rgb(250, 204, 21), 4f)
             botoes["desfazerEquipe"] = rDesfazer
             texto(c, "DESFAZER", rDesfazer.centerX(), 368f, 12f,
                 Color.rgb(250, 204, 21))
-            texto(c, LUTADORES[equipeJogador.last()].nome,
+            texto(c, timeEmMontagem().lastOrNull()
+                ?.let { LUTADORES[it].nome } ?: "SEU TIME",
                 rDesfazer.centerX(), 388f, 14f, Color.WHITE)
             texto(c, "◀ TIRAR", rDesfazer.centerX(), 405f, 11f,
                 Color.rgb(216, 180, 254), negrito = false)
@@ -7195,15 +7630,19 @@ class JogoView(context: Context) : View(context) {
                 "você está pronto! aguardando o amigo..."
             ehPvp() && pvpProntoAmigo ->
                 "o amigo está pronto! escolha e aperte PRONTO"
-            ehPvp() -> "escolha seu lutador e aperte PRONTO"
-            modo == Modo.TIMES -> "Seu time: " +
-                (equipeJogador.map { LUTADORES[it].nome } +
-                    List(max(0, 3 - equipeJogador.size)) { "?" })
-                    .joinToString(" → ")
-            modo == Modo.ARCADE -> "Oponentes: " +
-                arcadeOponentes.joinToString(" → ") { LUTADORES[it].nome } +
-                " → ???"
-            modo == Modo.VERSUS -> "toque num retrato ou no ? de chamas"
+            ehPvp() && equipeJogador.size < formatoN ->
+                "Seu time: " + listaTime(equipeJogador) +
+                " · amigo: " + listaTime(pvpTimeAmigo)
+            ehPvp() -> "time cheio! aperte PRONTO · amigo: " +
+                listaTime(pvpTimeAmigo)
+            modo == Modo.ARCADE -> "Seu time: " +
+                listaTime(equipeJogador) +
+                " · escada até o chefão"
+            modo == Modo.VERSUS && selFase == 0 ->
+                "Seu time: " + listaTime(equipeJogador)
+            modo == Modo.VERSUS -> "CPU: " +
+                listaTime(equipeCpu) + " · seu time: " +
+                listaTime(equipeJogador)
             else -> "oponente parado, aprenda os golpes"
         }, 480f, 460f, 15f, Color.rgb(200, 180, 230), negrito = false)
         val rLutar = RectF(350f, 468f, 610f, 520f)
@@ -7214,13 +7653,23 @@ class JogoView(context: Context) : View(context) {
             Color.rgb(250, 204, 21), 4f)
         texto(c, when {
             ehPvp() && pvpProntoEu -> "PRONTO ✓"
-            ehPvp() -> "PRONTO! ▶"
-            modo == Modo.TIMES ->
-                "CONFIRMAR ${min(3, equipeJogador.size + 1)}º ▶"
-            else -> "LUTAR! ▶"
+            ehPvp() && equipeJogador.size >= formatoN ->
+                "PRONTO! ▶"
+            ehPvp() -> "CONFIRMAR " +
+                "${min(formatoN, equipeJogador.size + 1)}º ▶"
+            modo == Modo.TREINO -> "LUTAR! ▶"
+            escolhendoCpu() &&
+                equipeCpu.size >= formatoN - 1 -> "LUTAR! ▶"
+            escolhendoCpu() -> "CONFIRMAR CPU " +
+                "${min(formatoN, equipeCpu.size + 1)}º ▶"
+            modo == Modo.VERSUS &&
+                equipeJogador.size >= formatoN - 1 ->
+                "TIME DA CPU ▶"
+            else -> "CONFIRMAR " +
+                "${min(formatoN, equipeJogador.size + 1)}º ▶"
         }, rLutar.centerX(), 503f,
-            if (modo == Modo.TIMES) 21f else 24f, Color.WHITE)
-        texto(c, "versão 0.15.0", 480f, 533f, 12f,
+            if (ehEliminacao()) 21f else 24f, Color.WHITE)
+        texto(c, "versão 0.17.0", 480f, 533f, 12f,
             Color.rgb(150, 130, 185), negrito = false)
 
         // Player 1 / Player 2 nos cantos de baixo, como na referencia
@@ -7237,7 +7686,7 @@ class JogoView(context: Context) : View(context) {
         texto(c, "PLAYER", 940f, 508f, 13f, Color.WHITE, Paint.Align.RIGHT)
         texto(c, "2", 930f, 531f, 30f, Color.rgb(248, 113, 113), Paint.Align.RIGHT)
         desenharRetrato(c, defDir, skinDirValor, RectF(842f, 495f, 882f, 529f),
-            silhueta = modo == Modo.TIMES)
+            silhueta = silhuetaDir)
         texto(c, when {
             ehPvp() && !pvpHost -> "VOCÊ"
             ehPvp() -> "AMIGO" + if (pvpProntoAmigo) " ✓" else ""
@@ -7606,24 +8055,37 @@ class JogoView(context: Context) : View(context) {
         }
         if (fase == 3 && !attractAtivo) {
             p.color = Color.argb(165,0,0,0); c.drawRect(0f,0f,VW,VH,p)
-            if (modo == Modo.TIMES) {
-                // Vitoria do time: os 3 em pe, quem caiu apagado
-                // com um X; no empate mostra o seu time
-                val timeVenc = if (equipeVencedora == 1) equipeCpu
-                    else equipeJogador
+            if (ehEliminacao()) {
+                // Vitoria do time: os N em pe, quem caiu
+                // apagado com um X; no empate mostra a esquerda
+                val timeVenc = if (equipeVencedora == 1)
+                    equipeCpu else equipeJogador
                 val skinsVenc = if (equipeVencedora == 1)
                     equipeSkinsCpu else equipeSkinsJogador
                 val idxVenc = if (equipeVencedora == 1)
                     idxEquipeCpu else idxEquipeJogador
-                texto(c, when (equipeVencedora) {
-                    0 -> "🏆 SEU TIME VENCEU!"
-                    1 -> "TIME DA CPU VENCEU"
-                    else -> "EMPATE!"
-                }, 480f, 92f, 40f, Color.rgb(250,204,21))
-                texto(c, timeVenc.joinToString(" → ") {
-                    LUTADORES[it].nome }, 480f, 128f, 24f, Color.WHITE)
+                texto(c, when {
+                    campeao -> "🏆 CAMPEÃO!"
+                    equipeVencedora == 2 -> "EMPATE!"
+                    ehPvp() && ((equipeVencedora == 0) ==
+                        pvpHost) -> "🏆 SEU TIME VENCEU!"
+                    ehPvp() -> "TIME DO AMIGO VENCEU"
+                    equipeVencedora == 0 ->
+                        "🏆 SEU TIME VENCEU!"
+                    else -> "TIME DA CPU VENCEU"
+                }, 480f, 84f, 40f, Color.rgb(250,204,21))
+                texto(c, rotuloFormato() + " · " +
+                    timeVenc.joinToString(" → ") {
+                        LUTADORES[it].nome } +
+                    if (modo == Modo.ARCADE) " · " +
+                        String.format("%06d", pontuacaoArcade) +
+                        " PTS" else "",
+                    480f, 118f, 21f, Color.WHITE)
+                val espaco = when (timeVenc.size) {
+                    1 -> 0f; 2 -> 260f; else -> 240f }
                 for ((i, indice) in timeVenc.withIndex()) {
-                    val x = 240f + i * 240f
+                    val x = 480f + (i - (timeVenc.size - 1) / 2f) *
+                        espaco
                     p.color = Color.argb(140, 0, 0, 0)
                     c.drawOval(RectF(x - 78f, 426f, x + 78f, 446f), p)
                     desenharLutador(c,
@@ -7639,23 +8101,36 @@ class JogoView(context: Context) : View(context) {
                             Color.rgb(239, 68, 68))
                     }
                 }
+                if (modo == Modo.ARCADE && equipeVencedora == 0 &&
+                    !chefeAtivo && !campeao &&
+                    arcadeEtapa >= arcadeTimesCpu.size - 1) texto(c,
+                    "⚠ PRÓXIMO: ASSOMBRADO, O Chefão ⚠",
+                    480f, 152f, 23f, Color.rgb(248, 113, 113))
+                if (ehPvp()) texto(c, when {
+                    pvpDenovoEu && pvpDenovoAmigo ->
+                        "os dois querem revanche, começando..."
+                    pvpDenovoEu ->
+                        "aguardando o amigo apertar DENOVO..."
+                    pvpDenovoAmigo ->
+                        "o amigo quer revanche! aperte DENOVO"
+                    else -> "revanche só se os dois apertarem DENOVO"
+                }, 480f, 152f, 18f, Color.rgb(200, 180, 230),
+                    negrito = false)
             } else {
+                // Treino: vencedor grande, como sempre
                 val venc = if (j1.vitorias >= 2) j1 else j2
-                // Vencedor GRANDE a esquerda (antes 197px no meio,
-                // atras do nome); texto e botoes a direita
                 p.color = Color.argb(48, Color.red(venc.def.aura),
                     Color.green(venc.def.aura), Color.blue(venc.def.aura))
                 c.drawOval(RectF(96f, 120f, 404f, 492f), p)
                 p.color = Color.argb(150, 0, 0, 0)
                 c.drawOval(RectF(140f, 474f, 360f, 498f), p)
                 desenharLutador(c, venc, 250f, 488f, 1, 0.98f)
-                texto(c, if (campeao) "🏆 CAMPEÃO!" else "VITÓRIA", 655f, 112f, 46f, Color.rgb(250,204,21))
+                texto(c, "VITÓRIA", 655f, 112f, 46f,
+                    Color.rgb(250,204,21))
                 texto(c, when {
-                    venc.chefeForte -> "ASSOMBRADO · O Chefão"
                     venc.assombrado -> "ASSOMBRADO"
                     else -> venc.def.nomeCompleto
                 }, 655f, 158f, 34f, Color.WHITE)
-                // Personalidade do vencedor (0.10.1/0.10.2)
                 if (!venc.assombrado) texto(c, when (venc.def.nome) {
                     "BATUTA" -> "O Barbudo · Tank Death Metal Punk"
                     "PIU" -> "Preguiça e mordomia venceram! Alguém traz um lanche? Quack!"
@@ -7665,28 +8140,12 @@ class JogoView(context: Context) : View(context) {
                     else -> "${venc.def.apelido} · ${venc.def.titulo}"
                 }, 655f, 190f, 17f, Color.rgb(216, 180, 254),
                     negrito = false)
-                if (modo == Modo.ARCADE && j1.vitorias >= 2 &&
-                    !chefeAtivo && !campeao &&
-                    arcadeEtapa >= arcadeOponentes.size - 1) texto(c,
-                    "⚠ PRÓXIMO: ASSOMBRADO, O Chefão ⚠",
-                    655f, 228f, 23f, Color.rgb(248, 113, 113))
             }
-            val proxima = modo == Modo.ARCADE && j1.vitorias >= 2 && !campeao
+            val proxima = modo == Modo.ARCADE &&
+                equipeVencedora == 0 && !campeao
             val proximaChefao = proxima && !chefeAtivo &&
-                arcadeEtapa >= arcadeOponentes.size - 1
-            if (ehPvp()) {
-                texto(c, when {
-                    pvpDenovoEu && pvpDenovoAmigo ->
-                        "os dois querem revanche, começando..."
-                    pvpDenovoEu ->
-                        "aguardando o amigo apertar DENOVO..."
-                    pvpDenovoAmigo ->
-                        "o amigo quer revanche! aperte DENOVO"
-                    else -> "revanche só se os dois apertarem DENOVO"
-                }, 655f, 330f, 18f, Color.rgb(200, 180, 230),
-                    negrito = false)
-            }
-            val r = if (modo == Modo.TIMES)
+                arcadeEtapa >= arcadeTimesCpu.size - 1
+            val r = if (ehEliminacao())
                 RectF(280f, 478f, 680f, 528f)
                 else RectF(430f, 356f, 880f, 420f)
             botoes["denovo"] = r
@@ -7696,12 +8155,13 @@ class JogoView(context: Context) : View(context) {
             texto(c, when {
                 campeao -> "FINAL ▶"
                 proximaChefao -> "⚠ ENFRENTAR O CHEFÃO ▶"
-                proxima -> "PRÓXIMO OPONENTE ▶"
+                proxima -> "PRÓXIMO TIME ▶"
+                modo == Modo.ARCADE -> "TENTAR DE NOVO ▶"
                 ehPvp() && pvpDenovoEu -> "DENOVO ✓"
                 ehPvp() -> "DENOVO ▶"
                 else -> "REVANCHE"
-            }, r.centerX(), r.centerY() + 11f, 32f, Color.WHITE)
-            if (modo != Modo.TIMES) {
+            }, r.centerX(), r.centerY() + 11f, 29f, Color.WHITE)
+            if (!ehEliminacao()) {
                 val r2 = RectF(500f, 432f, 810f, 486f)
                 botoes["menu"] = r2
                 caixa(c, r2, Color.argb(220,20,10,38),
@@ -7714,6 +8174,13 @@ class JogoView(context: Context) : View(context) {
                     Color.rgb(139,92,246))
                 texto(c, "MENU", r2.centerX(), r2.centerY() + 10f,
                     28f, Color.WHITE)
+                val r3 = RectF(32f, 478f, 244f, 528f)
+                botoes["trocarTimes"] = r3
+                caixa(c, r3, Color.argb(220,20,10,38),
+                    Color.rgb(139,92,246))
+                texto(c, if (ehPvp()) "SAIR" else "TROCAR TIMES",
+                    r3.centerX(), r3.centerY() + 9f, 22f,
+                    Color.WHITE)
             }
         }
         if (pausado) {
@@ -7798,20 +8265,29 @@ class JogoView(context: Context) : View(context) {
         textoContornoSelecao(c, "VS", 480f, 292f, 110f,
             Color.rgb(250, 204, 21), Color.rgb(90, 40, 0))
         when {
-            chefeAtivo -> texto(c, "CHEFÃO FINAL", 480f, 84f, 40f,
+            chefeAtivo -> texto(c, "CHEFÃO FINAL · " +
+                rotuloFormato(), 480f, 70f, 34f,
                 Color.rgb(235, 60, 60))
             modo == Modo.ARCADE -> texto(c,
-                "ARCADE - LUTA ${arcadeEtapa + 1}/" +
-                "${arcadeOponentes.size + 1}", 480f, 70f, 30f,
+                "ARCADE " + rotuloFormato() +
+                " - ETAPA ${arcadeEtapa + 1}/" +
+                "${arcadeTimesCpu.size + 1}", 480f, 70f, 28f,
                 Color.rgb(250, 204, 21))
-            modo == Modo.TIMES -> texto(c, "3 CONTRA 3", 480f, 70f,
-                34f, Color.rgb(250, 204, 21))
             else -> texto(c, when {
                 attractAtivo -> "DEMONSTRAÇÃO"
                 modo == Modo.TREINO -> "TREINO"
-                ehPvp() -> "2 JOGADORES"
-                else -> "VERSUS"
-            }, 480f, 70f, 34f, Color.rgb(250, 204, 21))
+                ehPvp() -> "VS JOGADOR · " + rotuloFormato()
+                else -> "VS CPU · " + rotuloFormato()
+            }, 480f, 70f, 32f, Color.rgb(250, 204, 21))
+        }
+        // Times na ordem, embaixo do nome de cada lado
+        if (ehEliminacao() && formatoN > 1) {
+            texto(c, equipeJogador.joinToString(" → ") {
+                LUTADORES[it].nome }, 250f, 528f, 16f,
+                Color.rgb(250, 204, 21))
+            texto(c, equipeCpu.joinToString(" → ") {
+                LUTADORES[it].nome }, 710f, 528f, 16f,
+                Color.rgb(248, 113, 113))
         }
         texto(c, when (cenario) { 2 -> "USINA DO METAL"
             3 -> "CORREDOR DO TERROR"; else -> "PRÁTICA" },
@@ -7854,8 +8330,8 @@ class JogoView(context: Context) : View(context) {
             "DARKNESS Teleporte (20) · BATUTA Agarrão/Ombrada Death Metal",
             "NUSCAS Lag carregando (25) · PIU Freestyle no Beat · MUSHI Escudo Overclock (25)",
             "ALEX (dramático, amigos concordam) Cabeçada/Upper (20) · SOCÃO sem magia (30)",
-            "3 CONTRA 3: eliminação estilo KOF — quem vence fica em",
-            "campo com a vida restante +15%; cai quem perder os 3",
+            "FORMATOS 1v1 SOLO · 2v2 DUPLA · 3v3 TEAM (Arcade e VS):",
+            "eliminação KOF, vencedor fica com a vida restante +15%",
             "ASSOMBRADO (7º): silhueta de pessoa em guarda; o ESPECIAL",
             "alterna a silhueta pro próximo lutador e usa o poder dele;",
             "também troca a cada ~8s ou ao perder 1/3 da vida"
@@ -7975,7 +8451,7 @@ class JogoView(context: Context) : View(context) {
             if (modo != Modo.TREINO && timer <= 10f)
                 Color.rgb(248, 113, 113) else Color.WHITE,
             Color.rgb(60, 30, 0))
-        if (modo == Modo.ARCADE) texto(c, "ARCADE ${arcadeEtapa+1}/${arcadeOponentes.size + 1}" +
+        if (modo == Modo.ARCADE) texto(c, "ARCADE ${arcadeEtapa+1}/${arcadeTimesCpu.size + 1}" +
             (if (chefeAtivo) " · CHEFÃO" else "") +
             " · " + String.format("%06d", pontuacaoArcade) + " PTS",
             92f, 122f, 17f, Color.rgb(250,204,21), Paint.Align.LEFT)
@@ -7986,14 +8462,15 @@ class JogoView(context: Context) : View(context) {
         if (j1.assombrado && (modo == Modo.ARCADE || ehPvp())) texto(c,
             "estilo ${j1.def.nome}", 330f, 122f, 16f,
             Color.rgb(216, 180, 254), Paint.Align.LEFT, negrito = false)
-        if (modo == Modo.TIMES) texto(c, "3 CONTRA 3 · LUTA $round",
+        if (ehEliminacao() && !attractAtivo) texto(c,
+            rotuloFormato() + " · LUTA $round",
             480f, 96f, 17f, Color.rgb(250, 204, 21))
-        if (ehPvp()) texto(c, if (pvpHost) "2 JOGADORES · PLAYER 1"
-            else "2 JOGADORES · PLAYER 2", 92f, 122f, 18f,
+        if (ehPvp()) texto(c, if (pvpHost) "VS JOGADOR · PLAYER 1"
+            else "VS JOGADOR · PLAYER 2", 92f, 122f, 18f,
             Color.rgb(250,204,21), Paint.Align.LEFT)
         if (comboHits >= 2 && comboT > 0f) textoContornoSelecao(c,
             "${comboHits} HITS!", 150f,
-            if (modo == Modo.TIMES) 202f else 158f,
+            if (ehEliminacao()) 202f else 158f,
             36f + 14f * (comboPopT / 0.18f).coerceIn(0f, 1f),
             Color.rgb(250, 204, 21), Color.rgb(120, 40, 0))
         if (comboTextoT > 0f) texto(c, "COMBO SOCO-SOCO-CHUTE +4!", 480f, 150f, 28f, Color.rgb(216,180,254))
@@ -8017,10 +8494,10 @@ class JogoView(context: Context) : View(context) {
             if (j2.chefeForte) "O Chefão · estilo ${j2.def.nome}"
             else "estilo ${j2.def.nome}", 868f, 122f, 16f,
             Color.rgb(248, 113, 113), Paint.Align.RIGHT, negrito = false)
-        if (modo == Modo.TIMES) desenharTimesHud(c)
-        // Rounds vencidos em losango dourado (estilo KOF); no
-        // 3 contra 3 valem os chips dos times acima
-        for (i in 0 until (if (modo == Modo.TIMES) 0 else 2)) {
+        if (ehEliminacao()) desenharTimesHud(c)
+        // Rounds vencidos em losango dourado (so no treino);
+        // na eliminacao valem os chips dos times acima
+        for (i in 0 until (if (ehEliminacao()) 0 else 2)) {
             for ((cx, venceu) in listOf(398f + i * 28f to
                     (j1.vitorias > i),
                     562f - i * 28f to (j2.vitorias > i))) {
@@ -8052,7 +8529,7 @@ class JogoView(context: Context) : View(context) {
     }
 
     /**
-     * HUD dos times do 3 CONTRA 3: retrato + nome dos 3 de cada
+     * HUD dos times (formatos): retrato + nome dos N de cada
      * lado embaixo do nome de quem esta lutando. Quem ja caiu
      * fica apagado, riscado e com X; quem esta em campo tem a
      * borda acesa (amarela voce, vermelha CPU).
@@ -8092,11 +8569,15 @@ class JogoView(context: Context) : View(context) {
             (i == idxEquipeCpu && fase == 2 &&
                 vencedorRound !== j2)
         for ((i, indice) in equipeJogador.withIndex())
-            chip(indice, equipeSkinsJogador[i], 28f + i * 108f,
+            chip(indice, equipeSkinsJogador
+                .getOrElse(i) { 1 }, 28f + i * 108f,
                 caiuJogador(i), i == idxEquipeJogador,
                 Color.rgb(250, 204, 21))
+        // Direita alinhada na borda, qualquer que seja o N
+        val xDir0 = 932f - equipeCpu.size * 108f + 4f
         for ((i, indice) in equipeCpu.withIndex())
-            chip(indice, equipeSkinsCpu[i], 608f + i * 108f,
+            chip(indice, equipeSkinsCpu.getOrElse(i) { 1 },
+                xDir0 + i * 108f,
                 caiuCpu(i), i == idxEquipeCpu,
                 Color.rgb(248, 113, 113))
     }
@@ -9077,7 +9558,7 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                 val idx = event.actionIndex
                 val (vx, vy) = converter(event.getX(idx), event.getY(idx))
                 val overlay = listOf("vsPular", "pvpMenuPerda",
-                    "denovo", "menu",
+                    "denovo", "menu", "trocarTimes",
                     "voltarComandos", "continuar", "comandos",
                     "reiniciar", "opcoesPausa", "sair")
                     .firstOrNull { chave ->
@@ -9165,6 +9646,27 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
         atacar(j1, tipo, forcado)
     }
 
+    /** Prepara a selecao do modo/formato atual: times vazios,
+     *  cursores coerentes e Arcade com pontos zerados. */
+    private fun prepararSelecao() {
+        chefeAtivo = false
+        selFase = 0
+        equipeJogador.clear(); equipeSkinsJogador.clear()
+        equipeCpu.clear(); equipeSkinsCpu.clear()
+        idxEquipeJogador = 0; idxEquipeCpu = 0
+        equipeVencedora = -1
+        selCpu = outroLutador(selJogador)
+        if (modo == Modo.ARCADE) {
+            pontuacaoArcade = 0
+            pontuacaoRegistrada = false
+            recordeNovoIdx = -1
+            arcadeEtapa = 0
+            arcadeTimesCpu = emptyList()
+        }
+        sincronizarSelecao()
+        tela = Tela.SELECAO
+    }
+
     private fun apertar(nome: String) {
         when (tela) {
             Tela.SPLASH -> if (tempoTela > 0.25f) {
@@ -9232,24 +9734,59 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                 if (nome.startsWith("menu")) {
                     somMenu("confirmar")
                     when (nome) {
-                        "menu0" -> { modo = Modo.ARCADE; chefeAtivo = false; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
-                        "menu1" -> {
-                            modo = Modo.TIMES; chefeAtivo = false
-                            equipeJogador.clear()
-                            equipeSkinsJogador.clear()
-                            equipeCpu.clear(); equipeSkinsCpu.clear()
-                            idxEquipeJogador = 0; idxEquipeCpu = 0
-                            equipeVencedora = -1
-                            sincronizarSelecao()
-                            tela = Tela.SELECAO
+                        "menu0" -> {
+                            formatoParaArcade = true
+                            tela = Tela.FORMATO
                         }
-                        "menu2" -> { modo = Modo.VERSUS; chefeAtivo = false; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
-                        "menu3" -> { modo = Modo.PVP; pvpEtapa = 0; tela = Tela.PVP }
-                        "menu4" -> { modo = Modo.TREINO; chefeAtivo = false; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
-                        "menu5" -> abrirPontuacoes(comEntrada = false,
+                        "menu1" -> {
+                            formatoParaArcade = false
+                            tela = Tela.FORMATO
+                        }
+                        "menu2" -> {
+                            modo = Modo.TREINO
+                            prepararSelecao()
+                        }
+                        "menu3" -> abrirPontuacoes(
+                            comEntrada = false,
                             automatica = false, destino = Tela.MENU)
-                        "menu6" -> { opcoesDeLuta=false; tela = Tela.OPCOES }
-                        "menu7" -> tela = Tela.CREDITOS
+                        "menu4" -> {
+                            opcoesDeLuta = false
+                            tela = Tela.OPCOES
+                        }
+                        "menu5" -> tela = Tela.CREDITOS
+                    }
+                }
+            }
+            Tela.FORMATO -> {
+                when {
+                    nome.startsWith("formato") -> {
+                        formatoN = nome.removePrefix("formato")
+                            .toIntOrNull()?.coerceIn(1, 3) ?: 1
+                        somMenu("confirmar")
+                        when {
+                            formatoParaArcade -> {
+                                modo = Modo.ARCADE
+                                prepararSelecao()
+                            }
+                            vsContraJogador -> {
+                                modo = Modo.PVP
+                                pvpEtapa = 0
+                                tela = Tela.PVP
+                            }
+                            else -> {
+                                modo = Modo.VERSUS
+                                prepararSelecao()
+                            }
+                        }
+                    }
+                    nome == "vsTipo" || nome == "vsTipoEsq" ||
+                        nome == "vsTipoDir" -> {
+                        vsContraJogador = !vsContraJogador
+                        somMenu("mover")
+                    }
+                    nome == "voltar" -> {
+                        somMenu("voltar")
+                        tela = Tela.MENU
                     }
                 }
             }
@@ -9292,7 +9829,7 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                     }
                     "pvpVoltar" -> {
                         if (pvpEtapa == 1) pvpEtapa = 0
-                        else tela = Tela.MENU
+                        else tela = Tela.FORMATO
                     }
                     // Cancelar volta ao menu e encerra a conexao
                     "pvpCancelar" -> pvpVoltarMenu(avisar = true)
@@ -9310,16 +9847,22 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                         somMenu("voltar")
                         roletaAtiva = false
                         if (ehPvp()) pvpVoltarMenu(avisar = true)
-                        else tela = Tela.MENU
+                        else if (modo == Modo.TREINO)
+                            tela = Tela.MENU
+                        else tela = Tela.FORMATO
                     }
                     return
                 }
                 when {
                     nome == "skinEsq" || nome == "skinDir" -> {
-                        val def = LUTADORES[selJogador]
+                        // Costume do cursor ativo: meu, ou o da
+                        // CPU na segunda fase do VS CPU
+                        val alvo = if (escolhendoCpu()) selCpu
+                            else selJogador
+                        val def = LUTADORES[alvo]
                         val delta = if (nome == "skinDir") 1 else -1
-                        skinEscolhida[selJogador] =
-                            (skinEscolhida[selJogador] - 1 + delta + def.skins.size) %
+                        skinEscolhida[alvo] =
+                            (skinEscolhida[alvo] - 1 + delta + def.skins.size) %
                                 def.skins.size + 1
                         if (ehPvp()) {
                             pvpProntoEu = false
@@ -9328,12 +9871,23 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                         somMenu("mover")
                     }
                     nome == "desfazerEquipe" -> {
-                        if (equipeJogador.isNotEmpty()) {
-                            selJogador = equipeJogador.removeAt(
-                                equipeJogador.size - 1)
-                            equipeSkinsJogador.removeAt(
-                                equipeSkinsJogador.size - 1)
+                        val time = timeEmMontagem()
+                        val skins = skinsEmMontagem()
+                        if (time.isNotEmpty()) {
+                            val removido = time.removeAt(
+                                time.size - 1)
+                            skins.removeAt(skins.size - 1)
+                            if (escolhendoCpu()) selCpu = removido
+                            else selJogador = removido
+                            if (ehPvp()) {
+                                pvpProntoEu = false
+                                pvpEnviarSelecao()
+                            }
                             sincronizarSelecao()
+                            somMenu("voltar")
+                        } else if (escolhendoCpu()) {
+                            // CPU vazia: volta a montar seu time
+                            selFase = 0
                             somMenu("voltar")
                         }
                     }
@@ -9350,13 +9904,15 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                     }
                     nome.startsWith("lutador") -> {
                         val indice = nome.removePrefix("lutador").toInt()
-                        if (modo == Modo.TIMES &&
-                            indice in equipeJogador) {
-                            // Ja esta no time: nao repete lutador
+                        if (ehEliminacao() &&
+                            indice in timeEmMontagem()) {
+                            // Ja esta nesse time: nao repete
+                            // (entre times o espelho vale no VS)
                             somMenu("erro")
                             return
                         }
-                        selJogador = indice
+                        if (escolhendoCpu()) selCpu = indice
+                        else selJogador = indice
                         sincronizarSelecao()
                         if (ehPvp()) {
                             // Trocar de lutador desfaz o PRONTO e
@@ -9367,6 +9923,60 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                         somMenu("mover")
                     }
                     nome == "lutar" -> {
+                        if (modo == Modo.TREINO) {
+                            somMenu("confirmar")
+                            comecarPartida(comVs = true)
+                            return
+                        }
+                        // Confirma o cursor no time em montagem,
+                        // na ordem, com a skin atual dele
+                        val time = timeEmMontagem()
+                        val skins = skinsEmMontagem()
+                        val cursor = if (escolhendoCpu()) selCpu
+                            else selJogador
+                        if (time.size < formatoN) {
+                            if (cursor in time) {
+                                somMenu("erro"); return
+                            }
+                            time.add(cursor)
+                            skins.add(skinEscolhida[cursor])
+                            somMenu("confirmar")
+                            if (ehPvp()) {
+                                pvpProntoEu = false
+                                pvpEnviarSelecao()
+                            }
+                            if (time.size < formatoN) {
+                                val proximo = LUTADORES.indices
+                                    .first { it !in time }
+                                if (escolhendoCpu())
+                                    selCpu = proximo
+                                else selJogador = proximo
+                                sincronizarSelecao()
+                                return
+                            }
+                            // Time cheio: VS CPU passa a montar
+                            // o time da CPU; Arcade monta a
+                            // escada e comeca; PvP espera PRONTO
+                            when {
+                                modo == Modo.VERSUS &&
+                                    selFase == 0 -> {
+                                    selFase = 1
+                                    selCpu = LUTADORES.indices
+                                        .first()
+                                    return
+                                }
+                                modo == Modo.ARCADE -> {
+                                    montarEscadaArcade()
+                                    selJogador =
+                                        equipeJogador[0]
+                                    comecarPartida(comVs = true)
+                                }
+                                modo == Modo.VERSUS ->
+                                    comecarPartida(comVs = true)
+                                else -> { } // PvP: aperta PRONTO
+                            }
+                            return
+                        }
                         if (ehPvp()) {
                             // PRONTO! (tocar de novo desfaz); a
                             // luta comeca quando os dois estiverem
@@ -9375,42 +9985,14 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                             pvpEnviarSelecao()
                             somMenu(if (pvpProntoEu)
                                 "confirmar" else "voltar")
-                            return
                         }
-                        if (modo == Modo.TIMES) {
-                            // Confirma o lutador (com a skin atual)
-                            // na ordem do time; no 3º comeca a luta
-                            if (selJogador in equipeJogador) {
-                                somMenu("erro"); return
-                            }
-                            equipeJogador.add(selJogador)
-                            equipeSkinsJogador.add(
-                                skinEscolhida[selJogador])
-                            somMenu("confirmar")
-                            if (equipeJogador.size >= 3) {
-                                comecarPartida(comVs = true)
-                            } else {
-                                selJogador = LUTADORES.indices
-                                    .first { it !in equipeJogador }
-                                sincronizarSelecao()
-                            }
-                            return
-                        }
-                        if (modo == Modo.ARCADE) {
-                            arcadeOponentes = LUTADORES.indices.filter {
-                                it != selJogador && it != ASSOMBRADO_IDX }
-                            arcadeEtapa = 0; selCpu = arcadeOponentes[0]
-                            chefeAtivo = false
-                            pontuacaoArcade = 0
-                            pontuacaoRegistrada = false
-                            recordeNovoIdx = -1
-                        }
-                        somMenu("confirmar"); comecarPartida(comVs = true)
                     }
                     nome == "voltar" -> {
                         somMenu("voltar")
                         if (ehPvp()) pvpVoltarMenu(avisar = true)
-                        else tela = Tela.MENU
+                        else if (modo == Modo.TREINO)
+                            tela = Tela.MENU
+                        else tela = Tela.FORMATO
                     }
                 }
             }
@@ -9493,22 +10075,16 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                             iniciarEnding()
                             return
                         }
-                        if (modo == Modo.ARCADE && j1.vitorias >= 2 && !campeao) {
-                            if (!chefeAtivo &&
-                                arcadeEtapa >= arcadeOponentes.size - 1) {
-                                // Venceu os 5: entra o chefao final
-                                chefeAtivo = true
-                                arcadeEtapa++
-                            } else if (!chefeAtivo) {
-                                arcadeEtapa++
-                                selCpu = arcadeOponentes[arcadeEtapa]
-                            }
-                        }
+                        val avancou = modo == Modo.ARCADE &&
+                            equipeVencedora == 0 && !campeao
+                        if (avancou) arcadeEtapa++
                         somMenu("confirmar")
-                        // Proximo do Arcade/chefao tem VS de novo;
-                        // revanche comum entra direto (igual 3DS)
-                        comecarPartida(comVs = modo == Modo.ARCADE &&
-                            j1.vitorias >= 2 && !campeao)
+                        comecarPartida(comVs = avancou)
+                    }
+                    "trocarTimes" -> {
+                        somMenu("voltar")
+                        if (ehPvp()) pvpVoltarMenu(avisar = true)
+                        else prepararSelecao()
                     }
                     "menu" -> {
                         somMenu("voltar")
