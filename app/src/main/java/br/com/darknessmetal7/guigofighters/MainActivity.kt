@@ -30,7 +30,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Real Fighters Mobile 0.9.13 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
+ * Real Fighters Mobile 0.9.14 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
  * magia das trevas) e Batuta, O Barbudo (personagem do Rodolpho, Tank lento
  * de golpes fortes, tipo Hugo do SFIII: 3rd Strike) e Nuscas Samambaia
  * (atacante e meio Tank, golpes de samambaia + tecnologia) e Piu
@@ -1109,7 +1109,7 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.9.13", 480f, 524f, 17f,
+        texto(c, "versão 0.9.14", 480f, 524f, 17f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
@@ -1148,7 +1148,7 @@ class JogoView(context: Context) : View(context) {
             texto(c, descricoes[i], r.right - 30f, y + 34f, 16f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.9.13 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.9.14 - toque numa opção", 480f, 524f, 17f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
@@ -1311,10 +1311,18 @@ class JogoView(context: Context) : View(context) {
         p.color = Color.argb(150, 0, 0, 0)
         c.drawOval(RectF(52f, 516f, 224f, 538f), p)
         c.drawOval(RectF(736f, 516f, 908f, 538f), p)
+        // De frente um pro outro, se olhando: o da esquerda olha
+        // pra direita e o da direita (espelhado) olha pra esquerda.
+        // O idle do Darkness ja nasce virado pra esquerda e o dos
+        // outros pra direita, entao o espelho depende do personagem.
+        fun viradoSelecao(def: LutadorDef, desejado: Int): Int =
+            desejado * if (def.pasta == "guigo") -1 else 1
         desenharLutador(c, Lutador(defJogador, 138f, 0, skin),
-            138f, 542f, 1, 1.92f, idleForcado = true)
+            138f, 542f, viradoSelecao(defJogador, 1), 1.92f,
+            idleForcado = true)
         desenharLutador(c, Lutador(defCpu, 822f, 1, skinCpu),
-            822f, 542f, -1, 1.92f, idleForcado = true)
+            822f, 542f, viradoSelecao(defCpu, -1), 1.92f,
+            idleForcado = true)
 
         // Topo centro: menu/voltar e o infinito, como na referencia
         val rVoltar = RectF(424f, 8f, 536f, 38f)
@@ -1476,7 +1484,7 @@ class JogoView(context: Context) : View(context) {
         botoes["lutar"] = rLutar
         caixa(c, rLutar, Color.rgb(109, 40, 217), Color.rgb(250, 204, 21), 4f)
         texto(c, "LUTAR! ▶", rLutar.centerX(), 503f, 24f, Color.WHITE)
-        texto(c, "versão 0.9.13", 480f, 533f, 12f,
+        texto(c, "versão 0.9.14", 480f, 533f, 12f,
             Color.rgb(150, 130, 185), negrito = false)
 
         // Player 1 / Player 2 nos cantos de baixo, como na referencia
