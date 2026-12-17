@@ -70,7 +70,17 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- * Aquela Galera The Fighting Game Mobile 0.17.0 (formatos
+ * Aquela Galera The Fighting Game Mobile 0.18.0 (menus
+ * modernos combinando com a logo opcao 1, sem alterar
+ * logo/icone e sem lavaredas/chamas nas pontas dos menus:
+ * fundo luar/praca/show metal escuro roxo/vermelho, paineis
+ * inclinados limpos com destaque dourado/roxo pulsante,
+ * tipografia grande inclinada, icones desenhados, amigos
+ * fieis nas laterais, entrada animada escalonada; titulo,
+ * menu, formato Arcade/VS, conexoes VS Jogador, selecao,
+ * opcoes, creditos e pontuacoes no mesmo visual; intro da
+ * praca com plateia em silhueta e camera subindo ate a lua.
+ * Logica/modos/PvP iguais aos da 0.17.0: formatos
  * 1 VS 1 SOLO / 2 VS 2 DUPLA / 3 VS 3 TEAM no ARCADE e no
  * VS: menu ARCADE/VS abre a escolha do formato; no VS as
  * setas laterais alternam VS CPU / VS JOGADOR e, sendo
@@ -991,6 +1001,22 @@ class JogoView(context: Context) : View(context) {
     private val FATOR_TAMANHO = 1.31f
 
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
+    // Desenho dos menus 0.18.0: caminho/retangulo reutilizados
+    // e lutadores de vitrine em cache (nada de alocacao por
+    // frame nas telas de menu)
+    private val caminhoPainel = Path()
+    private val retTemp = RectF()
+    private val lutadoresMenu = mutableListOf<Lutador>()
+    private var telaDesenhadaAnterior: Tela? = null
+    private val posicoesTitulo = floatArrayOf(
+        90f, 205f, 320f, 640f, 755f, 870f)
+    private val nomesOpcoes = arrayOf("Tempo do round",
+        "Dificuldade da CPU", "Som", "Música", "Cenário",
+        "Hitbox no treino")
+    private val descricoesMenu = arrayOf(
+        "1v1 · 2v2 · 3v3 + chefão", "CPU ou jogador",
+        "aprenda os golpes", "recordes",
+        "tempo, som e cenário", "quem fez o jogo")
     private var tela = Tela.SPLASH
     private var modo = Modo.ARCADE
     private var tempoGlobal = 0f
@@ -5511,8 +5537,7 @@ class JogoView(context: Context) : View(context) {
                     p.color = Color.argb(125, 5, 3, 10)
                     canvas.drawRect(0f, 0f, VW, VH, p)
                 } else {
-                    desenharGrade(canvas)
-                    desenharChamas(canvas, 0.45f)
+                    desenharFundoMenu(canvas)
                     p.color = Color.argb(90, 5, 3, 10)
                     canvas.drawRect(0f, 0f, VW, VH, p)
                 }
@@ -5526,6 +5551,12 @@ class JogoView(context: Context) : View(context) {
             canvas.translate((Random.nextFloat() - 0.5f) * tremor, (Random.nextFloat() - 0.5f) * tremor)
         }
         botoes.clear()
+        if (tela != telaDesenhadaAnterior) {
+            // Entrada animada dos menus recomeca a cada tela,
+            // mesmo nas trocas diretas de `tela`
+            telaDesenhadaAnterior = tela
+            tempoTela = 0f
+        }
         when (tela) {
             Tela.SPLASH -> desenharSplash(canvas)
             Tela.INTRO -> desenharIntro(canvas)
@@ -5575,6 +5606,377 @@ class JogoView(context: Context) : View(context) {
         p.style = Paint.Style.FILL
     }
 
+    /** Entrada suave escalonada dos menus (0.18.0): 0..1 com
+     *  atraso por item, a partir do tempo na tela. */
+    private fun entradaMenu(atraso: Float): Float {
+        val u = ((tempoTela - atraso) / 0.45f).coerceIn(0f, 1f)
+        return 1f - (1f - u) * (1f - u) * (1f - u)
+    }
+
+    /** Lutador de vitrine dos menus, em cache e com a skin
+     *  escolhida (sprites fieis existentes, sem alteracao). */
+    private fun lutadorMenu(idx: Int): Lutador {
+        while (lutadoresMenu.size <= idx)
+            lutadoresMenu.add(Lutador(
+                LUTADORES[lutadoresMenu.size], 0f, 0, 1))
+        val lut = lutadoresMenu[idx]
+        lut.skin = skinEscolhida[idx]
+        lut.assombrado = false
+        lut.silhuetaVisual = false
+        return lut
+    }
+
+    /** Fundo moderno dos menus (0.18.0), combinando com a logo
+     *  opcao 1: noite escura roxo/vermelho, lua roxa com brilho
+     *  limpo, cortes diagonais, silhueta da praca/cidade,
+     *  caixas de som do show nas laterais, chao com reflexo e
+     *  poeira de luz. SEM lavaredas/chamas nas pontas. */
+    private fun desenharFundoMenu(c: Canvas, comLua: Boolean = true) {
+        p.shader = null
+        p.colorFilter = null
+        for (i in 0 until 27) {
+            val f = i / 27f
+            val onda = sin(f * 3.14159f)
+            p.color = Color.rgb(13 + (16 * onda).toInt(),
+                8 + (5 * onda).toInt(), 38 - (18 * f).toInt())
+            c.drawRect(0f, i * 20f, VW, i * 20f + 21f, p)
+        }
+        p.style = Paint.Style.FILL
+        for (i in 0 until 80) {
+            val sx = (i * 173.3f) % VW
+            val sy = (i * 97.7f) % 320f
+            val alfa = 60 + (110 * (0.5f +
+                0.5f * sin(tempoGlobal * 2.2f + i * 1.7f))).toInt()
+            p.color = Color.argb(alfa, 230, 235, 255)
+            c.drawCircle(sx, sy, if (i % 7 == 0) 2f else 1.3f, p)
+        }
+        if (comLua) {
+            val lx = 806f; val ly = 96f
+            p.color = Color.argb(30, 168, 85, 247)
+            c.drawCircle(lx, ly, 104f, p)
+            p.color = Color.argb(44, 168, 85, 247)
+            c.drawCircle(lx, ly, 78f, p)
+            p.color = Color.argb(64, 168, 85, 247)
+            c.drawCircle(lx, ly, 60f, p)
+            p.color = Color.rgb(226, 214, 250)
+            c.drawCircle(lx, ly, 46f, p)
+            p.color = Color.rgb(196, 178, 232)
+            c.drawCircle(lx - 16f, ly - 12f, 11f, p)
+            c.drawCircle(lx + 14f, ly + 18f, 9f, p)
+            p.color = Color.rgb(206, 192, 240)
+            c.drawCircle(lx + 20f, ly - 22f, 7f, p)
+        }
+        // Cortes diagonais limpos roxo/vermelho
+        p.color = Color.argb(72, 124, 58, 237)
+        caminhoPainel.reset()
+        caminhoPainel.moveTo(560f, -30f); caminhoPainel.lineTo(1010f, -110f)
+        caminhoPainel.lineTo(1010f, -78f); caminhoPainel.lineTo(600f, 2f)
+        caminhoPainel.close(); c.drawPath(caminhoPainel, p)
+        p.color = Color.argb(84, 220, 38, 38)
+        caminhoPainel.reset()
+        caminhoPainel.moveTo(620f, 14f); caminhoPainel.lineTo(1010f, -58f)
+        caminhoPainel.lineTo(1010f, -40f); caminhoPainel.lineTo(650f, 28f)
+        caminhoPainel.close(); c.drawPath(caminhoPainel, p)
+        p.color = Color.argb(58, 124, 58, 237)
+        caminhoPainel.reset()
+        caminhoPainel.moveTo(560f, VH); caminhoPainel.lineTo(1010f, 330f)
+        caminhoPainel.lineTo(1010f, 392f); caminhoPainel.lineTo(660f, VH)
+        caminhoPainel.close(); c.drawPath(caminhoPainel, p)
+        p.color = Color.argb(64, 220, 38, 38)
+        caminhoPainel.reset()
+        caminhoPainel.moveTo(700f, VH); caminhoPainel.lineTo(1010f, 410f)
+        caminhoPainel.lineTo(1010f, 438f); caminhoPainel.lineTo(770f, VH)
+        caminhoPainel.close(); c.drawPath(caminhoPainel, p)
+        // Silhueta da praca/cidade no horizonte
+        var bx = -10f
+        for (i in 0 until 15) {
+            val larg = 52f + (i * 37) % 46
+            val alt = 46f + (i * 53) % 86
+            p.color = Color.rgb(9, 6, 24)
+            c.drawRect(bx, 452f - alt, bx + larg, 452f, p)
+            p.color = Color.argb(90, 250, 204, 21)
+            for (j in 0 until 3) {
+                val wx = bx + 8f + (j * 17 + i * 7) % max(10f, larg - 16f)
+                val wy = 452f - alt + 10f +
+                    (j * 23 + i * 11) % max(12f, alt - 22f)
+                c.drawRect(wx, wy, wx + 4f, wy + 6f, p)
+            }
+            bx += larg + 6f
+        }
+        // Caixas de som do show nas laterais (silhueta)
+        for (lado in 0..1) {
+            val sx = if (lado == 0) 18f else 884f
+            for (j in 0 until 3) {
+                val sy = 330f + j * 42f
+                retTemp.set(sx, sy, sx + 58f, sy + 38f)
+                p.color = Color.rgb(12, 10, 26)
+                c.drawRoundRect(retTemp, 5f, 5f, p)
+                p.style = Paint.Style.STROKE; p.strokeWidth = 2f
+                p.color = Color.rgb(70, 54, 110)
+                c.drawRoundRect(retTemp, 5f, 5f, p)
+                c.drawCircle(sx + 29f, sy + 19f, 12f, p)
+                p.style = Paint.Style.FILL
+                p.color = Color.rgb(48, 38, 78)
+                c.drawCircle(sx + 29f, sy + 19f, 5f, p)
+            }
+        }
+        // Chao da praca com reflexo luar/roxo/vermelho
+        p.color = Color.rgb(16, 12, 32)
+        c.drawRect(0f, 452f, VW, VH, p)
+        p.color = Color.argb(170, 168, 85, 247)
+        c.drawRect(0f, 452f, VW, 455f, p)
+        p.strokeWidth = 2f
+        for (i in 0 until 16) {
+            val y = 462f + (i * 29) % 72
+            val x0 = (i * 211f) % 900f
+            val comp = 40f + (i * 47) % 130
+            p.color = when (i % 4) {
+                0 -> Color.argb(52, 168, 85, 247)
+                1 -> Color.argb(52, 239, 68, 68)
+                2 -> Color.argb(44, 250, 204, 21)
+                else -> Color.argb(44, 200, 210, 255)
+            }
+            c.drawLine(x0, y, x0 + comp, y, p)
+        }
+        // Poeira de luz subindo devagar (nao e chama)
+        for (i in 0 until 24) {
+            val ciclo = (tempoGlobal * 0.03f + i * 0.137f) % 1f
+            val px = (i * 137.5f) % VW +
+                sin(tempoGlobal * 0.8f + i * 1.9f) * 10f
+            val py = 510f - ciclo * 450f
+            p.color = if (i % 4 == 0)
+                Color.argb(110, 250, 204, 21)
+            else Color.argb(90, 216, 180, 254)
+            c.drawCircle(px, py, 2f, p)
+        }
+    }
+
+    /** Painel inclinado limpo dos menus (0.18.0): sombra,
+     *  faixa superior roxa, corte vermelho no destaque,
+     *  acento esquerdo e borda dourada pulsante no destaque
+     *  (roxa nos demais). Sem chamas nas pontas. */
+    private fun painelInclinado(c: Canvas, esq: Float, topo: Float,
+            dir: Float, base: Float, destaque: Boolean,
+            inclinacao: Float = 18f) {
+        p.style = Paint.Style.FILL
+        p.color = Color.argb(130, 0, 0, 0)
+        caminhoPainelEm(esq, topo, dir, base, inclinacao, 4f, 5f)
+        c.drawPath(caminhoPainel, p)
+        p.color = if (destaque) Color.rgb(52, 20, 98)
+            else Color.argb(232, 16, 12, 34)
+        caminhoPainelEm(esq, topo, dir, base, inclinacao, 0f, 0f)
+        c.drawPath(caminhoPainel, p)
+        // Faixa superior roxa (luz do painel)
+        val altFaixa = (base - topo) * 0.42f
+        caminhoPainel.reset()
+        caminhoPainel.moveTo(esq + inclinacao, topo)
+        caminhoPainel.lineTo(dir, topo)
+        caminhoPainel.lineTo(dir - inclinacao * 0.35f, topo + altFaixa)
+        caminhoPainel.lineTo(esq + inclinacao * 0.65f, topo + altFaixa)
+        caminhoPainel.close()
+        p.color = if (destaque) Color.argb(150, 124, 58, 237)
+            else Color.argb(70, 88, 48, 150)
+        c.drawPath(caminhoPainel, p)
+        if (destaque) {
+            // Corte vermelho limpo na ponta direita
+            caminhoPainel.reset()
+            caminhoPainel.moveTo(dir - 52f, topo)
+            caminhoPainel.lineTo(dir, topo)
+            caminhoPainel.lineTo(dir - inclinacao, base)
+            caminhoPainel.lineTo(dir - 52f - inclinacao, base)
+            caminhoPainel.close()
+            p.color = Color.argb(120, 220, 38, 38)
+            c.drawPath(caminhoPainel, p)
+        }
+        // Acento esquerdo
+        caminhoPainel.reset()
+        caminhoPainel.moveTo(esq + inclinacao, topo)
+        caminhoPainel.lineTo(esq + inclinacao + 7f, topo)
+        caminhoPainel.lineTo(esq + 7f, base)
+        caminhoPainel.lineTo(esq, base)
+        caminhoPainel.close()
+        p.color = if (destaque) Color.rgb(250, 204, 21)
+            else Color.rgb(198, 44, 52)
+        c.drawPath(caminhoPainel, p)
+        // Borda (dourada pulsante no destaque)
+        caminhoPainelEm(esq, topo, dir, base, inclinacao, 0f, 0f)
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = if (destaque) 3f else 2f
+        p.color = if (destaque) {
+            val pulso = 0.5f + 0.5f * sin(tempoGlobal * 4.5f)
+            Color.argb((205 + 50 * pulso).toInt(), 250, 204, 21)
+        } else Color.argb(200, 139, 92, 246)
+        c.drawPath(caminhoPainel, p)
+        p.style = Paint.Style.FILL
+        p.color = Color.argb(110, 255, 255, 255)
+        c.drawLine(esq + inclinacao, topo, dir, topo, p)
+    }
+
+    private fun caminhoPainelEm(esq: Float, topo: Float,
+            dir: Float, base: Float, inclinacao: Float,
+            dx: Float, dy: Float) {
+        caminhoPainel.reset()
+        caminhoPainel.moveTo(esq + inclinacao + dx, topo + dy)
+        caminhoPainel.lineTo(dir + dx, topo + dy)
+        caminhoPainel.lineTo(dir - inclinacao + dx, base + dy)
+        caminhoPainel.lineTo(esq + dx, base + dy)
+        caminhoPainel.close()
+    }
+
+    /** Texto grande inclinado estilo fighting game atual. */
+    private fun textoInclinado(c: Canvas, s: String, x: Float,
+            y: Float, tam: Float, cor: Int,
+            alinhamento: Paint.Align = Paint.Align.CENTER) {
+        c.save()
+        c.translate(x, y)
+        c.skew(-0.14f, 0f)
+        texto(c, s, 0f, 0f, tam, cor, alinhamento)
+        c.restore()
+    }
+
+    /** Icones limpos desenhados por codigo (menus 0.18.0):
+     *  0 arcade, 1 espadas, 2 alvo, 3 trofeu, 4 engrenagem,
+     *  5 pessoas, 6 bluetooth, 7 wifi, 8 globo. */
+    private fun iconeMenu(c: Canvas, tipo: Int, cx: Float,
+            cy: Float, cor: Int, esc: Float = 1f) {
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 3f * esc
+        p.strokeCap = Paint.Cap.ROUND
+        p.color = cor
+        when (tipo) {
+            0 -> {
+                retTemp.set(cx - 13f * esc, cy - 16f * esc,
+                    cx + 13f * esc, cy + 16f * esc)
+                c.drawRoundRect(retTemp, 4f, 4f, p)
+                retTemp.set(cx - 8f * esc, cy - 11f * esc,
+                    cx + 8f * esc, cy + 1f * esc)
+                c.drawRect(retTemp, p)
+                c.drawLine(cx - 6f * esc, cy + 10f * esc,
+                    cx - 6f * esc, cy + 5f * esc, p)
+                p.style = Paint.Style.FILL
+                c.drawCircle(cx - 6f * esc, cy + 4f * esc, 3f * esc, p)
+                c.drawCircle(cx + 5f * esc, cy + 9f * esc, 2.6f * esc, p)
+            }
+            1 -> for (lado in 0..1) {
+                val sg = if (lado == 0) -1 else 1
+                c.drawLine(cx - 13f * esc * sg, cy - 14f * esc,
+                    cx + 10f * esc * sg, cy + 9f * esc, p)
+                c.drawLine(cx + 5f * esc * sg, cy + 12f * esc,
+                    cx + 13f * esc * sg, cy + 4f * esc, p)
+                c.drawLine(cx + 10f * esc * sg, cy + 9f * esc,
+                    cx + 14f * esc * sg, cy + 15f * esc, p)
+            }
+            2 -> {
+                c.drawCircle(cx, cy, 15f * esc, p)
+                c.drawCircle(cx, cy, 9f * esc, p)
+                p.style = Paint.Style.FILL
+                c.drawCircle(cx, cy, 3f * esc, p)
+            }
+            3 -> {
+                caminhoPainel.reset()
+                caminhoPainel.moveTo(cx - 11f * esc, cy - 14f * esc)
+                caminhoPainel.lineTo(cx + 11f * esc, cy - 14f * esc)
+                caminhoPainel.lineTo(cx + 8f * esc, cy + 3f * esc)
+                caminhoPainel.lineTo(cx - 8f * esc, cy + 3f * esc)
+                caminhoPainel.close(); c.drawPath(caminhoPainel, p)
+                retTemp.set(cx - 18f * esc, cy - 13f * esc,
+                    cx - 6f * esc, cy + 1f * esc)
+                c.drawArc(retTemp, 90f, 180f, false, p)
+                retTemp.set(cx + 6f * esc, cy - 13f * esc,
+                    cx + 18f * esc, cy + 1f * esc)
+                c.drawArc(retTemp, 270f, 180f, false, p)
+                c.drawLine(cx, cy + 3f * esc, cx, cy + 10f * esc, p)
+                c.drawLine(cx - 9f * esc, cy + 15f * esc,
+                    cx + 9f * esc, cy + 15f * esc, p)
+            }
+            4 -> {
+                for (k in 0 until 8) {
+                    val ang = k * 0.7854f
+                    c.drawLine(cx + cos(ang) * 10f * esc,
+                        cy + sin(ang) * 10f * esc,
+                        cx + cos(ang) * 16f * esc,
+                        cy + sin(ang) * 16f * esc, p)
+                }
+                c.drawCircle(cx, cy, 11f * esc, p)
+                p.style = Paint.Style.FILL
+                c.drawCircle(cx, cy, 4f * esc, p)
+            }
+            5 -> {
+                c.drawCircle(cx - 9f * esc, cy - 8f * esc, 6f * esc, p)
+                c.drawCircle(cx + 9f * esc, cy - 8f * esc, 6f * esc, p)
+                c.drawCircle(cx, cy - 10f * esc, 7f * esc, p)
+                retTemp.set(cx - 17f * esc, cy - 2f * esc,
+                    cx + 17f * esc, cy + 22f * esc)
+                c.drawArc(retTemp, 180f, 180f, false, p)
+            }
+            6 -> {
+                c.drawLine(cx, cy - 16f * esc, cx, cy + 16f * esc, p)
+                caminhoPainel.reset()
+                caminhoPainel.moveTo(cx, cy - 16f * esc)
+                caminhoPainel.lineTo(cx + 11f * esc, cy - 8f * esc)
+                caminhoPainel.lineTo(cx, cy)
+                caminhoPainel.lineTo(cx + 11f * esc, cy + 8f * esc)
+                caminhoPainel.lineTo(cx, cy + 16f * esc)
+                c.drawPath(caminhoPainel, p)
+                c.drawLine(cx - 9f * esc, cy - 9f * esc,
+                    cx + 11f * esc, cy + 8f * esc, p)
+                c.drawLine(cx - 9f * esc, cy + 9f * esc,
+                    cx + 11f * esc, cy - 8f * esc, p)
+            }
+            7 -> {
+                for (k in 0..2) {
+                    val rr = 16f - k * 5f
+                    retTemp.set(cx - rr * esc, cy - rr * esc + 6f * esc,
+                        cx + rr * esc, cy + rr * esc + 6f * esc)
+                    c.drawArc(retTemp, 205f, 130f, false, p)
+                }
+                p.style = Paint.Style.FILL
+                c.drawCircle(cx, cy + 12f * esc, 3f * esc, p)
+            }
+            else -> {
+                c.drawCircle(cx, cy, 15f * esc, p)
+                retTemp.set(cx - 7f * esc, cy - 15f * esc,
+                    cx + 7f * esc, cy + 15f * esc)
+                c.drawOval(retTemp, p)
+                c.drawLine(cx - 15f * esc, cy, cx + 15f * esc, cy, p)
+            }
+        }
+        p.style = Paint.Style.FILL
+        p.strokeCap = Paint.Cap.BUTT
+    }
+
+    /** Cabecalho das telas internas: titulo grande inclinado,
+     *  filete vermelho/dourado, subtitulo e logo no canto
+     *  (logo sem alteracao). */
+    private fun cabecalhoMenu(c: Canvas, titulo: String, sub: String) {
+        desenharLogoEm(c, 852f, 58f, 104f)
+        textoInclinado(c, titulo, 54f, 66f, 48f, Color.WHITE,
+            Paint.Align.LEFT)
+        caminhoPainel.reset()
+        caminhoPainel.moveTo(56f, 82f); caminhoPainel.lineTo(300f, 82f)
+        caminhoPainel.lineTo(286f, 92f); caminhoPainel.lineTo(48f, 92f)
+        caminhoPainel.close()
+        p.color = Color.rgb(220, 38, 38); c.drawPath(caminhoPainel, p)
+        caminhoPainel.reset()
+        caminhoPainel.moveTo(306f, 82f); caminhoPainel.lineTo(360f, 82f)
+        caminhoPainel.lineTo(346f, 92f); caminhoPainel.lineTo(292f, 92f)
+        caminhoPainel.close()
+        p.color = Color.rgb(250, 204, 21); c.drawPath(caminhoPainel, p)
+        texto(c, sub, 56f, 120f, 17f, Color.rgb(200, 180, 230),
+            Paint.Align.LEFT, negrito = false)
+    }
+
+    /** Botao VOLTAR inclinado padrao dos menus. */
+    private fun botaoVoltarMenu(c: Canvas, chave: String,
+            cx: Float = 480f, cy: Float = 495f,
+            largura: Float = 210f, rotulo: String = "◀  VOLTAR") {
+        botoes[chave] = RectF(cx - largura / 2f, cy - 23f,
+            cx + largura / 2f, cy + 23f)
+        painelInclinado(c, cx - largura / 2f, cy - 23f,
+            cx + largura / 2f, cy + 23f, false, 14f)
+        textoInclinado(c, rotulo, cx, cy + 8f, 23f, Color.WHITE)
+    }
+
     private fun desenharGrade(c: Canvas) {
         // Cenario de pratica: grade roxa escura (parede + chao)
         val grad = android.graphics.LinearGradient(0f, 0f, 0f, VH,
@@ -5621,87 +6023,37 @@ class JogoView(context: Context) : View(context) {
         return logoBmp
     }
 
-    private fun desenharLogo(c: Canvas, centroY: Float, altura: Float) {
+    private fun desenharLogoEm(c: Canvas, centroX: Float,
+            centroY: Float, altura: Float) {
         val bmp = obterLogo()
         if (bmp == null) {
             // Reserva sem asset: nome novo em duas linhas
-            texto(c, "AQUELA GALERA", 480f, centroY - altura * 0.08f,
-                altura * 0.30f, Color.rgb(168, 85, 247))
-            texto(c, "THE FIGHTING GAME", 480f,
+            texto(c, "AQUELA GALERA", centroX,
+                centroY - altura * 0.08f, altura * 0.30f,
+                Color.rgb(168, 85, 247))
+            texto(c, "THE FIGHTING GAME", centroX,
                 centroY + altura * 0.20f, altura * 0.13f,
                 Color.rgb(250, 204, 21))
             return
         }
         val largura = altura * bmp.width / bmp.height
-        // Respiracao leve do brilho, sem deformar o logo
+        // Brilho roxo suave atras, sem deformar nem cercar a
+        // logo de lavaredas (0.18.0: logo/icone sem alteracao)
         val pulso = 0.5f + 0.5f * sin(tempoGlobal * 2f)
         p.style = Paint.Style.FILL
-        p.color = Color.argb((36 + 30 * pulso).toInt(), 249, 115, 22)
-        c.drawCircle(480f, centroY, altura * 0.52f, p)
-        // Lavaredas dancando em volta do logo (titulo e menu)
-        desenharChamasLogo(c, centroY, largura, altura)
+        p.color = Color.argb((26 + 18 * pulso).toInt(), 139, 92, 246)
+        c.drawOval(RectF(centroX - largura * 0.52f,
+            centroY - altura * 0.52f, centroX + largura * 0.52f,
+            centroY + altura * 0.52f), p)
         p.isFilterBitmap = true
-        c.drawBitmap(bmp, null, RectF(480f - largura / 2, centroY - altura / 2,
-            480f + largura / 2, centroY + altura / 2), p)
+        p.colorFilter = null
+        c.drawBitmap(bmp, null, RectF(centroX - largura / 2f,
+            centroY - altura / 2f, centroX + largura / 2f,
+            centroY + altura / 2f), p)
     }
 
-    /** Lavaredas animadas em volta do logo: linguas de fogo dancando
-     *  ao redor das letras (elipse) + brasas orbitando. Pelo
-     *  tempoGlobal, leve (~30 linguas + 18 brasas). Vale pro titulo
-     *  e pro menu, pois os dois chamam desenharLogo. */
-    private fun desenharChamasLogo(c: Canvas, centroY: Float,
-                                   largura: Float, altura: Float) {
-        val t = tempoGlobal
-        val rx = largura * 0.46f
-        val ry = altura * 0.44f
-        p.style = Paint.Style.FILL
-        for (i in 0 until 30) {
-            val ang = i * (6.2832f / 30f)
-            val onda = sin(t * 4.2f + i * 1.9f) * 0.5f +
-                sin(t * 6.7f + i * 0.8f) * 0.5f
-            val comp = altura * (0.10f + 0.07f * (0.5f + 0.5f * onda))
-            val bx = 480f + cos(ang) * rx
-            val by = centroY + sin(ang) * ry
-            // Ponta da lingua: pra fora e pra cima, balancando
-            val px = bx + cos(ang) * comp + onda * altura * 0.03f
-            val py = by + sin(ang) * comp - comp * 0.55f
-            // Base da lingua: tangente a elipse
-            val tx = -sin(ang) * altura * 0.045f
-            val ty = cos(ang) * altura * 0.045f
-            val caminho = Path()
-            caminho.moveTo(bx - tx, by - ty)
-            caminho.quadTo(bx + (px - bx) * 0.4f - tx * 0.5f,
-                by + (py - by) * 0.4f - ty * 0.5f, px, py)
-            caminho.quadTo(bx + (px - bx) * 0.4f + tx * 0.5f,
-                by + (py - by) * 0.4f + ty * 0.5f, bx + tx, by + ty)
-            caminho.close()
-            p.color = Color.argb(110, 220, 38, 38)
-            c.drawPath(caminho, p)
-            val interno = Path()
-            interno.moveTo(bx - tx * 0.55f, by - ty * 0.55f)
-            interno.quadTo(bx + (px - bx) * 0.25f,
-                by + (py - by) * 0.25f, bx + (px - bx) * 0.62f,
-                by + (py - by) * 0.62f)
-            interno.quadTo(bx + (px - bx) * 0.25f + tx * 0.3f,
-                by + (py - by) * 0.25f + ty * 0.3f,
-                bx + tx * 0.55f, by + ty * 0.55f)
-            interno.close()
-            p.color = Color.argb(140, 249, 115, 22)
-            c.drawPath(interno, p)
-        }
-        // Brasas subindo em volta do logo
-        for (i in 0 until 18) {
-            val semente = i * 61.7f
-            val ciclo = (t * (0.14f + (i % 5) * 0.03f) + semente) % 1f
-            val x = 480f + sin(semente * 3.1f) * rx +
-                sin(t * 2.6f + i * 1.7f) * altura * 0.04f
-            val y = centroY + ry - ciclo * altura * 1.05f
-            val alfa = (200 * (1f - ciclo)).toInt()
-            p.color = if (i % 4 == 0) Color.argb(alfa, 250, 204, 21)
-                else Color.argb(alfa, 249, 115, 22)
-            c.drawCircle(x, y, altura * 0.008f + (i % 3) * 1.2f, p)
-        }
-    }
+    private fun desenharLogo(c: Canvas, centroY: Float, altura: Float) =
+        desenharLogoEm(c, 480f, centroY, altura)
 
     /** Fogo espalhado pela tela inteira: linguas de chama nas bordas
      *  (baixo e laterais) + brasas subindo. Desenhado por codigo,
@@ -6355,8 +6707,7 @@ class JogoView(context: Context) : View(context) {
 
     /** Splash da DarknessMetal7: fade in/out em silencio. */
     private fun desenharSplash(c: Canvas) {
-        c.drawColor(Color.rgb(3, 2, 8))
-        desenharChamas(c, 0.35f)
+        desenharFundoMenu(c)
         botoes["pularIntro"] = RectF(0f, 0f, VW, VH)
         val alfa = when {
             tempoTela < 0.6f -> tempoTela / 0.6f
@@ -6402,23 +6753,24 @@ class JogoView(context: Context) : View(context) {
             p.color = Color.argb(tw, 230, 235, 255)
             c.drawCircle(sx, sy, if (i % 7 == 0) 2.2f else 1.3f, p)
         }
-        p.color = Color.argb(46, 220, 230, 255)
-        c.drawCircle(748f, 118f, 92f, p)
-        p.color = Color.argb(70, 230, 238, 255)
-        c.drawCircle(748f, 118f, 64f, p)
-        p.color = Color.rgb(238, 242, 250)
+        p.color = Color.argb(30, 168, 85, 247)
+        c.drawCircle(748f, 118f, 104f, p)
+        p.color = Color.argb(46, 168, 85, 247)
+        c.drawCircle(748f, 118f, 78f, p)
+        p.color = Color.argb(66, 168, 85, 247)
+        c.drawCircle(748f, 118f, 60f, p)
+        p.color = Color.rgb(232, 224, 252)
         c.drawCircle(748f, 118f, 46f, p)
-        p.color = Color.rgb(205, 214, 230)
+        p.color = Color.rgb(202, 188, 238)
         c.drawCircle(732f, 108f, 9f, p)
         c.drawCircle(762f, 134f, 7f, p)
         c.drawCircle(770f, 98f, 5f, p)
         val palcoY = 150f + oy
         if (palcoY < 620f) {
-            caixa(c, RectF(258f, palcoY, 702f, palcoY + 62f),
-                Color.argb(235, 16, 8, 34), Color.rgb(239, 68, 68),
-                8f)
-            texto(c, "SHOW DE METAL", 480f, palcoY + 44f, 40f,
-                Color.rgb(250, 204, 21))
+            painelInclinado(c, 258f, palcoY, 702f, palcoY + 62f,
+                true, 20f)
+            textoInclinado(c, "SHOW DE METAL", 480f, palcoY + 44f,
+                38f, Color.rgb(250, 204, 21))
             p.style = Paint.Style.STROKE; p.strokeWidth = 2f
             p.color = Color.rgb(90, 95, 115)
             for (i in 0..10) c.drawLine(220f + i * 52f,
@@ -6434,7 +6786,9 @@ class JogoView(context: Context) : View(context) {
                 feixe.lineTo(fx + varre + 80f, 468f + oy)
                 feixe.lineTo(fx + varre - 80f, 468f + oy)
                 feixe.close()
-                p.color = Color.argb(24, 255, 220, 160)
+                p.color = if (i % 2 == 0)
+                    Color.argb(20, 255, 220, 160)
+                else Color.argb(22, 168, 85, 247)
                 c.drawPath(feixe, p)
                 p.color = Color.rgb(255, 235, 190)
                 c.drawCircle(fx, palcoY - 14f, 8f, p)
@@ -6522,7 +6876,7 @@ class JogoView(context: Context) : View(context) {
             val x = u.coerceIn(0f, 1f)
             return 1f - (1f - x) * (1f - x) * (1f - x)
         }
-        val camY = suavizar((t - 3.9f) / 3.2f) * 360f
+        val camY = suavizar((t - 3.9f) / 3.2f) * 400f
         desenharPracaNoite(c, camY)
         val chao = 468f + camY
         if (camY < 330f) {
@@ -6539,7 +6893,8 @@ class JogoView(context: Context) : View(context) {
                     if (t > 2.55f) "bloquear" else "idle",
                     ax, chao + 4f, 196f, ax > 480f)
                 if (t > 2.7f && t < 5.6f)
-                    desenharBalao(c, ax, chao - 238f, falas[k])
+                    desenharBalao(c, ax,
+                        chao - 238f - (k % 2) * 34f, falas[k])
             }
             val alexX = 356f + suavizar((t - 1.1f) / 1.1f) * 62f
             val mushiX = 566f + suavizar((t - 2.55f) / 0.45f) * 46f
@@ -6574,29 +6929,43 @@ class JogoView(context: Context) : View(context) {
                 }
                 p.style = Paint.Style.FILL
                 c.drawCircle(ix, iy, 13f * k + 4f, p)
-                textoContornoSelecao(c, "POW!", ix - 6f, iy - 52f,
-                    34f, Color.rgb(250, 204, 21),
-                    Color.rgb(90, 40, 0))
+                textoInclinado(c, "POW!", ix - 62f, iy - 14f,
+                    34f, Color.rgb(250, 204, 21))
             }
-            if (t < 3.9f) {
-                textoContornoSelecao(c, "ALEX x MUSHI", 480f, 62f,
-                    30f, Color.WHITE, Color.rgb(60, 30, 90))
-                texto(c, "na praça, no show de metal", 480f, 90f,
-                    17f, Color.rgb(216, 180, 254), negrito = false)
+            // Plateia do show em silhueta na frente (cabecas e
+            // bracos pra cima), sem cobrir os amigos
+            p.color = Color.rgb(5, 4, 14)
+            for (i in 0 until 22) {
+                val cx = 16f + i * 44f + (i % 3) * 6f
+                val cy = 530f + (i % 4) * 3f + camY
+                if (cy > VH + 40f) continue
+                val pula = sin(tempoGlobal * 5f + i * 1.3f) * 3f
+                c.drawCircle(cx, cy - 9f + pula, 17f, p)
+                c.drawOval(RectF(cx - 26f, cy + 2f + pula,
+                    cx + 26f, cy + 36f + pula), p)
+                if (i % 5 == 2) {
+                    p.strokeWidth = 9f
+                    p.strokeCap = Paint.Cap.ROUND
+                    c.drawLine(cx + 14f, cy + 8f + pula,
+                        cx + 30f, cy - 34f + pula, p)
+                    p.strokeCap = Paint.Cap.BUTT
+                }
             }
         }
         val pl = suavizar((t - 5.6f) / 1.5f)
         if (pl > 0f) {
-            desenharChamas(c, 0.55f * pl)
-            desenharLogo(c, 238f - (1f - pl) * 120f,
-                400f * (0.6f + 0.4f * pl))
-            texto(c, "By DarknessMetal7", 480f, 452f, 22f,
+            desenharLogo(c, 228f - (1f - pl) * 120f,
+                392f * (0.6f + 0.4f * pl))
+            texto(c, "By DarknessMetal7", 480f, 442f, 21f,
                 Color.rgb(216, 180, 254), negrito = false)
         }
-        if (t > 7.4f && (tempoGlobal * 1.4f) % 1f < 0.68f)
-            textoContornoSelecao(c, "TOQUE PARA COMEÇAR", 480f,
-                502f, 38f, Color.rgb(250, 204, 21),
-                Color.rgb(90, 40, 0))
+        if (t > 7.4f) {
+            painelInclinado(c, 280f, 462f, 680f, 514f, true, 22f)
+            val aceso = (tempoGlobal * 1.4f) % 1f < 0.72f
+            textoInclinado(c, "TOQUE PARA COMEÇAR", 480f, 500f,
+                33f, if (aceso) Color.rgb(250, 204, 21)
+                else Color.rgb(255, 240, 190))
+        }
         texto(c, "toque pula a abertura", 480f, 24f, 14f,
             Color.argb(170, 200, 180, 230), negrito = false)
     }
@@ -6604,15 +6973,14 @@ class JogoView(context: Context) : View(context) {
     /** Tabela de pontuacoes estilo fliperama + entrada de
      *  iniciais quando tem recorde novo. */
     private fun desenharPontuacoes(c: Canvas) {
-        desenharGrade(c)
-        desenharChamas(c, 0.6f)
-        desenharLogo(c, 46f, 92f)
-        texto(c, "MELHORES PONTUAÇÕES", 480f, 112f, 34f,
-            Color.rgb(250, 204, 21))
+        desenharFundoMenu(c, comLua = false)
+        cabecalhoMenu(c, "PONTUAÇÕES", "melhores pontuações do arcade")
+        painelInclinado(c, 232f, 128f, 728f,
+            if (entradaRecordePendente) 418f else 478f, false, 20f)
         if (pontuacoesAutomatica)
             botoes["pontuacoesToque"] = RectF(0f, 0f, VW, VH)
         val passo = if (entradaRecordePendente) 26f else 30f
-        val y0 = 142f
+        val y0 = 160f
         for ((i, recorde) in recordes.withIndex()) {
             val y = y0 + i * passo
             val destaque = i == recordeNovoIdx
@@ -6687,11 +7055,7 @@ class JogoView(context: Context) : View(context) {
             if (recordeNovoIdx >= 0)
                 texto(c, "recorde salvo na tabela!", 480f, 484f,
                     19f, Color.rgb(134, 239, 172), negrito = false)
-            val r = RectF(380f, 492f, 580f, 532f)
-            botoes["voltar"] = r
-            caixa(c, r, Color.argb(220, 20, 10, 38),
-                Color.rgb(139, 92, 246), 12f)
-            texto(c, "VOLTAR", 480f, 521f, 24f, Color.WHITE)
+            botaoVoltarMenu(c, "voltar", 480f, 510f)
         }
     }
 
@@ -6705,8 +7069,7 @@ class JogoView(context: Context) : View(context) {
             c.drawBitmap(bmp, null, RectF(0f, 0f, VW, VH), p)
             p.color = Color.argb(150, 5, 3, 12)
             c.drawRect(0f, 0f, VW, VH, p)
-        } else desenharGrade(c)
-        desenharChamas(c, 0.5f)
+        } else desenharFundoMenu(c)
         botoes["endingContinuar"] = RectF(0f, 0f, VW, VH)
         val def = LUTADORES[endingIdx]
         // Campeao em pose de vitoria (mesma pose da tela de
@@ -6723,9 +7086,7 @@ class JogoView(context: Context) : View(context) {
         fase = faseAntiga
         vencedorRound = vencedorAntigo
         // Painel do texto do final
-        caixa(c, RectF(416f, 44f, 932f, 438f),
-            Color.argb(205, 12, 6, 28),
-            Color.rgb(139, 92, 246), 16f)
+        painelInclinado(c, 416f, 44f, 932f, 438f, false, 22f)
         texto(c, "FINAL", 674f, 96f, 42f,
             Color.rgb(250, 204, 21))
         texto(c, if (endingIdx == ASSOMBRADO_IDX)
@@ -6748,22 +7109,39 @@ class JogoView(context: Context) : View(context) {
             674f, 414f, 20f, Color.rgb(250, 204, 21))
         texto(c, "OBRIGADO POR JOGAR!", 480f, 492f, 30f,
             Color.WHITE)
-        val r = RectF(352f, 502f, 608f, 536f)
-        caixa(c, r, Color.rgb(109, 40, 217),
-            Color.rgb(250, 204, 21), 12f)
-        texto(c, "CONTINUAR ▶", 480f, 529f, 22f, Color.WHITE)
+        painelInclinado(c, 352f, 502f, 608f, 536f, true, 16f)
+        textoInclinado(c, "CONTINUAR ▶", 480f, 528f, 22f,
+            Color.WHITE)
     }
 
     private fun desenharCreditos(c: Canvas) {
-        desenharGrade(c); desenharChamas(c,0.6f); desenharLogo(c,145f,260f)
-        texto(c,"CRÉDITOS",480f,316f,44f,Color.WHITE)
-        texto(c,"Aquela Galera The Fighting Game",480f,356f,28f,Color.rgb(250,204,21))
-        texto(c,"By DarknessMetal7",480f,392f,30f,Color.WHITE)
-        texto(c,"Darkness Of The Moon · Batuta, O Barbudo (death metal/punk)",480f,420f,19f,Color.rgb(216,180,254),negrito=false)
-        texto(c,"Nuscas Samambaia (programação, no tempo dele) · Piu Pói Pangua (rap · mordomia · quack!)",480f,446f,19f,Color.rgb(216,180,254),negrito=false)
-        texto(c,"Mushi Sales Mushimba (talento · drama · programação) · Alex Freire (dramático)",480f,470f,19f,Color.rgb(216,180,254),negrito=false)
-        val r=RectF(380f,484f,580f,530f);botoes["voltar"]=r
-        caixa(c,r,Color.argb(200,20,10,38),Color.rgb(139,92,246));texto(c,"VOLTAR",480f,515f,26f,Color.WHITE)
+        desenharFundoMenu(c, comLua = false)
+        cabecalhoMenu(c, "CRÉDITOS", "quem fez o jogo")
+        // Amigos nas laterais, painel com os nomes no meio
+        desenharLutador(c, lutadorMenu(0), 104f, 540f, 1, 0.72f,
+            idleForcado = true)
+        desenharLutador(c, lutadorMenu(5), 856f, 540f, -1, 0.72f,
+            idleForcado = true)
+        val deslize = (1f - entradaMenu(0f)) * 36f
+        painelInclinado(c, 196f, 140f + deslize, 764f, 452f + deslize,
+            false, 22f)
+        desenharLogo(c, 208f + deslize, 150f)
+        textoInclinado(c, "Aquela Galera The Fighting Game", 480f,
+            310f + deslize, 27f, Color.rgb(250, 204, 21))
+        texto(c, "By DarknessMetal7", 480f, 344f + deslize, 26f,
+            Color.WHITE)
+        texto(c, "Darkness Of The Moon · Batuta, O Barbudo " +
+            "(death metal/punk)", 480f, 378f + deslize, 17f,
+            Color.rgb(216, 180, 254), negrito = false)
+        texto(c, "Nuscas Samambaia (programação, no tempo dele) · " +
+            "Piu Pói Pangua (rap · mordomia · quack!)", 480f,
+            402f + deslize, 17f, Color.rgb(216, 180, 254),
+            negrito = false)
+        texto(c, "Mushi Sales Mushimba (talento · drama · " +
+            "programação) · Alex Freire (dramático)", 480f,
+            426f + deslize, 17f, Color.rgb(216, 180, 254),
+            negrito = false)
+        botaoVoltarMenu(c, "voltar", 480f, 495f)
     }
 
     /** Titulo mais legal (0.16.0): mesma praca a noite da
@@ -6771,79 +7149,72 @@ class JogoView(context: Context) : View(context) {
      *  dos amigos embaixo (sprites do jogo) e placa inclinada
      *  TOQUE PARA COMECAR piscando. */
     private fun desenharTitulo(c: Canvas) {
-        desenharPracaNoite(c, 360f)
-        desenharChamas(c, 0.7f)
+        // Mesmo ceu ao luar do fim da intro (camera ja subiu),
+        // logo grande intacta, amigos fieis emoldurando dos
+        // lados e placa inclinada pulsante (0.18.0, sem chamas)
+        desenharPracaNoite(c, 400f)
         botoes["comecar"] = RectF(0f, 0f, VW, VH)
-        desenharLogo(c, 196f, 392f)
-        texto(c, "By DarknessMetal7", 480f, 414f, 21f,
+        desenharLogo(c, 182f, 330f)
+        texto(c, "By DarknessMetal7", 480f, 366f, 20f,
             Color.rgb(216, 180, 254), negrito = false)
-        p.color = Color.argb(90, 4, 2, 12)
-        c.drawRect(0f, 430f, VW, VH, p)
         for (i in 0..5) {
-            val ax = 118f + i * 145f
-            val lut = Lutador(LUTADORES[i], ax,
-                if (ax < 480f) 0 else 1, skinEscolhida[i])
-            desenharLutador(c, lut, ax, VH + 26f,
-                if (ax < 480f) 1 else -1, 0.34f)
+            val ax = posicoesTitulo[i]
+            val sobe = (1f - entradaMenu(i * 0.06f)) * 30f
+            p.color = Color.argb(140, 0, 0, 0)
+            c.drawOval(RectF(ax - 46f, 538f, ax + 46f, 552f), p)
+            desenharLutador(c, lutadorMenu(i), ax, 552f + sobe,
+                if (ax < 480f) 1 else -1, 0.48f, idleForcado = true)
         }
-        if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
-            val placa = Path()
-            placa.moveTo(252f, 438f); placa.lineTo(730f, 438f)
-            placa.lineTo(708f, 486f); placa.lineTo(230f, 486f)
-            placa.close()
-            p.color = Color.argb(225, 76, 18, 120)
-            c.drawPath(placa, p)
-            p.style = Paint.Style.STROKE; p.strokeWidth = 3f
-            p.color = Color.rgb(250, 204, 21); c.drawPath(placa, p)
-            p.style = Paint.Style.FILL
-            texto(c, "TOQUE PARA COMEÇAR", 480f, 474f, 38f,
-                Color.rgb(250, 204, 21))
-        }
-        texto(c, "versão 0.17.0 · sem tocar, a demonstração " +
-            "começa sozinha", 480f, 520f, 16f,
-            Color.rgb(190, 175, 220), negrito = false)
+        painelInclinado(c, 330f, 392f, 630f, 444f, true, 22f)
+        val aceso = (tempoGlobal * 1.4f) % 1f < 0.72f
+        textoInclinado(c, "TOQUE PARA COMEÇAR", 480f, 428f, 30f,
+            if (aceso) Color.rgb(250, 204, 21)
+            else Color.rgb(255, 240, 190))
+        retTemp.set(292f, 452f, 668f, 478f)
+        p.color = Color.argb(190, 10, 8, 24)
+        c.drawRoundRect(retTemp, 8f, 8f, p)
+        texto(c, "sem tocar, a demonstração começa sozinha", 480f,
+            471f, 15f, Color.rgb(200, 180, 230), negrito = false)
+        texto(c, "versão 0.18.0", 36f, 34f, 15f,
+            Color.rgb(200, 180, 230), Paint.Align.LEFT,
+            negrito = false)
     }
 
     private fun desenharMenu(c: Canvas) {
-        desenharGrade(c)
-        desenharChamas(c, 0.72f)
-        desenharLogo(c, 72f, 150f)
-        texto(c, "By DarknessMetal7", 480f, 162f, 15f,
-            Color.rgb(216, 180, 254), negrito = false)
-        // Opcoes em paineis inclinados, mesmo estilo do titulo
-        // (0.17.0: 6 itens - 3 CONTRA 3 e 2 JOGADORES viraram
-        // formatos dentro do ARCADE e do VS)
-        val descricoes = listOf("1v1 · 2v2 · 3v3 + chefão",
-            "CPU ou jogador · 1v1 · 2v2 · 3v3",
-            "aprenda os golpes", "recordes",
-            "tempo, som e cenário", "quem fez o jogo")
+        // Menu moderno (0.18.0) combinando com a logo opcao 1:
+        // logo a esquerda, opcoes em paineis inclinados com
+        // icone e descricao, amigos fieis grandes a direita
+        // (Batuta, Darkness magrinho de cabelao roxo e Alex),
+        // fundo luar/praca/show metal, sem chamas nas pontas.
+        // Itens entram deslizando um apos o outro.
+        desenharFundoMenu(c)
+        val deslizeDir = (1f - entradaMenu(0.08f)) * 70f
+        desenharLutador(c, lutadorMenu(1), 618f + deslizeDir, 530f,
+            1, 0.74f, idleForcado = true)
+        desenharLutador(c, lutadorMenu(5), 884f + deslizeDir, 530f,
+            -1, 0.78f, idleForcado = true)
+        desenharLutador(c, lutadorMenu(0), 752f + deslizeDir, 540f,
+            -1, 1.0f, idleForcado = true)
+        desenharLogoEm(c, 288f, 104f, 196f)
         for ((i, nome) in opcoesMenu.withIndex()) {
-            val y = 176f + i * 52f
-            val r = RectF(202f, y, 758f, y + 46f)
-            botoes["menu$i"] = r
-            val caminho = Path()
-            caminho.moveTo(r.left + 26f, r.top)
-            caminho.lineTo(r.right, r.top)
-            caminho.lineTo(r.right - 26f, r.bottom)
-            caminho.lineTo(r.left, r.bottom)
-            caminho.close()
-            p.style = Paint.Style.FILL
-            p.color = Color.argb(215, 20, 10, 38)
-            c.drawPath(caminho, p)
-            p.style = Paint.Style.STROKE
-            p.strokeWidth = 3f
-            p.color = Color.rgb(139, 92, 246)
-            c.drawPath(caminho, p)
-            p.style = Paint.Style.FILL
-            p.color = Color.rgb(109, 40, 217)
-            c.drawRect(r.left + 16f, r.top + 7f, r.left + 27f, r.bottom - 7f, p)
-            texto(c, "▶", r.left + 58f, y + 32f, 24f, Color.rgb(250, 204, 21))
-            texto(c, nome, 330f, y + 32f, 29f, Color.WHITE, Paint.Align.LEFT)
-            texto(c, descricoes[i], r.right - 34f, y + 30f, 16f,
-                Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
+            val y = 214f + i * 50f
+            val deslize = (1f - entradaMenu(i * 0.07f)) * -52f
+            botoes["menu$i"] = RectF(48f, y, 528f, y + 43f)
+            painelInclinado(c, 48f + deslize, y, 528f + deslize,
+                y + 43f, i == 0, 18f)
+            iconeMenu(c, i, 94f + deslize, y + 21f,
+                if (i == 0) Color.rgb(250, 204, 21)
+                else Color.rgb(216, 180, 254), 0.95f)
+            textoInclinado(c, nome, 128f + deslize, y + 31f, 27f,
+                Color.WHITE, Paint.Align.LEFT)
+            texto(c, descricoesMenu[i], 488f + deslize, y + 28f,
+                14f, if (i == 0) Color.rgb(255, 236, 170)
+                else Color.rgb(200, 180, 230), Paint.Align.RIGHT,
+                negrito = false)
         }
-        texto(c, "versão 0.17.0 - toque numa opção", 480f, 524f, 16f,
-            Color.rgb(180, 160, 210), negrito = false)
+        texto(c, "versão 0.18.0 · toque numa opção", 52f, 532f,
+            14f, Color.rgb(200, 180, 230), Paint.Align.LEFT,
+            negrito = false)
     }
 
     /**
@@ -6858,86 +7229,88 @@ class JogoView(context: Context) : View(context) {
     private val lutadoresFormato = mutableListOf<Lutador>()
 
     private fun desenharFormato(c: Canvas) {
-        desenharGrade(c)
-        desenharChamas(c, 0.72f)
-        desenharLogo(c, 62f, 128f)
-        textoContornoSelecao(c,
-            if (formatoParaArcade) "ARCADE" else "VS",
-            480f, 168f, 44f, Color.WHITE,
-            Color.rgb(109, 40, 217))
-        texto(c, if (formatoParaArcade)
-            "escolha o formato da escada até o chefão"
-            else "escolha o formato da luta",
-            480f, 194f, 18f, Color.rgb(200, 180, 230),
-            negrito = false)
-        val formatos = listOf(
-            Triple(1, "SOLO", "você sozinho contra um"),
-            Triple(2, "DUPLA", "dois de cada lado, na ordem"),
-            Triple(3, "TEAM", "time de três, estilo KOF"))
-        for ((i, formato) in formatos.withIndex()) {
-            val (n, nome, descricao) = formato
+        // Cartoes inclinados grandes (0.18.0): o formato
+        // escolhido levanta e ganha borda dourada pulsante;
+        // no VS a barra de baixo alterna VS CPU / VS JOGADOR
+        // nas setas dos lados (mesma logica da 0.17.0)
+        desenharFundoMenu(c, comLua = false)
+        cabecalhoMenu(c, if (formatoParaArcade) "ARCADE" else "VS",
+            if (formatoParaArcade)
+                "escolha o formato da escada até o chefão"
+            else "escolha o formato da luta")
+        for (i in 0..2) {
+            val n = i + 1
+            val nome = nomeFormato(n)
+            val descricao = when (n) {
+                1 -> "você sozinho contra um"
+                2 -> "dois de cada lado, na ordem"
+                else -> "time de três, estilo KOF"
+            }
             val x0 = 52f + i * 296f
-            val r = RectF(x0, 212f, x0 + 272f, 392f)
-            botoes["formato$n"] = r
             val destaque = n == formatoN
-            caixa(c, r, if (destaque) Color.argb(235, 52, 16, 96)
-                else Color.argb(220, 20, 10, 38),
-                if (destaque) Color.rgb(250, 204, 21)
-                else Color.rgb(139, 92, 246), 16f)
-            textoContornoSelecao(c, "$n VS $n", r.centerX(),
-                262f, 40f, Color.WHITE, Color.rgb(109, 40, 217))
-            texto(c, nome, r.centerX(), 294f, 24f,
+            val sobe = (1f - entradaMenu(i * 0.09f)) * 30f
+            val topo = 130f - (if (destaque) 7f else 0f) + sobe
+            botoes["formato$n"] = RectF(x0, 123f, x0 + 272f, 386f)
+            if (destaque) {
+                p.color = Color.argb(60, 250, 204, 21)
+                c.drawOval(RectF(x0 + 26f, 368f + sobe,
+                    x0 + 246f, 402f + sobe), p)
+            }
+            painelInclinado(c, x0, topo, x0 + 272f, 386f + sobe,
+                destaque, 22f)
+            textoInclinado(c, "$n VS $n", x0 + 136f, topo + 54f,
+                42f, Color.WHITE)
+            texto(c, nome, x0 + 136f, topo + 86f, 23f,
                 Color.rgb(250, 204, 21))
             for (k in 0 until n) {
-                val ax = r.centerX() + (k - (n - 1) / 2f) * 72f
+                val ax = x0 + 136f + (k - (n - 1) / 2f) * 84f
                 val idx = (i * 2 + k) % 6
-                while (lutadoresFormato.size <= idx)
-                    lutadoresFormato.add(Lutador(
-                        LUTADORES[lutadoresFormato.size], 0f, 0, 1))
-                val lut = lutadoresFormato[idx]
-                lut.skin = skinEscolhida[idx]
-                // Respiracao leve do cartao em destaque
-                val sobe = if (destaque)
+                val respiro = if (destaque)
                     sin(tempoGlobal * 3.2f + k) * 3f else 0f
-                desenharLutador(c, lut, ax, 372f + sobe, 1,
-                    0.24f, idleForcado = true)
+                desenharLutador(c, lutadorMenu(idx), ax,
+                    362f + sobe + respiro, 1, 0.38f,
+                    idleForcado = true)
             }
-            texto(c, descricao, r.centerX(), 386f, 14f,
+            texto(c, descricao, x0 + 136f, 380f + sobe, 14f,
                 Color.rgb(200, 180, 230), negrito = false)
         }
         if (!formatoParaArcade) {
-            val barra = RectF(202f, 408f, 758f, 466f)
+            val barra = RectF(202f, 402f, 758f, 458f)
             botoes["vsTipo"] = barra
-            caixa(c, barra, Color.argb(235, 20, 10, 38),
-                Color.rgb(250, 204, 21), 14f)
-            val esq = RectF(barra.left, barra.top,
+            botoes["vsTipoEsq"] = RectF(barra.left, barra.top,
                 barra.left + 84f, barra.bottom)
-            val dir = RectF(barra.right - 84f, barra.top,
+            botoes["vsTipoDir"] = RectF(barra.right - 84f, barra.top,
                 barra.right, barra.bottom)
-            botoes["vsTipoEsq"] = esq
-            botoes["vsTipoDir"] = dir
-            p.color = Color.rgb(109, 40, 217)
-            c.drawRect(esq, p); c.drawRect(dir, p)
-            texto(c, "◀", esq.centerX(), 449f, 30f, Color.WHITE)
-            texto(c, "▶", dir.centerX(), 449f, 30f, Color.WHITE)
-            texto(c, if (vsContraJogador) "VS JOGADOR"
-                else "VS CPU", 480f, 442f, 32f, Color.WHITE)
+            painelInclinado(c, barra.left, barra.top, barra.right,
+                barra.bottom, true, 18f)
+            for (lado in 0..1) {
+                val cx = if (lado == 0) 244f else 716f
+                caminhoPainel.reset()
+                caminhoPainel.moveTo(cx - 26f, 408f)
+                caminhoPainel.lineTo(cx + 26f, 408f)
+                caminhoPainel.lineTo(cx + 18f, 452f)
+                caminhoPainel.lineTo(cx - 34f, 452f)
+                caminhoPainel.close()
+                p.color = Color.rgb(109, 40, 217)
+                c.drawPath(caminhoPainel, p)
+                texto(c, if (lado == 0) "◀" else "▶", cx - 4f,
+                    440f, 26f, Color.WHITE)
+            }
+            textoInclinado(c, if (vsContraJogador) "VS JOGADOR"
+                else "VS CPU", 480f, 436f, 31f, Color.WHITE)
             texto(c, if (vsContraJogador)
                 "contra um amigo, cada um no seu aparelho"
                 else "você monta os dois times",
-                480f, 462f, 14f, Color.rgb(200, 180, 230),
+                480f, 454f, 14f, Color.rgb(200, 180, 230),
                 negrito = false)
         } else {
+            painelInclinado(c, 202f, 402f, 758f, 458f, false, 18f)
             texto(c, "eliminação estilo KOF: quem vence fica " +
                 "em campo com a vida restante +15%",
-                480f, 440f, 17f, Color.rgb(200, 180, 230),
+                480f, 438f, 16f, Color.rgb(200, 180, 230),
                 negrito = false)
         }
-        val rVoltar = RectF(380f, 478f, 580f, 526f)
-        botoes["voltar"] = rVoltar
-        caixa(c, rVoltar, Color.argb(220, 20, 10, 38),
-            Color.rgb(139, 92, 246), 12f)
-        texto(c, "◀ VOLTAR", 480f, 511f, 24f, Color.WHITE)
+        botaoVoltarMenu(c, "voltar", 480f, 495f)
     }
 
     /** Quebra texto longo em linhas pra caber na tela PvP. */
@@ -6959,49 +7332,64 @@ class JogoView(context: Context) : View(context) {
 
     private fun botaoPvp(c: Canvas, chave: String, y: Float,
             titulo: String, descricao: String,
-            destaque: Boolean = false, altura: Float = 74f) {
-        val r = RectF(212f, y, 748f, y + altura)
+            destaque: Boolean = false, icone: Int = -1) {
+        val r = RectF(196f, y, 764f, y + 64f)
         botoes[chave] = r
-        caixa(c, r, if (destaque) Color.rgb(109, 40, 217)
-            else Color.argb(225, 20, 10, 38),
+        painelInclinado(c, r.left, r.top, r.right, r.bottom,
+            destaque, 20f)
+        if (icone >= 0) iconeMenu(c, icone, 252f, y + 32f,
             if (destaque) Color.rgb(250, 204, 21)
-            else Color.rgb(139, 92, 246), 14f)
-        texto(c, titulo, 480f, y + altura / 2f -
-            if (descricao.isEmpty()) -10f else 1f, 30f, Color.WHITE)
-        if (descricao.isNotEmpty()) {
-            texto(c, descricao, 480f, y + altura - 13f, 16f,
-                Color.rgb(216, 180, 254), negrito = false)
+            else Color.rgb(216, 180, 254), 1.15f)
+        if (descricao.isEmpty()) {
+            textoInclinado(c, titulo, 480f, y + 41f, 26f,
+                Color.WHITE)
+        } else {
+            textoInclinado(c, titulo, 292f, y + 32f, 26f,
+                Color.WHITE, Paint.Align.LEFT)
+            texto(c, descricao, 294f, y + 55f, 15f,
+                Color.rgb(200, 180, 230), Paint.Align.LEFT,
+                negrito = false)
+            texto(c, "›", 724f, y + 44f, 34f,
+                if (destaque) Color.rgb(250, 204, 21)
+                else Color.rgb(216, 180, 254))
         }
     }
 
-    /** Tela 2 JOGADORES: LOCAL SEM INTERNET / BLUETOOTH /
-     *  ONLINE, depois
-     *  CRIAR SALA / ENTRAR NA SALA e o status da conexao. */
+    /** Tela VS JOGADOR (0.18.0): conexoes em paineis
+     *  inclinados com icone (Bluetooth local, Wireless/
+     *  Wi-Fi Direct sem internet, Wi-Fi com internet pelo
+     *  IP), depois CRIAR SALA / ENTRAR NA SALA e o status.
+     *  Amigos fieis nas laterais. Logica igual a 0.17.0. */
     private fun desenharPvp(c: Canvas) {
-        desenharGrade(c)
-        desenharChamas(c, 0.6f)
-        desenharLogo(c, 72f, 150f)
-        texto(c, "VS JOGADOR · " + rotuloFormato(), 480f, 176f,
-            38f, Color.WHITE)
+        desenharFundoMenu(c, comLua = false)
+        desenharLutador(c, lutadorMenu(0), 92f, 540f, 1, 0.72f,
+            idleForcado = true)
+        desenharLutador(c, lutadorMenu(5), 868f, 540f, -1, 0.72f,
+            idleForcado = true)
+        cabecalhoMenu(c, "VS JOGADOR",
+            rotuloFormato() + " — jogue contra um amigo, " +
+                "cada um no seu celular")
         when (pvpEtapa) {
             0 -> {
-                texto(c, "jogue contra um amigo, cada um no seu celular",
-                    480f, 206f, 18f, Color.rgb(200, 180, 230),
-                    negrito = false)
-                botaoPvp(c, "pvpBluetooth", 214f,
+                botaoPvp(c, "pvpBluetooth", 132f,
                     "BLUETOOTH (LOCAL)",
                     "lado a lado pelo Bluetooth, sem internet",
-                    altura = 62f)
-                botaoPvp(c, "pvpLocal", 284f,
+                    icone = 6)
+                botaoPvp(c, "pvpLocal", 208f,
                     "WIRELESS / WI-FI DIRECT",
                     "sem internet, lado a lado, sem roteador",
-                    destaque = true, altura = 62f)
-                botaoPvp(c, "pvpOnline", 354f,
+                    destaque = true, icone = 7)
+                botaoPvp(c, "pvpOnline", 284f,
                     "WI-FI COM INTERNET",
                     "online pelo IP do amigo (porta $PVP_PORTA)",
-                    altura = 62f)
-                botaoPvp(c, "pvpVoltar", 424f, "VOLTAR", "",
-                    altura = 62f)
+                    icone = 8)
+                botaoPvp(c, "pvpVoltar", 360f, "◀  VOLTAR", "")
+                retTemp.set(252f, 438f, 708f, 466f)
+                p.color = Color.argb(190, 10, 8, 24)
+                c.drawRoundRect(retTemp, 8f, 8f, p)
+                texto(c, "um cria a sala e o outro entra — " +
+                    "os dois na mesma versão", 480f, 458f, 15f,
+                    Color.rgb(200, 180, 230), negrito = false)
             }
             1 -> {
                 texto(c, when {
@@ -7011,43 +7399,48 @@ class JogoView(context: Context) : View(context) {
                         "a sala e o outro entra, por perto"
                     else -> "WI-FI COM INTERNET: um cria a sala " +
                         "e passa o IP pro outro"
-                },
-                    480f, 206f, 18f, Color.rgb(200, 180, 230),
+                }, 480f, 148f, 17f, Color.rgb(200, 180, 230),
                     negrito = false)
-                botaoPvp(c, "pvpCriar", 228f, "CRIAR SALA",
+                botaoPvp(c, "pvpCriar", 168f, "CRIAR SALA",
                     "você é o PLAYER 1 e escolhe cenário e tempo",
-                    destaque = true)
-                botaoPvp(c, "pvpEntrar", 318f, "ENTRAR NA SALA",
-                    "você é o PLAYER 2")
-                botaoPvp(c, "pvpVoltar", 408f, "VOLTAR", "")
+                    destaque = true, icone = 5)
+                botaoPvp(c, "pvpEntrar", 252f, "ENTRAR NA SALA",
+                    "você é o PLAYER 2", icone = 1)
+                botaoPvp(c, "pvpVoltar", 336f, "◀  VOLTAR", "")
             }
             else -> {
-                texto(c, when {
+                textoInclinado(c, when {
                     pvpBluetooth -> "BLUETOOTH (LOCAL)"
                     pvpLocal -> "WIRELESS / WI-FI DIRECT"
                     else -> "WI-FI COM INTERNET"
-                }, 480f, 206f, 18f,
-                    Color.rgb(250, 204, 21))
+                }, 480f, 152f, 26f, Color.rgb(250, 204, 21))
+                painelInclinado(c, 226f, 172f, 734f, 416f,
+                    false, 20f)
                 // Status claro em pt-BR + detalhe (IP, aparelho...)
-                var y = 248f
-                for (linhaTxt in quebrarTexto(pvpStatus, 46)) {
+                var y = 224f
+                for (linhaTxt in quebrarTexto(pvpStatus, 40)) {
                     texto(c, linhaTxt, 480f, y, 25f, Color.WHITE)
                     y += 33f
                 }
                 if (pvpDetalhe.isNotEmpty()) {
                     y += 8f
-                    for (linhaTxt in quebrarTexto(pvpDetalhe, 58)) {
+                    for (linhaTxt in quebrarTexto(pvpDetalhe, 50)) {
                         texto(c, linhaTxt, 480f, y, 17f,
                             Color.rgb(200, 180, 230), negrito = false)
                         y += 24f
                     }
                 }
-                if ((tempoGlobal * 1.4f) % 1f < 0.68f &&
-                    !pvpConectado) {
-                    texto(c, "• • •", 480f, 424f, 26f,
-                        Color.rgb(250, 204, 21))
+                if (!pvpConectado) {
+                    // Pontinhos de espera animados
+                    for (i in 0..2) {
+                        val aceso = ((tempoGlobal * 2.2f).toInt() % 3) == i
+                        p.color = if (aceso)
+                            Color.rgb(250, 204, 21)
+                        else Color.argb(90, 250, 204, 21)
+                        c.drawCircle(456f + i * 24f, 392f, 6f, p)
+                    }
                 }
-                botaoPvp(c, "pvpCancelar", 440f, "CANCELAR",
+                botaoPvp(c, "pvpCancelar", 436f, "CANCELAR",
                     "encerra a conexão e volta ao menu")
             }
         }
@@ -7057,9 +7450,8 @@ class JogoView(context: Context) : View(context) {
     private fun desenharConexaoPerdida(c: Canvas) {
         p.color = Color.argb(185, 0, 0, 0)
         c.drawRect(0f, 0f, VW, VH, p)
-        caixa(c, RectF(190f, 150f, 770f, 400f),
-            Color.argb(245, 20, 10, 38), Color.rgb(239, 68, 68), 18f)
-        texto(c, "CONEXÃO PERDIDA", 480f, 212f, 42f,
+        painelInclinado(c, 190f, 150f, 770f, 400f, true, 22f)
+        textoInclinado(c, "CONEXÃO PERDIDA", 480f, 212f, 42f,
             Color.rgb(248, 113, 113))
         var y = 254f
         for (linhaTxt in quebrarTexto(pvpMotivoPerda, 44)) {
@@ -7067,11 +7459,10 @@ class JogoView(context: Context) : View(context) {
                 negrito = false)
             y += 30f
         }
-        val r = RectF(310f, 318f, 650f, 374f)
-        botoes["pvpMenuPerda"] = r
-        caixa(c, r, Color.rgb(109, 40, 217),
-            Color.rgb(250, 204, 21), 14f)
-        texto(c, "VOLTAR AO MENU", 480f, 354f, 27f, Color.WHITE)
+        botoes["pvpMenuPerda"] = RectF(310f, 318f, 650f, 374f)
+        painelInclinado(c, 310f, 318f, 650f, 374f, true, 16f)
+        textoInclinado(c, "VOLTAR AO MENU", 480f, 355f, 27f,
+            Color.WHITE)
     }
 
 
@@ -7191,46 +7582,25 @@ class JogoView(context: Context) : View(context) {
     /** Fundo de arena da selecao: trelica, holofotes e brilho
      *  roxo/azul, so os efeitos/iluminacao/cores sao nossos. */
     private fun desenharFundoSelecao(c: Canvas) {
-        val grad = android.graphics.LinearGradient(0f, 0f, 0f, VH,
-            Color.rgb(18, 14, 48), Color.rgb(5, 3, 16),
-            android.graphics.Shader.TileMode.CLAMP)
-        p.shader = grad
+        // Mesmo fundo luar/praca dos menus (0.18.0) com os
+        // holofotes da arena por cima, sem chamas
+        desenharFundoMenu(c)
+        p.color = Color.argb(70, 5, 3, 16)
         c.drawRect(0f, 0f, VW, VH, p)
-        p.shader = null
-        p.color = Color.argb(64, 88, 28, 135)
-        c.drawOval(RectF(225f, 35f, 735f, 475f), p)
-        // Trelica do teto da arena
-        p.style = Paint.Style.STROKE
-        p.strokeWidth = 2f
-        p.color = Color.argb(90, 125, 211, 252)
-        c.drawLine(0f, 24f, VW, 24f, p)
-        c.drawLine(0f, 54f, VW, 54f, p)
-        var x = -40f
-        while (x < VW) {
-            c.drawLine(x, 0f, x + 70f, 58f, p)
-            c.drawLine(x + 70f, 0f, x, 58f, p)
-            x += 80f
-        }
-        p.style = Paint.Style.FILL
-        // Holofotes com feixes sobre a grade
-        for (hx in listOf(300f, 480f, 660f)) {
-            val feixe = Path()
-            feixe.moveTo(hx, 66f)
-            feixe.lineTo(hx - 115f, 435f)
-            feixe.lineTo(hx + 115f, 435f)
-            feixe.close()
+        for (i in 0..2) {
+            val hx = 300f + i * 180f
+            caminhoPainel.reset()
+            caminhoPainel.moveTo(hx, 66f)
+            caminhoPainel.lineTo(hx - 115f, 435f)
+            caminhoPainel.lineTo(hx + 115f, 435f)
+            caminhoPainel.close()
             p.color = Color.argb(26, 125, 211, 252)
-            c.drawPath(feixe, p)
+            c.drawPath(caminhoPainel, p)
             p.color = Color.argb(70, 125, 211, 252)
             c.drawCircle(hx, 82f, 30f, p)
             p.color = Color.argb(205, 205, 242, 255)
             c.drawCircle(hx, 82f, 15f, p)
         }
-        // Chao escuro refletindo a luz da arena
-        p.color = Color.argb(130, 10, 5, 26)
-        c.drawRect(0f, 452f, VW, VH, p)
-        p.color = Color.argb(150, 168, 85, 247)
-        c.drawRect(0f, 452f, VW, 455f, p)
     }
 
     /** Quadrinho da grade: rosto/ombros do sprite idle preenchendo
@@ -7283,41 +7653,35 @@ class JogoView(context: Context) : View(context) {
 
     /** "?" preto com vermelho e efeito de chamas (centro da grade):
      *  tocar gira a roleta e sorteia o personagem. */
-    private fun desenharInterrogacaoChamas(c: Canvas, r: RectF) {
-        // Brilho vermelho atras da celula
-        p.color = Color.argb(90, 220, 38, 38)
-        c.drawOval(RectF(r.left - 14f, r.top - 14f, r.right + 14f, r.bottom + 14f), p)
-        caixa(c, r, Color.rgb(5, 2, 2),
-            if (roletaAtiva) Color.rgb(250, 204, 21) else Color.rgb(220, 38, 38), 6f)
-        // Chamas subindo do fundo da celula, tremulando
+    private fun desenharInterrogacao(c: Canvas, r: RectF) {
+        // "?" dourado sobre cortes diagonais roxo/vermelho
+        // limpos (0.18.0, sem chamas): tocar gira a roleta
+        p.color = Color.argb(70, 220, 38, 38)
+        c.drawOval(RectF(r.left - 14f, r.top - 14f,
+            r.right + 14f, r.bottom + 14f), p)
+        caixa(c, r, Color.rgb(8, 5, 20),
+            if (roletaAtiva) Color.rgb(250, 204, 21)
+            else Color.rgb(220, 38, 38), 6f)
         c.save()
-        c.clipRect(RectF(r.left + 2f, r.top + 2f, r.right - 2f, r.bottom - 2f))
-        val coresChama = listOf(Color.rgb(185, 28, 28),
-            Color.rgb(234, 88, 12), Color.rgb(250, 204, 21))
-        for ((camada, cor) in coresChama.withIndex()) {
-            p.color = cor
-            val baseY = r.bottom - 2f
-            val alturaBase = (r.height() * (0.78f - camada * 0.18f))
-            for (i in 0..6) {
-                val cx = r.left + 8f + i * (r.width() - 16f) / 6f
-                val tremula = sin(tempoGlobal * 11f + i * 1.7f + camada) * 7f
-                val altura = alturaBase + tremula -
-                    abs(i - 3) * 5f
-                val largura = 11f - camada * 2.5f
-                val chama = Path()
-                chama.moveTo(cx - largura, baseY)
-                chama.quadTo(cx - largura, baseY - altura * 0.55f,
-                    cx + tremula * 0.4f, baseY - altura)
-                chama.quadTo(cx + largura, baseY - altura * 0.55f,
-                    cx + largura, baseY)
-                chama.close()
-                c.drawPath(chama, p)
-            }
+        c.clipRect(RectF(r.left + 2f, r.top + 2f,
+            r.right - 2f, r.bottom - 2f))
+        val deslize = (tempoGlobal * 26f) % 30f
+        for (k in -1..4) {
+            val yy = r.top + 18f + k * 30f + deslize
+            caminhoPainel.reset()
+            caminhoPainel.moveTo(r.left + 4f, yy + 16f)
+            caminhoPainel.lineTo(r.right - 4f, yy - 14f)
+            caminhoPainel.lineTo(r.right - 4f, yy - 4f)
+            caminhoPainel.lineTo(r.left + 4f, yy + 26f)
+            caminhoPainel.close()
+            p.color = if (k % 2 == 0)
+                Color.argb(110, 124, 58, 237)
+            else Color.argb(96, 220, 38, 38)
+            c.drawPath(caminhoPainel, p)
         }
         c.restore()
-        // "?" preto com contorno vermelho sobre as chamas
-        textoContornoSelecao(c, "?", r.centerX(), r.centerY() + 18f, 72f,
-            Color.BLACK, Color.rgb(220, 38, 38))
+        textoInclinado(c, "?", r.centerX(), r.centerY() + 24f,
+            76f, Color.rgb(250, 204, 21))
         texto(c, if (roletaAtiva) "ROLETA..." else "ALEATÓRIO",
             r.centerX(), r.bottom - 8f, 12f, Color.WHITE)
     }
@@ -7390,7 +7754,8 @@ class JogoView(context: Context) : View(context) {
         // Topo centro: menu/voltar e o infinito, como na referencia
         val rVoltar = RectF(424f, 8f, 536f, 38f)
         botoes["voltar"] = rVoltar
-        caixa(c, rVoltar, Color.argb(220, 12, 6, 28), Color.rgb(139, 92, 246), 6f)
+        painelInclinado(c, rVoltar.left, rVoltar.top, rVoltar.right,
+            rVoltar.bottom, false, 10f)
         texto(c, "≡ VOLTAR", 480f, 29f, 17f, Color.WHITE)
         // Infinito desenhado (dois aneis), igual ao da referencia
         p.style = Paint.Style.STROKE; p.strokeWidth = 4f
@@ -7468,22 +7833,13 @@ class JogoView(context: Context) : View(context) {
             828f, 47f, 18f, Color.WHITE)
 
         // Nome grande embaixo, na direcao da canela de cada selecionado
-        for (lado in 0..1) {
-            val faixa = if (lado == 0) RectF(6f, 408f, 270f, 452f)
-                else RectF(690f, 408f, 954f, 452f)
-            p.color = Color.argb(165, 8, 4, 24)
-            c.drawRect(faixa, p)
-            p.color = if (lado == 0) Color.rgb(250, 204, 21)
-                else Color.rgb(248, 113, 113)
-            c.drawRect(faixa.left, faixa.top, faixa.right, faixa.top + 3f, p)
-            c.drawRect(faixa.left, faixa.bottom - 3f, faixa.right, faixa.bottom, p)
-        }
-        textoContornoSelecao(c, defEsq.nome, 138f, 442f, 38f,
-            Color.WHITE, Color.rgb(109, 40, 217))
-        textoContornoSelecao(c, if (silhuetaDir) "TIME DA CPU"
+        painelInclinado(c, 6f, 408f, 270f, 452f, true, 16f)
+        painelInclinado(c, 690f, 408f, 954f, 452f, false, 16f)
+        textoInclinado(c, defEsq.nome, 138f, 442f, 36f,
+            Color.WHITE)
+        textoInclinado(c, if (silhuetaDir) "TIME DA CPU"
             else defDir.nome, 822f, 442f,
-            if (silhuetaDir) 30f else 38f,
-            Color.WHITE, Color.rgb(185, 28, 28))
+            if (silhuetaDir) 30f else 36f, Color.WHITE)
         texto(c, "${defEsq.apelido} · ${defEsq.titulo}", 138f, 470f,
             if ("${defEsq.apelido} · ${defEsq.titulo}".length > 34) 11.5f else 14f,
             Color.rgb(216, 180, 254), negrito = false)
@@ -7588,7 +7944,7 @@ class JogoView(context: Context) : View(context) {
         // respiro de 2px entre eles); tocar entra na roleta
         val rCentro = RectF(441f, 216f, 519f, 346f)
         botoes["aleatorio"] = rCentro
-        desenharInterrogacaoChamas(c, rCentro)
+        desenharInterrogacao(c, rCentro)
 
         // Caixa larga do canto esquerdo so no Versus/Treino (trocar
         // oponente); no Arcade ela nao existe, sem quadrado vazio.
@@ -7647,11 +8003,14 @@ class JogoView(context: Context) : View(context) {
         }, 480f, 460f, 15f, Color.rgb(200, 180, 230), negrito = false)
         val rLutar = RectF(350f, 468f, 610f, 520f)
         botoes["lutar"] = rLutar
-        caixa(c, rLutar,
-            if (ehPvp() && pvpProntoEu) Color.rgb(22, 101, 52)
-            else Color.rgb(109, 40, 217),
-            Color.rgb(250, 204, 21), 4f)
-        texto(c, when {
+        painelInclinado(c, rLutar.left, rLutar.top, rLutar.right,
+            rLutar.bottom, true, 18f)
+        if (ehPvp() && pvpProntoEu) {
+            p.color = Color.argb(120, 22, 101, 52)
+            c.drawRect(rLutar.left + 24f, rLutar.top + 4f,
+                rLutar.right - 24f, rLutar.bottom - 4f, p)
+        }
+        textoInclinado(c, when {
             ehPvp() && pvpProntoEu -> "PRONTO ✓"
             ehPvp() && equipeJogador.size >= formatoN ->
                 "PRONTO! ▶"
@@ -7669,14 +8028,16 @@ class JogoView(context: Context) : View(context) {
                 "${min(formatoN, equipeJogador.size + 1)}º ▶"
         }, rLutar.centerX(), 503f,
             if (ehEliminacao()) 21f else 24f, Color.WHITE)
-        texto(c, "versão 0.17.0", 480f, 533f, 12f,
+        texto(c, "versão 0.18.0", 480f, 533f, 12f,
             Color.rgb(150, 130, 185), negrito = false)
 
         // Player 1 / Player 2 nos cantos de baixo, como na referencia
         val p1 = RectF(10f, 490f, 196f, 534f)
         val p2 = RectF(764f, 490f, 950f, 534f)
-        caixa(c, p1, Color.argb(240, 12, 6, 28), Color.rgb(250, 204, 21), 6f)
-        caixa(c, p2, Color.argb(240, 12, 6, 28), Color.rgb(248, 113, 113), 6f)
+        painelInclinado(c, p1.left, p1.top, p1.right, p1.bottom,
+            true, 12f)
+        painelInclinado(c, p2.left, p2.top, p2.right, p2.bottom,
+            false, 12f)
         texto(c, "PLAYER", 20f, 508f, 13f, Color.WHITE, Paint.Align.LEFT)
         texto(c, "1", 30f, 531f, 30f, Color.rgb(250, 204, 21), Paint.Align.LEFT)
         desenharRetrato(c, defEsq, skinEsqValor, RectF(78f, 495f, 118f, 529f))
@@ -7697,29 +8058,37 @@ class JogoView(context: Context) : View(context) {
     }
 
     private fun desenharOpcoes(c: Canvas) {
-        desenharGrade(c)
-        texto(c, "OPÇÕES", 480f, 66f, 50f, Color.WHITE)
-        val linhas = listOf(
-            "Tempo do round" to if (tempoRound >= 99) "99" else tempoRound.toString(),
-            "Dificuldade da CPU" to listOf("Fácil", "Normal", "Difícil")[dificuldade],
-            "Som" to if (somLigado) "Ligado" else "Desligado",
-            "Música" to if (musicaLigada) "Ligada" else "Desligada",
-            "Cenário" to listOf("Aleatório","Prática","Usina do Metal","Terror")[cenarioOpcao],
-            "Hitbox no treino" to if (hitboxTreino) "Ligada" else "Desligada"
-        )
-        for ((i, linha) in linhas.withIndex()) {
-            val y = 118f + i * 54f
-            texto(c, linha.first, 250f, y + 11f, 28f, Color.WHITE, Paint.Align.LEFT)
-            val r = RectF(600f, y - 24f, 800f, y + 24f)
-            botoes["opcao$i"] = r
-            caixa(c, r, Color.argb(200, 20, 10, 38), Color.rgb(139, 92, 246))
-            texto(c, linha.second, 700f, y + 11f, 28f, Color.rgb(250, 204, 21))
+        desenharFundoMenu(c, comLua = false)
+        cabecalhoMenu(c, "OPÇÕES", "toque num valor pra trocar")
+        // valores calculados no loop, sem array por frame
+        for (i in 0..5) {
+            val y = 132f + i * 54f
+            val deslize = (1f - entradaMenu(i * 0.06f)) * -40f
+            botoes["opcao$i"] = RectF(170f, y, 790f, y + 46f)
+            painelInclinado(c, 170f + deslize, y, 790f + deslize,
+                y + 46f, i == 0, 16f)
+            texto(c, nomesOpcoes[i], 214f + deslize, y + 32f, 24f,
+                Color.WHITE, Paint.Align.LEFT)
+            val valor = when (i) {
+                0 -> if (tempoRound >= 99) "99"
+                    else tempoRound.toString()
+                1 -> when (dificuldade) {
+                    0 -> "Fácil"; 2 -> "Difícil"; else -> "Normal" }
+                2 -> if (somLigado) "Ligado" else "Desligado"
+                3 -> if (musicaLigada) "Ligada" else "Desligada"
+                4 -> when (cenarioOpcao) {
+                    1 -> "Prática"; 2 -> "Usina do Metal"
+                    3 -> "Terror"; else -> "Aleatório" }
+                else -> if (hitboxTreino) "Ligada" else "Desligada"
+            }
+            texto(c, valor, 690f + deslize, y + 32f, 24f,
+                Color.rgb(250, 204, 21), Paint.Align.RIGHT)
+            texto(c, "‹ ›", 736f + deslize, y + 32f, 22f,
+                Color.rgb(216, 180, 254))
         }
-        texto(c, "Toque num valor pra trocar · hitbox só aparece no TREINO", 480f, 440f, 19f, Color.rgb(200, 180, 230), negrito = false)
-        val rVoltar = RectF(380f, 456f, 580f, 512f)
-        botoes["voltar"] = rVoltar
-        caixa(c, rVoltar, Color.argb(200, 20, 10, 38), Color.rgb(139, 92, 246))
-        texto(c, "VOLTAR", 480f, 494f, 28f, Color.WHITE)
+        texto(c, "hitbox só aparece no TREINO", 480f, 470f, 15f,
+            Color.rgb(200, 180, 230), negrito = false)
+        botaoVoltarMenu(c, "voltar", 480f, 510f)
     }
 
     // Efeitos (0.9.24): camada 0 = chao (poeira/anel do pouso),
@@ -8149,10 +8518,14 @@ class JogoView(context: Context) : View(context) {
                 RectF(280f, 478f, 680f, 528f)
                 else RectF(430f, 356f, 880f, 420f)
             botoes["denovo"] = r
-            caixa(c, r, if (ehPvp() && pvpDenovoEu)
-                Color.rgb(22, 101, 52) else Color.rgb(109,40,217),
-                Color.rgb(250,204,21), 16f)
-            texto(c, when {
+            painelInclinado(c, r.left, r.top, r.right, r.bottom,
+                true, 18f)
+            if (ehPvp() && pvpDenovoEu) {
+                p.color = Color.argb(120, 22, 101, 52)
+                c.drawRect(r.left + 24f, r.top + 4f,
+                    r.right - 24f, r.bottom - 4f, p)
+            }
+            textoInclinado(c, when {
                 campeao -> "FINAL ▶"
                 proximaChefao -> "⚠ ENFRENTAR O CHEFÃO ▶"
                 proxima -> "PRÓXIMO TIME ▶"
@@ -8164,21 +8537,22 @@ class JogoView(context: Context) : View(context) {
             if (!ehEliminacao()) {
                 val r2 = RectF(500f, 432f, 810f, 486f)
                 botoes["menu"] = r2
-                caixa(c, r2, Color.argb(220,20,10,38),
-                    Color.rgb(139,92,246))
-                texto(c, "MENU", 655f, 468f, 30f, Color.WHITE)
+                painelInclinado(c, r2.left, r2.top, r2.right,
+                    r2.bottom, false, 16f)
+                textoInclinado(c, "MENU", 655f, 468f, 30f, Color.WHITE)
             } else {
                 val r2 = RectF(716f, 478f, 928f, 528f)
                 botoes["menu"] = r2
-                caixa(c, r2, Color.argb(220,20,10,38),
-                    Color.rgb(139,92,246))
-                texto(c, "MENU", r2.centerX(), r2.centerY() + 10f,
-                    28f, Color.WHITE)
+                painelInclinado(c, r2.left, r2.top, r2.right,
+                    r2.bottom, false, 16f)
+                textoInclinado(c, "MENU", r2.centerX(),
+                    r2.centerY() + 10f, 28f, Color.WHITE)
                 val r3 = RectF(32f, 478f, 244f, 528f)
                 botoes["trocarTimes"] = r3
-                caixa(c, r3, Color.argb(220,20,10,38),
-                    Color.rgb(139,92,246))
-                texto(c, if (ehPvp()) "SAIR" else "TROCAR TIMES",
+                painelInclinado(c, r3.left, r3.top, r3.right,
+                    r3.bottom, false, 16f)
+                textoInclinado(c, if (ehPvp()) "SAIR"
+                    else "TROCAR TIMES",
                     r3.centerX(), r3.centerY() + 9f, 22f,
                     Color.WHITE)
             }
@@ -8189,11 +8563,9 @@ class JogoView(context: Context) : View(context) {
             if (mostrandoComandos) {
                 desenharComandos(c)
             } else {
-                caixa(c, RectF(250f, 52f, 710f, 506f),
-                    Color.argb(228, 14, 7, 30),
-                    Color.rgb(250, 204, 21), 18f)
-                textoContornoSelecao(c, "PAUSADO", 480f, 118f, 54f,
-                    Color.WHITE, Color.rgb(60, 30, 0))
+                painelInclinado(c, 250f, 52f, 710f, 506f, false, 24f)
+                textoInclinado(c, "PAUSADO", 480f, 118f, 54f,
+                    Color.WHITE)
                 // PvP: sem reiniciar/opcoes (dessincroniza); sair
                 // avisa o amigo antes de fechar a conexao
                 val itens = if (ehPvp()) listOf(
@@ -8205,8 +8577,10 @@ class JogoView(context: Context) : View(context) {
                 for ((i, item) in itens.withIndex()) {
                     val r = RectF(320f, y0 + i * 62f, 640f, y0 + 54f + i * 62f)
                     botoes[item.first] = r
-                    caixa(c, r, Color.argb(220, 20, 10, 38), Color.rgb(139, 92, 246))
-                    texto(c, item.second, 480f, y0 + 36f + i * 62f, 27f, Color.WHITE)
+                    painelInclinado(c, r.left, r.top, r.right,
+                        r.bottom, i == 0, 16f)
+                    textoInclinado(c, item.second, 480f,
+                        y0 + 36f + i * 62f, 27f, Color.WHITE)
                 }
             }
         } else if (ehPvp() && pvpPausaAmigo && !pvpConexaoPerdida) {
@@ -8217,9 +8591,10 @@ class JogoView(context: Context) : View(context) {
                 Color.rgb(200, 180, 230), negrito = false)
             val r = RectF(330f, 310f, 630f, 364f)
             botoes["sair"] = r
-            caixa(c, r, Color.argb(220, 20, 10, 38),
-                Color.rgb(139, 92, 246))
-            texto(c, "SAIR PRO MENU", 480f, 346f, 26f, Color.WHITE)
+            painelInclinado(c, r.left, r.top, r.right, r.bottom,
+                false, 16f)
+            textoInclinado(c, "SAIR PRO MENU", 480f, 346f, 26f,
+                Color.WHITE)
         }
         if (ehPvp() && pvpConexaoPerdida) desenharConexaoPerdida(c)
     }
@@ -8228,7 +8603,7 @@ class JogoView(context: Context) : View(context) {
      *  os dois grandes frente a frente entrando dos lados,
      *  VS gigante, modo, cenario e pontos do Arcade. */
     private fun desenharVs(c: Canvas) {
-        desenharGrade(c); desenharChamas(c, 0.85f)
+        desenharFundoMenu(c)
         if (!attractAtivo) botoes["vsPular"] = RectF(0f, 0f, VW, VH)
         val metade = Path()
         metade.moveTo(0f, 0f); metade.lineTo(560f, 0f)
@@ -8306,8 +8681,8 @@ class JogoView(context: Context) : View(context) {
 
     /** Ajuda de comandos (pausa > COMANDOS), pt-BR. */
     private fun desenharComandos(c: Canvas) {
-        caixa(c, RectF(60f, 36f, 900f, 512f), Color.argb(238, 14, 7, 30), Color.rgb(250, 204, 21), 18f)
-        texto(c, "COMANDOS", 480f, 70f, 40f, Color.rgb(250, 204, 21))
+        painelInclinado(c, 60f, 36f, 900f, 512f, false, 24f)
+        textoInclinado(c, "COMANDOS", 480f, 70f, 40f, Color.rgb(250, 204, 21))
         val linhas = listOf(
             "Direcional arcade: ◀ ▶ andar · ▼ agachar · trás defende",
             "Toque duplo ▶▶ + segurar = corrida · ◀◀ = dash pra trás (KOF)",
@@ -8347,8 +8722,8 @@ class JogoView(context: Context) : View(context) {
                 cor, negrito = cabecalho)
         }
         val r = RectF(380f, 448f, 580f, 496f); botoes["voltarComandos"] = r
-        caixa(c, r, Color.rgb(109, 40, 217), Color.rgb(250, 204, 21), 12f)
-        texto(c, "VOLTAR", 480f, 479f, 26f, Color.WHITE)
+        painelInclinado(c, r.left, r.top, r.right, r.bottom, true, 16f)
+        textoInclinado(c, "VOLTAR", 480f, 479f, 26f, Color.WHITE)
     }
 
     /**
