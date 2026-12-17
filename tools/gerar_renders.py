@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Renders fieis das telas do Real Fighters Mobile 0.9.14 (mesmo layout/
+"""Renders fieis das telas do Real Fighters Mobile 0.9.25 (mesmo layout/
 cores do Canvas do app, sprites das skins de assets/sprites). Rotulo honesto: render, nao captura do aparelho."""
 import math, os
 from PIL import Image, ImageDraw, ImageFont
@@ -112,6 +112,10 @@ def caixa(d, r, fundo, borda, raio=12):
 SPRITES = os.path.join(BASE, "app/src/main/assets/sprites")
 FATOR = {"andar": .99, "soco": .92, "chute": .96, "especial": .97,
          "taunt": .98, "agachar": .86, "pular": .8, "hit": .92}
+# Proporcao de altura estilo KOF, igual ao alturaEscala do app:
+# Batuta maior, Piu menor (sprite aprovado sem alteracao)
+ALTURA = {"guigo": 1.02, "rodolpho": 1.12, "nuscas": 1.0, "piu": 0.88,
+          "mushi": 1.06, "alex": 1.04}
 
 def tratar_pixel_art(bmp):
     """Igual ao tratarPixelArt do app: metade da altura nearest,
@@ -129,24 +133,92 @@ def tratar_pixel_art(bmp):
                 (canal(r), canal(g), canal(b), 255)
     return bmp
 
-def sprite(img, pose, x, base, f, s, personagem="guigo", skin=1):
-    """Sprite igual ao app: tratamento pixel-art SNK, contorno escuro
-    integrado (silhueta deslocada), altura 252*s*fator, ancorado
-    embaixo no centro, espelhado se f<0."""
+def sprite(img, pose, x, base, f, s, personagem="guigo", skin=1,
+           escala_x=1.0, escala_y=1.0, rotacao=0.0, alfa=1.0, fantasma_cor=None):
+    """Sprite igual ao app (pixel-art SNK, contorno, ancorado embaixo),
+    com squash/stretch, inclinacao do tronco (rotacao positiva = pra
+    frente) e alfa do rastro/reacao da animacao 0.9.25."""
     bmp = tratar_pixel_art(Image.open(os.path.join(
         SPRITES, personagem, f"skin{skin}", f"{pose}.png")).convert("RGBA"))
-    altura = int(252 * s * FATOR.get(pose, 1.0))
-    largura = int(altura * bmp.width / bmp.height)
-    bmp = bmp.resize((largura, altura), Image.NEAREST)
+    base_alt = 252 * s * ALTURA.get(personagem, 1.0) * FATOR.get(pose, 1.0)
+    altura = int(base_alt * escala_y)
+    largura = int(base_alt * bmp.width / bmp.height * escala_x)
+    bmp = bmp.resize((max(1, largura), max(1, altura)), Image.NEAREST)
     if f < 0:
         bmp = bmp.transpose(Image.FLIP_LEFT_RIGHT)
-    # Contorno: silhueta escura nos 8 lados
+    if fantasma_cor is not None:
+        # Silhueta solida na cor da aura, igual ao rastro do app
+        solido = Image.new("RGBA", bmp.size, fantasma_cor + (0,))
+        solido.putalpha(bmp.getchannel("A").point(lambda a: int(a * alfa)))
+        bmp = solido
+    elif alfa < 1.0:
+        bmp.putalpha(bmp.getchannel("A").point(lambda a: int(a * alfa)))
     silhueta = Image.new("RGBA", bmp.size, (8, 4, 18, 0))
     silhueta.putalpha(bmp.getchannel("A").point(lambda a: int(a * 0.62)))
     ox, oy = int(x - largura / 2), int(base - altura)
+    if rotacao:
+        def girar(im):
+            tela = Image.new("RGBA", (largura + 120, altura + 90), (0, 0, 0, 0))
+            tela.alpha_composite(im, (60, 90))
+            return tela.rotate(-rotacao * f, resample=Image.NEAREST,
+                               center=(60 + largura / 2, 90 + altura))
+        silhueta, bmp = girar(silhueta), girar(bmp)
+        ox, oy = ox - 60, oy - 90
     for dx, dy in [(-2,0),(2,0),(0,-2),(0,2),(-2,-2),(2,-2),(-2,2),(2,2)]:
         img.paste(silhueta, (ox + dx, oy + dy), silhueta)
     img.paste(bmp, (ox, oy), bmp)
+
+# ---- efeitos da animacao 0.9.25, iguais aos do app ----
+def sombra(img, x, altura_pulo=0, esc=1.0, contato=1.0):
+    d = ImageDraw.Draw(img, "RGBA")
+    alt = min(1.0, altura_pulo / 190)
+    larg = 74 * (1 - alt * 0.48) * contato * esc
+    d.ellipse([x - larg, CHAO - 9, x + larg, CHAO + 11],
+              fill=(0, 0, 0, int(150 - alt * 105)))
+    d.ellipse([x - larg * .62, CHAO - 6, x + larg * .62, CHAO + 8],
+              fill=(0, 0, 0, int(72 - alt * 52)))
+    d.ellipse([x - larg * .38, CHAO - 4, x + larg * .38, CHAO + 6],
+              fill=(0, 0, 0, int(175 - alt * 150)))
+
+def poeira(d, x, forca=1.0, quantidade=9):
+    for i in range(quantidade):
+        lado = 1 if i % 2 == 0 else -1
+        px = x + lado * (14 + (i * 37) % 46) * forca
+        py = CHAO - 4 - (i * 23) % 16
+        r = (9 + (i * 13) % 13) * forca
+        d.ellipse([px - r, py - r * .62, px + r, py + r * .62],
+                  fill=(203, 190, 220, 72))
+
+def anel_chao(d, x, raio=58):
+    d.ellipse([x - raio, CHAO + 2 - raio * .2, x + raio, CHAO + 2 + raio * .2],
+              outline=(203, 190, 220, 130), width=3)
+
+def impacto(d, x, y, dir_=1, cor=(250, 204, 21), forca=1.0):
+    r = 34 * forca
+    d.ellipse([x - r, y - r, x + r, y + r], outline=cor + (215,), width=5)
+    d.ellipse([x - r * .62, y - r * .62, x + r * .62, y + r * .62],
+              outline=(255, 255, 255, 190), width=3)
+    for i in range(10):
+        ang = (i / 9 - .5) * 1.7
+        comp = (52 + (i * 29) % 44) * forca
+        d.line([(x, y), (x + dir_ * math.cos(ang) * comp,
+                         y + math.sin(ang) * comp)],
+               fill=cor + (235,), width=3)
+    for dy in (-26, -8, 12, 28):
+        d.line([(x - 8 * dir_, y + dy * forca),
+                (x + 44 * dir_, y + dy * forca)],
+               fill=(255, 255, 255, 170), width=3)
+
+def linhas_velocidade(d, x, y, dir_=1, cor=(168, 85, 247), n=5):
+    for i in range(n):
+        yy = y - 70 + i * 34
+        comp = 58 + (i * 31) % 50
+        d.line([(x - dir_ * comp, yy), (x, yy)], fill=cor + (150,), width=4)
+
+def titulo_render(d, titulo, subtitulo):
+    caixa(d, [60, 14, 900, 84], (10, 5, 24, 225), (250, 204, 21), 12)
+    texto(d, titulo, 480, 38, 26 if len(titulo) > 30 else 27, (250, 204, 21))
+    texto(d, subtitulo, 480, 66, 14, (216, 180, 254), bold=False)
 
 def retrato(img, personagem, skin, r):
     """Retrato da grade: recorte do rosto/ombros do sprite idle,
@@ -263,7 +335,7 @@ d = ImageDraw.Draw(img, "RGBA")
 texto(d, "By DarknessMetal7", 480, 430, 22, (216, 180, 254), bold=False)
 # TOQUE PARA COMECAR aceso (no app pisca)
 texto(d, "TOQUE PARA COMEÇAR", 480, 472, 40, (250, 204, 21))
-texto(d, "versão 0.9.14", 480, 516, 17, (150, 130, 185), bold=False)
+texto(d, "versão 0.9.25", 480, 516, 17, (150, 130, 185), bold=False)
 img.save(os.path.join(RENDERS, "00-titulo.png"))
 
 # ---- MENU ----
@@ -285,7 +357,7 @@ for i, nome in enumerate(["ARCADE", "VERSUS", "TREINO", "OPÇÕES", "CRÉDITOS"]
     texto(d, nome, 345, y + 28, 34, (255, 255, 255), anchor="lm")
     texto(d, descricoes[i], r[2] - 30, y + 28, 16, (200, 180, 230),
           anchor="rm", bold=False)
-texto(d, "versão 0.9.14 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
+texto(d, "versão 0.9.25 - toque numa opção", 480, 516, 17, (180, 160, 210), bold=False)
 img.save(os.path.join(RENDERS, "01-menu.png"))
 
 # ---- SELECAO (igualzinha ao layout da referencia, cores nossas) ----
@@ -342,8 +414,8 @@ d.ellipse([52, 516, 224, 538], fill=(0, 0, 0, 150))
 d.ellipse([736, 516, 908, 538], fill=(0, 0, 0, 150))
 # De frente um pro outro: Darkness (idle nasce pra esquerda)
 # espelhado pra olhar pra direita; Batuta espelhado pra esquerda
-sprite(img, "idle", 138, 542, -1, 1.92, personagem="guigo", skin=1)
-sprite(img, "idle", 822, 542, -1, 1.92, personagem="rodolpho", skin=1)
+sprite(img, "idle", 138, 542, -1, 1.92 / ALTURA["guigo"], personagem="guigo", skin=1)
+sprite(img, "idle", 822, 542, -1, 1.92 / ALTURA["rodolpho"], personagem="rodolpho", skin=1)
 d = ImageDraw.Draw(img, "RGBA")
 # Topo centro: menu/voltar e o infinito
 caixa(d, [424, 8, 536, 38], (12, 6, 28, 245), (139, 92, 246), 6)
@@ -380,9 +452,10 @@ texto_contorno(d, "BATUTA", 822, 430, 38, (255, 255, 255), (185, 28, 28))
 texto(d, "Of The Moon · Magia das Trevas", 138, 466, 14,
       (216, 180, 254), bold=False)
 texto(d, "O Barbudo · Tank", 822, 466, 14, (216, 180, 254), bold=False)
-# Grade grande no centro: 6 + 10 + 10 + 6; so os primeiros 4
+# Grade grande no centro: 6 + 10 + 10 + 6; so os primeiros 6
 # quadrinhos tem personagem, todos os outros ficam vazios
-defs = [("guigo", 1), ("rodolpho", 1), ("nuscas", 1), ("piu", 1)]
+defs = [("guigo", 1), ("rodolpho", 1), ("nuscas", 1), ("piu", 1),
+        ("mushi", 1), ("alex", 1)]
 indice = 0
 for linha, colunas in enumerate([6, 10, 10, 6]):
     largura_grade = colunas * 38 + (colunas - 1) * 2
@@ -440,11 +513,11 @@ texto(d, "ALEATÓRIO", 480, 330, 12, (255, 255, 255))
 # (sem quadro no canto; no Arcade tambem nao ha caixa no canto
 # esquerdo, ela so existe no Versus/Treino pra trocar oponente)
 texto_contorno(d, "VS", 480, 430, 28, (250, 204, 21), (109, 40, 217))
-texto(d, "Oponentes: BATUTA → NUSCAS → PIU", 480, 454, 15,
+texto(d, "Oponentes: BATUTA → NUSCAS → PIU → MUSHI → ALEX", 480, 454, 15,
       (200, 180, 230), bold=False)
 caixa(d, [370, 472, 590, 518], (109, 40, 217), (250, 204, 21), 4)
 texto(d, "LUTAR! ▶", 480, 495, 24, (255, 255, 255))
-texto(d, "versão 0.9.14", 480, 528, 12, (150, 130, 185), bold=False)
+texto(d, "versão 0.9.25", 480, 528, 12, (150, 130, 185), bold=False)
 # Player 1 / Player 2 nos cantos de baixo
 caixa(d, [10, 490, 196, 534], (12, 6, 28, 255), (250, 204, 21), 6)
 caixa(d, [764, 490, 950, 534], (12, 6, 28, 255), (248, 113, 113), 6)
@@ -460,6 +533,33 @@ d = ImageDraw.Draw(img, "RGBA")
 texto(d, "CPU", 834, 514, 15, (248, 113, 113), anchor="rm")
 img.save(os.path.join(RENDERS, "02-selecao.png"))
 
+def controles(d, especial="ESPECIAL"):
+    """Direcional em cruz + SOCO/CHUTE/ESPECIAL + TAUNT, igual ao
+    desenharControles do app."""
+    cruz = [(87,295),(153,295),(153,361),(219,361),(219,427),(153,427),
+            (153,493),(87,493),(87,427),(21,427),(21,361),(87,361)]
+    d.polygon([(x, y + 5) for x, y in cruz], fill=(0, 0, 0, 130))
+    d.polygon(cruz, fill=(20, 10, 38, 175), outline=(168, 85, 247), width=3)
+    d.ellipse([93, 367, 147, 421], fill=(46, 16, 101, 230),
+              outline=(216, 180, 254), width=3)
+    d.ellipse([103, 377, 119, 393], fill=(255, 255, 255, 180))
+    texto(d, "▲", 120, 326, 34, (255, 255, 255))
+    texto(d, "▼", 120, 456, 34, (255, 255, 255))
+    texto(d, "◀", 58, 394, 34, (255, 255, 255))
+    texto(d, "▶", 182, 394, 34, (255, 255, 255))
+    def botao_redondo(cx, cy, raio, rot, cor):
+        d.ellipse([cx-raio, cy-raio+5, cx+raio, cy+raio+5], fill=(0,0,0,130))
+        d.ellipse([cx-raio, cy-raio, cx+raio, cy+raio],
+                  fill=(20,10,38,175), outline=cor, width=4)
+        br = raio * 0.34
+        d.ellipse([cx-raio*0.32-br, cy-raio*0.36-br, cx-raio*0.32+br, cy-raio*0.36+br],
+                  fill=(255,255,255,55))
+        texto(d, rot, cx, cy, 15 if len(rot) > 5 else 18, (255, 255, 255))
+    botao_redondo(690, 408, 46, "SOCO", (239, 68, 68))
+    botao_redondo(795, 408, 46, "CHUTE", (56, 189, 248))
+    botao_redondo(900, 408, 46, especial, (168, 85, 247))
+    botao_redondo(480, 460, 40, "TAUNT", (250, 204, 21))
+
 # ---- LUTA ----
 img = Image.open(os.path.join(BASE,"app/src/main/assets/cenarios/bar.png")).convert("RGB")
 d = ImageDraw.Draw(img, "RGBA")
@@ -467,12 +567,16 @@ for x in (300, 640):
     d.ellipse([x - 74, CHAO - 9, x + 74, CHAO + 11], fill=(0, 0, 0, 150))
     d.ellipse([x - 46, CHAO - 6, x + 46, CHAO + 8], fill=(0, 0, 0, 80))
     d.ellipse([x - 28, CHAO - 4, x + 28, CHAO + 6], fill=(0, 0, 0, 170))
-sprite(img, "especial", 300, CHAO, 1, 1.0); d = ImageDraw.Draw(img, "RGBA")
-sprite(img, "soco", 640, CHAO, -1, 1.0, personagem="rodolpho", skin=3); d = ImageDraw.Draw(img, "RGBA")
-# orbe das trevas no ar
-d.ellipse([452, 288, 512, 348], fill=(168, 85, 247, 90))
-d.ellipse([463, 299, 501, 337], fill=(88, 28, 135))
-d.ellipse([472, 306, 486, 320], fill=(216, 180, 254))
+# Alex no Dash Punch (SOCAO, sem projetil) avancando pro Darkness;
+# linhas de velocidade laranja atras dele, igual ao espirito do golpe
+for dy in (-46, -18, 12, 42):
+    d.line([(150, CHAO - 150 + dy), (268, CHAO - 150 + dy)],
+           fill=(249, 115, 22, 170), width=5)
+sprite(img, "especial", 300, CHAO, 1, 1.0, personagem="alex", skin=1); d = ImageDraw.Draw(img, "RGBA")
+# Darkness idle skin1 nasce pra esquerda: sem espelhar ele olha pra
+# esquerda, de frente pro Alex (correcao centralizada no app)
+sprite(img, "idle", 640, CHAO, 1, 1.0, personagem="guigo", skin=1); d = ImageDraw.Draw(img, "RGBA")
+texto(d, "SOCÃO!", 300, CHAO - 252 * ALTURA["alex"] - 18, 22, (249, 115, 22))
 # HUD
 def barra_vida(x0, frac, esquerda):
     d.polygon([(x0, 22), (x0 + 400, 22), (x0 + 378, 52), (x0, 52)] if esquerda
@@ -486,15 +590,15 @@ def barra_vida(x0, frac, esquerda):
     for sx in range(int(x0+40),int(x0+400),40): d.rectangle([sx,22,sx+2,52],fill=(0,0,0,80))
     d.polygon([(x0, 22), (x0 + 400, 22), (x0 + 378, 52), (x0, 52)] if esquerda
               else [(x0 + 22, 22), (x0 + 400, 22), (x0 + 400, 52), (x0, 52)], outline=(255, 255, 255), width=3)
-barra_vida(30, 0.82, True); barra_vida(530, 83 / 130, False)  # Batuta vidaMax 130
+barra_vida(30, 96 / 110, True); barra_vida(530, 0.82, False)  # Alex vidaMax 110
 caixa(d, [442, 14, 518, 74], (10, 5, 24, 240), (250, 204, 21), 10)
 texto(d, "47", 480, 44, 40, (255, 255, 255))
-texto(d, "ARCADE 1/3", 92, 114, 18, (250,204,21), anchor="lm")
+texto(d, "ARCADE 1/5", 92, 114, 18, (250,204,21), anchor="lm")
 texto(d, "3 HITS!", 120, 140, 34, (250,204,21), anchor="lm")
 texto(d, "USINA DO METAL", 480, 532, 14, (255,255,255), bold=False)
-retrato(img,"guigo",1,[28,60,84,116]); retrato(img,"rodolpho",3,[876,60,932,116]); d=ImageDraw.Draw(img,"RGBA")
-texto(d, "DARKNESS", 92, 86, 24, (255, 255, 255), anchor="lm")
-texto(d, "BATUTA", 868, 86, 24, (255, 255, 255), anchor="rm")
+retrato(img,"alex",1,[28,60,84,116]); retrato(img,"guigo",1,[876,60,932,116]); d=ImageDraw.Draw(img,"RGBA")
+texto(d, "ALEX", 92, 86, 24, (255, 255, 255), anchor="lm")
+texto(d, "DARKNESS", 868, 86, 24, (255, 255, 255), anchor="rm")
 d.ellipse([243, 79, 261, 97], fill=(250, 204, 21))
 d.ellipse([269, 79, 287, 97], outline=(255, 255, 255), width=2)
 for (x0, frac, esq) in [(30, 0.55, True), (690, 0.35, False)]:
@@ -507,38 +611,14 @@ for (x0, frac, esq) in [(30, 0.55, True), (690, 0.35, False)]:
           anchor="lm" if esq else "rm", bold=False)
 caixa(d, [888, 104, 944, 152], (20, 10, 38, 200), (139, 92, 246), 10)
 texto(d, "II", 916, 128, 24, (255, 255, 255))
-# controles 0.9.2: direcional arcade em cruz a esquerda, SOCO/CHUTE/
-# ESPECIAL redondos em fileira a direita, TAUNT redondo no meio inferior
-cruz = [(87,295),(153,295),(153,361),(219,361),(219,427),(153,427),
-        (153,493),(87,493),(87,427),(21,427),(21,361),(87,361)]
-d.polygon([(x, y + 5) for x, y in cruz], fill=(0, 0, 0, 130))
-d.polygon(cruz, fill=(20, 10, 38, 175), outline=(168, 85, 247), width=3)
-d.ellipse([93, 367, 147, 421], fill=(46, 16, 101, 230),
-          outline=(216, 180, 254), width=3)
-d.ellipse([103, 377, 119, 393], fill=(255, 255, 255, 180))
-texto(d, "▲", 120, 326, 34, (255, 255, 255))
-texto(d, "▼", 120, 456, 34, (255, 255, 255))
-texto(d, "◀", 58, 394, 34, (255, 255, 255))
-texto(d, "▶", 182, 394, 34, (255, 255, 255))
-def botao_redondo(cx, cy, raio, rot, cor):
-    d.ellipse([cx-raio, cy-raio+5, cx+raio, cy+raio+5], fill=(0,0,0,130))
-    d.ellipse([cx-raio, cy-raio, cx+raio, cy+raio],
-              fill=(20,10,38,175), outline=cor, width=4)
-    br = raio * 0.34
-    d.ellipse([cx-raio*0.32-br, cy-raio*0.36-br, cx-raio*0.32+br, cy-raio*0.36+br],
-              fill=(255,255,255,55))
-    texto(d, rot, cx, cy, 15 if len(rot) > 5 else 18, (255, 255, 255))
-botao_redondo(690, 408, 46, "SOCO", (239, 68, 68))
-botao_redondo(795, 408, 46, "CHUTE", (56, 189, 248))
-botao_redondo(900, 408, 46, "ESPECIAL", (168, 85, 247))
-botao_redondo(480, 460, 40, "TAUNT", (250, 204, 21))
+controles(d, especial="SOCÃO")  # rotulo do Alex
 img.save(os.path.join(RENDERS, "03-luta.png"))
 
 # ---- VITORIA ----
 img = Image.open(os.path.join(BASE,"app/src/main/assets/cenarios/bar.png")).convert("RGB"); d=ImageDraw.Draw(img,"RGBA")
 d.rectangle([0,0,W,H],fill=(0,0,0,150))
 d.ellipse([406,CHAO-125,554,CHAO-105],fill=(0,0,0,140))
-sprite(img,"vitoria",480,332,1,0.78); d=ImageDraw.Draw(img,"RGBA")
+sprite(img,"idle",480,332,-1,0.78)  # app: idle forcado, Darkness skin1 espelhado p/ direita; d=ImageDraw.Draw(img,"RGBA")
 texto(d,"VITÓRIA",480,100,40,(250,204,21))
 texto(d,"DARKNESS OF THE MOON",480,142,36,(255,255,255))
 caixa(d,[280,336,680,398],(109,40,217),(250,204,21),16); texto(d,"PRÓXIMO OPONENTE ▶",480,367,32,(255,255,255))
@@ -548,23 +628,309 @@ img.save(os.path.join(RENDERS,"04-vitoria.png"))
 # ---- COMANDOS (pausa > COMANDOS) ----
 img = Image.new("RGB", (W, H)); d = grade(img)
 d.rectangle([0,0,W,H],fill=(0,0,0,150))
-caixa(d,[90,54,870,486],(14,7,30,245),(250,204,21),18)
-texto(d,"COMANDOS",480,90,42,(250,204,21))
+caixa(d,[60,36,900,512],(14,7,30,245),(250,204,21),18)
+texto(d,"COMANDOS",480,62,40,(250,204,21))
 linhas=[
- "Direcional arcade: ◀ ▶ andar · ▲ pular · ▼ agachar · trás defende",
+ "Direcional arcade: ◀ ▶ andar · ▼ agachar · trás defende",
+ "Toque duplo ▶▶ + segurar = corrida · ◀◀ = dash pra trás (KOF)",
+ "Corrida + ▲ rápido = pulo baixo longo · segurar ▲ = pulo alto",
+ "Pousar segurando ▶ retoma a corrida · dash + ▲ = pulo bem longo",
+ "SOCO cancela em CHUTE/ESPECIAL ao acertar · CHUTE em ESPECIAL",
+ "Defesa trava um pouco (blockstun) e empurra · pouso recupera",
+ "Toque durante golpe/defesa/pouso fica no buffer e sai depois",
+ "TREINO: OPÇÕES > Hitbox mostra quadros e tempos do golpe",
  "SOCO · CHUTE · ESPECIAL (30) · TAUNT no meio só provoca",
- "BAIXO + especial = golpe forte (50) · soco-soco-chute = combo +4",
+ "BAIXO+especial = forte (50) · combo soco-soco-chute = +4",
+ "FRENTE+ESPECIAL / TRÁS+ESPECIAL (20; frente = pro oponente):",
+ "DARKNESS — frente Garra das Trevas (11) · trás Passo Sombrio invulnerável",
+ "BATUTA — frente Cabeçada (14, empurrão) · trás Rugido de Guarda (6)",
+ "NUSCAS — frente Teclado Voador (10 + lag) · trás Backup (+18 energia)",
+ "PIU — frente Pandeiro Giratório (8) · trás Trompete de Recuo (5)",
+ "MUSHI — frente Punho Voltaico (13) · trás Campo Magnético (escudo)",
+ "ALEX — frente Soco Avançando (12) · trás Guarda Recuada",
  "CIMA + ESPECIAL = golpe único de cada personagem:",
- "DARKNESS — Teleporte das Trevas atrás do oponente (20)",
- "BATUTA — Agarrão forte de perto / Ombrada de longe",
- "NUSCAS — Lag de computador: oponente lento (25)",
- "PIU — Dança musical: +energia e recupera um pouco"]
+ "DARKNESS Teleporte (20) · BATUTA Agarrão/Ombrada",
+ "NUSCAS Lag (25) · PIU Dança musical · MUSHI Escudo Overclock (25)",
+ "ALEX Cabeçada/Upper (20) · SOCÃO = Dash Punch sem magia (30)"]
 for i,linha_txt in enumerate(linhas):
-    cor=(216,180,254) if i>=4 else (255,255,255)
-    texto(d,linha_txt,480,136+i*34,23 if i==3 else 21,cor,bold=(i==3))
-caixa(d,[380,428,580,476],(109,40,217),(250,204,21),12)
-texto(d,"VOLTAR",480,452,26,(255,255,255))
+    cabecalho = i in (10, 17)
+    cor=(250,204,21) if cabecalho else (216,180,254) if (11 <= i <= 16 or i >= 18) else (255,255,255)
+    texto(d,linha_txt,480,90+i*16.9,17 if cabecalho else 15.5,cor,bold=cabecalho)
+caixa(d,[380,448,580,496],(109,40,217),(250,204,21),12)
+texto(d,"VOLTAR",480,467,26,(255,255,255))
 img.save(os.path.join(RENDERS,"05-comandos.png"))
+
+# ---- TREINO COM HITBOX LIGADA (0.9.25) ----
+# Darkness no soco (frame ativo) contra Batuta parado; quadros
+# iguais aos do app: verde corpo (+-42 x 213..23 da base, vezes
+# escala), azul empurrao (+-28 x 150..0), vermelho ataque
+# (alcance real do soco 92*(0.9+0.1*1.02)=92,8 a partir do centro)
+img = Image.open(os.path.join(BASE,"app/src/main/assets/cenarios/treino.png")).convert("RGB")
+d = ImageDraw.Draw(img, "RGBA")
+for x, esc in ((300, 1.02), (415, 1.12)):
+    larg = 74 * esc
+    d.ellipse([x - larg, CHAO - 9, x + larg, CHAO + 11], fill=(0, 0, 0, 150))
+    d.ellipse([x - larg * 0.38, CHAO - 4, x + larg * 0.38, CHAO + 6], fill=(0, 0, 0, 170))
+# Darkness a esquerda socando pra direita (pose de soco nasce
+# pra direita); Batuta a direita de frente pra ele
+sprite(img, "soco", 300, CHAO, 1, 1.0, personagem="guigo", skin=1)
+sprite(img, "idle", 415, CHAO, -1, 1.0, personagem="rodolpho", skin=1)
+d = ImageDraw.Draw(img, "RGBA")
+def quadro_hitbox(r, fundo, borda):
+    d.rectangle(r, fill=fundo, outline=borda, width=3)
+for x, esc in ((300, 1.02), (415, 1.12)):
+    quadro_hitbox([x - 42 * esc, CHAO - 213 * esc, x + 42 * esc, CHAO - 23 * esc],
+                  (34, 197, 94, 70), (34, 197, 94))
+    quadro_hitbox([x - 28 * esc, CHAO - 150 * esc, x + 28 * esc, CHAO],
+                  (56, 189, 248, 55), (56, 189, 248))
+    d.ellipse([x - 3.5, CHAO - 118 * esc - 3.5, x + 3.5, CHAO - 118 * esc + 3.5],
+              fill=(250, 204, 21))
+alcance_soco = 92 * (0.9 + 0.1 * 1.02)
+centro_y = CHAO - 118 * 1.02
+quadro_hitbox([300, centro_y - 44, 300 + alcance_soco, centro_y + 44],
+              (220, 38, 38, 95), (239, 68, 68))
+# HUD do treino: barras cheias, timer infinito, legenda da hitbox
+for x0, esq in ((30, True), (530, False)):
+    d.polygon([(x0, 22), (x0 + 400, 22), (x0 + 378, 52), (x0, 52)] if esq
+              else [(x0 + 22, 22), (x0 + 400, 22), (x0 + 400, 52), (x0, 52)],
+              fill=(74, 222, 128), outline=(255, 255, 255), width=3)
+caixa(d, [442, 14, 518, 74], (10, 5, 24, 240), (250, 204, 21), 10)
+texto(d, "∞", 480, 44, 40, (255, 255, 255))
+retrato(img, "guigo", 1, [28, 60, 84, 116])
+retrato(img, "rodolpho", 1, [876, 60, 932, 116])
+d = ImageDraw.Draw(img, "RGBA")
+texto(d, "DARKNESS", 92, 86, 24, (255, 255, 255), anchor="lm")
+texto(d, "BATUTA", 868, 86, 24, (255, 255, 255), anchor="rm")
+caixa(d, [252, 120, 708, 150], (10, 5, 24, 205), (34, 197, 94), 8)
+texto(d, "HITBOX: verde corpo · azul empurrão · vermelho ataque",
+      480, 135, 16, (255, 255, 255), bold=False)
+caixa(d, [222, 154, 738, 182], (10, 5, 24, 205), (250, 204, 21), 8)
+texto(d, "DARKNESS ATIVO · startup 0,05s · ativo 0,05s · recuperação 0,09s",
+      480, 168, 15, (255, 255, 255), bold=False)
+for x0, esq in ((30, True), (690, False)):
+    caixa(d, [x0, 502, x0 + 240, 526], (10, 5, 24, 220), (56, 189, 248), 6)
+    d.rectangle([x0 + 3, 505, x0 + 3 + 234 * 0.3, 523] if esq
+                else [x0 + 237 - 234 * 0.3, 505, x0 + 237, 523],
+                fill=(56, 189, 248))
+    texto(d, "ENERGIA", x0 + 6 if esq else x0 + 234, 514, 14,
+          (165, 220, 255), anchor="lm" if esq else "rm", bold=False)
+caixa(d, [888, 104, 944, 152], (20, 10, 38, 200), (139, 92, 246), 10)
+texto(d, "II", 916, 128, 24, (255, 255, 255))
+controles(d, especial="ESPECIAL")
+img.save(os.path.join(RENDERS, "06-treino-hitbox.png"))
+
+# ---- PULO: ARCO E FASES (0.9.25) ----
+img = Image.open(os.path.join(BASE,"app/src/main/assets/cenarios/treino.png")).convert("RGB")
+d = ImageDraw.Draw(img, "RGBA")
+for x in range(110, 821, 14):
+    if x < 520:
+        y = CHAO - 153 * (1 - ((520 - x) / 410) ** 2)
+    else:
+        y = CHAO - 153 * (1 - ((x - 520) / 300) ** 2)
+    d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(250, 204, 21, 220))
+fases = [
+    (110, 0, "agachar", 1.13, 0.82, 4, "1 AGACHA"),
+    (215, 52, "pular", 0.94, 1.08, 2, "2 IMPULSO"),
+    (375, 128, "pular", 0.96, 1.04, 2, "3 SUBIDA"),
+    (520, 153, "pular", 1.0, 1.0, 4.5, "4 ÁPICE"),
+    (665, 112, "pular", 0.96, 1.04, 8, "5 QUEDA RÁPIDA"),
+    (820, 0, "agachar", 1.12, 0.84, 3, "6 POUSO"),
+]
+for x, alt, pose, ex, ey, rot, rotulo in fases:
+    sombra(img, x, alt, esc=1.02, contato=1.14 if alt == 0 else 1.0)
+d = ImageDraw.Draw(img, "RGBA")
+poeira(d, 110, 0.8, 7); poeira(d, 215, 0.9, 8); poeira(d, 820, 1.15, 12)
+anel_chao(d, 820, 66)
+for x, alt, pose, ex, ey, rot, rotulo in fases:
+    sprite(img, pose, x, CHAO - alt, 1, 0.72, personagem="guigo", skin=1,
+           escala_x=ex, escala_y=ey, rotacao=rot)
+d = ImageDraw.Draw(img, "RGBA")
+for x, alt, pose, ex, ey, rot, rotulo in fases:
+    caixa(d, [x - 68, 478, x + 68, 508], (10, 5, 24, 215), (139, 92, 246), 8)
+    texto(d, rotulo, x, 493, 14, (255, 255, 255))
+titulo_render(d, "PULO ESTILO KOF — 0.9.25",
+              "agacha e impulsiona · queda mais rápida que a subida · sombra encolhe · pouso com poeira")
+img.save(os.path.join(RENDERS, "07-pulo-arco.png"))
+
+# ---- CORRIDA KOF/IORI + DEFESA (0.9.25) ----
+img = Image.open(os.path.join(BASE,"app/src/main/assets/cenarios/bar.png")).convert("RGB")
+sombra(img, 455, 0, esc=1.02); sombra(img, 745, 0, esc=1.12, contato=1.1)
+for gx, alfa in ((215, 0.12), (295, 0.20), (375, 0.30)):
+    sprite(img, "andar", gx, CHAO, 1, 1.0, personagem="guigo", skin=1,
+           rotacao=8, alfa=alfa, fantasma_cor=(168, 85, 247))
+d = ImageDraw.Draw(img, "RGBA")
+linhas_velocidade(d, 400, CHAO - 120, 1, (168, 85, 247), 6)
+poeira(d, 420, 1.0, 10)
+sprite(img, "andar", 455, CHAO, 1, 1.0, personagem="guigo", skin=1, rotacao=8)
+d = ImageDraw.Draw(img, "RGBA")
+for i in range(3):
+    yy = CHAO - 118 - i * 32
+    d.line([(392 + i * 9, yy), (432 + i * 9, yy - 7)],
+           fill=(168, 85, 247, 120), width=4)
+sprite(img, "agachar", 745, CHAO, -1, 1.0, personagem="rodolpho", skin=1,
+       escala_x=1.05, escala_y=0.95, rotacao=-5)
+d = ImageDraw.Draw(img, "RGBA")
+d.arc([745 - 72, CHAO - 238, 745 + 72, CHAO - 18], start=105, end=255,
+      fill=(56, 189, 248, 235), width=8)
+impacto(d, 668, CHAO - 140, 1, (56, 189, 248), 0.8)
+caixa(d, [205, 478, 565, 512], (10, 5, 24, 220), (168, 85, 247), 9)
+texto(d, "CORRIDA: inclinado, poeira e rastro", 385, 495, 16, (255, 255, 255))
+caixa(d, [600, 478, 900, 512], (10, 5, 24, 220), (56, 189, 248), 9)
+texto(d, "DEFESA: escudo pulsa, corpo cede", 750, 495, 16, (255, 255, 255))
+titulo_render(d, "CORRIDA ESTILO KOF — 0.9.25",
+              "pernas alternando rápido, braços balançando, poeira nos pés e fantasma do rastro")
+img.save(os.path.join(RENDERS, "08-corrida-kof.png"))
+
+# ---- REACOES: SOCO/CHUTE/PODER (0.9.25) ----
+img = Image.open(os.path.join(BASE,"app/src/main/assets/cenarios/treino.png")).convert("RGB")
+cenas = [
+    (175, "soco", -9, 145, "SOCO", "cabeça e tronco estalam"),
+    (480, "chute", -16, 95, "CHUTE", "corpo dobra pra trás"),
+    (785, "especial", -12, 125, "PODER", "aura empurra + flash"),
+]
+for cx, pose_atk, rot_alvo, alt_imp, rotulo, detalhe in cenas:
+    sombra(img, cx - 78, 0, esc=0.72); sombra(img, cx + 72, 0, esc=0.8)
+for cx, pose_atk, rot_alvo, alt_imp, rotulo, detalhe in cenas:
+    sprite(img, pose_atk, cx - 78, CHAO, 1, 0.72, personagem="guigo", skin=1,
+           rotacao=5)
+    sprite(img, "hit", cx + 42, CHAO, -1, 0.72, personagem="rodolpho", skin=1,
+           rotacao=rot_alvo, alfa=0.4,
+           fantasma_cor=(168, 85, 247) if pose_atk == "especial" else (250, 204, 21))
+    sprite(img, "hit", cx + 72, CHAO, -1, 0.72, personagem="rodolpho", skin=1,
+           rotacao=rot_alvo)
+    d = ImageDraw.Draw(img, "RGBA")
+    if pose_atk == "chute":
+        d.arc([cx - 88, CHAO - 190, cx + 88, CHAO - 14], start=300, end=40,
+              fill=(168, 85, 247, 150), width=14)
+    elif pose_atk == "soco":
+        d.polygon([(cx - 52, CHAO - 158), (cx + 38, CHAO - 148),
+                   (cx + 38, CHAO - 136), (cx - 52, CHAO - 128)],
+                  fill=(255, 255, 255, 115))
+    else:
+        d.ellipse([cx - 8, CHAO - 162, cx + 52, CHAO - 102],
+                  fill=(168, 85, 247, 150))
+        d.ellipse([cx + 8, CHAO - 146, cx + 36, CHAO - 118],
+                  fill=(216, 180, 254, 220))
+    impacto(d, cx + 34, CHAO - alt_imp, 1,
+            (168, 85, 247) if pose_atk == "especial" else (250, 204, 21), 0.8)
+    caixa(d, [cx - 128, 462, cx + 128, 512], (10, 5, 24, 220),
+          (250, 204, 21), 9)
+    texto(d, rotulo, cx, 479, 19, (250, 204, 21))
+    texto(d, detalhe, cx, 500, 14, (255, 255, 255), bold=False)
+d = ImageDraw.Draw(img, "RGBA")
+titulo_render(d, "REAÇÕES AOS GOLPES — 0.9.25",
+              "antecipação, arco de movimento, faísca/anel no impacto, hitstop e recuo suave")
+img.save(os.path.join(RENDERS, "09-reacoes.png"))
+
+# ---- MOVIMENTACAO DE CADA PERSONAGEM (0.9.25) ----
+img = Image.new("RGB", (W, H)); d = grade(img)
+personagens = [
+    ("guigo", "DARKNESS", "elegante e sombrio", "andar", 7, (168, 85, 247)),
+    ("rodolpho", "BATUTA", "pesado tank, pouso com poeira", "andar", 10, (239, 68, 68)),
+    ("nuscas", "NUSCAS", "lento de computador", "idle", 0, (74, 222, 128)),
+    ("piu", "PIU", "cômico musical saltitante", "pular", 6, (56, 189, 248)),
+    ("mushi", "MUSHI", "cibernético preciso, rastro forte", "andar", 8, (34, 211, 238)),
+    ("alex", "ALEX", "impulsivo boxeador, ginga", "idle", 5, (249, 115, 22)),
+]
+for i, (pasta, nome, traco, pose, rot, cor) in enumerate(personagens):
+    cx = 165 + (i % 3) * 315
+    base = 292 if i < 3 else 508
+    caixa(d, [cx - 148, base - 196, cx + 148, base + 22],
+          (14, 7, 30, 205), cor, 12)
+    d.ellipse([cx - 58, base - 8, cx + 58, base + 10], fill=(0, 0, 0, 150))
+    if pasta == "mushi":
+        sprite(img, pose, cx - 62, base, 1, 0.58, personagem=pasta, skin=1,
+               rotacao=rot, alfa=0.38, fantasma_cor=(34, 211, 238))
+    if pasta == "rodolpho":
+        poeira(ImageDraw.Draw(img, "RGBA"), cx - 34, 1.3, 9)
+    sprite(img, pose, cx, base - (26 if pasta == "piu" else 0), 1, 0.58,
+           personagem=pasta, skin=1, rotacao=rot,
+           escala_y=1.05 if pasta == "piu" else 1.0)
+    d = ImageDraw.Draw(img, "RGBA")
+    texto(d, nome, cx, base - 178, 21, cor)
+    texto(d, traco, cx, base + 10, 14, (255, 255, 255), bold=False)
+titulo_render(d, "CADA UM SE MEXE DO SEU JEITO — 0.9.25",
+              "idle, andar, correr, pular, apanhar e cair com a personalidade de cada lutador")
+img.save(os.path.join(RENDERS, "10-movimentacao-personagens.png"))
+
+# ---- CAIR E LEVANTAR (0.9.25) ----
+img = Image.open(os.path.join(BASE,"app/src/main/assets/cenarios/treino.png")).convert("RGB")
+sombra(img, 300, 0, esc=1.12, contato=1.15); sombra(img, 660, 0, esc=1.02, contato=1.1)
+d = ImageDraw.Draw(img, "RGBA")
+poeira(d, 300, 1.35, 13); anel_chao(d, 300, 78)
+sprite(img, "hit", 300, CHAO, -1, 0.95, personagem="rodolpho", skin=1, rotacao=-52)
+sprite(img, "agachar", 610, CHAO, 1, 0.95, personagem="guigo", skin=1,
+       escala_x=1.1, escala_y=0.86, rotacao=3)
+d = ImageDraw.Draw(img, "RGBA")
+texto(d, "▶", 712, CHAO - 110, 44, (250, 204, 21))
+sprite(img, "idle", 800, CHAO, 1, 0.95, personagem="guigo", skin=1)
+d = ImageDraw.Draw(img, "RGBA")
+caixa(d, [130, 478, 470, 512], (10, 5, 24, 220), (239, 68, 68), 9)
+texto(d, "CAIR: gira, deita, quique e poeira", 300, 495, 16, (255, 255, 255))
+caixa(d, [520, 478, 900, 512], (10, 5, 24, 220), (168, 85, 247), 9)
+texto(d, "LEVANTAR: agachado, depois guarda", 710, 495, 16, (255, 255, 255))
+titulo_render(d, "CAIR E LEVANTAR — 0.9.25",
+              "queda animada no K.O. e levantada com squash no começo do round")
+img.save(os.path.join(RENDERS, "11-cair-levantar.png"))
+
+
+# ---- MECANICA ESTILO KOF 2002 (0.9.25): frame data, cancel, hop ----
+img = Image.open(os.path.join(BASE,"app/src/main/assets/cenarios/treino.png")).convert("RGB")
+d = ImageDraw.Draw(img, "RGBA")
+# Painel 1: barras de tempos do Darkness (startup/ativo/recuperacao)
+caixa(d, [36, 100, 452, 286], (10, 5, 24, 225), (168, 85, 247), 12)
+texto(d, "TEMPOS DO GOLPE — DARKNESS", 244, 124, 18, (250, 204, 21))
+golpes = [("SOCO", .050, .050, .090), ("CHUTE", .080, .060, .150),
+          ("ESPECIAL", .110, .060, .180)]
+for i, (nome, st, at, rc) in enumerate(golpes):
+    y = 152 + i * 48
+    texto(d, nome, 56, y + 11, 15, (255, 255, 255), anchor="lm")
+    x = 150
+    for valor, cor, rotulo in [(st, (56, 189, 248), "startup"),
+                               (at, (239, 68, 68), "ativo"),
+                               (rc, (139, 92, 246), "recuperação")]:
+        larg = valor * 780
+        d.rectangle([x, y, x + larg, y + 22], fill=cor)
+        texto(d, f"{valor:.2f}".replace(".", ","), x + larg / 2, y + 11,
+              12, (255, 255, 255))
+        if i == 0:
+            texto(d, rotulo, x + larg / 2, y - 12, 12, cor, bold=False)
+        x += larg
+texto(d, "só acerta no ATIVO · errou, fica na recuperação",
+      244, 279, 13, (216, 180, 254), bold=False)
+# Painel 2: combo com cancelamento soco -> chute -> especial
+caixa(d, [508, 100, 924, 286], (10, 5, 24, 225), (250, 204, 21), 12)
+texto(d, "CANCELAMENTO AO ACERTAR", 716, 124, 18, (250, 204, 21))
+for cx, pose, rotulo in [(590, "soco", "SOCO"), (716, "chute", "CHUTE"),
+                         (842, "especial", "ESPECIAL")]:
+    sombra(img, cx, 0, esc=0.46)
+    sprite(img, pose, cx, 260, 1, 0.46, personagem="guigo", skin=1)
+    d = ImageDraw.Draw(img, "RGBA")
+    texto(d, rotulo, cx, 274, 14, (255, 255, 255))
+for cx in (653, 779):
+    texto(d, "▶", cx, 200, 30, (250, 204, 21))
+# Painel 3: hop x pulo alto, corrida e dash tras invulneravel
+caixa(d, [36, 300, 924, 516], (10, 5, 24, 225), (56, 189, 248), 12)
+texto(d, "PULO BAIXO (HOP) × PULO ALTO · CORRIDA · DASH PRA TRÁS",
+      480, 322, 18, (250, 204, 21))
+for x in range(90, 441, 12):  # arco do hop (baixo e longo)
+    y = 500 - 44 * (1 - ((265 - x) / 175) ** 2)
+    d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(56, 189, 248, 230))
+for x in range(520, 871, 12):  # arco do pulo alto
+    y = 500 - 84 * (1 - ((695 - x) / 175) ** 2)
+    d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(250, 204, 21, 230))
+sombra(img, 265, 44, esc=0.40); sombra(img, 695, 84, esc=0.40)
+sprite(img, "pular", 265, 500 - 44, 1, 0.40, personagem="guigo", skin=1)
+sprite(img, "pular", 695, 500 - 84, 1, 0.40, personagem="guigo", skin=1)
+d = ImageDraw.Draw(img, "RGBA")
+poeira(d, 110, 0.8, 7); poeira(d, 850, 0.9, 8)
+texto(d, "▲ rápido = hop (pouso recupera rapidinho)", 265, 506, 14,
+      (165, 220, 255), bold=False)
+texto(d, "segurar ▲ = pulo alto · ◀◀ dash invulnerável", 695, 506, 14,
+      (250, 204, 21), bold=False)
+titulo_render(d, "MECÂNICA ESTILO KOF 2002 — 0.9.25",
+              "startup/ativo/recuperação por golpe · hitstun e blockstun · pushback · buffer")
+img.save(os.path.join(RENDERS, "12-mecanica-kof.png"))
 
 # Icones do launcher: tools/gerar_logo.py (logo oficial)
 print("renders ok")
