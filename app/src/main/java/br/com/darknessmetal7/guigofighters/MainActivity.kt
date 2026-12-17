@@ -29,6 +29,8 @@ import android.graphics.ColorMatrixColorFilter
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Typeface
@@ -70,7 +72,19 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- * Aquela Galera The Fighting Game Mobile 0.20.0 (ANIMACAO
+ *  Aquela Galera The Fighting Game Mobile 0.21.0 (PRESENCA DE
+ * PALCO estilo video/MUGEN: lutador maior (348px/64% da tela,
+ * chao em 474), cenario atras bem mais escuro/dessaturado/
+ * desfocado e sem grade de perspectiva/neon/plateia competindo
+ * (palco limpo, lutador salta), sombra suave estreita +
+ * REFLEXO espelhado com fade no piso, impacto com estrela de
+ * nucleo branco + espinhos na direcao do golpe (flash de tela
+ * cheio bem mais fraco), paleta 20 degraus/saturacao/contorno
+ * fino de arcade, camera frente/tras seguindo mais o ponto
+ * medio, HUD: gradiente da vida acompanha a cor (antes o pe da
+ * barra ficava verde mesmo com vida amarela/vermelha) e nomes
+ * maiores. Modos Arcade/VS 1v1/2v2/3v3 CPU/Jogador, logo opcao
+ * 1, sprites fieis e mecanicas sem mudanca). 0.20.0 (ANIMACAO
  * FRAME A FRAME DESENHADA de verdade: 16 quadros novos por
  * lutador desenhados das poses fieis aprovadas - idle2/3,
  * andar2/3, correr2/3, pular2, soco2/chute2 antecipacao,
@@ -1012,11 +1026,11 @@ class JogoView(context: Context) : View(context) {
     // (61% da altura da tela, antes 252px/47%) e chao mais baixo
     // (468) pra cabeca nao colar no HUD. So visual: mecanicas,
     // alcances, hitboxes, PvP e sons nao mudam.
-    private val CHAO = 468f
-    private val ALTURA_LUTADOR = 330f
+    private val CHAO = 474f
+    private val ALTURA_LUTADOR = 348f
     // Fator 330/252: escala os offsets em px do desenho (smear,
     // escudo, aura, deslocamentos) junto com o sprite maior
-    private val FATOR_TAMANHO = 1.31f
+    private val FATOR_TAMANHO = 1.38f
 
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
     // Desenho dos menus 0.18.0: caminho/retangulo reutilizados
@@ -2238,7 +2252,7 @@ class JogoView(context: Context) : View(context) {
         val pixels = IntArray(larguraAlvo * alturaAlvo)
         reduzido.getPixels(pixels, 0, larguraAlvo, 0, 0, larguraAlvo, alturaAlvo)
         fun canal(v: Float): Int {
-            val contraste = ((v - 128f) * 1.05f + 128f)
+            val contraste = ((v - 128f) * 1.08f + 128f)
             return contraste.toInt().coerceIn(0, 255)
         }
         // Paleta estilo MUGEN/arcade (0.15.0): quantizacao de
@@ -2247,7 +2261,7 @@ class JogoView(context: Context) : View(context) {
         // achatar rosto/sombreado aprovado, mas as cores param de
         // ser gradiente fotografico e viram paleta de sprite.
         fun quantizar(v: Int): Int =
-            ((v * 31 + 127) / 255) * 255 / 31
+            ((v * 19 + 127) / 255) * 255 / 19
         for (i in pixels.indices) {
             val px = pixels[i]
             val alfa = Color.alpha(px)
@@ -2257,9 +2271,9 @@ class JogoView(context: Context) : View(context) {
             val b = Color.blue(px).toFloat()
             val media = (r + g + b) / 3f
             pixels[i] = Color.argb(alfa,
-                canal(media + (r - media) * 1.10f),
-                canal(media + (g - media) * 1.10f),
-                canal(media + (b - media) * 1.10f))
+                canal(media + (r - media) * 1.15f),
+                canal(media + (g - media) * 1.15f),
+                canal(media + (b - media) * 1.15f))
         }
         // Luz de contorno (rim light): pixel da borda de cima/
         // esquerda ganha brilho sutil da luz da cena, separando
@@ -2273,9 +2287,9 @@ class JogoView(context: Context) : View(context) {
             if (bordaCima || bordaEsq) {
                 val px = copia[i]
                 pixels[i] = Color.argb(255,
-                    min(255, Color.red(px) + 14),
-                    min(255, Color.green(px) + 12),
-                    min(255, Color.blue(px) + 18))
+                    min(255, Color.red(px) + 22),
+                    min(255, Color.green(px) + 18),
+                    min(255, Color.blue(px) + 26))
             }
         }
         for (i in pixels.indices) {
@@ -2301,17 +2315,17 @@ class JogoView(context: Context) : View(context) {
         // lutador desenhado saltar da tela como em video arcade
         val bmp = bruto?.let { original ->
             val pequeno = Bitmap.createScaledBitmap(original,
-                max(1, original.width / 4), max(1, original.height / 4), true)
+                max(1, original.width / 6), max(1, original.height / 6), true)
             val suave = Bitmap.createScaledBitmap(pequeno,
                 original.width, original.height, true)
             val saida = Bitmap.createBitmap(original.width,
                 original.height, Bitmap.Config.ARGB_8888)
             val pincel = Paint()
             val matriz = android.graphics.ColorMatrix()
-            matriz.setSaturation(0.72f)
+            matriz.setSaturation(0.50f)
             val escurece = android.graphics.ColorMatrix(floatArrayOf(
-                0.82f, 0f, 0f, 0f, 0f, 0f, 0.82f, 0f, 0f, 0f,
-                0f, 0f, 0.88f, 0f, 6f, 0f, 0f, 0f, 1f, 0f))
+                0.64f, 0f, 0f, 0f, 0f, 0f, 0.64f, 0f, 0f, 0f,
+                0f, 0f, 0.74f, 0f, 8f, 0f, 0f, 0f, 1f, 0f))
             matriz.postConcat(escurece)
             pincel.colorFilter = ColorMatrixColorFilter(matriz)
             Canvas(saida).drawBitmap(suave, 0f, 0f, pincel)
@@ -3757,6 +3771,11 @@ class JogoView(context: Context) : View(context) {
         // 0.9.33: impacto maior, no tamanho do lutador novo
         efeitos.add(Efeito(x, y, 0f, 0f, 0.22f, 0.22f, cor,
             17f * forca, 1))
+        // Estrela de impacto (0.21.0): nucleo branco + espinhos
+        // na direcao do golpe - leitura instantanea do acerto,
+        // igual spark de MUGEN/KOF (sem asset copiado)
+        efeitos.add(Efeito(x, y, dir * 1f, 0f, 0.16f, 0.16f, cor,
+            30f * forca, 5))
         for (i in 0 until 14) {
             val ang = (Random.nextFloat() - 0.5f) * 1.7f
             val v = (300f + Random.nextFloat() * 430f) * forca
@@ -4165,7 +4184,7 @@ class JogoView(context: Context) : View(context) {
             else -> Color.rgb(250, 204, 21)
         }
         val alturaImpacto = when (tipo) {
-            1 -> 190f; 2 -> 125f; else -> 164f
+            1 -> 248f; 2 -> 150f; else -> 200f
         } * alvo.def.alturaEscala
         impactoEfeitos(alvo.x - atacante.virado * 34f,
             CHAO - alturaImpacto - alvo.y, atacante.virado, corImpacto,
@@ -6187,11 +6206,21 @@ class JogoView(context: Context) : View(context) {
             p.colorFilter = null
             val meio = if (this::j1.isInitialized &&
                 this::j2.isInitialized) (j1.x + j2.x) / 2f else 480f
-            val dx = ((480f - meio) * 0.06f).coerceIn(-26f, 26f)
+            val dx = ((480f - meio) * 0.10f).coerceIn(-34f, 34f)
             // Zoom 1,12x: 960x540 -> 1075x605, piso da imagem
             // (y=452) ancorado em CHAO=468: topo = 468-452*1,12
             c.drawBitmap(bmp, null,
                 RectF(-58f + dx, -38f, VW + 58f + dx, VH + 27f), p)
+            // Veu do palco (0.21.0): escurece o miolo atras dos
+            // lutadores pra eles saltarem do fundo, igual video
+            // de luta - o cenario vira moldura, nao concorrente
+            val veuPalco = android.graphics.RadialGradient(
+                480f, 300f, 470f,
+                Color.argb(96, 5, 3, 14), Color.argb(18, 5, 3, 14),
+                android.graphics.Shader.TileMode.CLAMP)
+            p.shader = veuPalco
+            c.drawRect(0f, 0f, VW, VH, p)
+            p.shader = null
             // Luz da cena: feixe suave do alto + pocao de luz no
             // piso (cor por cenario), pra destacar os lutadores
             val corLuz = when (cenario) {
@@ -6201,13 +6230,13 @@ class JogoView(context: Context) : View(context) {
             }
             val feixe = android.graphics.RadialGradient(
                 480f + dx * 0.5f, CHAO - 190f, 520f,
-                Color.argb(52, corLuz[0], corLuz[1], corLuz[2]),
+                Color.argb(34, corLuz[0], corLuz[1], corLuz[2]),
                 Color.argb(0, corLuz[0], corLuz[1], corLuz[2]),
                 android.graphics.Shader.TileMode.CLAMP)
             p.shader = feixe
             c.drawRect(0f, 0f, VW, VH, p)
             p.shader = null
-            p.color = Color.argb(34, corLuz[0], corLuz[1], corLuz[2])
+            p.color = Color.argb(22, corLuz[0], corLuz[1], corLuz[2])
             c.drawOval(RectF(90f + dx, CHAO - 26f,
                 VW - 90f + dx, CHAO + 58f), p)
             // Reflexo/brilho do piso: clareia logo abaixo do chao
@@ -6221,23 +6250,12 @@ class JogoView(context: Context) : View(context) {
             c.drawRect(0f, CHAO, VW, VH, p)
             p.shader = null
             p.isFilterBitmap = true
-            // Grade de perspectiva sutil no chao (profundidade)
-            p.style = Paint.Style.STROKE
-            p.strokeWidth = 1.5f
-            p.color = Color.argb(58, 255, 255, 255)
-            var gx = -7
-            while (gx <= 7) {
-                c.drawLine(480f + gx * 72f + dx * 1.8f, CHAO,
-                    480f + gx * 175f + dx * 1.8f, VH, p)
-                gx++
-            }
-            for (gy in listOf(CHAO + 12f, CHAO + 30f, CHAO + 54f))
-                c.drawLine(0f, gy, VW, gy, p)
-            p.style = Paint.Style.FILL
+            // (0.21.0: sem grade de perspectiva no piso -
+            // palco de video de luta nao tem grade de treino)
             // Linha do chao marcada, onde os pes ancoram
-            p.color = Color.argb(120, 0, 0, 0)
-            c.drawRect(0f, CHAO + 8f, VW, CHAO + 12f, p)
-            p.color = Color.argb(90, 255, 255, 255)
+            p.color = Color.argb(80, 0, 0, 0)
+            c.drawRect(0f, CHAO + 8f, VW, CHAO + 11f, p)
+            p.color = Color.argb(56, 255, 255, 255)
             c.drawRect(0f, CHAO + 6f, VW, CHAO + 8f, p)
             // Vida sobre o fundo: neblina no terror, brilho no treino/bar
             when (cenario) {
@@ -6258,7 +6276,7 @@ class JogoView(context: Context) : View(context) {
         }
         // Vinheta: bordas escurecem, centro da luta acende
         val vinheta = android.graphics.RadialGradient(480f, 285f, 560f,
-            Color.argb(0, 0, 0, 0), Color.argb(150, 0, 0, 0),
+            Color.argb(0, 0, 0, 0), Color.argb(118, 0, 0, 0),
             android.graphics.Shader.TileMode.CLAMP)
         p.shader = vinheta
         c.drawRect(0f, 0f, VW, VH, p)
@@ -6290,8 +6308,8 @@ class JogoView(context: Context) : View(context) {
         val agit = plateiaAgitacao
         // Feixes de luz varrendo o palco (2 cores cruzando)
         for ((i, corFeixe) in listOf(
-                Color.argb(20, 255, 220, 160),
-                Color.argb(16, 216, 80, 255)).withIndex()) {
+                Color.argb(10, 255, 220, 160),
+                Color.argb(8, 216, 80, 255)).withIndex()) {
             val fx = 480f + sin(t * (0.9f + i * 0.37f) + i * 2.4f) * 330f
             val feixe = Path()
             feixe.moveTo(fx - 26f, 0f); feixe.lineTo(fx + 26f, 0f)
@@ -6303,7 +6321,7 @@ class JogoView(context: Context) : View(context) {
         // Letreiro neon pulsando (brilho sobre o fundo) + tubos
         // neon nas laterais piscando com falha de verdade
         val neon = (90 + 70 * sin(t * 3.4f)).toInt().coerceIn(20, 180)
-        p.color = Color.argb(neon / 3, 255, 90, 40)
+        p.color = Color.argb(neon / 6, 255, 90, 40)
         c.drawOval(RectF(180f + dx * 1.5f, 18f, 780f + dx * 1.5f, 138f), p)
         for (lado in 0..1) {
             val xBase = (if (lado == 0) 54f else VW - 54f) + dx * 2.2f
@@ -6313,8 +6331,8 @@ class JogoView(context: Context) : View(context) {
                 Color.rgb(34, 211, 238), Color.rgb(250, 204, 21))
             for (i in 0 until 3) {
                 val cor = coresNeon[(i + lado) % 3]
-                val alfa = if (falha && i == 1) 40 else
-                    120 + (70 * sin(t * 5f + i * 2.1f + lado)).toInt()
+                val alfa = if (falha && i == 1) 24 else
+                    64 + (38 * sin(t * 5f + i * 2.1f + lado)).toInt()
                 p.style = Paint.Style.STROKE
                 p.strokeCap = Paint.Cap.ROUND
                 p.strokeWidth = 7f
@@ -6333,7 +6351,7 @@ class JogoView(context: Context) : View(context) {
             // brilho, nos pilares da Usina
             val cx = xBase; val cy = 356f
             val pulsoRad = 0.5f + 0.5f * sin(t * 2.6f + lado * 1.7f)
-            p.color = Color.argb((40 + pulsoRad * 50).toInt(),
+            p.color = Color.argb((20 + pulsoRad * 26).toInt(),
                 74, 222, 128)
             c.drawCircle(cx, cy, 30f, p)
             p.color = Color.argb(215, 20, 40, 24)
@@ -6353,18 +6371,14 @@ class JogoView(context: Context) : View(context) {
             p.color = Color.rgb(220, 252, 231)
             c.drawCircle(cx, cy, 3.5f, p)
         }
-        if ((t * 2f) % 1f > 0.92f) {
-            p.color = Color.argb(36, 216, 80, 255)
-            c.drawRect(0f, 0f, VW, 300f, p)
-        }
         // Plateia no MESMO estilo dos lutadores (0.16.0, pedido
         // do Guigo): sprites de verdade do jogo, menores e mais
         // escuros atras da luta, pulando/headbang no ritmo,
         // vibrando com hit/K.O. (plateiaAgitacao). Nada de
         // bonequinho desenhado por codigo destoando do elenco.
-        for (i in 0 until 13) {
+        for (i in 0 until 9) {
             val idx = i % 6
-            val px = 58f + i * 72f + dx * 3f
+            val px = 78f + i * 102f + dx * 3f
             val ritmo = 3.4f + (i % 4) * 0.6f
             val vibra = 1f + agit * 1.9f
             val pulo = abs(sin(t * ritmo + i * 1.37f)) * 9f * vibra
@@ -6372,10 +6386,10 @@ class JogoView(context: Context) : View(context) {
                 if (px < 480f) 0 else 1, 1 + (i % 5))
             if (i % 5 == 1) lut.ataque = 4 // bracos pra cima (taunt)
             desenharLutador(c, lut, px, VH + 34f - pulo,
-                if (px < 480f) 1 else -1, 0.36f)
+                if (px < 480f) 1 else -1, 0.29f)
         }
         // Veu escuro sobre a plateia: fica atras, sem roubar a luta
-        p.color = Color.argb(105, 6, 4, 16)
+        p.color = Color.argb(158, 6, 4, 16)
         c.drawRect(0f, 392f, VW, VH, p)
     }
 
@@ -6393,7 +6407,7 @@ class JogoView(context: Context) : View(context) {
         p.color=Color.rgb(38,22,26); c.drawRect(0f,CHAO,VW,VH,p)
         p.style=Paint.Style.STROKE; p.color=Color.argb(120,180,120,80); p.strokeWidth=2f
         var x=0f; while(x<=VW){c.drawLine(x,CHAO,x-80f,VH,p);x+=90f}; p.style=Paint.Style.FILL
-        desenharChamas(c,0.35f)
+        // 0.21.0: sem lavaredas nas pontas nem no cenario reserva
     }
     private fun desenharTerror(c: Canvas) {
         c.drawColor(Color.rgb(6,8,14))
@@ -8204,6 +8218,32 @@ class JogoView(context: Context) : View(context) {
                     c.drawLine(e.x, e.y, e.x - dir * 72f, e.y, p)
                     p.style = Paint.Style.FILL
                 }
+                5 -> { // estrela de impacto: nucleo + espinhos
+                    val dir = if (e.vx >= 0f) 1f else -1f
+                    val raio = e.tamanho * (0.55f + prog * 1.15f)
+                    p.style = Paint.Style.STROKE
+                    p.strokeCap = Paint.Cap.ROUND
+                    for (i in 0 until 9) {
+                        val ang = (i - 4) * 0.21f
+                        val comp = raio * (if (i % 2 == 0) 1.25f else 0.8f)
+                        p.strokeWidth = (7f * frac + 1f) *
+                            (if (i == 4) 1.3f else 1f)
+                        p.color = Color.argb((235 * frac).toInt(),
+                            Color.red(e.cor), Color.green(e.cor),
+                            Color.blue(e.cor))
+                        c.drawLine(e.x, e.y,
+                            e.x + dir * cos(ang) * comp,
+                            e.y + sin(ang) * comp, p)
+                    }
+                    p.style = Paint.Style.FILL
+                    p.color = Color.argb((245 * frac).toInt(),
+                        255, 255, 255)
+                    c.drawCircle(e.x, e.y, raio * 0.34f, p)
+                    p.color = Color.argb((200 * frac).toInt(),
+                        Color.red(e.cor), Color.green(e.cor),
+                        Color.blue(e.cor))
+                    c.drawCircle(e.x, e.y, raio * 0.20f, p)
+                }
                 else -> { // faisca em linha, na direcao do golpe
                     p.style = Paint.Style.STROKE; p.strokeCap = Paint.Cap.ROUND
                     p.strokeWidth = e.tamanho
@@ -8298,10 +8338,10 @@ class JogoView(context: Context) : View(context) {
         // sem subir/descer; o parallax do cenario (fundo/neon/
         // plateia em velocidades diferentes) da a profundidade.
         // HUD/controles ficam fora da camera (depois do restore).
-        val meioAlvo = ((j1.x + j2.x) / 2f).coerceIn(360f, 600f)
-        cameraMeio += (meioAlvo - cameraMeio) * 0.06f
+        val meioAlvo = ((j1.x + j2.x) / 2f).coerceIn(340f, 620f)
+        cameraMeio += (meioAlvo - cameraMeio) * 0.10f
         c.save()
-        c.translate(-(cameraMeio - 480f) * 0.45f, 0f)
+        c.translate(-(cameraMeio - 480f) * 0.62f, 0f)
         desenharCenario(c)
         desenharAmbiente(c, frente = false)
         // Sombras
@@ -8311,10 +8351,10 @@ class JogoView(context: Context) : View(context) {
             // agachamento do impulso e na compressao do pouso
             val alt = min(1f, l.y / 240f)
             val contato = if (l.puloPreT > 0f || l.pousoT > 0f) 1.14f else 1f
-            val larg = 98f * (1f - alt * 0.48f) * contato * l.def.alturaEscala
-            p.color = Color.argb((150 - alt * 105).toInt(), 0, 0, 0)
+            val larg = 84f * (1f - alt * 0.48f) * contato * l.def.alturaEscala
+            p.color = Color.argb((104 - alt * 72).toInt(), 0, 0, 0)
             c.drawOval(RectF(l.x - larg, CHAO - 9f, l.x + larg, CHAO + 11f), p)
-            p.color = Color.argb((72 - alt * 52).toInt(), 0, 0, 0)
+            p.color = Color.argb((58 - alt * 42).toInt(), 0, 0, 0)
             c.drawOval(RectF(l.x - larg * 0.62f, CHAO - 6f, l.x + larg * 0.62f, CHAO + 8f), p)
             // Pocao de luz da aura no piso (0.10.0)
             p.color = Color.argb((30 - alt * 20).toInt().coerceAtLeast(0),
@@ -8323,13 +8363,15 @@ class JogoView(context: Context) : View(context) {
             c.drawOval(RectF(l.x - larg * 1.5f, CHAO - 14f,
                 l.x + larg * 1.5f, CHAO + 20f), p)
             // Nucleo de contato bem escuro sob os pes (some no alto)
-            p.color = Color.argb((175 - alt * 150).toInt(), 0, 0, 0)
+            p.color = Color.argb((148 - alt * 126).toInt(), 0, 0, 0)
             c.drawOval(RectF(l.x - larg * 0.38f, CHAO - 4f, l.x + larg * 0.38f, CHAO + 6f), p)
         }
         desenharEfeitos(c, 0)
         desenharRastros(c)
-        desenharLutador(c, j2, j2.x, CHAO - j2.y, j2.virado, 1f)
-        desenharLutador(c, j1, j1.x, CHAO - j1.y, j1.virado, 1f)
+        desenharLutador(c, j2, j2.x, CHAO - j2.y, j2.virado, 1f,
+            reflexo = true)
+        desenharLutador(c, j1, j1.x, CHAO - j1.y, j1.virado, 1f,
+            reflexo = true)
         desenharEfeitos(c, 1)
         // Projeteis: orbe, nota da Rima no Beat do Piu, janela do
         // Nuscas ou raio cibernetico do Mushi
@@ -8427,7 +8469,7 @@ class JogoView(context: Context) : View(context) {
         // na cor do golpe/defesa, junto do hitstop/shake/faisca
         if (impactoFlashT > 0f) {
             val alfaFlash = (impactoFlashT / 0.07f).coerceIn(0f, 1f)
-            p.color = Color.argb((alfaFlash * 90f).toInt(),
+            p.color = Color.argb((alfaFlash * 40f).toInt(),
                 Color.red(impactoFlashCor), Color.green(impactoFlashCor),
                 Color.blue(impactoFlashCor))
             c.drawRect(0f, 0f, VW, VH, p)
@@ -8925,14 +8967,14 @@ class JogoView(context: Context) : View(context) {
         // Nome com contorno preto grosso, leitura de arcade
         for ((dx, dy) in listOf(-2f to 0f, 2f to 0f, 0f to -2f,
                 0f to 2f, -2f to -2f, 2f to 2f)) {
-            texto(c, nomeExibido(j1), 96f + dx, 98f + dy, 27f,
+            texto(c, nomeExibido(j1), 96f + dx, 100f + dy, 30f,
                 Color.BLACK, Paint.Align.LEFT)
-            texto(c, nomeExibido(j2), 864f + dx, 98f + dy, 27f,
+            texto(c, nomeExibido(j2), 864f + dx, 100f + dy, 30f,
                 Color.BLACK, Paint.Align.RIGHT)
         }
-        texto(c, nomeExibido(j1), 96f, 98f, 27f, Color.WHITE, Paint.Align.LEFT)
+        texto(c, nomeExibido(j1), 96f, 100f, 30f, Color.WHITE, Paint.Align.LEFT)
         texto(c, nomeExibido(j2),
-            864f, 98f, 27f, Color.WHITE, Paint.Align.RIGHT)
+            864f, 100f, 30f, Color.WHITE, Paint.Align.RIGHT)
         if (j2.assombrado) texto(c,
             if (j2.chefeForte) "O Chefão · estilo ${j2.def.nome}"
             else "estilo ${j2.def.nome}", 868f, 122f, 16f,
@@ -9087,8 +9129,13 @@ class JogoView(context: Context) : View(context) {
             frac > 0.25f -> Color.rgb(250, 204, 21)
             else -> Color.rgb(239, 68, 68)
         }
+        val corVidaPe = when {
+            frac > 0.5f -> Color.rgb(16, 105, 52)
+            frac > 0.25f -> Color.rgb(146, 96, 8)
+            else -> Color.rgb(127, 20, 20)
+        }
         val gradVida = android.graphics.LinearGradient(0f, y0, 0f, y1,
-            corVida, Color.rgb(16, 105, 52),
+            corVida, corVidaPe,
             android.graphics.Shader.TileMode.CLAMP)
         p.shader = gradVida
         if (esquerda) c.drawRect(x0, y0, x0 + larg * frac, y1, p)
@@ -9317,8 +9364,12 @@ class JogoView(context: Context) : View(context) {
      * espelhando quando virado pra esquerda. Retorna false
      * se o sprite nao carregou (ai usa o desenho por codigo de reserva).
      */
+    private fun emSilhuetaRef(l: Lutador): Boolean =
+        l.assombrado || l.silhuetaVisual
+
     private fun desenharSprite(c: Canvas, l: Lutador, x: Float, baseY: Float,
-                               virado: Int, s: Float, idleForcado: Boolean): Boolean {
+                               virado: Int, s: Float, idleForcado: Boolean,
+                               reflexo: Boolean = false): Boolean {
         val pers = movimentoPers(l.def)
         val poseBase = poseDoLutador(l, idleForcado)
         val correndoAgora = poseBase == "correr" && !idleForcado
@@ -9447,7 +9498,7 @@ val viradoEfetivo = virado // folhas v0.11: todos olham pra direita
         }
         val largura = altura * bmp.width / bmp.height
         val piscando = l.piscar > 0f && (tempoGlobal * 28f).toInt() % 2 == 0
-        p.isFilterBitmap = false // paleta quantizada: pixel crocante MUGEN
+        p.isFilterBitmap = true // sprite HD desenhado: suave igual video, paleta quantizada segura a cor
 val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
         c.save()
         c.translate(x + avancoVisual + deslocX, baseY + bob)
@@ -9460,6 +9511,35 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
             c.rotate(rotacao + quique * 0.4f)
         } else {
             c.rotate(rotacao)
+        }
+        // Reflexo no piso (0.21.0): copia espelhada achatada
+        // sob os pes, com fade pra baixo (saveLayer + DST_IN),
+        // so na luta e perto do chao - ancora o lutador no palco
+        if (reflexo && l.y < 130f && !emSilhuetaRef(l)) {
+            val forcaRef = 0.24f * (1f - l.y / 130f)
+            val camadaRef = RectF(destino.left - 8f, -6f,
+                destino.right + 8f, altura * 0.46f)
+            c.saveLayer(camadaRef, null)
+            c.save()
+            c.scale(1f, -0.42f)
+            p.colorFilter = ColorMatrixColorFilter(ColorMatrix(floatArrayOf(
+                0.55f, 0f, 0f, 0f, 10f,
+                0f, 0.55f, 0f, 0f, 6f,
+                0f, 0f, 0.70f, 0f, 22f,
+                0f, 0f, 0f, forcaRef, 0f)))
+            c.drawBitmap(bmp, null, destino, p)
+            c.restore()
+            p.colorFilter = null
+            p.shader = android.graphics.LinearGradient(
+                0f, 0f, 0f, altura * 0.42f,
+                Color.argb(255, 255, 255, 255),
+                Color.argb(0, 255, 255, 255),
+                android.graphics.Shader.TileMode.CLAMP)
+            p.xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
+            c.drawRect(camadaRef, p)
+            p.xfermode = null
+            p.shader = null
+            c.restore()
         }
         // Bracos balancando na corrida: linhas de movimento ao
         // lado do tronco, alternando no ritmo do passo
@@ -9509,8 +9589,8 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                 0f, 0f, 0f, 0f, if (emSilhueta) 92f else 8f,
                 0f, 0f, 0f, 0f, if (emSilhueta) 40f else 4f,
                 0f, 0f, 0f, 0f, if (emSilhueta) 150f else 18f,
-                0f, 0f, 0f, if (emSilhueta) 0.8f else 0.85f, 0f)))
-            val contorno = 3f * s
+                0f, 0f, 0f, if (emSilhueta) 0.8f else 0.92f, 0f)))
+            val contorno = 2.2f * s
             for ((ox, oy) in listOf(-contorno to 0f, contorno to 0f, 0f to -contorno,
                     0f to contorno, -contorno to -contorno, contorno to -contorno,
                     -contorno to contorno, contorno to contorno)) {
@@ -9768,8 +9848,9 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
         return true
     }
     private fun desenharLutador(c: Canvas, l: Lutador, x: Float, baseY: Float, virado: Int,
-                                s0: Float, idleForcado: Boolean = false) {
-        if (desenharSprite(c, l, x, baseY, virado, s0, idleForcado)) return
+                                s0: Float, idleForcado: Boolean = false,
+                                reflexo: Boolean = false) {
+        if (desenharSprite(c, l, x, baseY, virado, s0, idleForcado, reflexo)) return
         if (l.assombrado &&
             (l.ataque !in listOf(1, 2, 3, 5, 6, 7, 8) || idleForcado)) {
             // Reserva sem sprite: mesma silhueta de pessoa
