@@ -68,11 +68,17 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- * Real Fighters Mobile 0.10.1 (personalidades ensinadas pelo
- * Guigo: Batuta death metal/punk, Piu rap/rimas/produtor bobo
- * que as vezes faz som de pato no taunt; so textos e sons de
- * assinatura, visual/mecanicas/balanceamento iguais aos da
- * 0.10.0). 0.10.0 (edicao profissional: vsync +
+ * Real Fighters Mobile 0.10.2 (caracteristicas de todos,
+ * ensinadas pelo Guigo em 2026-12-17: Mushi fala muito, bom
+ * amigo, faz birra e demora a entender; Alex impulsivo de
+ * pavio curto comico, estressa do nada com coisa boba, sem
+ * glorificar agressao real; Nuscas serio, lerdo, de
+ * computador hardware/software, carregando; Batuta death
+ * metal/punk e Piu rap/rimas/produtor bobo do quack mantidos
+ * da 0.10.1. So textos e sons de assinatura sintetizados por
+ * codigo, sem voz imitada; visual aprovado, sprites, skins,
+ * mecanicas, balanceamento, PvP, 3 contra 3 e Assombrado
+ * iguais aos da 0.10.1). 0.10.0 (edicao profissional: vsync +
  * timestep fixo de 60Hz, camera dinamica, mais quadros de animacao
  * com movimento secundario em faixas, cenario vivo em camadas,
  * som estereo com pan pela posicao e musica mais rica; mesmos
@@ -307,9 +313,10 @@ val LUTADORES = listOf(
         danoSoco = 8f, danoChute = 13f, danoEspecial = 18f, velEspecial = 625f,
         durSoco = 0.29f, durChute = 0.43f, durEspecial = 0.49f, alturaEscala = 1.12f),
     // Atacante meio Tank: vida 115, dano alto, velocidade media;
-    // serio, mexe com computador (hardware/software); Samambaia porque e lerdo/fala lento
+    // serio, lerdo, mexe com computador (hardware/software),
+    // carregando; Samambaia porque e lerdo/fala lento
     // especial = janela de codigo/erro verde
-    LutadorDef("NUSCAS", "Atacante Meio Tank", apelido = "Samambaia",
+    LutadorDef("NUSCAS", "Sério · PC Lerdo", apelido = "Samambaia",
         nomeCompleto = "NUSCAS SAMAMBAIA", Color.rgb(214, 164, 128), Color.rgb(28, 24, 22),
         Color.rgb(52, 84, 44), Color.rgb(36, 40, 48), Color.rgb(74, 222, 128),
         pasta = "nuscas",
@@ -331,11 +338,12 @@ val LUTADORES = listOf(
         danoSoco = 4f, danoChute = 6f, danoEspecial = 10f, velEspecial = 815f,
         durSoco = 0.15f, durChute = 0.24f, durEspecial = 0.29f, alturaEscala = 0.88f,
         botaoEspecial = "BEAT"),
-    // Meio Tank cibernetico: vida 120, dano 7/11/17, andar 330;
+    // Meio Tank cibernetico que fala muito, bom amigo, faz
+    // birra e demora a entender: vida 120, dano 7/11/17, andar 330;
     // especial = raio cibernetico; cima+especial = escudo/overclock.
     // Nada de computador/lag/erro (isso e do Nuscas): aqui e energia
     // eletrica nos bracos ciberneticos, escudo e sobrecarga.
-    LutadorDef("MUSHI", "Meio Tank Cibernético", apelido = "Sales Mushimba",
+    LutadorDef("MUSHI", "Fala Muito · Amigo", apelido = "Sales Mushimba",
         nomeCompleto = "MUSHI SALES MUSHIMBA", Color.rgb(198, 138, 96), Color.rgb(24, 20, 20),
         Color.rgb(20, 20, 26), Color.rgb(26, 26, 32), Color.rgb(34, 211, 238),
         pasta = "mushi",
@@ -344,13 +352,15 @@ val LUTADORES = listOf(
         vidaMax = 120f, velocidade = 330f, puloVy = 810f, gravidade = 3000f,
         danoSoco = 7f, danoChute = 11f, danoEspecial = 17f, velEspecial = 790f,
         durSoco = 0.25f, durChute = 0.36f, durEspecial = 0.40f, alturaEscala = 1.06f),
-    // Impulsivo do soco (estilo Balrog so no jeito de lutar): vida 110,
+    // Impulsivo de pavio curto comico (estressa do nada com
+    // coisa boba; sem glorificar agressao real) e do soco
+    // (estilo Balrog so no jeito de lutar): vida 110,
     // soco rapido e forte (7 em 0,16s), chute fraco (5, ele e de soco),
     // especial SOCAO = Dash Punch avancando sem projetil (14; o
     // velEspecial aqui e a velocidade do avanco, 980 px/s).
     // cima+especial = cabecada/upper, frente = soco avancando curto,
     // tras = recuo/guarda. Sprites placeholder derivados (0.9.21).
-    LutadorDef("ALEX", "Soco Impulsivo", apelido = "Freire",
+    LutadorDef("ALEX", "Impulsivo · Pavio Curto", apelido = "Freire",
         nomeCompleto = "ALEX FREIRE", Color.rgb(226, 164, 120), Color.rgb(30, 24, 22),
         Color.rgb(18, 18, 22), Color.rgb(30, 34, 44), Color.rgb(249, 115, 22),
         pasta = "alex",
@@ -1093,24 +1103,33 @@ class JogoView(context: Context) : View(context) {
             "ko" -> { dur = 0.85; f0 = 0.55; f1 = 0.18
                 amtRuido = 0.80; amtTom = 1.0 }
         }
+        // 0.10.2: o SOM de assinatura pode durar mais que a
+        // pose (fala do Mushi com pausa, carregando do Nuscas,
+        // pavio do Alex); duracao da mecanica nao muda nada
+        if (nome == "MUSHI" && tipo == "taunt") dur = 0.90
+        if (nome == "MUSHI" && tipo == "unico") dur = 0.72
+        if (nome == "NUSCAS" && tipo == "taunt") dur = 0.85
+        if (nome == "NUSCAS" && tipo == "unico") dur = 0.80
+        if (nome == "ALEX" && (tipo == "taunt" ||
+                tipo == "unico")) dur = 0.62
         // Motivos de notas (x base) de unico/taunt/menu: cada
         // lutador tem o seu desenho, sem imitar voz nenhuma
         val notas: DoubleArray = when (tipo) {
             "unico" -> when (nome) {
                 "DARKNESS" -> doubleArrayOf(1.0, 1.189, 0.75, 1.5)
                 "BATUTA" -> doubleArrayOf(1.0, 1.0, 0.89, 1.0, 1.189, 1.0) // riff
-                "NUSCAS" -> doubleArrayOf(1.0, 1.335, 0.89, 1.782)
+                "NUSCAS" -> doubleArrayOf(1.0, 1.0, 1.122, 1.0, 1.189, 1.0, 1.335, 2.0) // bipes carregando
                 "PIU" -> doubleArrayOf(1.0, 1.26, 1.5, 1.26, 1.782, 1.5) // rima no beat
-                "MUSHI" -> doubleArrayOf(1.0, 1.5, 1.189, 2.0)
-                else -> doubleArrayOf(1.0, 0.89, 1.335, 1.0)
+                "MUSHI" -> doubleArrayOf(1.0, 1.189, 1.059, 1.26, 1.122, 1.335, 1.189, 1.0) // bla-bla
+                else -> doubleArrayOf(1.0, 1.335, 1.782, 2.0, 1.0, 0.75) // ALEX pavio subindo
             }
             "taunt" -> when (nome) {
                 "DARKNESS" -> doubleArrayOf(1.5, 1.189, 1.0)
                 "BATUTA" -> doubleArrayOf(1.0, 0.89, 0.75) // gutural descendo
-                "NUSCAS" -> doubleArrayOf(1.335, 1.0, 1.335)
+                "NUSCAS" -> doubleArrayOf(1.0, 1.0, 1.122, 1.0, 1.189, 1.0, 1.335, 2.0) // carregando
                 "PIU" -> doubleArrayOf(1.0, 1.26, 1.5, 1.26, 1.0) // rima ritmada
-                "MUSHI" -> doubleArrayOf(1.5, 1.189, 1.782)
-                else -> doubleArrayOf(1.0, 1.189, 0.89)
+                "MUSHI" -> doubleArrayOf(1.0, 1.189, 1.059, 1.26, 1.122, 1.335, 1.189, 1.0, 1.0, 1.0, 1.498, 1.335, 1.189, 0.841, 1.0, 1.122) // bla-bla, pausa, birra, amigo
+                else -> doubleArrayOf(1.0, 1.335, 1.782, 2.378, 1.0, 0.75) // ALEX pavio curto
             }
             "confirmar" -> doubleArrayOf(1.26, 1.89)
             "voltar" -> doubleArrayOf(1.5, 1.0)
@@ -1118,10 +1137,12 @@ class JogoView(context: Context) : View(context) {
             "erro" -> doubleArrayOf(1.0, 0.94)
             else -> doubleArrayOf()
         }
-        // Assinaturas 0.10.1 (so som, sem mudar duracao/mecanica):
-        // Batuta death metal/punk e Piu rap/beat; pato = quack
-        // bobo sintetizado. Tudo original, sem asset de terceiros
-        // e sem imitar voz de pessoa real.
+        // Assinaturas 0.10.1/0.10.2 (so som, sem mudar a
+        // mecanica): Batuta death metal/punk, Piu rap/beat e
+        // quack, Mushi falante (bla-bla/birra/pausa/amigo),
+        // Alex pavio curto comico e Nuscas PC carregando.
+        // Tudo original, sem asset de terceiros e sem imitar
+        // voz de pessoa real.
         val batutaAssinatura = nome == "BATUTA" &&
             (tipo == "especial" || tipo == "unico" ||
                 tipo == "taunt" || tipo == "dash")
@@ -1129,6 +1150,15 @@ class JogoView(context: Context) : View(context) {
             (tipo == "especial" || tipo == "unico" ||
                 tipo == "taunt" || tipo == "dash")
         val quackPato = nome == "PIU" && tipo == "pato"
+        val mushiAssinatura = nome == "MUSHI" &&
+            (tipo == "especial" || tipo == "unico" ||
+                tipo == "taunt" || tipo == "dash")
+        val alexAssinatura = nome == "ALEX" &&
+            (tipo == "especial" || tipo == "unico" ||
+                tipo == "taunt" || tipo == "dash")
+        val nuscasAssinatura = nome == "NUSCAS" &&
+            (tipo == "especial" || tipo == "unico" ||
+                tipo == "taunt" || tipo == "dash")
         val riffBatuta = doubleArrayOf(1.0, 1.0, 1.189, 1.0,
             0.89, 1.0, 1.335, 1.189) // riff grave em semitons
         val rimaPiu = doubleArrayOf(523.3, 587.3, 659.3, 587.3,
@@ -1179,12 +1209,15 @@ class JogoView(context: Context) : View(context) {
                 tipo == "dash") sin(Math.PI * u) else 1.0
             // Com assinatura, o tom generico vira so fundo
             val fatorTom = if (batutaAssinatura ||
-                piuAssinatura) 0.30 else 1.0
+                piuAssinatura || mushiAssinatura ||
+                alexAssinatura || nuscasAssinatura) 0.30 else 1.0
             var v = (tom * amtTom * tremolo * fatorTom +
                 (ruidoSuave * 0.8 + ruidoCru * 0.35) *
                     amtRuido * timbre.ruido * 1.6) *
                 ataque * queda * barriga
-            if (batutaAssinatura || piuAssinatura || quackPato) {
+            if (batutaAssinatura || piuAssinatura || quackPato ||
+                    mushiAssinatura || alexAssinatura ||
+                    nuscasAssinatura) {
                 var extra = 0.0
                 if (quackPato) {
                     // Quack-quack bobo: dois grasnados curtos,
@@ -1207,8 +1240,11 @@ class JogoView(context: Context) : View(context) {
                         (0.78 + 0.22 *
                             sin(2.0 * Math.PI * 55.0 * tq))
                 } else {
-                    // Grade de passos do riff/beat (dash = metade)
-                    val passos = if (tipo == "dash") 4 else 8
+                    // Grade de passos da assinatura (dash =
+                    // metade; taunt falante do Mushi = 16)
+                    val passos = if (tipo == "dash") 4
+                        else if (mushiAssinatura &&
+                            tipo == "taunt") 16 else 8
                     val passoDur = dur / passos
                     val passo = min(passos - 1,
                         (u * passos).toInt())
@@ -1255,7 +1291,7 @@ class JogoView(context: Context) : View(context) {
                         extra = riff * palmMute * 0.58 +
                             bumbo * 0.46 + caixa * 0.34 +
                             chimbal * 0.16 + gutural
-                    } else {
+                    } else if (piuAssinatura) {
                         // Beat de rap/produtor: bumbo pesado,
                         // caixa/clap no contratempo, chimbal em
                         // todo passo e baixo curto de sample
@@ -1289,6 +1325,111 @@ class JogoView(context: Context) : View(context) {
                         extra = bumbo * 0.58 + caixa * 0.36 +
                             chimbal * (if (passo % 2 == 1)
                                 0.22 else 0.12) + baixo + rima
+                    } else if (mushiAssinatura) {
+                        // Mushi falante, sem voz imitada:
+                        // silabas sintetizadas com formantes.
+                        // Taunt: bla-bla rapido (0-6), PAUSA de
+                        // quem demora a entender (7-9), birra
+                        // manhosa descendo (10-12) e tom quente
+                        // de bom amigo subindo (13-15). Unico:
+                        // bla-bla, pausa curta e amigo. Especial/
+                        // dash: so bla-bla rapidinho.
+                        val silabas = when {
+                            tipo == "taunt" -> doubleArrayOf(
+                                392.0, 466.0, 415.0, 494.0, 440.0,
+                                523.0, 466.0, 0.0, 0.0, 0.0, 587.0,
+                                523.0, 466.0, 330.0, 392.0, 440.0)
+                            tipo == "unico" -> doubleArrayOf(
+                                392.0, 466.0, 440.0, 523.0, 0.0,
+                                330.0, 392.0, 440.0)
+                            tipo == "dash" -> doubleArrayOf(
+                                440.0, 523.0, 466.0, 392.0)
+                            else -> doubleArrayOf(392.0, 466.0,
+                                440.0, 523.0, 466.0, 440.0,
+                                392.0, 440.0)
+                        }
+                        val freqSilaba = silabas[
+                            passo % silabas.size]
+                        val birra = tipo == "taunt" &&
+                            passo in 10..12
+                        val amigo = (tipo == "taunt" &&
+                            passo >= 13) || (tipo == "unico" &&
+                            passo >= 5)
+                        val deslize = when {
+                            birra -> 1.0 - 0.22 *
+                                (tPasso / passoDur)
+                            amigo -> 1.0 + 0.14 *
+                                (tPasso / passoDur)
+                            else -> 1.0 - 0.10 *
+                                (tPasso / passoDur)
+                        }
+                        val vibrato = if (birra) 1.0 + 0.05 *
+                            sin(2.0 * Math.PI * 17.0 * t) else 1.0
+                        faseAssinatura += freqSilaba * deslize *
+                            vibrato / sr
+                        extra = if (freqSilaba <= 0.0) 0.0 else
+                            Math.tanh(1.7 * sin(2.0 * Math.PI *
+                                faseAssinatura) + 0.8 * sin(2.0 *
+                                Math.PI * faseAssinatura * 2.76) +
+                                0.4 * sin(2.0 * Math.PI *
+                                faseAssinatura * 4.13)) *
+                                Math.exp(-tPasso * (if (amigo)
+                                    26.0 else 44.0)) *
+                                (if (birra) 0.36 else 0.32)
+                    } else if (alexAssinatura) {
+                        // Alex pavio curto comico: chiado e
+                        // apitinho subindo, estalo de "puf" e
+                        // resmungo curto descendo. E o estresse
+                        // com coisa boba em desenho animado, sem
+                        // celebrar agressao de verdade.
+                        val freqApito = 480.0 + 980.0 * u
+                        faseAssinatura += freqApito / sr
+                        val chiado = if (passo < passos - 2)
+                            ruidoCru * 0.16 * u *
+                                Math.exp(-tPasso * 16.0) else 0.0
+                        val apito = if (u < 0.68)
+                            sin(2.0 * Math.PI *
+                                faseAssinatura) * 0.10 * u else 0.0
+                        val puf = if (passo == passos - 2)
+                            ruidoCru *
+                                Math.exp(-tPasso * 52.0) * 0.38 +
+                                sin(2.0 * Math.PI * 138.0 *
+                                    tPasso) *
+                                    Math.exp(-tPasso * 34.0) * 0.28
+                            else 0.0
+                        val resmungo = if (passo == passos - 1)
+                            Math.tanh(1.8 * sin(2.0 * Math.PI *
+                                (225.0 - 65.0 *
+                                    (tPasso / passoDur)) * t) +
+                                0.7 * sin(2.0 * Math.PI * 2.9 *
+                                    (225.0 - 65.0 *
+                                        (tPasso / passoDur)) * t)) *
+                                Math.exp(-tPasso * 24.0) * 0.30
+                            else 0.0
+                        extra = chiado + apito + puf + resmungo
+                    } else {
+                        // Nuscas serio e lerdo, computador
+                        // hardware/software carregando: bipes
+                        // graves espacados, cliques de disco,
+                        // zumbido de ventoinha e bipe final de
+                        // "pronto". Sem melodia brincalhona.
+                        val bipes = if (passos == 4)
+                            doubleArrayOf(220.0, 0.0, 262.0, 440.0)
+                            else doubleArrayOf(220.0, 0.0, 247.0,
+                                0.0, 262.0, 0.0, 294.0, 440.0)
+                        val freqBipe = bipes[passo % bipes.size]
+                        faseAssinatura += freqBipe / sr
+                        val bipe = if (freqBipe <= 0.0) 0.0 else
+                            Math.tanh(2.0 * sin(2.0 * Math.PI *
+                                faseAssinatura)) *
+                                Math.exp(-tPasso * 20.0) * 0.27
+                        val clique = if (passo % 2 == 1)
+                            ruidoCru *
+                                Math.exp(-tPasso * 88.0) * 0.20
+                            else 0.0
+                        val ventoinha = sin(2.0 * Math.PI *
+                            90.0 * t) * 0.045 + ruidoSuave * 0.055
+                        extra = bipe + clique + ventoinha
                     }
                 }
                 v += extra * ataque *
@@ -4975,8 +5116,8 @@ class JogoView(context: Context) : View(context) {
         texto(c,"Real Fighters",480f,356f,28f,Color.rgb(250,204,21))
         texto(c,"By DarknessMetal7",480f,392f,30f,Color.WHITE)
         texto(c,"Darkness Of The Moon · Batuta, O Barbudo (death metal/punk)",480f,420f,19f,Color.rgb(216,180,254),negrito=false)
-        texto(c,"Nuscas Samambaia · Piu Pói Pangua (rap/rimas · quack!)",480f,446f,19f,Color.rgb(216,180,254),negrito=false)
-        texto(c,"Mushi Sales Mushimba · Alex Freire",480f,470f,19f,Color.rgb(216,180,254),negrito=false)
+        texto(c,"Nuscas Samambaia (sério/lerdo · PC carregando) · Piu Pói Pangua (rap/rimas · quack!)",480f,446f,19f,Color.rgb(216,180,254),negrito=false)
+        texto(c,"Mushi Sales Mushimba (fala muito · bom amigo) · Alex Freire (pavio curto)",480f,470f,19f,Color.rgb(216,180,254),negrito=false)
         val r=RectF(380f,484f,580f,530f);botoes["voltar"]=r
         caixa(c,r,Color.argb(200,20,10,38),Color.rgb(139,92,246));texto(c,"VOLTAR",480f,515f,26f,Color.WHITE)
     }
@@ -4994,7 +5135,7 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.10.1", 480f, 524f, 17f,
+        texto(c, "versão 0.10.2", 480f, 524f, 17f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
@@ -5036,7 +5177,7 @@ class JogoView(context: Context) : View(context) {
             texto(c, descricoes[i], r.right - 30f, y + 26f, 15f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.10.1 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.10.2 - toque numa opção", 480f, 524f, 17f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
@@ -5719,7 +5860,7 @@ class JogoView(context: Context) : View(context) {
             else -> "LUTAR! ▶"
         }, rLutar.centerX(), 503f,
             if (modo == Modo.TIMES) 21f else 24f, Color.WHITE)
-        texto(c, "versão 0.10.1", 480f, 533f, 12f,
+        texto(c, "versão 0.10.2", 480f, 533f, 12f,
             Color.rgb(150, 130, 185), negrito = false)
 
         // Player 1 / Player 2 nos cantos de baixo, como na referencia
@@ -6125,10 +6266,13 @@ class JogoView(context: Context) : View(context) {
                     venc.assombrado -> "ASSOMBRADO"
                     else -> venc.def.nomeCompleto
                 }, 480f, 152f, 36f, Color.WHITE)
-                // Personalidade do vencedor (0.10.1)
+                // Personalidade do vencedor (0.10.1/0.10.2)
                 if (!venc.assombrado) texto(c, when (venc.def.nome) {
                     "BATUTA" -> "O Barbudo · Tank Death Metal Punk"
                     "PIU" -> "Rap, rimas e beat · quack do nada!"
+                    "NUSCAS" -> "Sério e lerdo · computador (hardware/software) · carregando..."
+                    "MUSHI" -> "Fala muito, faz birra · bom amigo que demora a entender"
+                    "ALEX" -> "Pavio curto cômico · estressa do nada com coisa boba"
                     else -> "${venc.def.apelido} · ${venc.def.titulo}"
                 }, 480f, 182f, 19f, Color.rgb(216, 180, 254),
                     negrito = false)
@@ -6219,18 +6363,18 @@ class JogoView(context: Context) : View(context) {
             "Toque durante golpe/defesa/pouso fica no buffer e sai depois",
             "TREINO: OPÇÕES > Hitbox mostra quadros e tempos do golpe",
             "SOCO · CHUTE · ESPECIAL/BEAT do Piu (30) · TAUNT só provoca",
-            "BAIXO+especial = forte (50) · TAUNT do Piu: rima ou quack de pato",
+            "BAIXO+especial = forte (50) · TAUNT: Mushi blá-blá/birra, Alex pavio curto",
             "FRENTE+ESPECIAL / TRÁS+ESPECIAL (20; frente = pro oponente):",
             "DARKNESS — frente Garra das Trevas (11) · trás Passo Sombrio invulnerável",
             "BATUTA (death metal/punk) — frente Cabeçada do Riff (14) · trás Gutural de Guarda (6)",
-            "NUSCAS — frente Teclado Voador (10 + lag) · trás Backup (+18 energia)",
-            "PIU (rap/rimas) — frente Sample Giratório (8) · trás Beat de Recuo (5)",
-            "MUSHI — frente Punho Voltaico (13) · trás Campo Magnético (escudo)",
-            "ALEX — frente Soco Avançando (12) · trás Guarda Recuada",
+            "NUSCAS (sério/lerdo · PC carregando) — frente Teclado Voador (10 + lag) · trás Backup (+18)",
+            "PIU (rap/rimas · quack) — frente Sample Giratório (8) · trás Beat de Recuo (5)",
+            "MUSHI (fala muito · birra · bom amigo) — frente Punho Voltaico (13) · trás Campo Magnético",
+            "ALEX (pavio curto cômico) — frente Soco Avançando (12) · trás Guarda Recuada",
             "CIMA + ESPECIAL = golpe único de cada personagem:",
             "DARKNESS Teleporte (20) · BATUTA Agarrão/Ombrada Death Metal",
-            "NUSCAS Lag (25) · PIU Freestyle no Beat · MUSHI Escudo Overclock (25)",
-            "ALEX Cabeçada/Upper (20) · SOCÃO = Dash Punch sem magia (30)",
+            "NUSCAS Lag carregando (25) · PIU Freestyle no Beat · MUSHI Escudo Overclock (25)",
+            "ALEX (estressa com coisa boba) Cabeçada/Upper (20) · SOCÃO sem magia (30)",
             "3 CONTRA 3: eliminação estilo KOF — quem vence fica em",
             "campo com a vida restante +15%; cai quem perder os 3",
             "ASSOMBRADO (7º): silhueta de pessoa em guarda; o ESPECIAL",
@@ -7275,9 +7419,25 @@ class JogoView(context: Context) : View(context) {
         }
         c.restore()
         p.colorFilter = null
-        // Marca de ansiedade no taunt (estalando os dedos)
+        // Frase do taunt (0.10.2, so texto sobre a pose de
+        // sempre; Darkness mantem a marca de ansiedade dos
+        // dedos estalando). Assombrado fala como o estilo
+        // copiado, igual aos sons dele.
         if (pose == "taunt") {
-            texto(c, "💢", x + 58f * s * viradoEfetivo, baseY - altura - 10f * s, 29f * s, Color.WHITE)
+            val fraseTaunt = when (l.def.nome) {
+                "MUSHI" -> "Blá-blá-blá... peraí... entendi, amigo!"
+                "ALEX" -> "Argh! Que coisa boba!"
+                "NUSCAS" -> "Processando... carregando..."
+                "BATUTA" -> "Death metal punk!"
+                "PIU" -> "Solta o beat, a rima vai!"
+                else -> "💢"
+            }
+            if (fraseTaunt == "💢") texto(c, fraseTaunt,
+                x + 58f * s * viradoEfetivo,
+                baseY - altura - 10f * s, 29f * s, Color.WHITE)
+            else texto(c, fraseTaunt,
+                x.coerceIn(205f, 755f),
+                baseY - altura - 14f * s, 21f * s, Color.WHITE)
         }
         // Escudo azul ao defender (a pose ja e a de agachar/guarda);
         // no impacto do bloqueio ele pulsa e expande (0.9.24)
