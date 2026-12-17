@@ -14,6 +14,9 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.media.AudioManager
+import android.media.AudioAttributes
+import android.media.AudioFormat
+import android.media.AudioTrack
 import android.media.ToneGenerator
 import android.os.Bundle
 import android.view.MotionEvent
@@ -27,10 +30,11 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Real Fighters Mobile 0.5.1 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
+ * Real Fighters Mobile 0.8.0 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
  * magia das trevas) e Batuta, O Barbudo (personagem do Rodolpho, Tank lento
  * de golpes fortes, tipo Hugo do SFIII: 3rd Strike) e Nuscas Samambaia
- * (atacante e meio Tank, golpes de samambaia + tecnologia).
+ * (atacante e meio Tank, golpes de samambaia + tecnologia) e Piu
+ * Poi Pangua (comico musical; instrumentos so aparecem nos golpes).
  * Menu classico tipo KOF, selecao com troca de skin, luta no cenario de
  * pratica com grade, barras de vida/energia, timer, rounds, CPU simples,
  * Sprites em assets/sprites/<personagem>/skin<N>/<pose>.png, das
@@ -63,7 +67,7 @@ class MainActivity : Activity() {
     }
 }
 
-enum class Tela { TITULO, MENU, SELECAO, LUTA, OPCOES }
+enum class Tela { TITULO, MENU, SELECAO, LUTA, OPCOES, CREDITOS }
 enum class Modo { ARCADE, VERSUS, TREINO }
 
 data class LutadorDef(
@@ -111,23 +115,35 @@ val LUTADORES = listOf(
         danoSoco = 8f, danoChute = 13f, danoEspecial = 18f, velEspecial = 430f,
         durSoco = 0.42f, durChute = 0.62f, durEspecial = 0.7f),
     // Atacante meio Tank: vida 115, dano alto, velocidade media;
-    // especial = folha tecnologica verde (samambaia + tecnologia)
+    // serio, mexe com computador (hardware/software); Samambaia porque e lerdo/fala lento
+    // especial = janela de codigo/erro verde
     LutadorDef("NUSCAS", "Atacante Meio Tank", apelido = "Samambaia",
         nomeCompleto = "NUSCAS SAMAMBAIA", Color.rgb(214, 164, 128), Color.rgb(28, 24, 22),
         Color.rgb(52, 84, 44), Color.rgb(36, 40, 48), Color.rgb(74, 222, 128),
         pasta = "nuscas",
         skins = listOf("Camiseta Verde", "Regata Preta", "Xadrez",
-            "Samambaia Tech", "Aura Samambaia"),
+            "Computador", "Aura Samambaia"),
         vidaMax = 115f, velocidade = 255f, puloVy = 720f, gravidade = 2250f,
         danoSoco = 7f, danoChute = 11f, danoEspecial = 16f, velEspecial = 500f,
-        durSoco = 0.34f, durChute = 0.5f, durEspecial = 0.55f)
+        durSoco = 0.34f, durChute = 0.5f, durEspecial = 0.55f),
+    // Comico musical rapido: vida 90, dano menor, recuperacao curta;
+    // especial = nota musical (botao SOM)
+    LutadorDef("PIU", "Cômico Musical", apelido = "Pói Pangua",
+        nomeCompleto = "PIU PÓI PANGUA", Color.rgb(214, 164, 128), Color.rgb(28, 24, 22),
+        Color.rgb(29, 78, 216), Color.rgb(24, 24, 32), Color.rgb(56, 189, 248),
+        pasta = "piu",
+        skins = listOf("Camiseta Azul", "Boné Virado", "Regata Azul",
+            "Moletom Azul", "Aura Azul"),
+        vidaMax = 90f, velocidade = 345f, puloVy = 830f, gravidade = 2050f,
+        danoSoco = 4f, danoChute = 6f, danoEspecial = 10f, velEspecial = 560f,
+        durSoco = 0.22f, durChute = 0.34f, durEspecial = 0.42f)
 )
 
-// Oponente e o proximo da lista (Darkness -> Batuta -> Nuscas -> ...)
+// Oponente e o proximo da lista (Darkness -> Batuta -> Nuscas -> Piu -> ...)
 fun outroLutador(i: Int): Int = (i + 1) % LUTADORES.size
 
 class Projetil(var x: Float, var y: Float, val vx: Float, val dono: Int, val dano: Float,
-    val folhaTech: Boolean = false)
+    val folhaTech: Boolean = false, val notaMusical: Boolean = false)
 
 class Lutador(val def: LutadorDef, var x: Float, val lado: Int, val skin: Int = 1) {
     var y = 0f                 // altura acima do chao (0 = no chao)
@@ -170,10 +186,23 @@ class JogoView(context: Context) : View(context) {
     private var tempoRound = 60
     private var dificuldade = 1   // 0 facil, 1 normal, 2 dificil
     private var somLigado = true
+    private var musicaLigada = true
+    private var cenarioOpcao = 0 // 0 aleatorio 1 grade 2 bar 3 terror
+    private var cenario = 1
+    private val cenariosBmp = mutableMapOf<Int, Bitmap?>()
+    private var musicaTrack: AudioTrack? = null
+    private var arcadeEtapa = 0
+    private var arcadeOponentes = listOf<Int>()
+    private var campeao = false
+    private var comboHits = 0
+    private var comboT = 0f
+    private var comboSeq = mutableListOf<Int>()
+    private var comboTextoT = 0f
+    private var opcoesDeLuta = false
     private var tom: ToneGenerator? = null
 
     // Menu / selecao
-    private val opcoesMenu = listOf("ARCADE", "VERSUS", "TREINO", "OPÇÕES")
+    private val opcoesMenu = listOf("ARCADE", "VERSUS", "TREINO", "OPÇÕES", "CRÉDITOS")
     private var selJogador = 0
     private var selCpu = 1
     // Skin escolhida por lutador (1 = primeira); CPU sorteia a dela
@@ -217,12 +246,13 @@ class JogoView(context: Context) : View(context) {
         }
     }
 
-    fun pausarLoop() { rodando = false }
+    fun pausarLoop() { rodando = false; pararMusica() }
     fun retomarLoop() {
         if (!rodando) {
             rodando = true
             ultimoMs = System.currentTimeMillis()
             post(loop)
+            iniciarMusica()
         }
     }
 
@@ -244,6 +274,45 @@ class JogoView(context: Context) : View(context) {
         try { tom?.startTone(tipo, ms) } catch (e: Exception) { }
     }
 
+    /** Musica original gerada por codigo: riff metal/arcade em loop
+     *  (onda quadrada + bateria de ruido), sem asset de terceiros. */
+    private fun iniciarMusica() {
+        if (!musicaLigada || musicaTrack != null) return
+        try {
+            val sr = 22050; val segundos = 8; val total = sr * segundos
+            val dados = ShortArray(total)
+            val notas = doubleArrayOf(82.4,82.4,98.0,82.4,110.0,82.4,123.5,146.8,
+                82.4,82.4,98.0,82.4,164.8,146.8,123.5,98.0)
+            for (i in 0 until total) {
+                val t = i.toDouble() / sr
+                val passo = (t * 4).toInt() % 16
+                val f = notas[passo]
+                val faseNota = (t * f) % 1.0
+                var v = if (faseNota < 0.5) 0.20 else -0.20
+                v += kotlin.math.sin(2 * Math.PI * f * 2 * t) * 0.07
+                val noPasso = (t * 4) % 1.0
+                if (passo % 4 == 0 && noPasso < 0.10) v += kotlin.math.sin(2*Math.PI*55*t)*0.35*(1-noPasso*8)
+                if (passo % 2 == 1 && noPasso < 0.05) v += (Random.nextFloat()-0.5f)*0.18
+                dados[i] = (v.coerceIn(-0.8,0.8) * 32767).toInt().toShort()
+            }
+            val track = AudioTrack.Builder()
+                .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
+                .setAudioFormat(AudioFormat.Builder().setSampleRate(sr)
+                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build())
+                .setBufferSizeInBytes(total * 2).setTransferMode(AudioTrack.MODE_STATIC).build()
+            track.write(dados, 0, total)
+            track.setLoopPoints(0, total, -1)
+            track.setVolume(0.55f); track.play()
+            musicaTrack = track
+        } catch (e: Exception) { musicaTrack = null }
+    }
+    private fun pararMusica() {
+        try { musicaTrack?.stop(); musicaTrack?.release() } catch (e: Exception) { }
+        musicaTrack = null
+    }
+
     /** Sprite da pose na skin do lutador; carrega dos assets na 1a vez. */
     private fun obterSprite(def: LutadorDef, skin: Int, pose: String): Bitmap? {
         val skinOk = skin.coerceIn(1, def.skins.size)
@@ -262,6 +331,17 @@ class JogoView(context: Context) : View(context) {
         }
     }
 
+    /** Fundo pixel-art estilo SNK dos assets (cenarios/*.png). */
+    private fun obterCenario(): Bitmap? {
+        if (cenariosBmp.containsKey(cenario)) return cenariosBmp[cenario]
+        val nome = when (cenario) { 2 -> "bar"; 3 -> "terror"; else -> "treino" }
+        val bmp = try {
+            context.assets.open("cenarios/$nome.png").use { BitmapFactory.decodeStream(it) }
+        } catch (e: Exception) { null }
+        cenariosBmp[cenario] = bmp
+        return bmp
+    }
+
     // ---------------- logica ----------------
 
     private fun comecarPartida() {
@@ -270,6 +350,8 @@ class JogoView(context: Context) : View(context) {
         j1 = Lutador(LUTADORES[selJogador], 280f, 0, skinEscolhida[selJogador])
         j2 = Lutador(defCpu, 680f, 1, skinCpu)
         round = 1
+        cenario = if (cenarioOpcao == 0) Random.nextInt(1, 4) else cenarioOpcao
+        comboHits = 0; comboSeq.clear(); comboT = 0f; campeao = false
         projeteis.clear(); particulas.clear()
         comecarRound()
         tela = Tela.LUTA
@@ -298,12 +380,15 @@ class JogoView(context: Context) : View(context) {
         if (tela != Tela.LUTA || pausado) return
 
         faseT -= dt
+        if (comboT > 0f) { comboT -= dt; if (comboT <= 0f) { comboHits = 0; comboSeq.clear() } }
+        if (comboTextoT > 0f) comboTextoT -= dt
         when (fase) {
             0 -> if (faseT <= 0f) { fase = 1; anuncio = "LUTEM!"; faseT = 0.6f; bip(ToneGenerator.TONE_PROP_BEEP, 120) }
             2 -> if (faseT <= 0f) {
                 if (j1.vitorias >= 2 || j2.vitorias >= 2) {
                     fase = 3; faseT = 999f
-                    anuncio = if (j1.vitorias >= 2) "${j1.def.nomeCompleto} VENCEU!" else "${j2.def.nomeCompleto} VENCEU"
+                    campeao = modo == Modo.ARCADE && j1.vitorias >= 2 && arcadeEtapa >= arcadeOponentes.size - 1
+                    anuncio = if (campeao) "CAMPEÃO!" else if (j1.vitorias >= 2) "${j1.def.nomeCompleto} VENCEU!" else "${j2.def.nomeCompleto} VENCEU"
                 } else {
                     round++; comecarRound()
                 }
@@ -422,22 +507,23 @@ class JogoView(context: Context) : View(context) {
 
     private fun atacar(l: Lutador, tipo: Int) {
         if (l.ocupado() || fase != 1) return
-        if (tipo == 3 && l.energia < 30f) {
+        val custo = if (tipo == 5) 50f else 30f
+        if ((tipo == 3 || tipo == 5) && l.energia < custo) {
             // Sem energia: orbe fraquinho mesmo assim, pra nao travar o teste
             l.energia = 0f
-        } else if (tipo == 3) {
-            l.energia -= 30f
+        } else if (tipo == 3 || tipo == 5) {
+            l.energia -= custo
         }
         l.ataque = tipo
         l.jaAcertou = false
         l.ataqueDur = when (tipo) {
-            1 -> l.def.durSoco; 2 -> l.def.durChute; 3 -> l.def.durEspecial; else -> 1.1f
+            1 -> l.def.durSoco; 2 -> l.def.durChute; 3, 5 -> l.def.durEspecial; else -> 1.1f
         }
         l.ataqueT = l.ataqueDur
-        if (tipo == 3) {
+        if (tipo == 3 || tipo == 5) {
             val dono = if (l === j1) 0 else 1
-            projeteis.add(Projetil(l.x + l.virado * 46f, 118f + l.y, l.virado * l.def.velEspecial, dono, l.def.danoEspecial,
-                folhaTech = l.def.nome == "NUSCAS"))
+            projeteis.add(Projetil(l.x + l.virado * 46f, 118f + l.y, l.virado * l.def.velEspecial * if (tipo == 5) 1.35f else 1f, dono, l.def.danoEspecial * if (tipo == 5) 1.6f else 1f,
+                folhaTech = l.def.nome == "NUSCAS", notaMusical = l.def.nome == "PIU"))
             bip(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 140)
         } else if (tipo == 4) {
             l.energia = min(100f, l.energia + 12f)
@@ -458,7 +544,7 @@ class JogoView(context: Context) : View(context) {
                 // Acerto apos ~28% da animacao (startup proporcional a duracao)
                 if (naFrente && abs(outro.x - l.x) < alcance && alturaOk && l.ataqueT < l.ataqueDur * 0.72f) {
                     l.jaAcertou = true
-                    aplicarDano(outro, l, if (l.ataque == 1) l.def.danoSoco else l.def.danoChute)
+                    aplicarDano(outro, l, if (l.ataque == 1) l.def.danoSoco else l.def.danoChute, l.ataque)
                 }
             }
             if (l.ataqueT <= 0f) l.ataque = 0
@@ -483,11 +569,20 @@ class JogoView(context: Context) : View(context) {
         l.energia = min(100f, l.energia + dt * 2.2f)
     }
 
-    private fun aplicarDano(alvo: Lutador, atacante: Lutador, dano: Float) {
+    private fun aplicarDano(alvo: Lutador, atacante: Lutador, danoBase: Float, tipo: Int = 0) {
+        var dano = danoBase
         if (alvo.caido) return
         val defendeu = alvo.defendendo && alvo.noChao()
         val danoFinal = if (defendeu) 1f else dano
-        alvo.vida = max(0f, alvo.vida - danoFinal)
+        if (!defendeu && atacante === j1) {
+            comboHits++; comboT = 1.1f; comboSeq.add(tipo)
+            if (comboSeq.takeLast(3) == listOf(1, 1, 2)) {
+                dano += 4f; comboTextoT = 1.4f
+                faiscas(alvo.x, CHAO - 170f, Color.rgb(168, 85, 247))
+            }
+        }
+        val danoFinal2 = if (defendeu) 1f else dano
+        alvo.vida = max(0f, alvo.vida - danoFinal2)
         alvo.piscar = 0.18f
         atacante.energia = min(100f, atacante.energia + dano * 0.9f)
         alvo.energia = min(100f, alvo.energia + dano * 0.5f)
@@ -507,13 +602,13 @@ class JogoView(context: Context) : View(context) {
             pr.x += pr.vx * dt
             if (Random.nextFloat() < 0.7f) {
                 particulas.add(floatArrayOf(pr.x, CHAO - pr.y, -pr.vx * 0.1f, -30f, 0.3f,
-                    (if (pr.folhaTech) Color.rgb(74, 222, 128)
+                    (if (pr.notaMusical) Color.rgb(56, 189, 248) else if (pr.folhaTech) Color.rgb(74, 222, 128)
                      else Color.rgb(168, 85, 247)).toFloat()))
             }
             val alvo = if (pr.dono == 0) j2 else j1
             val atacante = if (pr.dono == 0) j1 else j2
             if (abs(pr.x - alvo.x) < 42f && abs(pr.y - (118f + alvo.y)) < 95f && !alvo.caido) {
-                aplicarDano(alvo, atacante, pr.dano)
+                aplicarDano(alvo, atacante, pr.dano, 3)
                 remover.add(pr)
             } else if (pr.x < 10f || pr.x > VW - 10f) {
                 remover.add(pr)
@@ -561,6 +656,7 @@ class JogoView(context: Context) : View(context) {
             Tela.MENU -> desenharMenu(canvas)
             Tela.SELECAO -> desenharSelecao(canvas)
             Tela.OPCOES -> desenharOpcoes(canvas)
+            Tela.CREDITOS -> desenharCreditos(canvas)
             Tela.LUTA -> desenharLuta(canvas)
         }
         canvas.restore()
@@ -795,6 +891,79 @@ class JogoView(context: Context) : View(context) {
         }
     }
 
+    private fun desenharCenario(c: Canvas) {
+        val bmp = obterCenario()
+        if (bmp != null) {
+            p.isFilterBitmap = false // pixel-art crocante estilo SNK
+            p.colorFilter = null
+            c.drawBitmap(bmp, null, RectF(0f, 0f, VW, VH), p)
+            p.isFilterBitmap = true
+            // Vida sobre o fundo: neblina no terror, brilho no treino/bar
+            when (cenario) {
+                3 -> for (i in 0 until 10) {
+                    val x = ((i * 173f + tempoGlobal * 26f) % (VW + 240f)) - 120f
+                    p.color = Color.argb(30, 180, 200, 230)
+                    c.drawOval(RectF(x, CHAO - 52f - (i % 3) * 16f, x + 240f, CHAO + 8f), p)
+                }
+                2 -> if ((tempoGlobal * 2f) % 1f > 0.92f) {
+                    p.color = Color.argb(36, 216, 80, 255); c.drawRect(0f, 0f, VW, 300f, p)
+                }
+                else -> {
+                    val pulso = (0.5f + 0.5f * sin(tempoGlobal * 2.2f))
+                    p.color = Color.argb((18 + pulso * 22).toInt(), 168, 85, 247)
+                    c.drawRect(0f, CHAO - 6f, VW, CHAO + 34f, p)
+                }
+            }
+        } else {
+            when (cenario) { 2 -> desenharBar(c); 3 -> desenharTerror(c); else -> desenharGrade(c) }
+        }
+        val nome = when (cenario) { 2 -> "BAR DE METAL"; 3 -> "CORREDOR DO TERROR"; else -> "PRÁTICA" }
+        texto(c, nome, 480f, 532f, 14f, Color.argb(170,255,255,255), negrito=false)
+    }
+    private fun desenharBar(c: Canvas) {
+        c.drawColor(Color.rgb(26,14,20))
+        p.color=Color.rgb(52,28,34); c.drawRect(0f,70f,VW,CHAO,p)
+        // prateleiras com garrafas
+        for (prat in 0..1) { val y=150f+prat*90f; p.color=Color.rgb(90,55,30); c.drawRect(40f,y,920f,y+10f,p)
+            for (i in 0 until 22) { val x=60f+i*40f; p.color=Color.rgb(40+(i*37)%120,120+(i*53)%100,60+(i*29)%140); c.drawRect(x,y-42f,x+16f,y,p); c.drawRect(x+5f,y-54f,x+11f,y-42f,p) } }
+        val pisca = if ((tempoGlobal*2f)%1f<0.85f) 255 else 90
+        texto(c,"REAL BAR",480f,112f,52f,Color.argb(pisca,250,80,180))
+        texto(c,"METAL AO VIVO",480f,140f,20f,Color.rgb(56,189,248),negrito=false)
+        // luzes do palco
+        for (i in 0 until 7) { val x=90f+i*130f; p.color=Color.argb(70,250,204,21); val feixe=Path(); feixe.moveTo(x,70f); feixe.lineTo(x-70f,CHAO); feixe.lineTo(x+70f,CHAO); feixe.close(); c.drawPath(feixe,p); p.color=Color.rgb(250,204,21); c.drawCircle(x,66f,10f,p) }
+        p.color=Color.rgb(38,22,26); c.drawRect(0f,CHAO,VW,VH,p)
+        p.style=Paint.Style.STROKE; p.color=Color.argb(120,180,120,80); p.strokeWidth=2f
+        var x=0f; while(x<=VW){c.drawLine(x,CHAO,x-80f,VH,p);x+=90f}; p.style=Paint.Style.FILL
+        desenharChamas(c,0.35f)
+    }
+    private fun desenharTerror(c: Canvas) {
+        c.drawColor(Color.rgb(6,8,14))
+        val luz = if ((tempoGlobal*7f)%1f<0.12f) 40 else 150
+        // corredor em perspectiva
+        p.color=Color.rgb(28,32,42); val fundo=Path(); fundo.moveTo(330f,90f);fundo.lineTo(630f,90f);fundo.lineTo(630f,360f);fundo.lineTo(330f,360f);fundo.close();c.drawPath(fundo,p)
+        p.color=Color.rgb(18,22,32); val esq=Path();esq.moveTo(0f,0f);esq.lineTo(330f,90f);esq.lineTo(330f,360f);esq.lineTo(0f,CHAO);esq.close();c.drawPath(esq,p)
+        val dir=Path();dir.moveTo(VW,0f);dir.lineTo(630f,90f);dir.lineTo(630f,360f);dir.lineTo(VW,CHAO);dir.close();c.drawPath(dir,p)
+        p.color=Color.rgb(12,14,20);c.drawRect(0f,CHAO,VW,VH,p)
+        // portas
+        for(i in 0..2){p.color=Color.rgb(40,30,26);c.drawRect(50f+i*95f,150f+i*18f,125f+i*95f,CHAO-20f-i*10f,p);c.drawRect(835f-i*95f,150f+i*18f,910f-i*95f,CHAO-20f-i*10f,p)}
+        // janela com lua no fundo
+        p.color=Color.rgb(180,200,230);c.drawCircle(480f,170f,42f,p);p.color=Color.rgb(28,32,42);c.drawCircle(500f,158f,38f,p)
+        p.color=Color.argb(luz,250,240,190);c.drawCircle(480f,84f,16f,p)
+        p.color=Color.argb(luz/3,250,240,190);val cone=Path();cone.moveTo(480f,90f);cone.lineTo(300f,CHAO);cone.lineTo(660f,CHAO);cone.close();c.drawPath(cone,p)
+        // neblina
+        for(i in 0 until 12){val x=((i*173f+tempoGlobal*22f)%(VW+200f))-100f;p.color=Color.argb(28,180,200,220);c.drawOval(RectF(x,CHAO-46f-(i%3)*18f,x+220f,CHAO+6f),p)}
+    }
+    private fun desenharCreditos(c: Canvas) {
+        desenharGrade(c); desenharChamas(c,0.6f); desenharLogo(c,150f,240f)
+        texto(c,"CRÉDITOS",480f,316f,44f,Color.WHITE)
+        texto(c,"Real Fighters",480f,356f,28f,Color.rgb(250,204,21))
+        texto(c,"By DarknessMetal7",480f,392f,30f,Color.WHITE)
+        texto(c,"Darkness Of The Moon · Batuta, O Barbudo",480f,428f,20f,Color.rgb(216,180,254),negrito=false)
+        texto(c,"Nuscas Samambaia · Piu Pói Pangua",480f,456f,20f,Color.rgb(216,180,254),negrito=false)
+        val r=RectF(380f,478f,580f,528f);botoes["voltar"]=r
+        caixa(c,r,Color.argb(200,20,10,38),Color.rgb(139,92,246));texto(c,"VOLTAR",480f,512f,26f,Color.WHITE)
+    }
+
     /** Tela de titulo estilo arcade: logo grande, TOQUE PARA COMECAR
      *  piscando; tocar em qualquer lugar abre o menu de opcoes. */
     private fun desenharTitulo(c: Canvas) {
@@ -808,7 +977,7 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.5.1", 480f, 524f, 17f,
+        texto(c, "versão 0.8.0", 480f, 524f, 17f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
@@ -819,11 +988,11 @@ class JogoView(context: Context) : View(context) {
         texto(c, "By DarknessMetal7", 480f, 196f, 19f,
             Color.rgb(216, 180, 254), negrito = false)
         // Opcoes em paineis inclinados, mesmo estilo do titulo
-        val descricoes = listOf("vença 2 rounds", "contra a CPU",
-            "aprenda os golpes", "tempo e som")
+        val descricoes = listOf("escada: vença todos", "escolha o oponente",
+            "aprenda os golpes", "tempo, som e cenário", "quem fez o jogo")
         for ((i, nome) in opcoesMenu.withIndex()) {
-            val y = 222f + i * 68f
-            val r = RectF(262f, y, 698f, y + 56f)
+            val y = 212f + i * 58f
+            val r = RectF(262f, y, 698f, y + 50f)
             botoes["menu$i"] = r
             val caminho = Path()
             caminho.moveTo(r.left + 22f, r.top)
@@ -842,12 +1011,12 @@ class JogoView(context: Context) : View(context) {
             // Faixa roxa na esquerda + seta
             p.color = Color.rgb(109, 40, 217)
             c.drawRect(r.left + 14f, r.top + 6f, r.left + 24f, r.bottom - 6f, p)
-            texto(c, "▶", r.left + 52f, y + 39f, 26f, Color.rgb(250, 204, 21))
-            texto(c, nome, 345f, y + 39f, 34f, Color.WHITE, Paint.Align.LEFT)
-            texto(c, descricoes[i], r.right - 30f, y + 37f, 16f,
+            texto(c, "▶", r.left + 52f, y + 36f, 26f, Color.rgb(250, 204, 21))
+            texto(c, nome, 345f, y + 36f, 32f, Color.WHITE, Paint.Align.LEFT)
+            texto(c, descricoes[i], r.right - 30f, y + 34f, 16f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.5.1 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.8.0 - toque numa opção", 480f, 524f, 17f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
@@ -876,7 +1045,7 @@ class JogoView(context: Context) : View(context) {
         desenharGrade(c)
         texto(c, "ESCOLHA SEU LUTADOR", 480f, 42f, 40f, Color.WHITE)
         texto(c, when (modo) {
-            Modo.ARCADE -> "Modo Arcade - vença 2 rounds"
+            Modo.ARCADE -> "Arcade em escada - vença os outros 3"
             Modo.VERSUS -> "Modo Versus - contra a CPU"
             Modo.TREINO -> "Modo Treino - oponente parado, aprenda os golpes"
         }, 480f, 72f, 20f, Color.rgb(216, 180, 254), negrito = false)
@@ -892,9 +1061,9 @@ class JogoView(context: Context) : View(context) {
         texto(c, if (modo == Modo.TREINO) "OPONENTE" else "CPU",
             904f, 116f, 20f, Color.rgb(248, 113, 113), Paint.Align.RIGHT)
         desenharLutador(c, Lutador(defJogador, 216f, 0, skinEscolhida[selJogador]),
-            216f, 306f, 1, 0.94f, idleForcado = true)
+            216f, 306f, 1, 0.88f, idleForcado = true)
         desenharLutador(c, Lutador(defCpu, 744f, 1, skinEscolhida[selCpu]),
-            744f, 306f, -1, 0.94f, idleForcado = true)
+            744f, 306f, -1, 0.88f, idleForcado = true)
         texto(c, defJogador.nome, 216f, 336f, 40f, Color.WHITE)
         texto(c, defCpu.nome, 744f, 336f, 40f, Color.WHITE)
         texto(c, "${defJogador.apelido} · ${defJogador.titulo}", 216f, 356f, 15f, Color.rgb(200, 180, 230), negrito = false)
@@ -946,6 +1115,13 @@ class JogoView(context: Context) : View(context) {
             }
         }
 
+        if (modo != Modo.ARCADE) {
+            val rCpu = RectF(36f, 372f, 330f, 416f); botoes["trocarCpu"] = rCpu
+            caixa(c, rCpu, Color.argb(220,60,16,30), Color.rgb(248,113,113), 10f)
+            texto(c, "OPONENTE: ${defCpu.nome} ▶", rCpu.centerX(), rCpu.centerY()+8f, 19f, Color.WHITE)
+        } else {
+            texto(c, "Escada: " + arcadeOponentes.joinToString(" → ") { LUTADORES[it].nome }, 480f, 532f, 15f, Color.rgb(200,180,230), negrito=false)
+        }
         val rVoltar = RectF(36f, 440f, 220f, 512f)
         botoes["voltar"] = rVoltar
         caixa(c, rVoltar, Color.argb(200, 20, 10, 38), Color.rgb(139, 92, 246))
@@ -962,17 +1138,19 @@ class JogoView(context: Context) : View(context) {
         val linhas = listOf(
             "Tempo do round" to if (tempoRound >= 99) "99" else tempoRound.toString(),
             "Dificuldade da CPU" to listOf("Fácil", "Normal", "Difícil")[dificuldade],
-            "Som" to if (somLigado) "Ligado" else "Desligado"
+            "Som" to if (somLigado) "Ligado" else "Desligado",
+            "Música" to if (musicaLigada) "Ligada" else "Desligada",
+            "Cenário" to listOf("Aleatório","Prática","Bar de Metal","Terror")[cenarioOpcao]
         )
         for ((i, linha) in linhas.withIndex()) {
-            val y = 170f + i * 84f
+            val y = 150f + i * 62f
             texto(c, linha.first, 250f, y + 12f, 30f, Color.WHITE, Paint.Align.LEFT)
             val r = RectF(600f, y - 28f, 800f, y + 28f)
             botoes["opcao$i"] = r
             caixa(c, r, Color.argb(200, 20, 10, 38), Color.rgb(139, 92, 246))
             texto(c, linha.second, 700f, y + 12f, 30f, Color.rgb(250, 204, 21))
         }
-        texto(c, "Toque num valor pra trocar", 480f, 452f, 20f, Color.rgb(200, 180, 230), negrito = false)
+        texto(c, "Toque num valor pra trocar · baixo+especial = golpe forte", 480f, 466f, 19f, Color.rgb(200, 180, 230), negrito = false)
         val rVoltar = RectF(380f, 466f, 580f, 522f)
         botoes["voltar"] = rVoltar
         caixa(c, rVoltar, Color.argb(200, 20, 10, 38), Color.rgb(139, 92, 246))
@@ -980,39 +1158,65 @@ class JogoView(context: Context) : View(context) {
     }
 
     private fun desenharLuta(c: Canvas) {
-        desenharGrade(c)
+        desenharCenario(c)
         // Sombras
         for (l in listOf(j1, j2)) {
-            p.color = Color.argb(110, 0, 0, 0)
-            val larg = 52f - min(26f, l.y * 0.08f)
-            c.drawOval(RectF(l.x - larg, CHAO - 8f, l.x + larg, CHAO + 10f), p)
+            // Sombra eliptica estilo SNK: encolhe e clareia no pulo
+            val alt = min(1f, l.y / 220f)
+            val larg = 74f - alt * 30f
+            p.color = Color.argb((150 - alt * 80).toInt(), 0, 0, 0)
+            c.drawOval(RectF(l.x - larg, CHAO - 9f, l.x + larg, CHAO + 11f), p)
+            p.color = Color.argb((70 - alt * 40).toInt(), 0, 0, 0)
+            c.drawOval(RectF(l.x - larg * 0.62f, CHAO - 6f, l.x + larg * 0.62f, CHAO + 8f), p)
         }
         desenharLutador(c, j2, j2.x, CHAO - j2.y, j2.virado, 1f)
         desenharLutador(c, j1, j1.x, CHAO - j1.y, j1.virado, 1f)
-        // Projeteis: orbe das trevas ou folha tecnologica verde do Nuscas
+        // Projeteis: orbe, nota musical ou janela de codigo/erro do Nuscas
         for (pr in projeteis) {
             val cy = CHAO - pr.y
-            if (pr.folhaTech) {
+            if (pr.notaMusical) {
                 val dir = if (pr.vx >= 0f) 1f else -1f
-                p.color = Color.argb(90, 74, 222, 128)
+                p.color = Color.argb(90, 56, 189, 248)
                 c.drawCircle(pr.x, cy, 30f, p)
-                // Folha de samambaia: lamina verde apontando pra frente
-                val folha = Path()
-                folha.moveTo(pr.x - dir * 24f, cy + 10f)
-                folha.quadTo(pr.x - dir * 2f, cy - 22f, pr.x + dir * 28f, cy - 4f)
-                folha.quadTo(pr.x + dir * 2f, cy + 16f, pr.x - dir * 24f, cy + 10f)
-                p.color = Color.rgb(34, 197, 94)
-                c.drawPath(folha, p)
-                // Circuitos de tecnologia sobre a folha
-                p.style = Paint.Style.STROKE; p.strokeWidth = 2.5f
-                p.color = Color.rgb(187, 247, 208)
-                c.drawLine(pr.x - dir * 20f, cy + 8f, pr.x + dir * 24f, cy - 3f, p)
-                c.drawLine(pr.x, cy + 3f, pr.x, cy - 10f, p)
-                c.drawLine(pr.x + dir * 10f, cy, pr.x + dir * 10f, cy + 9f, p)
+                // Nota musical: cabeca oval, haste e bandeira
+                p.color = Color.rgb(250, 204, 21)
+                c.save(); c.rotate(-18f * dir, pr.x, cy)
+                c.drawOval(RectF(pr.x - 15f, cy - 4f, pr.x + 13f, cy + 14f), p)
+                c.restore()
+                p.style = Paint.Style.STROKE; p.strokeWidth = 5f
+                p.color = Color.rgb(56, 189, 248)
+                c.drawLine(pr.x + dir * 11f, cy + 2f, pr.x + dir * 11f, cy - 34f, p)
+                val bandeira = Path()
+                bandeira.moveTo(pr.x + dir * 11f, cy - 34f)
+                bandeira.quadTo(pr.x + dir * 30f, cy - 28f, pr.x + dir * 26f, cy - 12f)
+                bandeira.quadTo(pr.x + dir * 20f, cy - 20f, pr.x + dir * 11f, cy - 20f)
                 p.style = Paint.Style.FILL
-                p.color = Color.rgb(220, 252, 231)
-                c.drawCircle(pr.x, cy - 10f, 3.5f, p)
-                c.drawCircle(pr.x + dir * 10f, cy + 9f, 3.5f, p)
+                c.drawPath(bandeira, p)
+            } else if (pr.folhaTech) {
+                // Janela de codigo/erro verde (computador hardware/software)
+                p.color = Color.argb(90, 74, 222, 128)
+                c.drawCircle(pr.x, cy, 34f, p)
+                p.color = Color.rgb(8, 32, 20)
+                c.drawRoundRect(RectF(pr.x - 34f, cy - 26f, pr.x + 34f, cy + 26f), 6f, 6f, p)
+                p.style = Paint.Style.STROKE; p.strokeWidth = 3f
+                p.color = Color.rgb(74, 222, 128)
+                c.drawRoundRect(RectF(pr.x - 34f, cy - 26f, pr.x + 34f, cy + 26f), 6f, 6f, p)
+                p.style = Paint.Style.FILL
+                p.color = Color.rgb(22, 101, 52)
+                c.drawRect(RectF(pr.x - 34f, cy - 26f, pr.x + 34f, cy - 13f), p)
+                p.color = Color.rgb(220, 38, 38)
+                c.drawCircle(pr.x - 25f, cy - 19.5f, 4f, p)
+                p.color = Color.rgb(250, 204, 21)
+                c.drawCircle(pr.x - 13f, cy - 19.5f, 4f, p)
+                // Linhas de codigo
+                p.color = Color.rgb(134, 239, 172)
+                c.drawRect(RectF(pr.x - 26f, cy - 7f, pr.x + 8f, cy - 3f), p)
+                c.drawRect(RectF(pr.x - 18f, cy + 2f, pr.x + 24f, cy + 6f), p)
+                c.drawRect(RectF(pr.x - 26f, cy + 11f, pr.x - 2f, cy + 15f), p)
+                // Selo de erro
+                p.color = Color.rgb(220, 38, 38)
+                c.drawRoundRect(RectF(pr.x + 2f, cy + 8f, pr.x + 38f, cy + 26f), 4f, 4f, p)
+                texto(c, "ERRO", pr.x + 20f, cy + 21f, 13f, Color.WHITE)
             } else {
                 p.color = Color.argb(90, 168, 85, 247)
                 c.drawCircle(pr.x, cy, 30f, p)
@@ -1038,25 +1242,29 @@ class JogoView(context: Context) : View(context) {
             texto(c, anuncio, 480f, 250f, tam, Color.rgb(250, 204, 21))
         }
         if (fase == 3) {
-            val r = RectF(300f, 320f, 660f, 384f)
-            botoes["denovo"] = r
-            caixa(c, r, Color.rgb(109, 40, 217), Color.rgb(250, 204, 21), 16f)
-            texto(c, "LUTAR DE NOVO", 480f, 363f, 34f, Color.WHITE)
-            val r2 = RectF(340f, 398f, 620f, 452f)
-            botoes["menu"] = r2
-            caixa(c, r2, Color.argb(210, 20, 10, 38), Color.rgb(139, 92, 246))
-            texto(c, "MENU", 480f, 435f, 30f, Color.WHITE)
+            p.color = Color.argb(165,0,0,0); c.drawRect(0f,0f,VW,VH,p)
+            val venc = if (j1.vitorias >= 2) j1 else j2
+            desenharLutador(c, venc, 480f, 332f, 1, 0.78f, idleForcado=true)
+            texto(c, if (campeao) "🏆 CAMPEÃO DO REAL FIGHTERS!" else "VITÓRIA", 480f, 112f, 40f, Color.rgb(250,204,21))
+            texto(c, venc.def.nomeCompleto, 480f, 152f, 36f, Color.WHITE)
+            val proxima = modo == Modo.ARCADE && j1.vitorias >= 2 && !campeao
+            val r = RectF(280f, 336f, 680f, 398f); botoes["denovo"] = r
+            caixa(c, r, Color.rgb(109,40,217), Color.rgb(250,204,21), 16f)
+            texto(c, if (proxima) "PRÓXIMO OPONENTE ▶" else "REVANCHE", 480f, 377f, 32f, Color.WHITE)
+            val r2 = RectF(340f, 412f, 620f, 466f); botoes["menu"] = r2
+            caixa(c, r2, Color.argb(220,20,10,38), Color.rgb(139,92,246))
+            texto(c, "MENU", 480f, 449f, 30f, Color.WHITE)
         }
         if (pausado) {
             p.color = Color.argb(170, 0, 0, 0)
             c.drawRect(0f, 0f, VW, VH, p)
             texto(c, "PAUSADO", 480f, 190f, 60f, Color.WHITE)
-            val itens = listOf("continuar" to "CONTINUAR", "reiniciar" to "REINICIAR LUTA", "sair" to "SAIR PRO MENU")
+            val itens = listOf("continuar" to "CONTINUAR", "reiniciar" to "REINICIAR LUTA", "opcoesPausa" to "OPÇÕES", "sair" to "SAIR PRO MENU")
             for ((i, item) in itens.withIndex()) {
-                val r = RectF(320f, 230f + i * 72f, 640f, 292f + i * 72f)
+                val r = RectF(320f, 214f + i * 66f, 640f, 272f + i * 66f)
                 botoes[item.first] = r
                 caixa(c, r, Color.argb(220, 20, 10, 38), Color.rgb(139, 92, 246))
-                texto(c, item.second, 480f, 272f + i * 72f, 30f, Color.WHITE)
+                texto(c, item.second, 480f, 253f + i * 66f, 28f, Color.WHITE)
             }
         }
     }
@@ -1069,14 +1277,20 @@ class JogoView(context: Context) : View(context) {
         caixa(c, RectF(442f, 14f, 518f, 74f), Color.argb(220, 10, 5, 24), Color.rgb(250, 204, 21), 10f)
         texto(c, if (modo == Modo.TREINO) "∞" else max(0, timer.toInt() + 1).toString(),
             480f, 60f, 40f, Color.WHITE)
-        texto(c, j1.def.nome, 36f, 96f, 24f, Color.WHITE, Paint.Align.LEFT)
-        texto(c, j2.def.nome, 924f, 96f, 24f, Color.WHITE, Paint.Align.RIGHT)
+        if (modo == Modo.ARCADE) texto(c, "ARCADE ${arcadeEtapa+1}/${arcadeOponentes.size}", 92f, 122f, 18f, Color.rgb(250,204,21), Paint.Align.LEFT)
+        if (comboHits >= 2 && comboT > 0f) texto(c, "${comboHits} HITS!", 120f, 150f, 34f, Color.rgb(250,204,21), Paint.Align.LEFT)
+        if (comboTextoT > 0f) texto(c, "COMBO SOCO-SOCO-CHUTE +4!", 480f, 150f, 28f, Color.rgb(216,180,254))
+        // Retratos estilo KOF nas pontas das barras
+        desenharRetrato(c, j1.def, j1.skin, RectF(28f, 60f, 84f, 116f))
+        desenharRetrato(c, j2.def, j2.skin, RectF(876f, 60f, 932f, 116f))
+        texto(c, j1.def.nome, 92f, 96f, 24f, Color.WHITE, Paint.Align.LEFT)
+        texto(c, j2.def.nome, 868f, 96f, 24f, Color.WHITE, Paint.Align.RIGHT)
         // Vitorias (bolinhas)
         for (i in 0 until 2) {
             p.color = if (j1.vitorias > i) Color.rgb(250, 204, 21) else Color.argb(120, 255, 255, 255)
-            c.drawCircle(205f + i * 26f, 88f, 9f, p)  // depois do nome DARKNESS
+            c.drawCircle(252f + i * 26f, 88f, 9f, p)
             p.color = if (j2.vitorias > i) Color.rgb(250, 204, 21) else Color.argb(120, 255, 255, 255)
-            c.drawCircle(810f - i * 26f, 88f, 9f, p)
+            c.drawCircle(752f - i * 26f, 88f, 9f, p)
         }
         // Barras de energia embaixo
         barraEnergia(c, j1, esquerda = true)
@@ -1110,6 +1324,12 @@ class JogoView(context: Context) : View(context) {
         }
         if (esquerda) c.drawRect(x0, 22f, x0 + larg * frac, 52f, p)
         else c.drawRect(x0 + larg * (1f - frac), 22f, x0 + larg, 52f, p)
+        // Brilho superior + segmentos estilo KOF
+        p.color = Color.argb(110, 255, 255, 255)
+        c.drawRect(x0, 22f, x0 + larg, 30f, p)
+        p.color = Color.argb(90, 0, 0, 0)
+        var sx = x0 + 40f
+        while (sx < x0 + larg) { c.drawRect(sx, 22f, sx + 2f, 52f, p); sx += 40f }
         c.restore()
         p.style = Paint.Style.STROKE; p.strokeWidth = 3f; p.color = Color.WHITE
         c.drawPath(caminho, p)
@@ -1138,7 +1358,7 @@ class JogoView(context: Context) : View(context) {
         botao(c, "soco", RectF(768f, 392f, 850f, 474f), "SOCO")
         botao(c, "chute", RectF(858f, 392f, 940f, 474f), "CHUTE")
         botao(c, "especial", RectF(858f, 302f, 940f, 384f),
-            when (j1.def.nome) { "BATUTA" -> "FORÇA"; "NUSCAS" -> "FOLHA"; else -> "TREVA" })
+            when (j1.def.nome) { "BATUTA" -> "FORÇA"; "NUSCAS" -> "ERRO"; "PIU" -> "SOM"; else -> "TREVA" })
         botao(c, "taunt", RectF(768f, 302f, 850f, 384f), "TAUNT")
     }
 
@@ -1173,7 +1393,7 @@ class JogoView(context: Context) : View(context) {
         l.hitstun > 0f -> "hit"
         l.ataque == 1 -> "soco"
         l.ataque == 2 -> "chute"
-        l.ataque == 3 -> "especial"
+        l.ataque == 3 || l.ataque == 5 -> "especial"
         l.ataque == 4 -> "taunt"
         !l.noChao() -> "pular"
         l.agachado || l.defendendo -> "agachar"
@@ -1198,7 +1418,7 @@ class JogoView(context: Context) : View(context) {
         val pose = poseDoLutador(l, idleForcado)
         val bmp = obterSprite(l.def, l.skin, pose) ?: return false
         val t = tempoGlobal
-        var altura = 238f * s * fatorPose(pose)
+        var altura = 252f * s * fatorPose(pose)
         var bob = 0f
         when (pose) {
             "idle", "vitoria" -> altura *= 1f + sin(t * 3f + x * 0.01f) * 0.008f
@@ -1212,7 +1432,7 @@ class JogoView(context: Context) : View(context) {
                 0f, 0f, 0f, 0f, 255f, 0f, 0f, 0f, 1f, 0f)))
             else -> null
         }
-        p.isFilterBitmap = true
+        p.isFilterBitmap = false // sprite crocante estilo SNK
         c.save()
         c.translate(x, baseY + bob)
         c.scale(virado.toFloat(), 1f)
@@ -1491,7 +1711,8 @@ class JogoView(context: Context) : View(context) {
                         "menu0" -> { modo = Modo.ARCADE; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
                         "menu1" -> { modo = Modo.VERSUS; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
                         "menu2" -> { modo = Modo.TREINO; selCpu = outroLutador(selJogador); tela = Tela.SELECAO }
-                        "menu3" -> tela = Tela.OPCOES
+                        "menu3" -> { opcoesDeLuta=false; tela = Tela.OPCOES }
+                        "menu4" -> tela = Tela.CREDITOS
                     }
                 }
             }
@@ -1505,21 +1726,37 @@ class JogoView(context: Context) : View(context) {
                                 def.skins.size + 1
                         bip(ToneGenerator.TONE_PROP_BEEP, 70)
                     }
-                    nome.startsWith("lutador") -> {
-                        selJogador = nome.removePrefix("lutador").toInt()
-                        selCpu = outroLutador(selJogador)
+                    nome == "trocarCpu" -> {
+                        do { selCpu = (selCpu + 1) % LUTADORES.size } while (selCpu == selJogador)
                         bip(ToneGenerator.TONE_PROP_BEEP, 80)
                     }
-                    nome == "lutar" -> { bip(ToneGenerator.TONE_PROP_ACK, 150); comecarPartida() }
+                    nome.startsWith("lutador") -> {
+                        selJogador = nome.removePrefix("lutador").toInt()
+                        if (modo == Modo.ARCADE) {
+                            arcadeOponentes = LUTADORES.indices.filter { it != selJogador }
+                            arcadeEtapa = 0; selCpu = arcadeOponentes[0]
+                        } else if (selCpu == selJogador) selCpu = outroLutador(selJogador)
+                        bip(ToneGenerator.TONE_PROP_BEEP, 80)
+                    }
+                    nome == "lutar" -> {
+                        if (modo == Modo.ARCADE) {
+                            arcadeOponentes = LUTADORES.indices.filter { it != selJogador }
+                            arcadeEtapa = 0; selCpu = arcadeOponentes[0]
+                        }
+                        bip(ToneGenerator.TONE_PROP_ACK, 150); comecarPartida()
+                    }
                     nome == "voltar" -> tela = Tela.MENU
                 }
             }
+            Tela.CREDITOS -> { if (nome == "voltar") tela = Tela.MENU }
             Tela.OPCOES -> {
                 when (nome) {
                     "opcao0" -> tempoRound = when (tempoRound) { 30 -> 60; 60 -> 99; else -> 30 }
                     "opcao1" -> dificuldade = (dificuldade + 1) % 3
                     "opcao2" -> somLigado = !somLigado
-                    "voltar" -> tela = Tela.MENU
+                    "opcao3" -> { musicaLigada = !musicaLigada; if (musicaLigada) iniciarMusica() else pararMusica() }
+                    "opcao4" -> cenarioOpcao = (cenarioOpcao + 1) % 4
+                    "voltar" -> tela = if (opcoesDeLuta) Tela.LUTA else Tela.MENU
                 }
                 bip(ToneGenerator.TONE_PROP_BEEP, 70)
             }
@@ -1528,17 +1765,23 @@ class JogoView(context: Context) : View(context) {
                     when (nome) {
                         "continuar" -> pausado = false
                         "reiniciar" -> { pausado = false; comecarPartida() }
+                        "opcoesPausa" -> { opcoesDeLuta = true; tela = Tela.OPCOES }
                         "sair" -> { pausado = false; tela = Tela.MENU }
                     }
                     return
                 }
                 when (nome) {
                     "pausa" -> pausado = true
-                    "denovo" -> comecarPartida()
+                    "denovo" -> {
+                        if (modo == Modo.ARCADE && j1.vitorias >= 2 && !campeao) {
+                            arcadeEtapa++; selCpu = arcadeOponentes[arcadeEtapa]
+                        }
+                        comecarPartida()
+                    }
                     "menu" -> tela = Tela.MENU
                     "soco" -> atacar(j1, 1)
                     "chute" -> atacar(j1, 2)
-                    "especial" -> atacar(j1, 3)
+                    "especial" -> atacar(j1, if (apertados.contains("baixo")) 5 else 3)
                     "taunt" -> atacar(j1, 4)
                     else -> apertados.add(nome)
                 }
