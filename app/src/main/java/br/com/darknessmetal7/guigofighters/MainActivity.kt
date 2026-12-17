@@ -30,7 +30,7 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Real Fighters Mobile 0.9.11 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
+ * Real Fighters Mobile 0.9.13 (antes Guigo Fighters) - Darkness Of The Moon (personagem do Guigo,
  * magia das trevas) e Batuta, O Barbudo (personagem do Rodolpho, Tank lento
  * de golpes fortes, tipo Hugo do SFIII: 3rd Strike) e Nuscas Samambaia
  * (atacante e meio Tank, golpes de samambaia + tecnologia) e Piu
@@ -1109,7 +1109,7 @@ class JogoView(context: Context) : View(context) {
         if ((tempoGlobal * 1.4f) % 1f < 0.68f) {
             texto(c, "TOQUE PARA COMEÇAR", 480f, 486f, 40f, Color.rgb(250, 204, 21))
         }
-        texto(c, "versão 0.9.11", 480f, 524f, 17f,
+        texto(c, "versão 0.9.13", 480f, 524f, 17f,
             Color.rgb(150, 130, 185), negrito = false)
     }
 
@@ -1148,7 +1148,7 @@ class JogoView(context: Context) : View(context) {
             texto(c, descricoes[i], r.right - 30f, y + 34f, 16f,
                 Color.rgb(200, 180, 230), Paint.Align.RIGHT, negrito = false)
         }
-        texto(c, "versão 0.9.11 - toque numa opção", 480f, 524f, 17f,
+        texto(c, "versão 0.9.13 - toque numa opção", 480f, 524f, 17f,
             Color.rgb(180, 160, 210), negrito = false)
     }
 
@@ -1448,11 +1448,12 @@ class JogoView(context: Context) : View(context) {
         botoes["aleatorio"] = rCentro
         desenharInterrogacaoChamas(c, rCentro)
 
-        // Caixas largas dos cantos da ultima linha, como na referencia
-        val rEsquerda = RectF(281f, 348f, 353f, 412f)
-        caixa(c, rEsquerda, Color.argb(235, 12, 6, 28),
-            Color.rgb(139, 92, 246), 4f)
+        // Caixa larga do canto esquerdo so no Versus/Treino (trocar
+        // oponente); no Arcade ela nao existe, sem quadrado vazio.
         if (modo != Modo.ARCADE) {
+            val rEsquerda = RectF(281f, 348f, 353f, 412f)
+            caixa(c, rEsquerda, Color.argb(235, 12, 6, 28),
+                Color.rgb(139, 92, 246), 4f)
             botoes["trocarCpu"] = rEsquerda
             texto(c, "OPONENTE", rEsquerda.centerX(), 368f, 12f,
                 Color.rgb(248, 113, 113))
@@ -1460,14 +1461,9 @@ class JogoView(context: Context) : View(context) {
             texto(c, "▶ TROCAR", rEsquerda.centerX(), 405f, 11f,
                 Color.rgb(216, 180, 254), negrito = false)
         }
-        val rLutar = RectF(607f, 348f, 679f, 412f)
-        botoes["lutar"] = rLutar
-        caixa(c, rLutar, Color.rgb(109, 40, 217), Color.rgb(250, 204, 21), 4f)
-        texto(c, "LUTAR!", rLutar.centerX(), 386f, 17f, Color.WHITE)
-        texto(c, "▶", rLutar.centerX(), 405f, 15f, Color.rgb(250, 204, 21))
-
-        // Centro embaixo da grade: VS e os oponentes/instrucao
-        textoContornoSelecao(c, "VS", 480f, 444f, 28f,
+        // Centro embaixo da grade: VS, oponentes/instrucao e o
+        // botao LUTAR bem no centro (sem quadro no canto)
+        textoContornoSelecao(c, "VS", 480f, 438f, 28f,
             Color.rgb(250, 204, 21), Color.rgb(109, 40, 217))
         texto(c, when {
             roletaAtiva -> "ROLETA GIRANDO..."
@@ -1475,8 +1471,12 @@ class JogoView(context: Context) : View(context) {
                 arcadeOponentes.joinToString(" → ") { LUTADORES[it].nome }
             modo == Modo.VERSUS -> "toque num retrato ou no ? de chamas"
             else -> "oponente parado, aprenda os golpes"
-        }, 480f, 468f, 15f, Color.rgb(200, 180, 230), negrito = false)
-        texto(c, "versão 0.9.11", 480f, 522f, 14f,
+        }, 480f, 460f, 15f, Color.rgb(200, 180, 230), negrito = false)
+        val rLutar = RectF(370f, 472f, 590f, 518f)
+        botoes["lutar"] = rLutar
+        caixa(c, rLutar, Color.rgb(109, 40, 217), Color.rgb(250, 204, 21), 4f)
+        texto(c, "LUTAR! ▶", rLutar.centerX(), 503f, 24f, Color.WHITE)
+        texto(c, "versão 0.9.13", 480f, 533f, 12f,
             Color.rgb(150, 130, 185), negrito = false)
 
         // Player 1 / Player 2 nos cantos de baixo, como na referencia
