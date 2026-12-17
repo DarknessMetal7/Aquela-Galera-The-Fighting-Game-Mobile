@@ -70,7 +70,18 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- * Aquela Galera The Fighting Game Mobile 0.19.0 (fonte e
+ * Aquela Galera The Fighting Game Mobile 0.20.0 (ANIMACAO
+ * FRAME A FRAME DESENHADA de verdade: 16 quadros novos por
+ * lutador desenhados das poses fieis aprovadas - idle2/3,
+ * andar2/3, correr2/3, pular2, soco2/chute2 antecipacao,
+ * especial2 carregando, hit2, bloquear2, agachar2, cair2,
+ * taunt2, vitoria2 - x 5 skins = 480 quadros novos, total
+ * 900 sprites; clips usam os quadros desenhados em sequencia
+ * (andar contato/passagem/contato, golpe antecipacao desenhada
+ * -> ativo -> recuperacao), intro da praca animada quadro a
+ * quadro com os mesmos sprites fieis (Alex anda em ciclo,
+ * antecipa, soca; Mushi apanha em 2 quadros; amigos
+ * preocupados cada um no seu jeito). 0.19.0: fonte e
  * cores do nome unificadas com a logo Opcao 1 aprovada em
  * TODAS as telas: AQUELA branco brush inclinado, GALERA roxo
  * vibrante grande, THE FIGHTING GAME branco na barra escura,
@@ -571,9 +582,10 @@ fun movimentoPers(def: LutadorDef): MovimentoPers = when (def.nome) {
  * CaixaAnim: x = esquerda em relacao ao eixo (frente positiva),
  * y = base acima dos pes, w/h = largura/altura, tudo em px da
  * resolucao virtual antes da escala de altura do lutador.
- * Honesto: sao 14 poses desenhadas fortes (1 por acao) recombinadas
- * em inbetweens do MOTOR (offset/escala/rotacao/smear/ghost por
- * quadro); nao sao desenhos novos quadro a quadro nem asset da SNK.
+ * 0.20.0: cada clip usa QUADROS DESENHADOS novos (folhas
+ * tools/folhas-v20, 16 por lutador das poses fieis aprovadas)
+ * em sequencia; offset/escala/rotacao/smear/ghost do motor
+ * viraram so tempero por cima do desenho, nao o movimento.
  */
 data class CaixaAnim(val x: Float, val y: Float,
     val w: Float, val h: Float)
@@ -610,64 +622,64 @@ private val HIT_ESP2 = CaixaAnim(14f, 102f, 62f, 84f)
 // Idle/guarda: 6 quadros, respiracao segurada nas pontas
 val CLIP_IDLE = ClipAnim("idle", listOf(
     QuadroAnim("idle", 8, dy = 0f, hurt = HURT_PE),
-    QuadroAnim("idle", 5, dy = -3f, escY = 1.01f, rot = 1f,
+    QuadroAnim("idle2", 5, dy = -3f, escY = 1.01f, rot = 1f,
         hurt = HURT_PE.copy(h = 208f)),
-    QuadroAnim("idle", 7, dy = -5f, escY = 1.015f, rot = 1f,
+    QuadroAnim("idle3", 7, dy = -5f, escY = 1.015f, rot = 1f,
         hurt = HURT_PE.copy(h = 210f)),
-    QuadroAnim("idle", 5, dy = -3f, escY = 1.01f,
+    QuadroAnim("idle2", 5, dy = -3f, escY = 1.01f,
         hurt = HURT_PE.copy(h = 208f)),
     QuadroAnim("idle", 9, dy = 0f, escY = 0.99f, rot = -1f,
         hurt = HURT_PE.copy(h = 203f)),
-    QuadroAnim("idle", 6, dy = -2f, hurt = HURT_PE)))
+    QuadroAnim("idle3", 6, dy = -2f, hurt = HURT_PE)))
 // Andar: 8 quadros (passo completo; recuar toca o clip ao contrario)
 val CLIP_ANDAR = ClipAnim("andar", listOf(
     QuadroAnim("andar", 5, dx = 2f, dy = 0f, rot = 2f),
-    QuadroAnim("andar", 3, dx = 4f, dy = -4f, rot = 3f,
+    QuadroAnim("andar3", 3, dx = 4f, dy = -4f, rot = 3f,
         hurt = HURT_PE.copy(h = 208f)),
-    QuadroAnim("idle", 4, dx = 3f, dy = -6f, rot = 2f,
+    QuadroAnim("andar2", 4, dx = 3f, dy = -6f, rot = 2f,
         hurt = HURT_PE.copy(h = 210f)),
-    QuadroAnim("andar", 3, dx = 1f, dy = -3f, rot = 1f),
+    QuadroAnim("andar3", 3, dx = 1f, dy = -3f, rot = 1f),
     QuadroAnim("andar", 5, dx = 2f, dy = 0f, rot = 2f),
-    QuadroAnim("andar", 3, dx = 4f, dy = -4f, rot = 3f,
+    QuadroAnim("andar3", 3, dx = 4f, dy = -4f, rot = 3f,
         hurt = HURT_PE.copy(h = 208f)),
-    QuadroAnim("idle", 4, dx = 3f, dy = -6f, rot = 2f,
+    QuadroAnim("andar2", 4, dx = 3f, dy = -6f, rot = 2f,
         hurt = HURT_PE.copy(h = 210f)),
-    QuadroAnim("andar", 3, dx = 1f, dy = -3f, rot = 1f)))
+    QuadroAnim("andar3", 3, dx = 1f, dy = -3f, rot = 1f)))
 // Correr: 8 quadros rapidos, ghost/smear nos quadros de passada
 val CLIP_CORRER = ClipAnim("correr", listOf(
     QuadroAnim("correr", 4, dx = 3f, dy = 0f, rot = 4f,
         hurt = HURT_PE.copy(x = -34f, h = 196f)),
-    QuadroAnim("correr", 2, dx = 6f, dy = -7f, rot = 5f,
+    QuadroAnim("correr3", 2, dx = 6f, dy = -7f, rot = 5f,
         smear = 0.3f, ghost = 0.20f,
         hurt = HURT_PE.copy(x = -32f, h = 200f)),
-    QuadroAnim("andar", 3, dx = 5f, dy = -9f, rot = 4f,
+    QuadroAnim("correr2", 3, dx = 5f, dy = -9f, rot = 4f,
         ghost = 0.14f, hurt = HURT_PE.copy(x = -33f, h = 202f)),
     QuadroAnim("correr", 2, dx = 4f, dy = -4f, rot = 5f,
         smear = 0.2f, hurt = HURT_PE.copy(x = -34f, h = 198f)),
     QuadroAnim("correr", 4, dx = 3f, dy = 0f, rot = 4f,
         hurt = HURT_PE.copy(x = -34f, h = 196f)),
-    QuadroAnim("correr", 2, dx = 6f, dy = -7f, rot = 5f,
+    QuadroAnim("correr3", 2, dx = 6f, dy = -7f, rot = 5f,
         smear = 0.3f, ghost = 0.20f,
         hurt = HURT_PE.copy(x = -32f, h = 200f)),
-    QuadroAnim("andar", 3, dx = 5f, dy = -9f, rot = 4f,
+    QuadroAnim("correr2", 3, dx = 5f, dy = -9f, rot = 4f,
         ghost = 0.14f, hurt = HURT_PE.copy(x = -33f, h = 202f)),
     QuadroAnim("correr", 2, dx = 4f, dy = -4f, rot = 5f,
         smear = 0.2f, hurt = HURT_PE.copy(x = -34f, h = 198f))))
 // Pular: 5 quadros pela velocidade vertical (subida/apice/queda)
 val CLIP_PULAR = ClipAnim("pular", listOf(
-    QuadroAnim("pular", 3, escX = 0.95f, escY = 1.06f, rot = -4f,
+    QuadroAnim("agachar2", 3, escX = 0.95f, escY = 1.06f, rot = -4f,
         hurt = HURT_AR.copy(y = 30f, h = 176f)),
-    QuadroAnim("pular", 4, escX = 0.98f, escY = 1.02f, rot = -1f,
+    QuadroAnim("pular2", 4, escX = 0.98f, escY = 1.02f, rot = -1f,
         hurt = HURT_AR.copy(y = 25f)),
     QuadroAnim("pular", 6, rot = 1f, hurt = HURT_AR.copy(y = 19f)),
-    QuadroAnim("pular", 4, escX = 1.01f, escY = 0.99f, rot = 4f,
+    QuadroAnim("pular2", 4, escX = 1.01f, escY = 0.99f, rot = 4f,
         hurt = HURT_AR.copy(y = 14f)),
     QuadroAnim("pular", 3, escX = 1.03f, escY = 0.97f, rot = 6f,
         smear = 0.15f, hurt = HURT_AR.copy(y = 10f))), loop = false)
 // Soco: 5 quadros = 2 antecipacao + 2 golpe (hitbox) + 1 recuperacao
 val CLIP_SOCO = ClipAnim("soco", listOf(
-    QuadroAnim("idle", 4, dx = -6f, dy = 1f, escY = 0.98f, rot = -3f),
-    QuadroAnim("idle", 2, dx = -10f, dy = 2f, escX = 1.02f,
+    QuadroAnim("soco2", 4, dx = -6f, dy = 1f, escY = 0.98f, rot = -3f),
+    QuadroAnim("soco2", 2, dx = -10f, dy = 2f, escX = 1.02f,
         escY = 0.96f, rot = -5f, smear = 0.15f),
     QuadroAnim("soco", 3, dx = 16f, escX = 1.05f, escY = 0.99f,
         rot = 5f, smear = 1f, ghost = 0.35f,
@@ -675,11 +687,11 @@ val CLIP_SOCO = ClipAnim("soco", listOf(
     QuadroAnim("soco", 2, dx = 11f, escX = 1.02f, rot = 3f,
         smear = 0.55f, ghost = 0.18f,
         hurt = HURT_PE.copy(x = -36f, h = 202f), hit = HIT_SOCO2),
-    QuadroAnim("idle", 5, dx = 2f, rot = 0f)), loop = false)
+    QuadroAnim("idle2", 5, dx = 2f, rot = 0f)), loop = false)
 // Chute: 5 quadros, antecipacao mais longa e recuperacao pesada
 val CLIP_CHUTE = ClipAnim("chute", listOf(
-    QuadroAnim("idle", 5, dx = -5f, dy = 1f, escY = 0.98f, rot = -2f),
-    QuadroAnim("idle", 2, dx = -9f, dy = 2f, escX = 1.02f,
+    QuadroAnim("chute2", 5, dx = -5f, dy = 1f, escY = 0.98f, rot = -2f),
+    QuadroAnim("chute2", 2, dx = -9f, dy = 2f, escX = 1.02f,
         escY = 0.95f, rot = -4f, smear = 0.15f),
     QuadroAnim("chute", 3, dx = 13f, escX = 1.04f, rot = 7f,
         smear = 1f, ghost = 0.35f,
@@ -687,11 +699,11 @@ val CLIP_CHUTE = ClipAnim("chute", listOf(
     QuadroAnim("chute", 3, dx = 9f, escX = 1.02f, rot = 4f,
         smear = 0.55f, ghost = 0.18f,
         hurt = HURT_PE.copy(x = -36f, h = 200f), hit = HIT_CHUTE2),
-    QuadroAnim("idle", 6, dx = 1f, rot = 0f)), loop = false)
+    QuadroAnim("idle2", 6, dx = 1f, rot = 0f)), loop = false)
 // Especial: 5 quadros, carrega na pose do poder antes de soltar
 val CLIP_ESPECIAL = ClipAnim("especial", listOf(
-    QuadroAnim("idle", 6, dx = -6f, dy = 1f, escY = 0.97f, rot = -3f),
-    QuadroAnim("especial", 3, dx = -8f, dy = 2f, escX = 1.03f,
+    QuadroAnim("especial2", 6, dx = -6f, dy = 1f, escY = 0.97f, rot = -3f),
+    QuadroAnim("especial2", 3, dx = -8f, dy = 2f, escX = 1.03f,
         escY = 0.95f, rot = -5f, smear = 0.2f, ghost = 0.12f),
     QuadroAnim("especial", 4, dx = 18f, escX = 1.06f, rot = 6f,
         smear = 1f, ghost = 0.38f,
@@ -699,41 +711,41 @@ val CLIP_ESPECIAL = ClipAnim("especial", listOf(
     QuadroAnim("especial", 3, dx = 12f, escX = 1.03f, rot = 3f,
         smear = 0.55f, ghost = 0.20f,
         hurt = HURT_PE.copy(x = -35f, h = 204f), hit = HIT_ESP2),
-    QuadroAnim("idle", 7, dx = 2f, rot = 0f)), loop = false)
+    QuadroAnim("idle2", 7, dx = 2f, rot = 0f)), loop = false)
 // Apanhar: 4 quadros (impacto, dobra, segura, volta)
 val CLIP_APANHAR = ClipAnim("apanhar", listOf(
-    QuadroAnim("hit", 3, dx = -14f, escX = 1.03f, escY = 0.94f,
+    QuadroAnim("hit2", 3, dx = -14f, escX = 1.03f, escY = 0.94f,
         rot = -9f, ghost = 0.30f,
         hurt = HURT_PE.copy(x = -44f, w = 68f, h = 196f)),
     QuadroAnim("hit", 5, dx = -10f, escY = 0.96f, rot = -7f,
         ghost = 0.18f, hurt = HURT_PE.copy(x = -42f, w = 68f, h = 198f)),
-    QuadroAnim("hit", 5, dx = -6f, escY = 0.98f, rot = -4f,
+    QuadroAnim("hit2", 5, dx = -6f, escY = 0.98f, rot = -4f,
         hurt = HURT_PE.copy(x = -38f, w = 66f, h = 201f)),
-    QuadroAnim("hit", 4, dx = -2f, rot = -1f,
+    QuadroAnim("idle2", 4, dx = -2f, rot = -1f,
         hurt = HURT_PE.copy(x = -35f))), loop = false)
 // Bloquear: 3 quadros (recebe, segura a guarda, solta)
 val CLIP_BLOQUEAR = ClipAnim("bloquear", listOf(
-    QuadroAnim("bloquear", 3, dx = -6f, escY = 0.97f, rot = -4f,
+    QuadroAnim("bloquear2", 3, dx = -6f, escY = 0.97f, rot = -4f,
         ghost = 0.15f, hurt = HURT_GUARDA.copy(x = -42f)),
     QuadroAnim("bloquear", 6, dx = -3f, escY = 0.98f, rot = -2f,
         hurt = HURT_GUARDA),
-    QuadroAnim("bloquear", 4, dx = 0f, rot = 0f,
+    QuadroAnim("bloquear2", 4, dx = 0f, rot = 0f,
         hurt = HURT_GUARDA.copy(h = 203f))))
 // Agachar: 3 quadros (desce, segura embaixo, sobe)
 val CLIP_AGACHAR = ClipAnim("agachar", listOf(
-    QuadroAnim("agachar", 4, dy = 0f, escY = 1f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar2", 4, dy = 0f, escY = 1f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar", 7, dy = -2f, escY = 0.98f, rot = 1f,
         hurt = HURT_AGACHADO.copy(h = 124f)),
-    QuadroAnim("agachar", 4, dy = 0f, escY = 1f, hurt = HURT_AGACHADO)))
+    QuadroAnim("agachar2", 4, dy = 0f, escY = 1f, hurt = HURT_AGACHADO)))
 // Cair (K.O.): 6 quadros, do impacto ate o corpo assentado no chao
 val CLIP_CAIR = ClipAnim("cair", listOf(
-    QuadroAnim("hit", 3, dx = -16f, dy = -10f, escY = 0.95f,
+    QuadroAnim("hit2", 3, dx = -16f, dy = -10f, escY = 0.95f,
         rot = -12f, ghost = 0.30f,
         hurt = HURT_PE.copy(x = -46f, w = 70f, h = 190f)),
-    QuadroAnim("hit", 3, dx = -24f, dy = -5f, escY = 0.93f,
+    QuadroAnim("cair2", 3, dx = -24f, dy = -5f, escY = 0.93f,
         rot = -20f, ghost = 0.18f,
         hurt = CaixaAnim(-70f, 10f, 130f, 110f)),
-    QuadroAnim("cair", 4, dx = -30f, dy = 0f, rot = -8f,
+    QuadroAnim("cair2", 4, dx = -30f, dy = 0f, rot = -8f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("cair", 5, dx = -32f, dy = 0f, rot = -2f,
         hurt = HURT_CAIDO.copy(h = 48f)),
@@ -749,22 +761,22 @@ val CLIP_LEVANTAR = ClipAnim("levantar", listOf(
         hurt = CaixaAnim(-48f, 4f, 92f, 98f)),
     QuadroAnim("levantar", 4, dy = -4f, escY = 0.98f, rot = -1f,
         hurt = CaixaAnim(-44f, 6f, 86f, 132f)),
-    QuadroAnim("agachar", 3, dy = -2f, escY = 1f, rot = 0f,
+    QuadroAnim("agachar2", 3, dy = -2f, escY = 1f, rot = 0f,
         hurt = HURT_AGACHADO),
-    QuadroAnim("idle", 4, dy = 0f, rot = 0f, hurt = HURT_PE)),
+    QuadroAnim("idle2", 4, dy = 0f, rot = 0f, hurt = HURT_PE)),
     loop = false)
 // Taunt: 4 quadros de provocacao
 val CLIP_TAUNT = ClipAnim("taunt", listOf(
-    QuadroAnim("taunt", 6, dy = 0f, rot = 2f),
+    QuadroAnim("taunt2", 6, dy = 0f, rot = 2f),
     QuadroAnim("taunt", 4, dy = -3f, escY = 1.02f, rot = 4f),
-    QuadroAnim("idle", 7, dy = -1f, rot = 0f),
-    QuadroAnim("taunt", 5, dy = 0f, rot = 2f)), loop = false)
+    QuadroAnim("taunt2", 7, dy = -1f, rot = 0f),
+    QuadroAnim("idle2", 5, dy = 0f, rot = 2f)), loop = false)
 // Vitoria: 4 quadros em loop
 val CLIP_VITORIA = ClipAnim("vitoria", listOf(
-    QuadroAnim("vitoria", 7, dy = 0f),
+    QuadroAnim("vitoria2", 7, dy = 0f),
     QuadroAnim("vitoria", 5, dy = -5f, escY = 1.02f, rot = -2f),
-    QuadroAnim("idle", 8, dy = -2f, rot = 0f),
-    QuadroAnim("vitoria", 6, dy = -3f, escY = 1.01f, rot = -1f)))
+    QuadroAnim("vitoria2", 8, dy = -2f, rot = 0f),
+    QuadroAnim("idle3", 6, dy = -3f, escY = 1.01f, rot = -1f)))
 
 /** Todos os clips, pra conferir contagem/treino/documentacao. */
 val CLIPS_ANIM = listOf(CLIP_IDLE, CLIP_ANDAR, CLIP_CORRER,
@@ -6910,8 +6922,26 @@ class JogoView(context: Context) : View(context) {
                 p.color = Color.argb(130, 0, 0, 0)
                 c.drawOval(RectF(ax - 52f, chao - 5f, ax + 52f,
                     chao + 9f), p)
-                desenharPoseIntro(c, amigos[k],
-                    if (t > 2.55f) "bloquear" else "idle",
+                // 0.20.0 amigos vivos quadro a quadro: idle
+                // respirando (idle/idle2/idle3) e, depois do
+                // soco, preocupados cada um no seu jeito com os
+                // quadros desenhados novos (Darkness bracos
+                // cruzados, Batuta guarda, Nuscas processando
+                // mao no queixo, Piu rimando assustado)
+                val cicloIdle = listOf("idle", "idle2", "idle3",
+                    "idle2")[(t * 3f + k).toInt() % 4]
+                val poseAmigo = if (t <= 2.55f) cicloIdle else
+                    when (k) {
+                        0 -> if ((t * 2f).toInt() % 2 == 0)
+                            "idle2" else "idle3"
+                        1 -> if ((t * 3f).toInt() % 2 == 0)
+                            "bloquear2" else "bloquear"
+                        2 -> if ((t * 1.5f).toInt() % 2 == 0)
+                            "taunt2" else "idle2"
+                        else -> if ((t * 4f).toInt() % 2 == 0)
+                            "hit2" else "taunt2"
+                    }
+                desenharPoseIntro(c, amigos[k], poseAmigo,
                     ax, chao + 4f, 196f, ax > 480f)
                 if (t > 2.7f && t < 5.6f)
                     desenharBalao(c, ax,
@@ -6919,13 +6949,30 @@ class JogoView(context: Context) : View(context) {
             }
             val alexX = 356f + suavizar((t - 1.1f) / 1.1f) * 62f
             val mushiX = 566f + suavizar((t - 2.55f) / 0.45f) * 46f
+            // 0.20.0 Alex anda em ciclo desenhado (contato/
+            // passagem/contato), antecipa o soco (soco2),
+            // soca e recupera; Mushi respira no idle, apanha
+            // em 2 quadros desenhados e se recupera
             val poseAlex = when {
-                t < 1.1f -> "idle"
-                t < 2.2f -> "andar"
+                t < 1.1f -> listOf("idle", "idle2", "idle3")
+                    [(t * 3f).toInt() % 3]
+                t < 2.2f -> listOf("andar", "andar3", "andar2",
+                    "andar3")[((t - 1.1f) * 7f).toInt() % 4]
+                t < 2.5f -> "soco2"
                 t < 2.95f -> "soco"
-                else -> "idle"
+                t < 3.4f -> "idle2"
+                else -> listOf("idle", "idle2", "idle3")
+                    [(t * 3f).toInt() % 3]
             }
-            val poseMushi = if (t >= 2.55f) "hit" else "idle"
+            val poseMushi = when {
+                t < 2.5f -> listOf("idle3", "idle2", "idle")
+                    [(t * 3f).toInt() % 3]
+                t < 2.8f -> "hit2"
+                t < 3.4f -> "hit"
+                t < 4.0f -> "idle2"
+                else -> listOf("idle", "idle2", "idle3")
+                    [(t * 3f).toInt() % 3]
+            }
             p.color = Color.argb(145, 0, 0, 0)
             c.drawOval(RectF(alexX - 62f, chao - 6f, alexX + 62f,
                 chao + 11f), p)
@@ -7196,7 +7243,7 @@ class JogoView(context: Context) : View(context) {
         c.drawRoundRect(retTemp, 8f, 8f, p)
         texto(c, "sem tocar, a demonstração começa sozinha", 480f,
             471f, 15f, Color.rgb(200, 180, 230), negrito = false)
-        texto(c, "versão 0.19.0", 36f, 34f, 15f,
+        texto(c, "versão 0.20.0", 36f, 34f, 15f,
             Color.rgb(200, 180, 230), Paint.Align.LEFT,
             negrito = false)
     }
@@ -9256,6 +9303,12 @@ class JogoView(context: Context) : View(context) {
         "especial" -> 0.97f; "taunt" -> 0.98f; "agachar" -> 0.72f
         "pular" -> 0.82f; "hit" -> 0.94f; "correr" -> 0.94f
         "bloquear" -> 0.97f; "cair" -> 0.34f; "levantar" -> 0.64f
+        // 0.20.0 quadros desenhados novos (mesma altura visual)
+        "andar2", "andar3" -> 0.99f; "correr2", "correr3" -> 0.94f
+        "pular2" -> 0.82f; "soco2" -> 0.92f; "chute2" -> 0.96f
+        "especial2" -> 0.97f; "hit2" -> 0.94f
+        "bloquear2" -> 0.97f; "agachar2" -> 0.80f
+        "cair2" -> 0.55f; "taunt2" -> 0.98f
         else -> 1f
     }
 
