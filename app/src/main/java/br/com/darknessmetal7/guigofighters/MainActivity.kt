@@ -768,7 +768,7 @@ val LUTADORES = listOf(
         danoSoco = 9f, danoChute = 13f, danoEspecial = 18f, velEspecial = 780f,
         durSoco = 0.3667f, durChute = 0.5333f, durEspecial = 0.5800f, alturaEscala = 1.02f,
         larguraEscala = 0.7336f, // 201/274: proporcao do Darkness
-        botaoEspecial = "SÍSMICO")
+        botaoEspecial = "SÍSMICO"),
     // Rapido giratorio (mecanica tipo Ramon, sem asset SNK):
     // chute rodado, giro avancando que troca de lado, recuo
     // girando. Samambaia segue no apelido; tema de computador,
