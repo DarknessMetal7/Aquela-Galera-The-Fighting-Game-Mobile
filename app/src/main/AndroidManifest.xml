@@ -11,6 +11,9 @@
          BLUETOOTH/BLUETOOTH_ADMIN e ACCESS_FINE_LOCATION so
          nos Android antigos, onde Wi-Fi Direct/Bluetooth
          exigiam. -->
+    <!-- 0.79.0 vibracao de impacto (acessibilidade,
+         OPCOES pagina 5; permissao normal) -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -39,6 +42,11 @@
         android:required="false" />
     <uses-feature
         android:name="android.hardware.bluetooth"
+        android:required="false" />
+    <!-- 0.58.0 controle fisico (gamepad Bluetooth/USB) e
+         opcional: quem nao tem joga no toque igual -->
+    <uses-feature
+        android:name="android.hardware.gamepad"
         android:required="false" />
     <application
         android:allowBackup="true"
