@@ -89,7 +89,198 @@ import java.util.zip.GZIPOutputStream
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- *  Mobile 0.155.0 (LAZY: CORRECAO DO MethodTooLarge
+ *  Mobile 0.161.0 (QUADRO A QUADRO: INTERMEDIARIOS
+ *  DISTINTOS RELIGADOS): inventario completo dos
+ *  433 clips/6630 subquadros por personagem/estado
+ *  (tools/INVENTARIO-QUADRO-A-QUADRO-V161.md) --
+ *  60,1% das transicoes repetiam a mesma pose com
+ *  transformacao interpolada. Lacunas seguras
+ *  corrigidas religando quadros DISTINTOS ja
+ *  aprovados/existentes, sem midia nova e sem
+ *  tocar PNG: agachar3 no agachar/descer/subir
+ *  dos sete, cair6 (ajoelhado, orfao) no levantar
+ *  dos sete, idle3 no pico do idle do Darkness e
+ *  do Batuta (Sombra nao: idle3 dele e agachado),
+ *  agachar3 na antecipacao/recuperacao dos golpes
+ *  baixos/rasteiras e pular/pular6 nos aereos --
+ *  178 subquadros em 54 clips, nunca no ativo com
+ *  hitbox. Ticks/dx/dy/rot/smear/ghost/hurt/hit
+ *  identicos; escY so compensa a razao de
+ *  fatorPose onde a pose trocou. Transicoes na
+ *  mesma pose: 60,1% -> 58,0%. Honestidade:
+ *  cair6 dos seis e byte-identico a levantar (sem
+ *  ganho visual; no Sombra e distinto), tonto
+ *  segue com 2 poses distintas + transformacao e
+ *  os subquadros repetidos seguem derivados por
+ *  codigo -- nao e desenho a mao quadro a quadro
+ *  padrao KOF 2002 nem 100%. Folhas aprovadas
+ *  Darkness D, Batuta D, Nuscas D, Alex D, Piu C
+ *  (cordao dourado reto), Mushi E, Sombra D; uma
+ *  skin, magrinhos, sem raposa, Darkness so
+ *  garras e penultimo, Praca da Roldao, narrador
+ *  pt-BR, Sombra desbloqueavel, 3 slots/autosave
+ *  intactos. Teste novo
+ *  tools/testar_quadro_a_quadro_v161.py;
+ *  renders-espelho 584-586 guardados. Sem
+ *  Java/Kotlin local: APK nao compilado aqui, sem
+ *  teste em aparelho; sem upload (Regras: ainda
+ *  nao e a vez do Guigo testar).
+ *
+ *  Antes: 0.160.0 (AUDITORIA + NARRADOR DO COMBO):
+ *  auditoria local completa (zerar 3x simulado,
+ *  Sombra liberado na 1a zerada e fica, 3 slots +
+ *  autosave/carregar, combo/balanceamento/
+ *  fluidez/anti-crash) achou um buraco: o combo
+ *  so mostrava "5 ACERTOS!", sem o narrador em
+ *  portugues pedido. Agora o HUD mostra tambem
+ *  "Combinacao de N golpes!" (ex.: combinacao de
+ *  5 golpes) e, com a leitura de acessibilidade
+ *  ligada, o TalkBack anuncia em pt-BR nos marcos
+ *  5/10/15... -- no host ao acertar e no convidado
+ *  do PvP/replay ao cruzar o marco no snapshot,
+ *  sem campo novo de protocolo e sem spam (1x por
+ *  marco). Sem voz gravada/TTS novo: voz real do
+ *  narrador segue pendencia do Guigo, nao imitada.
+ *  Frame data/dano/escala do combo/super canonico
+ *  70/clips/sprites intactos; folhas aprovadas
+ *  Darkness D, Batuta D, Nuscas D, Alex D, Piu C,
+ *  Mushi E, Sombra D; uma skin, magrinhos, sem
+ *  raposa, Darkness so garras e penultimo, pt-BR,
+ *  Aquela Galera - The Fighting Game. Teste novo
+ *  tools/testar_auditoria_v160.py. Sem Java/Kotlin
+ *  local: APK nao compilado aqui, sem teste em
+ *  aparelho; sem upload (Regras: ainda nao e a
+ *  vez do Guigo testar).
+ *
+ *  Antes: 0.159.0 (PRACA DA ROLDAO): pedido do
+ *  Guigo -- o cenario da praca, que se chamava
+ *  Praca da Turma, passa a se chamar Praca da
+ *  Roldao em tudo que aparece: nomeCenario()
+ *  (tela VS, canto da luta e TalkBack), placa
+ *  desenhada no coreto, OPCOES > Cenario e
+ *  COMANDOS. So o nome visivel muda: o id
+ *  interno segue 4, a chave salva op_cenario,
+ *  escolherCenario(), PvP (START/SNAP numericos
+ *  com clamp 1..4), replay, tema musical 4,
+ *  desenho/parallax e frame data ficam iguais.
+ *  Teste novo tools/testar_praca_roldao_v159.py;
+ *  renders-espelho 581-583 guardados. Sem
+ *  Java/Kotlin local: APK nao compilado aqui,
+ *  sem teste em aparelho; sem upload (Regras:
+ *  ainda nao e a vez do Guigo testar).
+ *
+ *  Antes: 0.158.0 (PARIDADE FINA PIU/BATUTA +
+ *  AUDITORIA 3DS/R36S): restos da 0.157.0
+ *  corrigidos sem desenho novo inventado. Piu
+ *  taunt antigo 138x259 vira a pose aprovada
+ *  Piu C p_aponta (apontando, bone, cordao reto)
+ *  em 431 (440*0.98); Batuta taunt antigo
+ *  sentado/cortado na cintura vira variante do
+ *  taunt2 aprovado D (corpo inteiro, barba
+ *  cheia, chifres de metal) em 431; vitoria do
+ *  Piu (352) e do Batuta (264), poses boas em
+ *  resolucao antiga, normalizadas pra 440 com
+ *  nitidez suave. taunt2/vitoria2 ja eram 440.
+ *  Mesmo precedente do Nuscas (assinatura
+ *  aprovada). Paridade conferida contra 3DS
+ *  0.151.0 e R36S v2.33.0: mesmas telas/menus
+ *  (Arcade/VS CPU/VS Jogador/Treino/Desafios/
+ *  Sobrevivencia/Replays/Opcoes/Comandos/
+ *  Creditos), cenarios (Usina/Praca/Bar/Terror/
+ *  Treino), 3 slots de save + autosave no menu
+ *  + Carregar jogo salvo, Sombra D chefao
+ *  liberado apos zerar uma vez e fica, super
+ *  canonico 70, uma skin, magrinho na proporcao
+ *  do Darkness, Darkness so garras e penultimo,
+ *  pt-BR. Workflow: mensagem de erro de
+ *  contagem corrigida (390 -> 455). Nenhum
+ *  clip/tick/caixa/dano/frame data muda (so
+ *  cabecalho + VERSAO_JOGO + 4 PNGs). Honestidade:
+ *  reuso de pose aprovada + reescala declarada,
+ *  nao e desenho a mao quadro a quadro KOF 2002
+ *  nem 100%. Teste novo
+ *  tools/testar_paridade_piu_batuta_v158.py;
+ *  renders-espelho 578-580 guardados. Sem
+ *  Java/Kotlin local: APK nao compilado aqui,
+ *  sem teste em aparelho; sem upload (Regras:
+ *  ainda nao e a vez do Guigo testar).
+ *
+ *  Antes: 0.157.0 (QUADRO A QUADRO RESTANTE):
+ *  auditoria pos-0.156.0 (433 clips, 6630
+ *  subquadros; 60,1% das transicoes repetem a
+ *  mesma pose com transformacao interpolada --
+ *  inbetween derivado, nao desenho por tick).
+ *  Folhas novas geradas e conferidas em zoom
+ *  (tools/folhas-v157/): Sombra corpo inteiro
+ *  desenhado (48 quadros: andar/correr/pular/
+ *  agachar/bloquear/virar/dash/esquiva/tonto/
+ *  apanhar/cair, substituindo as variantes
+ *  derivadas dos 18 desenhos dele) + soco/chute/
+ *  especial/taunt/vitoria dos seis nas direcoes
+ *  aprovadas D/D/D/D/C/E (101 poses gravadas no
+ *  total). Rejeitados por contaminacao/corte:
+ *  taunt/vitoria do Nuscas e do Piu nas folhas
+ *  (vieram Alex/Mushi; Nuscas taunt/vitoria =
+ *  assinatura n_chama aprovada, mata a janela de
+ *  computador; Piu segue as antigas), taunt2/
+ *  vitoria/vitoria2 do Batuta (sem barba/cortadas,
+ *  seguem as antigas). Darkness calca branca e
+ *  garra metalica recoloridas pra preto/roxo-
+ *  escuro por codigo; Nuscas especial calca azul
+ *  recolorida pra cargo escura. Nenhum nome de
+ *  pose novo, nenhum clip/tick/caixa/dano/frame
+ *  data muda: so PNGs das poses substituidas.
+ *  Honestidade: subquadros intermediarios seguem
+ *  derivados por codigo; nao e desenho a mao
+ *  quadro a quadro padrao KOF 2002 nem 100%.
+ *  Frame data/dano/balanceamento/super canonico
+ *  70, PvP/replay, 3 slots de save, Sombra
+ *  liberado uma vez e fica, logo/HUD retrato A,
+ *  uma skin, magrinho, sem raposa, Darkness so
+ *  garra e penultimo, pt-BR, Aquela Galera - The
+ *  Fighting Game. Teste novo
+ *  tools/testar_quadro_a_quadro_v157.py. Sem
+ *  Java/Kotlin local: APK nao compilado aqui,
+ *  sem teste em aparelho; sem upload (Regras:
+ *  ainda nao e a vez do Guigo testar).
+ *
+ *  Antes: 0.156.0 (SOMBRA LETRA D + CORPO INTEIRO):
+ *  folha D aprovada pelo Guigo em 2026-12-20 aplicada
+ *  (capuz escuro, rosto preto, olhos vermelhos,
+ *  magrinho na proporcao do Darkness, maos sempre em
+ *  garra, uma skin so, sem raposa e sem bola roxa) +
+ *  duas folhas de corpo geradas na mesma direcao D e
+ *  conferidas (andar/correr/pular/agachar/bloquear/
+ *  dash e apanhar/cair/levantar/tonto/esquiva).
+ *  Desenho novo mesmo: 6 poses de assinatura + 12 de
+ *  corpo = 18; as outras poses da pasta sombra/skin1
+ *  (65 no total, mesma contagem dos seis) sao
+ *  derivadas dessas por inclinacao/escala suave.
+ *  44 clips proprios do Sombra (entrada/taunt/
+ *  vitoria/MAX e corpo inteiro com transicoes)
+ *  copiados 1:1 dos clips do Darkness: mesmos
+ *  quadros, ticks, transformacoes e caixas por
+ *  quadro. Total: 6630 subquadros em 433 clips.
+ *  Na luta, corpo/assinatura sao o Sombra encapuzado
+ *  desenhado sem tint; golpe/especial/super seguem
+ *  do estilo copiado em silhueta, pra leitura de
+ *  quem ele esta copiando (forma padrao encapuzada,
+ *  copia legivel no golpe). Retrato HUD/selecao/
+ *  celula/cutscene proprios sem tint. Correcao:
+ *  clip do Alex era fredaAlex e nunca casava com
+ *  freadaAlex das listas (freada dele caia no
+ *  generico); nome corrigido, ticks/caixas iguais.
+ *  Frame data/dano/caixas/balanceamento/super
+ *  canonico 70, PvP/replay, 3 slots de save, Sombra
+ *  liberado uma vez e fica, logo/HUD retrato A, uma
+ *  skin, magrinho, sem raposa, Darkness so garra e
+ *  penultimo, pt-BR, Aquela Galera - The Fighting
+ *  Game. Teste novo tools/testar_sombra_d_v156.py.
+ *  Sem Java/Kotlin local: APK nao compilado aqui,
+ *  sem teste em aparelho; sem upload (Regras: ainda
+ *  nao e a vez do Guigo testar).
+ *
+ *  Antes: 0.155.0 (LAZY: CORRECAO DO MethodTooLarge
  *  no clinit): os 407 val de topo do arquivo
  *  (LUTADORES, indices, caixas HURT/HIT/PUSH,
  *  PESOS_SUPER_SEQ, AGACHAR_FUNDO, os 389 clips
@@ -5538,18 +5729,20 @@ val LUTADORES by lazy { listOf(
         durSoco = 0.2333f, durChute = 0.3333f, durEspecial = 0.3800f, alturaEscala = 1.02f,
         larguraEscala = 0.6931f, // 201/290: normal, nao musculoso
         botaoEspecial = "AVANÇO"),
-    // Assombrado: sombra que copia o estilo dos outros. Na luta o
+    // Sombra: copia o estilo dos outros. Na luta o
     // def dele vira o do estilo copiado (golpes/comandos/poderes);
-    // este def e a identidade na lista/selecao. Olhos/aura
-    // vermelhos fixos (0.30.6), sem sprite novo (so tint).
+    // este def e a identidade na lista/selecao e a pasta
+    // sombra/skin1 e o corpo encapuzado dele (0.156.0,
+    // folha D aprovada: capuz escuro, olhos vermelhos,
+    // magrinho, garras, uma skin, sem raposa/bola roxa).
     // Jogavel com balanceamento normal (vida 110, dano do estilo
     // sem bonus); a versao forte e so o chefao final do Arcade.
     LutadorDef("ASSOMBRADO", "Sombra que Copia", apelido = "O Chefão",
         nomeCompleto = "SOMBRA, O CHEFÃO",
         Color.rgb(10, 6, 18), Color.rgb(5, 2, 10),
         Color.rgb(8, 4, 16), Color.rgb(8, 4, 16), Color.rgb(239, 68, 68),
-        pasta = "guigo",
-        skins = listOf("Olhos Vermelhos"),
+        pasta = "sombra",
+        skins = listOf("Capuz das Trevas"),
         vidaMax = 110f, alturaEscala = 1.02f, larguraEscala = 1.0f)
 ) }
 
@@ -5597,6 +5790,8 @@ fun movimentoPers(def: LutadorDef): MovimentoPers = when (def.nome) {
     "PIU" -> MovimentoPers(9f, 6f, 28f, 38f, 11f, 9f, 1.2f, 1.25f, 1.0f, 0.045f, 0.28f)
     // Judo: base firme e baixa, pouso pesado, pouco rastro
     "MUSHI" -> MovimentoPers(3.4f, 2f, 17f, 27f, 7f, 6f, 1.15f, 0.75f, 1.25f, 0.060f, 0.20f)
+    // Sombra encapuzado: guarda calma e baixa, rastro forte
+    "ASSOMBRADO" -> MovimentoPers(3.0f, 2.0f, 19f, 31f, 7f, 8f, 0.95f, 0.85f, 0.9f, 0.052f, 0.34f)
     // Preciso e baixo: ginga curta, tronco pra frente, rastro forte
     else -> MovimentoPers(7.5f, 3f, 27f, 38f, 8f, 12f, 0.95f, 0.9f, 0.95f, 0.040f, 0.36f)
 }
@@ -6150,9 +6345,9 @@ val CLIP_AGACHAR by lazy { ClipAnim("agachar", listOf(
     QuadroAnim("agachar2", 1, dy = -0.473f, escY = 0.995f, rot = 0.237f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = -0.75f, escY = 0.992f, rot = 0.38f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = -0.875f, escY = 0.991f, rot = 0.44f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = -1.25f, escY = 0.988f, rot = 0.62f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = -1.438f, escY = 0.986f, rot = 0.715f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = -2f, escY = 0.98f, rot = 1f, hurt = HURT_AGACHADO.copy(h = 198f)),
+    QuadroAnim("agachar3", 1, dy = -1.25f, escY = 0.988f, rot = 0.62f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = -1.438f, escY = 0.986f, rot = 0.715f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = -2f, escY = 0.98f, rot = 1f, hurt = HURT_AGACHADO.copy(h = 198f)),
     QuadroAnim("agachar", 1, dy = -1.625f, escY = 0.984f, rot = 0.812f, hurt = HURT_AGACHADO.copy(h = 198f)),
     QuadroAnim("agachar", 1, dy = -1.5f, escY = 0.985f, rot = 0.75f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = -1.252f, escY = 0.987f, rot = 0.622f, hurt = HURT_AGACHADO.copy(h = 202f)),
@@ -6240,13 +6435,13 @@ val CLIP_LEVANTAR by lazy { ClipAnim("levantar", listOf(
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("cair5", 1, dy = -1.025f, escY = 0.935f, rot = -2.49f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -1.23f, escY = 0.938f, rot = -2.39f,
+    QuadroAnim("cair6", 1, dy = -1.23f, escY = 0.938f, rot = -2.39f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -1.435f, escY = 0.941f, rot = -2.285f,
+    QuadroAnim("cair6", 1, dy = -1.435f, escY = 0.941f, rot = -2.285f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -1.64f, escY = 0.944f, rot = -2.18f,
+    QuadroAnim("cair6", 1, dy = -1.64f, escY = 0.944f, rot = -2.18f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -1.845f, escY = 0.948f, rot = -2.08f,
+    QuadroAnim("cair6", 1, dy = -1.845f, escY = 0.948f, rot = -2.08f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("levantar", 1, dy = -2.05f, escY = 0.951f, rot = -1.98f,
         hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
@@ -6662,11 +6857,11 @@ val CLIP_DESCER by lazy { ClipAnim("descer", listOf(
     QuadroAnim("agachar2", 1, dy = 1.5f, escX = 1.015f, escY = 1.02f, rot = 2.5f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar2", 1, dy = 2f, escX = 1.02f, escY = 0.98f, rot = 2f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar", 1, dy = 2f, escX = 1.02f, escY = 1.03f, rot = 1.5f, ghost = 0.05f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, dy = 1f, escX = 1.01f, escY = 0.99f, rot = 0.5f, ghost = 0.03f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, hurt = HURT_AGACHADO)), loop = false) }
+    QuadroAnim("agachar3", 1, dy = 1f, escX = 1.01f, escY = 0.99f, rot = 0.5f, ghost = 0.03f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, hurt = HURT_AGACHADO)), loop = false) }
 val CLIP_SUBIR by lazy { ClipAnim("subir", listOf(
-    QuadroAnim("agachar", 1, hurt = HURT_PE),
-    QuadroAnim("agachar", 1, dy = 1f, escX = 1.01f, escY = 0.99f, rot = 0.5f, ghost = 0.03f, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, dy = 1f, escX = 1.01f, escY = 0.99f, rot = 0.5f, ghost = 0.03f, hurt = HURT_PE),
     QuadroAnim("agachar", 1, dy = 2f, escX = 1.02f, escY = 1.03f, rot = 1.5f, ghost = 0.05f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 2f, escX = 1.02f, escY = 0.98f, rot = 2f, ghost = 0.07f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 1.5f, escX = 1.015f, escY = 1.02f, rot = 2.5f, ghost = 0.07f, hurt = HURT_PE),
@@ -7015,8 +7210,8 @@ val CLIP_GARRA_CRUZADA by lazy { ClipAnim("garraCruzada", listOf(
 val CLIP_GARRA_BAIXA by lazy { ClipAnim("garraBaixa", listOf(
     QuadroAnim("agachar2", 1, dx = -3f, dy = 2f, escY = 1.04f, rot = 2f),
     QuadroAnim("agachar2", 1, dx = -4.504f, dy = 2.4f, escX = 1.003f, escY = 1.028f, rot = 2.8f, smear = 0.024f),
-    QuadroAnim("agachar2", 1, dx = -6.002f, dy = 2.8f, escX = 1.008f, escY = 1.016f, rot = 3.6f, smear = 0.054f),
-    QuadroAnim("agachar2", 1, dx = -7.45f, dy = 3.2f, escX = 1.012f, escY = 1.004f, rot = 4.4f, smear = 0.086f),
+    QuadroAnim("agachar3", 1, dx = -6.002f, dy = 2.8f, escX = 1.008f, escY = 1.0637f, rot = 3.6f, smear = 0.054f),
+    QuadroAnim("agachar3", 1, dx = -7.45f, dy = 3.2f, escX = 1.012f, escY = 1.0512f, rot = 4.4f, smear = 0.086f),
     QuadroAnim("agachar2", 1, dx = -8.8f, dy = 3.6f, escX = 1.017f, escY = 0.992f, rot = 5.2f, smear = 0.118f),
     QuadroAnim("agachar2", 1, dx = -10f, dy = 4f, escX = 1.02f, escY = 0.98f, rot = 6f, smear = 0.15f),
     QuadroAnim("agachar2", 1, dx = 16f, dy = 6f, escX = 1.05f, escY = 0.96f, rot = 9f, smear = 1f, ghost = 0.35f, hurt = HURT_PE.copy(x = -46f, h = 306f), hit = HIT_SOCO),
@@ -7025,8 +7220,8 @@ val CLIP_GARRA_BAIXA by lazy { ClipAnim("garraBaixa", listOf(
     QuadroAnim("agachar2", 1, dx = 12.12f, dy = 5.25f, escX = 1.028f, escY = 0.968f, rot = 7.5f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 307f), hit = HIT_SOCO2),
     QuadroAnim("agachar2", 1, dx = 11f, dy = 5f, escX = 1.02f, escY = 0.97f, rot = 7f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 308f), hit = HIT_SOCO2),
     QuadroAnim("agachar2", 1, dx = 7f, dy = 4f, escX = 1.015f, escY = 0.98f, rot = 5f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("agachar2", 1, dx = 5.88f, dy = 3.5f, escX = 1.013f, escY = 0.99f, rot = 4.25f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("agachar2", 1, dx = 4.25f, dy = 3f, escX = 1.01f, rot = 3.5f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
+    QuadroAnim("agachar3", 1, dx = 5.88f, dy = 3.5f, escX = 1.013f, escY = 1.0365f, rot = 4.25f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
+    QuadroAnim("agachar3", 1, escY = 1.0470f, dx = 4.25f, dy = 3f, escX = 1.01f, rot = 3.5f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("agachar2", 1, dx = 2.5f, dy = 2.5f, escX = 1.006f, escY = 1.01f, rot = 2.75f, smear = 0.09f, ghost = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("idle2", 1, dx = 1f, dy = 1f, escY = 0.88f, rot = 1f)), loop = false) }
 // Gancho das Trevas (etapa 3): carrega de baixo
@@ -7055,8 +7250,8 @@ val CLIP_GARRA_GANCHO by lazy { ClipAnim("garraGancho", listOf(
 val CLIP_GARRA_RASTEIRA by lazy { ClipAnim("garraRasteira", listOf(
     QuadroAnim("agachar2", 1, dx = -2f, dy = 2f, escY = 1.04f, rot = 2f),
     QuadroAnim("agachar2", 1, dx = -3.253f, dy = 2.333f, escX = 1.003f, escY = 1.03f, rot = 2.667f, smear = 0.02f),
-    QuadroAnim("agachar2", 1, dx = -4.503f, dy = 2.667f, escX = 1.006f, escY = 1.02f, rot = 3.333f, smear = 0.043f),
-    QuadroAnim("agachar2", 1, dx = -5.75f, dy = 3f, escX = 1.01f, escY = 1.01f, rot = 4f, smear = 0.07f),
+    QuadroAnim("agachar3", 1, dx = -4.503f, dy = 2.667f, escX = 1.006f, escY = 1.0679f, rot = 3.333f, smear = 0.043f),
+    QuadroAnim("agachar3", 1, dx = -5.75f, dy = 3f, escX = 1.01f, escY = 1.0574f, rot = 4f, smear = 0.07f),
     QuadroAnim("agachar2", 1, dx = -6.917f, dy = 3.333f, escX = 1.014f, rot = 4.667f, smear = 0.097f),
     QuadroAnim("agachar2", 1, dx = -8f, dy = 3.667f, escX = 1.017f, escY = 0.99f, rot = 5.333f, smear = 0.123f),
     QuadroAnim("agachar2", 1, dx = -9f, dy = 4f, escX = 1.02f, escY = 0.98f, rot = 6f, smear = 0.15f),
@@ -7066,8 +7261,8 @@ val CLIP_GARRA_RASTEIRA by lazy { ClipAnim("garraRasteira", listOf(
     QuadroAnim("agachar2", 1, dx = 10.12f, dy = 6.25f, escX = 1.026f, escY = 0.958f, rot = 8.5f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 305f), hit = HIT_CHUTE2),
     QuadroAnim("agachar2", 1, dx = 9f, dy = 6f, escX = 1.02f, escY = 0.96f, rot = 8f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 306f), hit = HIT_CHUTE2),
     QuadroAnim("agachar2", 1, dx = 6f, dy = 5f, escX = 1.015f, escY = 0.97f, rot = 6f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("agachar2", 1, dx = 5.104f, dy = 4.4f, escX = 1.013f, escY = 0.98f, rot = 5.2f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("agachar2", 1, dx = 4.052f, dy = 3.8f, escX = 1.011f, escY = 0.99f, rot = 4.4f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("agachar3", 1, dx = 5.104f, dy = 4.4f, escX = 1.013f, escY = 1.0260f, rot = 5.2f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
+    QuadroAnim("agachar3", 1, dx = 4.052f, dy = 3.8f, escX = 1.011f, escY = 1.0365f, rot = 4.4f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("agachar2", 1, dx = 2.948f, dy = 3.2f, escX = 1.008f, rot = 3.6f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("agachar2", 1, dx = 1.896f, dy = 2.6f, escX = 1.005f, escY = 1.01f, rot = 2.8f, smear = 0.072f, ghost = 0.04f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("idle2", 1, dx = 1f, dy = 1f, escY = 0.88f, rot = 1f)), loop = false) }
@@ -7481,8 +7676,8 @@ val CLIP_IDLE_DARKNESS by lazy { ClipAnim("idleDarkness", listOf(
     QuadroAnim("idle", 1, dy = -2.170f, escY = 1.005f, rot = 1.890f, hurt = HURT_PE.copy(h=319f)),
     QuadroAnim("idle2", 1, dy = -2.560f, escY = 1.007f, rot = 1.990f, hurt = HURT_PE.copy(h=319f)),
     QuadroAnim("idle2", 1, dy = -3.115f, escY = 1.009f, rot = 2.130f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("idle2", 1, dy = -3.670f, escY = 1.011f, rot = 2.270f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("idle2", 1, dy = -4.390f, escY = 1.014f, rot = 2.435f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("idle3", 1, dy = -3.670f, escY = 1.011f, rot = 2.270f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("idle3", 1, dy = -4.390f, escY = 1.014f, rot = 2.435f, hurt = HURT_PE.copy(h=319f)),
     QuadroAnim("idle", 1, dy = -5.110f, escY = 1.016f, rot = 2.600f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("idle", 1, dy = -5.312f, escY = 1.017f, rot = 2.600f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("idle", 1, dy = -5.688f, escY = 1.018f, rot = 2.600f, hurt = HURT_PE.copy(h=309f)),
@@ -7509,8 +7704,8 @@ val CLIP_IDLE_DARKNESS by lazy { ClipAnim("idleDarkness", listOf(
     QuadroAnim("idle", 1, dy = -3.580f, escY = 1.011f, rot = 1.735f, hurt = HURT_PE.copy(h=310f)),
     QuadroAnim("idle2", 1, dy = -3.330f, escY = 1.010f, rot = 1.930f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("idle2", 1, dy = -3.130f, escY = 1.009f, rot = 1.946f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("idle2", 1, dy = -2.760f, escY = 1.008f, rot = 1.974f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("idle2", 1, dy = -2.560f, escY = 1.007f, rot = 1.990f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("idle3", 1, dy = -2.760f, escY = 1.008f, rot = 1.974f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("idle3", 1, dy = -2.560f, escY = 1.007f, rot = 1.990f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("idle2", 1, dy = -2.170f, escY = 1.005f, rot = 1.890f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("idle2", 1, dy = -1.780f, escY = 1.003f, rot = 1.790f, hurt = HURT_PE.copy(h=318f)),
     QuadroAnim("idle2", 1, dy = -1.390f, escY = 1.001f, rot = 1.695f, hurt = HURT_PE.copy(h=318f)))) }
@@ -7780,9 +7975,9 @@ val CLIP_AGACHAR_DARKNESS by lazy { ClipAnim("agacharDarkness", listOf(
     QuadroAnim("agachar2", 1, dy = 0.527f, escY = 0.990f, rot = 3.237f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = 0.250f, escY = 0.987f, rot = 3.380f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = 0.125f, escY = 0.986f, rot = 3.440f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = -0.250f, escY = 0.983f, rot = 3.620f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = -0.438f, escY = 0.981f, rot = 3.715f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = -1.000f, escY = 0.975f, rot = 4.000f, hurt = HURT_AGACHADO.copy(h = 198f)),
+    QuadroAnim("agachar3", 1, dy = -0.250f, escY = 0.983f, rot = 3.620f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = -0.438f, escY = 0.981f, rot = 3.715f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = -1.000f, escY = 0.975f, rot = 4.000f, hurt = HURT_AGACHADO.copy(h = 198f)),
     QuadroAnim("agachar", 1, dy = -0.625f, escY = 0.979f, rot = 3.812f, hurt = HURT_AGACHADO.copy(h = 198f)),
     QuadroAnim("agachar", 1, dy = -0.500f, escY = 0.980f, rot = 3.750f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = -0.252f, escY = 0.982f, rot = 3.622f, hurt = HURT_AGACHADO.copy(h = 202f)),
@@ -7857,13 +8052,13 @@ val CLIP_LEVANTAR_DARKNESS by lazy { ClipAnim("levantarDarkness", listOf(
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("cair5", 1, dy = -1.288f, escY = 0.935f, rot = -0.490f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -1.546f, escY = 0.938f, rot = -0.390f,
+    QuadroAnim("cair6", 1, dy = -1.546f, escY = 0.938f, rot = -0.390f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -1.803f, escY = 0.941f, rot = -0.285f,
+    QuadroAnim("cair6", 1, dy = -1.803f, escY = 0.941f, rot = -0.285f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -2.061f, escY = 0.944f, rot = -0.180f,
+    QuadroAnim("cair6", 1, dy = -2.061f, escY = 0.944f, rot = -0.180f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -2.319f, escY = 0.948f, rot = -0.080f,
+    QuadroAnim("cair6", 1, dy = -2.319f, escY = 0.948f, rot = -0.080f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("levantar", 1, dy = -2.576f, escY = 0.951f, rot = 0.020f,
         hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
@@ -8045,11 +8240,11 @@ val CLIP_DESCER_DARKNESS by lazy { ClipAnim("descerDarkness", listOf(
     QuadroAnim("agachar2", 1, dy = 1.013f, escX = 1.015f, escY = 1.02f, rot = 3.475f, ghost = 0.089f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar2", 1, dy = 1.513f, escX = 1.02f, escY = 0.98f, rot = 2.975f, ghost = 0.089f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar", 1, dy = 1.609f, escX = 1.02f, escY = 1.03f, rot = 2.282f, ghost = 0.066f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, dy = 0.783f, escX = 1.01f, escY = 0.99f, rot = 0.934f, ghost = 0.039f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, hurt = HURT_AGACHADO)), loop = false) }
+    QuadroAnim("agachar3", 1, dy = 0.783f, escX = 1.01f, escY = 0.99f, rot = 0.934f, ghost = 0.039f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, hurt = HURT_AGACHADO)), loop = false) }
 val CLIP_SUBIR_DARKNESS by lazy { ClipAnim("subirDarkness", listOf(
-    QuadroAnim("agachar", 1, hurt = HURT_PE),
-    QuadroAnim("agachar", 1, dy = 0.783f, escX = 1.01f, escY = 0.99f, rot = 0.934f, ghost = 0.039f, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, dy = 0.783f, escX = 1.01f, escY = 0.99f, rot = 0.934f, ghost = 0.039f, hurt = HURT_PE),
     QuadroAnim("agachar", 1, dy = 1.609f, escX = 1.02f, escY = 1.03f, rot = 2.282f, ghost = 0.066f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 1.513f, escX = 1.02f, escY = 0.98f, rot = 2.975f, ghost = 0.089f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 1.013f, escX = 1.015f, escY = 1.02f, rot = 3.475f, ghost = 0.089f, hurt = HURT_PE),
@@ -8236,6 +8431,825 @@ val CLIP_CORRIDA_INICIO_PARADO_DARKNESS by lazy { ClipAnim("corridaInicioParadoD
     QuadroAnim("correr5", 1, dy = -5.821f, rot = 5.571f, smear = 0.173f, ghost = 0.149f, hurt = HURT_PE),
     QuadroAnim("correr6", 1, dy = -8.771f, rot = 4.61f, smear = 0.057f, ghost = 0.14f, hurt = HURT_PE),
     QuadroAnim("correr", 1, dy = -4.5f, rot = 5.0f, smear = 0.16f, ghost = 0.08f, hurt = HURT_PE)), loop = false) }
+// 0.156.0 SOMBRA LETRA D + CORPO INTEIRO: 44 clips
+// proprios dele (entrada/taunt/vitoria/MAX e corpo
+// inteiro andar/correr/pular/apanhar/cair/agachar/
+// bloquear/virar/dash/esquiva/tonto/levantar e
+// transicoes), copiados 1:1 dos clips do Darkness
+// (mesmos quadros, ticks, dx/dy/esc/rot/smear/ghost
+// e caixas hurt/hit por quadro; so o nome do clip
+// muda, as poses tem os mesmos nomes na pasta
+// sombra/skin1). Na luta, corpo/assinatura sao o
+// Sombra encapuzado desenhado (folha D + corpo D);
+// golpe/especial/super seguem do estilo copiado em
+// silhueta, pra leitura de quem ele esta copiando.
+val CLIP_ENTRADA_SOMBRA by lazy { ClipAnim("entradaSombra", listOf(
+    QuadroAnim("idle", 1, rot = -1f),
+    QuadroAnim("idle", 1, rot = -0.857f),
+    QuadroAnim("idle", 1, rot = -0.714f),
+    QuadroAnim("idle", 1, rot = -0.571f),
+    QuadroAnim("idle", 1, rot = -0.429f),
+    QuadroAnim("idle", 1, rot = -0.286f),
+    QuadroAnim("idle", 1, rot = -0.143f),
+    QuadroAnim("idle", 1),
+    QuadroAnim("idle2", 1, dy = -2f, escY = 0.9869f, rot = 1f),
+    QuadroAnim("idle3", 1, dy = -2.5f, escY = 0.9927f, rot = 2f),
+    QuadroAnim("d_guarda2", 1, dy = -3f, escY = 1.0305f, rot = 3f),
+    QuadroAnim("d_garra", 1, dy = -2.333f, escY = 1.0275f, rot = 2.333f),
+    QuadroAnim("d_guarda2", 1, dy = -1.667f, escY = 1.0234f, rot = 1.667f),
+    QuadroAnim("idle3", 1, dy = -1f, escY = 0.9898f, rot = 1f),
+    QuadroAnim("idle2", 1, escY = 1.009f),
+    QuadroAnim("d_cruzado2", 1, escY = 1.008f),
+    QuadroAnim("d_cruzado2", 1, escY = 1.006f),
+    QuadroAnim("d_cruzado2", 1, escY = 1.005f),
+    QuadroAnim("d_cruzado2", 1, escY = 1.004f),
+    QuadroAnim("d_cruzado2", 1, escY = 1.002f),
+    QuadroAnim("idle2", 1, escY = 1.001f),
+    QuadroAnim("idle2", 1)), loop = false) }
+val CLIP_TAUNT_SOMBRA by lazy { ClipAnim("tauntSombra", listOf(
+    QuadroAnim("idle", 1, rot = -1f),
+    QuadroAnim("idle", 1, dy = -0.5f, escY = 1.001f, rot = -0.5f),
+    QuadroAnim("idle", 1, dy = -1f, escY = 1.003f),
+    QuadroAnim("idle2", 1, dy = -1.4f, escY = 0.9839f, rot = 0.6f),
+    QuadroAnim("idle3", 1, dy = -1.8f, escY = 0.9859f, rot = 1.2f),
+    QuadroAnim("d_guarda2", 1, dy = -2.2f, escY = 1.0174f, rot = 1.8f),
+    QuadroAnim("d_guarda2", 1, dy = -2.6f, escY = 1.0194f, rot = 2.4f),
+    QuadroAnim("d_garra", 1, dy = -3f, escY = 1.0204f, rot = 3f),
+    QuadroAnim("d_garra", 1, dy = -3.333f, escY = 1.0275f, rot = 3.667f),
+    QuadroAnim("d_garra", 1, dy = -3.667f, escY = 1.0335f, rot = 4.333f),
+    QuadroAnim("d_garra", 1, dy = -4f, escY = 1.0406f, rot = 5f),
+    QuadroAnim("d_guarda2", 1, dy = -3.333f, escY = 1.0335f, rot = 4.333f),
+    QuadroAnim("idle3", 1, dy = -2.667f, escY = 0.9967f, rot = 3.667f),
+    QuadroAnim("idle2", 1, dy = -2f, escY = 0.9898f, rot = 3f),
+    QuadroAnim("d_cruzado2", 1, dy = -1.667f, escY = 0.9888f, rot = 2.667f),
+    QuadroAnim("d_cruzado2", 1, dy = -1.333f, escY = 0.9878f, rot = 2.333f),
+    QuadroAnim("d_cruzado2", 1, dy = -1f, escY = 0.9859f, rot = 2f),
+    QuadroAnim("d_cruzado2", 1, dy = -0.667f, escY = 0.9849f, rot = 1.667f),
+    QuadroAnim("d_cruzado2", 1, dy = -0.333f, escY = 0.9839f, rot = 1.333f),
+    QuadroAnim("d_cruzado2", 1, escY = 0.9820f, rot = 1f),
+    QuadroAnim("idle2", 1, escY = 1.001f, rot = 0.5f),
+    QuadroAnim("idle2", 1)), loop = false) }
+val CLIP_VITORIA_SOMBRA by lazy { ClipAnim("vitoriaSombra", listOf(
+    QuadroAnim("idle", 1, rot = -1f),
+    QuadroAnim("idle", 1, dy = -0.2f, escY = 1.001f, rot = -1f),
+    QuadroAnim("idle", 1, dy = -0.4f, escY = 1.002f, rot = -1f),
+    QuadroAnim("idle", 1, dy = -0.6f, escY = 1.003f, rot = -1f),
+    QuadroAnim("idle2", 1, dy = -0.8f, escY = 1.004f, rot = -1f),
+    QuadroAnim("idle3", 1, dy = -1f, escY = 1.005f, rot = -1f),
+    QuadroAnim("vitoria2", 1, dy = -1.4f, escY = 1.006f, rot = -1.2f),
+    QuadroAnim("vitoria2", 1, dy = -1.8f, escY = 1.007f, rot = -1.4f),
+    QuadroAnim("vitoria2", 1, dy = -2.2f, escY = 1.008f, rot = -1.6f),
+    QuadroAnim("vitoria2", 1, dy = -2.6f, escY = 1.009f, rot = -1.8f),
+    QuadroAnim("vitoria2", 1, dy = -3f, escY = 1.01f, rot = -2f),
+    QuadroAnim("vitoria", 1, dy = -3.333f, escY = 1.013f, rot = -2f),
+    QuadroAnim("vitoria", 1, dy = -3.667f, escY = 1.017f, rot = -2f),
+    QuadroAnim("vitoria", 1, dy = -4f, escY = 1.02f, rot = -2f),
+    QuadroAnim("vitoria", 1, dy = -3.667f, escY = 1.017f, rot = -1.667f),
+    QuadroAnim("vitoria", 1, dy = -3.333f, escY = 1.013f, rot = -1.333f),
+    QuadroAnim("vitoria", 1, dy = -3f, escY = 1.01f, rot = -1f),
+    QuadroAnim("vitoria2", 1, dy = -2.714f, escY = 1.009f, rot = -0.857f),
+    QuadroAnim("vitoria2", 1, dy = -2.429f, escY = 1.008f, rot = -0.714f),
+    QuadroAnim("vitoria2", 1, dy = -2.143f, escY = 1.007f, rot = -0.571f),
+    QuadroAnim("vitoria2", 1, dy = -1.857f, escY = 1.006f, rot = -0.429f),
+    QuadroAnim("vitoria2", 1, dy = -1.571f, escY = 1.004f, rot = -0.286f),
+    QuadroAnim("vitoria2", 1, dy = -1.286f, escY = 1.003f, rot = -0.143f),
+    QuadroAnim("vitoria2", 1, dy = -1f, escY = 1.002f),
+    QuadroAnim("idle3", 1, dy = -0.5f, escY = 1.001f),
+    QuadroAnim("idle3", 1)), loop = false) }
+val CLIP_MAX_SOMBRA by lazy { ClipAnim("maxSombra", listOf(
+    QuadroAnim("agachar2", 1, dy = 2f, escX = 1.02f, escY = 0.96f, rot = -2f),
+    QuadroAnim("agachar2", 1, dy = 2.2f, escX = 1.021f, escY = 0.958f, rot = -2.2f),
+    QuadroAnim("agachar2", 1, dy = 2.4f, escX = 1.023f, escY = 0.956f, rot = -2.4f, ghost = 0.006f),
+    QuadroAnim("agachar2", 1, dy = 2.6f, escX = 1.025f, escY = 0.954f, rot = -2.6f, ghost = 0.011f),
+    QuadroAnim("agachar2", 1, dy = 2.8f, escX = 1.028f, escY = 0.952f, rot = -2.8f, ghost = 0.016f),
+    QuadroAnim("agachar2", 1, dy = 3f, escX = 1.03f, escY = 0.95f, rot = -3f, ghost = 0.019f),
+    QuadroAnim("idle", 1, dy = 2f, escX = 1.03f, escY = 0.86f, rot = -2f, ghost = 0.02f),
+    QuadroAnim("idle", 1, dy = 1.2f, escX = 1.025f, escY = 0.888f, rot = -1.6f, ghost = 0.027f),
+    QuadroAnim("idle", 1, dy = 0.4f, escX = 1.016f, escY = 0.916f, rot = -1.2f, ghost = 0.037f),
+    QuadroAnim("idle", 1, dy = -0.4f, escX = 1.006f, escY = 0.944f, rot = -0.8f, ghost = 0.05f),
+    QuadroAnim("idle", 1, dy = -1.2f, escX = 0.997f, escY = 0.972f, rot = -0.4f, ghost = 0.061f),
+    QuadroAnim("idle", 1, dy = -2f, escX = 0.991f, ghost = 0.069f),
+    QuadroAnim("idle3", 1, dy = -4f, escX = 0.99f, escY = 0.9878f, rot = 3f, ghost = 0.07f),
+    QuadroAnim("d_guarda2", 1, dy = -4.667f, escX = 0.987f, escY = 1.0255f, rot = 3.333f, ghost = 0.067f),
+    QuadroAnim("d_garra", 1, dy = -5.333f, escX = 0.983f, escY = 1.0325f, rot = 3.667f, ghost = 0.063f),
+    QuadroAnim("d_garra", 1, dy = -6f, escX = 0.98f, escY = 1.0406f, rot = 4f, ghost = 0.06f),
+    QuadroAnim("d_guarda2", 1, dy = -5f, escX = 0.981f, escY = 1.0356f, rot = 3f, ghost = 0.058f),
+    QuadroAnim("idle3", 1, dy = -4f, escX = 0.984f, escY = 1.02f, rot = 2.4f, ghost = 0.047f),
+    QuadroAnim("idle2", 1, dy = -3f, escX = 0.989f, escY = 1.015f, rot = 1.8f, ghost = 0.033f),
+    QuadroAnim("idle2", 1, dy = -2f, escX = 0.994f, escY = 1.01f, rot = 1.2f, ghost = 0.017f),
+    QuadroAnim("idle2", 1, dy = -1f, escX = 0.998f, escY = 1.005f, rot = 0.6f),
+    QuadroAnim("idle2", 1)), loop = false) }
+val CLIP_IDLE_SOMBRA by lazy { ClipAnim("idleSombra", listOf(
+    QuadroAnim("idle", 1, escY = 0.999f, dy = -1.000f, rot = 1.600f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -1.202f, escY = 1.000f, rot = 1.649f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -1.578f, escY = 1.002f, rot = 1.741f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -1.780f, escY = 1.003f, rot = 1.790f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("idle", 1, dy = -2.170f, escY = 1.005f, rot = 1.890f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("idle2", 1, dy = -2.560f, escY = 1.007f, rot = 1.990f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("idle2", 1, dy = -3.115f, escY = 1.009f, rot = 2.130f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("idle2", 1, dy = -3.670f, escY = 1.011f, rot = 2.270f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("idle2", 1, dy = -4.390f, escY = 1.014f, rot = 2.435f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("idle", 1, dy = -5.110f, escY = 1.016f, rot = 2.600f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("idle", 1, dy = -5.312f, escY = 1.017f, rot = 2.600f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("idle", 1, dy = -5.688f, escY = 1.018f, rot = 2.600f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("idle", 1, dy = -5.890f, escY = 1.019f, rot = 2.600f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("idle", 1, dy = -5.574f, escY = 1.018f, rot = 2.514f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("idle", 1, dy = -4.986f, escY = 1.017f, rot = 2.356f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("idle2", 1, dy = -4.670f, escY = 1.016f, rot = 2.270f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("idle2", 1, dy = -3.890f, escY = 1.013f, rot = 2.075f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("idle2", 1, dy = -3.110f, escY = 1.010f, rot = 1.880f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("idle2", 1, dy = -2.500f, escY = 1.007f, rot = 1.685f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("idle", 1, dy = -1.890f, escY = 1.003f, rot = 1.490f, hurt = HURT_PE.copy(h=318f)),
+    QuadroAnim("idle", 1, dy = -1.695f, escY = 1.001f, rot = 1.295f, hurt = HURT_PE.copy(h=318f)),
+    QuadroAnim("idle", 1, dy = -1.500f, escY = 0.999f, rot = 1.100f, hurt = HURT_PE.copy(h=313f)),
+    QuadroAnim("idle", 1, dy = -1.305f, escY = 0.997f, rot = 0.905f, hurt = HURT_PE.copy(h=313f)),
+    QuadroAnim("idle", 1, dy = -1.110f, escY = 0.995f, rot = 0.710f, hurt = HURT_PE.copy(h=308f)),
+    QuadroAnim("idle", 1, dy = -1.195f, escY = 0.996f, rot = 0.725f, hurt = HURT_PE.copy(h=308f)),
+    QuadroAnim("idle", 1, dy = -1.280f, escY = 0.997f, rot = 0.740f, hurt = HURT_PE.copy(h=310f)),
+    QuadroAnim("idle", 1, dy = -1.555f, escY = 0.999f, rot = 0.835f, hurt = HURT_PE.copy(h=310f)),
+    QuadroAnim("idle", 1, dy = -1.830f, escY = 1.001f, rot = 0.930f, hurt = HURT_PE.copy(h=310f)),
+    QuadroAnim("idle", 1, dy = -2.250f, escY = 1.003f, rot = 1.045f, hurt = HURT_PE.copy(h=310f)),
+    QuadroAnim("idle2", 1, dy = -2.670f, escY = 1.005f, rot = 1.160f, hurt = HURT_PE.copy(h=313f)),
+    QuadroAnim("idle2", 1, dy = -3.250f, escY = 1.008f, rot = 1.350f, hurt = HURT_PE.copy(h=313f)),
+    QuadroAnim("idle", 1, dy = -3.830f, escY = 1.011f, rot = 1.540f, hurt = HURT_PE.copy(h=310f)),
+    QuadroAnim("idle", 1, dy = -3.580f, escY = 1.011f, rot = 1.735f, hurt = HURT_PE.copy(h=310f)),
+    QuadroAnim("idle2", 1, dy = -3.330f, escY = 1.010f, rot = 1.930f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("idle2", 1, dy = -3.130f, escY = 1.009f, rot = 1.946f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("idle2", 1, dy = -2.760f, escY = 1.008f, rot = 1.974f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("idle2", 1, dy = -2.560f, escY = 1.007f, rot = 1.990f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("idle2", 1, dy = -2.170f, escY = 1.005f, rot = 1.890f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("idle2", 1, dy = -1.780f, escY = 1.003f, rot = 1.790f, hurt = HURT_PE.copy(h=318f)),
+    QuadroAnim("idle2", 1, dy = -1.390f, escY = 1.001f, rot = 1.695f, hurt = HURT_PE.copy(h=318f)))) }
+val CLIP_ANDAR_SOMBRA by lazy { ClipAnim("andarSombra", listOf(
+    QuadroAnim("andar", 1, rot = 5.000f, dy = -1.000f, escY = 0.996f, ghost = 0.035f),
+    QuadroAnim("andar2", 1, dy = -1.195f, rot = 5.095f, escY = 0.996f, ghost = 0.035f),
+    QuadroAnim("andar3", 1, dy = -1.390f, rot = 5.190f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("andar4", 1, dy = -1.585f, rot = 5.290f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("andar5", 1, dy = -1.780f, rot = 5.390f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("andar6", 1, dy = -2.225f, rot = 5.530f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("andar", 1, dy = -2.670f, rot = 5.670f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("andar2", 1, dy = -3.445f, rot = 5.780f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("andar3", 1, dy = -4.220f, rot = 5.890f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("andar4", 1, dy = -5.000f, rot = 5.500f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("andar5", 1, dy = -5.780f, rot = 5.110f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("andar6", 1, dy = -5.670f, rot = 4.830f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("andar", 1, dy = -5.280f, rot = 4.640f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("andar2", 1, dy = -4.560f, rot = 4.390f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("andar3", 1, dy = -3.000f, rot = 4.000f, escY = 0.996f, ghost = 0.035f),
+    QuadroAnim("andar4", 1, rot = 5.000f, dy = -1.000f, escY = 0.996f, ghost = 0.035f),
+    QuadroAnim("andar5", 1, dy = -1.195f, rot = 5.095f, escY = 0.996f, ghost = 0.035f),
+    QuadroAnim("andar6", 1, dy = -1.390f, rot = 5.190f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("andar", 1, dy = -1.585f, rot = 5.290f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("andar2", 1, dy = -1.780f, rot = 5.390f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("andar3", 1, dy = -2.225f, rot = 5.530f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("andar4", 1, dy = -2.670f, rot = 5.670f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("andar5", 1, dy = -3.445f, rot = 5.780f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("andar6", 1, dy = -4.220f, rot = 5.890f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("andar", 1, dy = -5.000f, rot = 5.500f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("andar2", 1, dy = -5.780f, rot = 5.110f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("andar3", 1, dy = -5.670f, rot = 4.830f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("andar4", 1, dy = -5.280f, rot = 4.640f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("andar5", 1, dy = -4.560f, rot = 4.390f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("andar6", 1, dy = -3.000f, rot = 4.000f, escY = 0.996f, ghost = 0.035f))) }
+val CLIP_CORRER_SOMBRA by lazy { ClipAnim("correrSombra", listOf(
+    QuadroAnim("correr", 1, dx = 0f, rot = 9.000f,
+        hurt = HURT_PE.copy(x = -46f, h = 302f), dy = -2.000f, escY = 0.994f, ghost = 0.080f, smear = 0.050f),
+    QuadroAnim("correr2", 1, dx = 0f, dy = -3.310f, rot = 9.220f,
+        smear = 0.120f, ghost = 0.120f,
+        hurt = HURT_PE.copy(x = -40f, h = 304f), escY = 0.994f),
+    QuadroAnim("correr3", 1, dx = 0f, dy = -4.620f, rot = 9.440f,
+        smear = 0.180f, ghost = 0.170f,
+        hurt = HURT_PE.copy(x = -40f, h = 304f), escY = 0.994f),
+    QuadroAnim("correr4", 1, dx = 0f, dy = -6.880f, rot = 9.810f,
+        smear = 0.290f, ghost = 0.240f,
+        hurt = HURT_PE.copy(x = -32f, h = 306f), escY = 0.994f),
+    QuadroAnim("correr5", 1, dx = 0f, dy = -9.500f, rot = 9.500f,
+        smear = 0.200f, ghost = 0.250f,
+        hurt = HURT_PE.copy(x = -45f, h = 308f), escY = 0.994f),
+    QuadroAnim("correr6", 1, dx = 0f, dy = -10.620f, rot = 9.090f,
+        ghost = 0.210f, escY = 0.994f, smear = 0.050f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("correr", 1, dx = 0f, dy = -9.750f, rot = 9.310f,
+        ghost = 0.180f, escY = 0.994f, smear = 0.050f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("correr2", 1, dx = 0f, dy = -8.620f, rot = 9.560f,
+        smear = 0.080f, ghost = 0.150f,
+        hurt = HURT_PE.copy(x = -45f, h = 306f), escY = 0.994f),
+    QuadroAnim("correr3", 1, dx = 0f, dy = -6.000f, rot = 10.000f,
+        smear = 0.250f, escY = 0.994f, ghost = 0.080f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("correr4", 1, dx = 0f, rot = 9.000f,
+        hurt = HURT_PE.copy(x = -46f, h = 302f), dy = -2.000f, escY = 0.994f, ghost = 0.080f, smear = 0.050f),
+    QuadroAnim("correr5", 1, dx = 0f, dy = -3.310f, rot = 9.220f,
+        smear = 0.120f, ghost = 0.120f,
+        hurt = HURT_PE.copy(x = -40f, h = 304f), escY = 0.994f),
+    QuadroAnim("correr6", 1, dx = 0f, dy = -4.620f, rot = 9.440f,
+        smear = 0.180f, ghost = 0.170f,
+        hurt = HURT_PE.copy(x = -40f, h = 304f), escY = 0.994f),
+    QuadroAnim("correr", 1, dx = 0f, dy = -6.880f, rot = 9.810f,
+        smear = 0.290f, ghost = 0.240f,
+        hurt = HURT_PE.copy(x = -32f, h = 306f), escY = 0.994f),
+    QuadroAnim("correr2", 1, dx = 0f, dy = -9.500f, rot = 9.500f,
+        smear = 0.200f, ghost = 0.250f,
+        hurt = HURT_PE.copy(x = -45f, h = 308f), escY = 0.994f),
+    QuadroAnim("correr3", 1, dx = 0f, dy = -10.620f, rot = 9.090f,
+        ghost = 0.210f, escY = 0.994f, smear = 0.050f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("correr4", 1, dx = 0f, dy = -9.750f, rot = 9.310f,
+        ghost = 0.180f, escY = 0.994f, smear = 0.050f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("correr5", 1, dx = 0f, dy = -8.620f, rot = 9.560f,
+        smear = 0.080f, ghost = 0.150f,
+        hurt = HURT_PE.copy(x = -45f, h = 306f), escY = 0.994f),
+    QuadroAnim("correr6", 1, dx = 0f, dy = -6.000f, rot = 10.000f,
+        smear = 0.250f, escY = 0.994f, ghost = 0.080f, hurt = HURT_PE.copy(x = -46f, h = 304f)))) }
+val CLIP_PULAR_SOMBRA by lazy { ClipAnim("pularSombra", listOf(
+    QuadroAnim("pular3", 2, escX = 0.95f, escY = 1.056f, rot = -7.000f,
+        hurt = HURT_AR.copy(y = 30f, h = 282f), dy = -2.000f),
+    QuadroAnim("pular3", 1, escX = 0.956f, escY = 1.050f, rot = -5.932f,
+        hurt = HURT_AR.copy(y = 30f, h = 282f), dy = -2.000f),
+    QuadroAnim("pular3", 1, escX = 0.962f, escY = 1.041f, rot = -4.864f,
+        hurt = HURT_AR.copy(y = 30f, h = 282f), dy = -2.000f),
+    QuadroAnim("pular2", 1, escX = 0.968f, escY = 1.030f, rot = -3.752f,
+        hurt = HURT_AR.copy(y = 27f, h = 284f), dy = -2.000f),
+    QuadroAnim("pular2", 1, escX = 0.976f, escY = 1.018f, rot = -2.522f,
+        hurt = HURT_AR.copy(y = 27f, h = 284f), dy = -2.000f),
+    QuadroAnim("pular2", 2, escX = 0.985f, escY = 1.008f, rot = -1.260f,
+        hurt = HURT_AR.copy(y = 25f), dy = -2.000f),
+    QuadroAnim("pular2", 1, escX = 0.993f, escY = 1.000f, rot = -0.102f,
+        hurt = HURT_AR.copy(y = 25f), dy = -2.000f),
+    QuadroAnim("pular", 1, escX = 1.001f, rot = 0.966f,
+        hurt = HURT_AR.copy(y = 19f), dy = -2.000f, escY = 0.996f),
+    QuadroAnim("pular", 2, escX = 1.004f, escY = 0.993f, rot = 2.034f,
+        hurt = HURT_AR.copy(y = 19f), dy = -2.000f, ghost = 0.050f),
+    QuadroAnim("pular", 1, escX = 1.007f, escY = 0.991f, rot = 3.102f,
+        hurt = HURT_AR.copy(y = 16f), dy = -2.000f, ghost = 0.050f),
+    QuadroAnim("pular", 1, escX = 1.01f, escY = 0.989f, rot = 4.170f,
+        hurt = HURT_AR.copy(y = 16f), dy = -2.000f, ghost = 0.050f),
+    QuadroAnim("pular4", 1, escX = 1.013f, escY = 0.987f, rot = 5.237f,
+        hurt = HURT_AR.copy(y = 14f), dy = -2.000f, ghost = 0.050f),
+    QuadroAnim("pular4", 1, escX = 1.016f, escY = 0.983f, rot = 6.298f,
+        hurt = HURT_AR.copy(y = 14f), dy = -2.000f, ghost = 0.050f),
+    QuadroAnim("pular4", 1, escX = 1.02f, escY = 0.978f, rot = 7.412f, smear = 0.016f,
+        hurt = HURT_AR.copy(y = 14f), dy = -2.000f, ghost = 0.050f),
+    QuadroAnim("pular4", 1, escX = 1.024f, escY = 0.972f, rot = 8.631f, smear = 0.062f,
+        hurt = HURT_AR.copy(y = 14f), dy = -2.000f, ghost = 0.050f),
+    QuadroAnim("pular4", 2, escX = 1.03f, escY = 0.966f, rot = 10.000f, smear = 0.15f,
+        hurt = HURT_AR.copy(y = 10f), dy = -2.000f, ghost = 0.050f)), loop = false) }
+val CLIP_APANHAR_SOMBRA by lazy { ClipAnim("apanharSombra", listOf(
+    QuadroAnim("hit2", 1, dx = -7f, escX = 1.02f, escY = 0.970f, rot = -6.500f, ghost = 0.16f,
+        hurt = HURT_PE.copy(x = -52f, w = 92f, h = 302f), dy = 1.000f),
+    QuadroAnim("hit2", 1, dx = -6.84f, escX = 1.016f, escY = 0.972f, rot = -6.340f, ghost = 0.15f,
+        hurt = HURT_PE.copy(x = -52f, w = 92f, h = 302f), dy = 1.000f),
+    QuadroAnim("hit3", 1, dx = -6.675f, escX = 1.013f, escY = 0.974f, rot = -6.175f, ghost = 0.143f,
+        hurt = HURT_PE.copy(x = -52f, w = 92f, h = 302f), dy = 1.000f),
+    QuadroAnim("hit3", 1, dx = -6.62f, escX = 1.012f, escY = 0.974f, rot = -6.120f, ghost = 0.14f,
+        hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f), dy = 1.000f),
+    QuadroAnim("hit", 1, dx = -6.44f, escX = 1.009f, escY = 0.976f, rot = -5.955f, ghost = 0.125f,
+        hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f), dy = 1.000f),
+    QuadroAnim("hit", 1, dx = -6.38f, escX = 1.008f, escY = 0.976f, rot = -5.900f, ghost = 0.12f,
+        hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f), dy = 1.000f),
+    QuadroAnim("hit", 1, dx = -6.215f, escX = 1.005f, escY = 0.978f, rot = -5.750f, ghost = 0.113f,
+        hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f), dy = 1.000f),
+    QuadroAnim("hit", 1, dx = -6.16f, escX = 1.004f, escY = 0.978f, rot = -5.700f, ghost = 0.11f,
+        hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f), dy = 1.000f),
+    QuadroAnim("hit5", 1, dx = -6.04f, escX = 1.001f, escY = 0.980f, rot = -5.550f, ghost = 0.103f,
+        hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f), dy = 1.000f),
+    QuadroAnim("hit5", 1, dx = -6f, escY = 0.980f, rot = -5.500f, ghost = 0.1f,
+        hurt = HURT_PE.copy(x = -50f, w = 92f, h = 304f), dy = 1.000f),
+    QuadroAnim("hit5", 1, dx = -5.4f, escY = 0.983f, rot = -5.200f, ghost = 0.04f,
+        hurt = HURT_PE.copy(x = -50f, w = 92f, h = 304f), dy = 1.000f),
+    QuadroAnim("hit6", 1, dx = -5.2f, escY = 0.984f, rot = -5.100f, ghost = 0.02f,
+        hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f), dy = 1.000f),
+    QuadroAnim("hit6", 1, dx = -4.375f, escY = 0.986f, rot = -4.755f, ghost = 0.005f,
+        hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f), dy = 1.000f),
+    QuadroAnim("hit6", 1, dx = -4.1f, escY = 0.987f, rot = -4.640f,
+        hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f), dy = 1.000f),
+    QuadroAnim("hit6", 1, dx = -2.9f, escY = 0.990f, rot = -4.160f,
+        hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f), dy = 1.000f),
+    QuadroAnim("hit6", 1, dx = -1.8f, escY = 0.994f, rot = -3.740f,
+        hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f), dy = 1.000f),
+    QuadroAnim("idle", 1, dx = -1f, rot = -3.500f,
+        hurt = HURT_PE.copy(x = -47f), dy = 1.000f)), loop = false) }
+val CLIP_APANHAR_AEREO_SOMBRA by lazy { ClipAnim("apanharAereoSombra", listOf(
+    QuadroAnim("hit4", 1, dx = -7f, escX = 1.02f, escY = 0.970f, rot = -7.500f, ghost = 0.220f, dy = 1.000f, hurt = HURT_PE.copy(x = -52f, w = 92f, h = 302f)),
+    QuadroAnim("hit4", 1, dx = -6.84f, dy = -0.881f, escX = 1.016f, escY = 0.972f, rot = -9.701f, ghost = 0.210f, hurt = HURT_PE.copy(x = -52f, w = 92f, h = 302f)),
+    QuadroAnim("hit4", 1, dx = -6.675f, dy = -2.694f, escX = 1.013f, escY = 0.974f, rot = -11.845f, ghost = 0.203f, hurt = HURT_PE.copy(x = -52f, w = 92f, h = 302f)),
+    QuadroAnim("cair3", 1, dx = -6.62f, dy = -4.375f, escX = 1.012f, escY = 0.974f, rot = -13.963f, ghost = 0.200f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
+    QuadroAnim("cair3", 1, dx = -6.44f, dy = -5.864f, escX = 1.009f, escY = 0.976f, rot = -15.753f, ghost = 0.185f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
+    QuadroAnim("cair2", 1, dx = -6.38f, dy = -7.108f, escX = 1.008f, escY = 0.976f, rot = -17.366f, ghost = 0.180f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
+    QuadroAnim("cair2", 1, dx = -6.215f, dy = -8.065f, escX = 1.005f, escY = 0.978f, rot = -18.540f, ghost = 0.173f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
+    QuadroAnim("cair2", 1, dx = -6.16f, dy = -8.702f, escX = 1.004f, escY = 0.978f, rot = -19.426f, ghost = 0.170f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
+    QuadroAnim("cair4", 1, dx = -6.04f, dy = -9.000f, escX = 1.001f, escY = 0.980f, rot = -19.800f, ghost = 0.163f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
+    QuadroAnim("cair4", 1, dx = -6f, dy = -8.952f, escY = 0.980f, rot = -19.851f, ghost = 0.160f, hurt = HURT_PE.copy(x = -50f, w = 92f, h = 304f)),
+    QuadroAnim("pular4", 1, dx = -5.4f, dy = -8.565f, escY = 0.983f, rot = -19.240f, ghost = 0.100f, hurt = HURT_PE.copy(x = -50f, w = 92f, h = 304f)),
+    QuadroAnim("pular4", 1, dx = -5.2f, dy = -7.858f, escY = 0.984f, rot = -18.441f, ghost = 0.080f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
+    QuadroAnim("pular4", 1, dx = -4.375f, dy = -6.864f, escY = 0.986f, rot = -17.053f, ghost = 0.065f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
+    QuadroAnim("pular5", 1, dx = -4.1f, dy = -5.625f, escY = 0.987f, rot = -15.608f, ghost = 0.060f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
+    QuadroAnim("pular5", 1, dx = -2.9f, dy = -4.194f, escY = 0.990f, rot = -13.580f, ghost = 0.060f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
+    QuadroAnim("pular6", 1, dx = -1.8f, dy = -2.631f, escY = 0.994f, rot = -11.476f, ghost = 0.060f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
+    QuadroAnim("pular6", 1, dx = -1f, dy = -1.000f, rot = -9.500f, ghost = 0.060f, hurt = HURT_PE.copy(x = -47f))), loop = false) }
+val CLIP_TONTO_SOMBRA by lazy { ClipAnim("tontoSombra", listOf(
+    QuadroAnim("tonto", 1, dx = -6f, escX = 1.02f, escY = 0.970f, rot = -3.500f, dy = 1.000f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
+    QuadroAnim("tonto2", 1, dx = -5.792f, escX = 1.0179f, escY = 0.971f, rot = -2.788f, dy = 1.000f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
+    QuadroAnim("tonto", 1, dx = -5.296f, escX = 1.013f, escY = 0.974f, rot = -1.878f, dy = 1.000f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
+    QuadroAnim("tonto2", 1, dx = -4.704f, escX = 1.007f, escY = 0.977f, rot = -0.928f, dy = 1.000f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
+    QuadroAnim("tonto", 1, dx = -4.208f, escX = 1.0021f, escY = 0.979f, rot = -0.099f, dy = 1.000f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
+    QuadroAnim("tonto2", 1, dx = -4f, escY = 0.980f, rot = 0.451f, dy = 1.000f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
+    QuadroAnim("tonto", 1, dx = -3.531f, dy = 0.688f, escY = 0.985f, rot = 1.005f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
+    QuadroAnim("tonto2", 1, dx = -2.5f, dy = 0.000f, escY = 0.995f, rot = 1.757f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
+    QuadroAnim("tonto", 1, dx = -1.469f, dy = -0.688f, escY = 1.005f, rot = 2.417f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
+    QuadroAnim("tonto2", 1, dx = -1f, dy = -1.000f, escY = 1.010f, rot = 2.700f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("tonto", 1, dx = -0.688f, dy = -1.104f, escY = 1.010f, rot = 2.859f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("tonto2", 1, dx = 0.056f, dy = -1.352f, escY = 1.011f, rot = 3.211f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("tonto", 1, dx = 0.944f, dy = -1.648f, escY = 1.011f, rot = 3.567f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("tonto2", 1, dx = 1.688f, dy = -1.896f, escY = 1.012f, rot = 3.743f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("tonto", 1, dx = 2f, dy = -2.000f, escY = 1.012f, rot = 3.557f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("tonto2", 1, dx = 1.844f, dy = -1.844f, escY = 1.012f, rot = 2.944f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("tonto", 1, dx = 1.5f, dy = -1.500f, escY = 1.011f, rot = 2.094f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("tonto2", 1, dx = 1.156f, dy = -1.156f, escY = 1.010f, rot = 1.212f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("tonto", 1, dx = 1f, dy = -1.000f, escY = 1.010f, rot = 0.500f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("tonto2", 1, dx = 0.584f, dy = -0.792f, escY = 1.007f, rot = -0.264f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("tonto", 1, dx = -0.408f, dy = -0.296f, escY = 1.001f, rot = -1.298f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("tonto2", 1, dx = -1.592f, dy = 0.296f, escY = 0.994f, rot = -2.396f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("tonto", 1, dx = -2.584f, dy = 0.792f, escY = 0.988f, rot = -3.349f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("tonto2", 1, dx = -3f, escY = 0.985f, rot = -3.951f, dy = 1.000f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
+    QuadroAnim("tonto", 1, dx = -3.469f, escX = 1.0031f, escY = 0.983f, rot = -4.583f, dy = 1.000f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
+    QuadroAnim("tonto2", 1, dx = -4.5f, escX = 1.01f, escY = 0.978f, rot = -5.507f, dy = 1.000f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
+    QuadroAnim("tonto", 1, dx = -5.531f, escX = 1.0169f, escY = 0.972f, rot = -6.339f, dy = 1.000f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
+    QuadroAnim("tonto2", 1, dx = -6f, escX = 1.02f, escY = 0.970f, rot = -6.700f, dy = 1.000f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
+    QuadroAnim("tonto", 1, dx = -5.844f, escX = 1.0179f, escY = 0.971f, rot = -6.547f, dy = 1.000f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
+    QuadroAnim("tonto2", 1, dx = -5.472f, escX = 1.013f, escY = 0.974f, rot = -6.155f, dy = 1.000f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
+    QuadroAnim("tonto", 1, dx = -5.028f, escX = 1.007f, escY = 0.977f, rot = -5.623f, dy = 1.000f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
+    QuadroAnim("tonto2", 1, dx = -4.656f, escX = 1.0021f, escY = 0.979f, rot = -5.055f, dy = 1.000f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
+    QuadroAnim("tonto", 1, dx = -4.5f, escY = 0.980f, rot = -4.557f, dy = 1.000f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
+    QuadroAnim("tonto2", 1, dx = -4.734f, escX = 1.0031f, escY = 0.978f, rot = -4.256f, dy = 1.000f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
+    QuadroAnim("tonto", 1, dx = -5.25f, escX = 1.01f, escY = 0.975f, rot = -4.094f, dy = 1.000f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
+    QuadroAnim("tonto2", 1, dx = -5.766f, escX = 1.0169f, escY = 0.972f, rot = -3.900f, dy = 1.000f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)))) }
+val CLIP_BLOQUEAR_SOMBRA by lazy { ClipAnim("bloquearSombra", listOf(
+    QuadroAnim("bloquear2", 1, dx = -6f, escY = 0.967f, rot = -1.800f, ghost = 0.15f,
+        hurt = HURT_GUARDA.copy(x = -50f), dy = -1.000f),
+    QuadroAnim("bloquear2", 1, dx = -5.38f, escY = 0.969f, rot = -1.410f, ghost = 0.12f,
+        hurt = HURT_GUARDA.copy(x = -50f), dy = -1.000f),
+    QuadroAnim("bloquear3", 1, dx = -4.952f, escY = 0.971f, rot = -1.117f, ghost = 0.098f,
+        hurt = HURT_GUARDA.copy(x = -50f), dy = -1.000f),
+    QuadroAnim("bloquear", 1, dx = -4.81f, escY = 0.971f, rot = -1.020f, ghost = 0.09f,
+        hurt = HURT_GUARDA.copy(x = -46f), dy = -1.000f),
+    QuadroAnim("bloquear", 1, dx = -4.375f, escY = 0.973f, rot = -0.728f, ghost = 0.075f,
+        hurt = HURT_GUARDA.copy(x = -46f), dy = -1.000f),
+    QuadroAnim("bloquear", 1, dx = -4.23f, escY = 0.973f, rot = -0.630f, ghost = 0.07f,
+        hurt = HURT_GUARDA.copy(x = -46f), dy = -1.000f),
+    QuadroAnim("bloquear", 1, dx = -3.62f, escY = 0.975f, rot = -0.240f, ghost = 0.04f,
+        hurt = HURT_GUARDA.copy(x = -46f), dy = -1.000f),
+    QuadroAnim("bloquear", 1, dx = -3.215f, escY = 0.977f, rot = 0.045f, ghost = 0.01f,
+        hurt = HURT_GUARDA.copy(x = -46f), dy = -1.000f),
+    QuadroAnim("bloquear3", 1, dx = -3.08f, escY = 0.977f, rot = 0.140f,
+        hurt = HURT_GUARDA, dy = -1.000f),
+    QuadroAnim("bloquear2", 1, dx = -2.47f, escY = 0.980f, rot = 0.530f,
+        hurt = HURT_GUARDA.copy(h = 312f), dy = -1.000f),
+    QuadroAnim("bloquear2", 1, dx = -1.67f, escY = 0.986f, rot = 1.060f,
+        hurt = HURT_GUARDA.copy(h = 312f), dy = -1.000f),
+    QuadroAnim("bloquear2", 1, dx = -0.78f, escY = 0.992f, rot = 1.660f,
+        hurt = HURT_GUARDA.copy(h = 312f), dy = -1.000f),
+    QuadroAnim("bloquear2", 1, dy = -1.000f, escY = 0.997f, rot = 2.200f, hurt = HURT_GUARDA.copy(h = 308f)))) }
+val CLIP_BLOQUEAR_AGACHADO_SOMBRA by lazy { ClipAnim("bloquearAgachadoSombra", listOf(
+    QuadroAnim("agachar3", 1, dx = -6f, dy = 2.500f, escY = 0.966f, rot = -1.400f, ghost = 0.15f, hurt = HURT_GUARDA.copy(x = -50f)),
+    QuadroAnim("agachar3", 1, dx = -5.38f, dy = 2.333f, escY = 0.968f, rot = -1.010f, ghost = 0.12f, hurt = HURT_GUARDA.copy(x = -50f)),
+    QuadroAnim("agachar3", 1, dx = -4.952f, dy = 2.167f, escY = 0.970f, rot = -0.717f, ghost = 0.098f, hurt = HURT_GUARDA.copy(x = -50f)),
+    QuadroAnim("agachar3", 1, dx = -4.81f, dy = 2.000f, escY = 0.970f, rot = -0.620f, ghost = 0.09f, hurt = HURT_GUARDA.copy(x = -46f)),
+    QuadroAnim("agachar3", 1, dx = -4.375f, dy = 1.833f, escY = 0.972f, rot = -0.328f, ghost = 0.075f, hurt = HURT_GUARDA.copy(x = -46f)),
+    QuadroAnim("agachar3", 1, dx = -4.23f, dy = 1.667f, escY = 0.972f, rot = -0.230f, ghost = 0.07f, hurt = HURT_GUARDA.copy(x = -46f)),
+    QuadroAnim("agachar3", 1, dx = -3.62f, dy = 1.500f, escY = 0.974f, rot = 0.160f, ghost = 0.04f, hurt = HURT_GUARDA.copy(x = -46f)),
+    QuadroAnim("agachar", 1, dx = -3.215f, dy = 1.333f, escY = 0.976f, rot = 0.445f, ghost = 0.01f, hurt = HURT_GUARDA.copy(x = -46f)),
+    QuadroAnim("agachar", 1, dx = -3.08f, dy = 1.167f, escY = 0.976f, rot = 0.540f, hurt = HURT_GUARDA),
+    QuadroAnim("agachar2", 1, dx = -2.47f, dy = 1.000f, escY = 0.979f, rot = 0.930f, hurt = HURT_GUARDA.copy(h = 312f)),
+    QuadroAnim("agachar2", 1, dx = -1.67f, dy = 0.833f, escY = 0.985f, rot = 1.460f, hurt = HURT_GUARDA.copy(h = 312f)),
+    QuadroAnim("agachar2", 1, dx = -0.78f, dy = 0.667f, escY = 0.991f, rot = 2.060f, hurt = HURT_GUARDA.copy(h = 312f)),
+    QuadroAnim("agachar2", 1, dy = 0.500f, escY = 0.996f, rot = 2.600f, hurt = HURT_GUARDA.copy(h = 308f)))) }
+val CLIP_AGACHAR_SOMBRA by lazy { ClipAnim("agacharSombra", listOf(
+    QuadroAnim("agachar2", 1, dy = 1.000f, escY = 0.995f, rot = 3.000f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar2", 1, dy = 0.905f, escY = 0.994f, rot = 3.048f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar2", 1, dy = 0.620f, escY = 0.991f, rot = 3.190f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar2", 1, dy = 0.527f, escY = 0.990f, rot = 3.237f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar", 1, dy = 0.250f, escY = 0.987f, rot = 3.380f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar", 1, dy = 0.125f, escY = 0.986f, rot = 3.440f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = -0.250f, escY = 0.983f, rot = 3.620f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = -0.438f, escY = 0.981f, rot = 3.715f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = -1.000f, escY = 0.975f, rot = 4.000f, hurt = HURT_AGACHADO.copy(h = 198f)),
+    QuadroAnim("agachar", 1, dy = -0.625f, escY = 0.979f, rot = 3.812f, hurt = HURT_AGACHADO.copy(h = 198f)),
+    QuadroAnim("agachar", 1, dy = -0.500f, escY = 0.980f, rot = 3.750f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar", 1, dy = -0.252f, escY = 0.982f, rot = 3.622f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar2", 1, dy = -0.170f, escY = 0.983f, rot = 3.580f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar2", 1, dy = 0.330f, escY = 0.988f, rot = 3.330f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar2", 1, dy = 1.000f, escY = 0.995f, rot = 3.000f, hurt = HURT_AGACHADO))) }
+val CLIP_CAIR_SOMBRA by lazy { ClipAnim("cairSombra", listOf(
+    QuadroAnim("hit4", 1, dx = -10f, escY = 0.970f, rot = -8.000f, ghost = 0.230f,
+        hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
+    QuadroAnim("hit4", 1, dx = -12.5f, escY = 0.966f, rot = -9.670f, ghost = 0.220f,
+        hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
+    QuadroAnim("cair3", 1, dx = -15f, escY = 0.962f, rot = -11.330f, ghost = 0.200f,
+        hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
+    QuadroAnim("cair3", 1, dx = -15.625f, escY = 0.961f, rot = -11.685f, ghost = 0.197f,
+        hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
+    QuadroAnim("cair3", 1, dx = -17.5f, escY = 0.958f, rot = -12.750f, ghost = 0.190f,
+        hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
+    QuadroAnim("cair2", 1, dx = -18.125f, escY = 0.957f, rot = -13.062f, ghost = 0.188f,
+        hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
+    QuadroAnim("cair2", 1, dx = -20f, escY = 0.953f, rot = -14.000f, ghost = 0.180f,
+        hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
+    QuadroAnim("cair2", 1, dx = -20.707f, escY = 0.953f, rot = -14.082f, ghost = 0.172f,
+        hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
+    QuadroAnim("cair2", 1, dx = -22.83f, escY = 0.953f, rot = -14.330f, ghost = 0.150f,
+        hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
+    QuadroAnim("cair4", 1, dx = -23.293f, escY = 0.955f, rot = -13.960f, ghost = 0.139f,
+        hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
+    QuadroAnim("cair4", 1, dx = -24.683f, escY = 0.961f, rot = -12.850f, ghost = 0.056f,
+        hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
+    QuadroAnim("cair4", 1, dx = -27f, escY = 0.970f, rot = -11.000f,
+        hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
+    QuadroAnim("cair4", 1, dx = -27.625f, escY = 0.976f, rot = -10.168f,
+        hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
+    QuadroAnim("cair", 1, dx = -29.5f, escY = 0.995f, rot = -7.670f,
+        hurt = HURT_CAIDO.copy(h = 66f)),
+    QuadroAnim("cair", 1, dx = -29.63f, escY = 0.996f, rot = -7.484f,
+        hurt = HURT_CAIDO.copy(h = 66f)),
+    QuadroAnim("cair", 1, dx = -30.02f, escY = 0.997f, rot = -6.928f,
+        hurt = HURT_CAIDO.copy(h = 66f)),
+    QuadroAnim("cair", 2, dx = -30.67f, rot = -6.000f,
+        hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("cair", 2, dx = -31.293f, rot = -4.875f,
+        hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("cair", 2, dx = -31.5f, rot = -4.500f,
+        hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("cair", 2, dx = -31.875f, dy = 0.247f, rot = -3.248f,
+        hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("cair", 2, dx = -32f, dy = 0.330f, rot = -2.830f,
+        hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("cair", 2, dx = -32f, dy = 0.705f, rot = -1.892f,
+        hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("cair", 2, dx = -32f, dy = 0.830f, rot = -1.580f,
+        hurt = HURT_CAIDO),
+    QuadroAnim("cair", 2, dx = -32f, dy = 0.208f, rot = -1.895f,
+        hurt = HURT_CAIDO),
+    QuadroAnim("cair", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO),
+    QuadroAnim("cair", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO)), loop = false) }
+val CLIP_LEVANTAR_SOMBRA by lazy { ClipAnim("levantarSombra", listOf(
+    QuadroAnim("cair5", 1, escY = 0.920f, rot = -1.000f,
+        hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
+    QuadroAnim("cair5", 1, dy = -0.258f, escY = 0.923f, rot = -0.900f,
+        hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
+    QuadroAnim("cair5", 1, dy = -0.515f, escY = 0.927f, rot = -0.800f,
+        hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
+    QuadroAnim("cair5", 1, dy = -0.773f, escY = 0.929f, rot = -0.695f,
+        hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
+    QuadroAnim("cair5", 1, dy = -1.031f, escY = 0.932f, rot = -0.590f,
+        hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair5", 1, dy = -1.288f, escY = 0.935f, rot = -0.490f,
+        hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = -1.546f, escY = 0.938f, rot = -0.390f,
+        hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = -1.803f, escY = 0.941f, rot = -0.285f,
+        hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = -2.061f, escY = 0.944f, rot = -0.180f,
+        hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = -2.319f, escY = 0.948f, rot = -0.080f,
+        hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("levantar", 1, dy = -2.576f, escY = 0.951f, rot = 0.020f,
+        hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
+    QuadroAnim("levantar", 1, dy = -2.829f, escY = 0.954f, rot = 0.125f,
+        hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
+    QuadroAnim("levantar", 1, dy = -3.082f, escY = 0.957f, rot = 0.230f,
+        hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
+    QuadroAnim("levantar", 1, dy = -3.339f, escY = 0.960f, rot = 0.330f,
+        hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
+    QuadroAnim("levantar", 1, dy = -3.597f, escY = 0.963f, rot = 0.430f,
+        hurt = CaixaAnim(-52f, 5f, 100f, 140f)),
+    QuadroAnim("levantar", 1, dy = -3.444f, escY = 0.968f, rot = 0.740f,
+        hurt = CaixaAnim(-52f, 5f, 100f, 140f)),
+    QuadroAnim("pular6", 1, dy = -3.292f, escY = 0.973f, rot = 1.050f,
+        hurt = CaixaAnim(-50f, 4f, 100f, 172f)),
+    QuadroAnim("pular6", 1, dy = -2.535f, escY = 0.984f, rot = 1.680f,
+        hurt = CaixaAnim(-50f, 4f, 100f, 172f)),
+    QuadroAnim("pular6", 1, dy = -1.767f, escY = 0.992f,
+        hurt = HURT_AGACHADO, rot = 2.000f),
+    QuadroAnim("idle", 1, dy = -1.000f, rot = 2.000f, hurt = HURT_PE)), loop = false) }
+val CLIP_ROLAMENTO_SOMBRA by lazy { ClipAnim("rolamentoSombra", listOf(
+    QuadroAnim("esquiva", 1, ghost = 0.05f, hurt = HURT_CAIDO),
+    QuadroAnim("esquiva2", 1, dy = -2.042f, escX = 1.006f, escY = 0.991f, rot = -24.715f, ghost = 0.066f, hurt = HURT_CAIDO),
+    QuadroAnim("esquiva2", 1, dy = -4.047f, escX = 1.014f, escY = 0.981f, rot = -48.765f, ghost = 0.082f, hurt = HURT_CAIDO),
+    QuadroAnim("esquiva2", 1, dy = -5.976f, escX = 1.02f, escY = 0.972f, rot = -72.137f, ghost = 0.098f, hurt = HURT_CAIDO),
+    QuadroAnim("esquiva3", 1, dy = -7.794f, escX = 1.026f, escY = 0.964f, rot = -94.818f, ghost = 0.113f, hurt = HURT_CAIDO),
+    QuadroAnim("esquiva3", 1, dy = -9.466f, escX = 1.031f, escY = 0.956f, rot = -116.794f, ghost = 0.126f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -10.963f, escX = 1.036f, escY = 0.949f, rot = -138.049f, ghost = 0.138f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -12.255f, escX = 1.041f, escY = 0.943f, rot = -158.567f, ghost = 0.149f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -13.318f, escX = 1.045f, escY = 0.938f, rot = -178.33f, ghost = 0.157f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -14.134f, escX = 1.047f, escY = 0.934f, rot = -197.317f, ghost = 0.163f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -14.686f, escX = 1.049f, escY = 0.931f, rot = -215.507f, ghost = 0.167f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -14.965f, escX = 1.05f, escY = 0.93f, rot = -232.876f, ghost = 0.17f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -14.965f, escX = 1.05f, escY = 0.93f, rot = -249.397f, ghost = 0.17f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -14.686f, escX = 1.049f, escY = 0.931f, rot = -265.041f, ghost = 0.167f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -14.134f, escX = 1.047f, escY = 0.934f, rot = -279.772f, ghost = 0.163f, hurt = HURT_CAIDO),
+    QuadroAnim("esquiva3", 1, dy = -13.318f, escX = 1.045f, escY = 0.938f, rot = -293.552f, ghost = 0.157f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -12.255f, escX = 1.041f, escY = 0.943f, rot = -306.335f, ghost = 0.149f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -10.963f, escX = 1.036f, escY = 0.949f, rot = -318.065f, ghost = 0.138f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -9.466f, escX = 1.031f, escY = 0.956f, rot = -328.675f, ghost = 0.126f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -7.794f, escX = 1.026f, escY = 0.964f, rot = -338.08f, ghost = 0.113f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -5.976f, escX = 1.02f, escY = 0.972f, rot = -346.167f, ghost = 0.098f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -4.047f, escX = 1.014f, escY = 0.981f, rot = -352.769f, ghost = 0.082f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -2.042f, escX = 1.006f, escY = 0.991f, rot = -357.615f, ghost = 0.066f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, rot = -360f, ghost = 0.05f, hurt = HURT_CAIDO)), loop = false) }
+val CLIP_ESQUIVA_SOMBRA by lazy { ClipAnim("esquivaSombra", listOf(
+    QuadroAnim("idle", 1, ghost = 0.04f, hurt = HURT_CAIDO),
+    QuadroAnim("esquiva", 1, dy = -1.226f, escX = 1.006f, escY = 0.992f, rot = -9.733f, ghost = 0.056f, hurt = HURT_CAIDO),
+    QuadroAnim("esquiva", 1, dy = -2.756f, escX = 1.012f, escY = 0.983f, rot = -19.704f, ghost = 0.071f, hurt = HURT_CAIDO),
+    QuadroAnim("esquiva2", 1, dy = -4.39f, escX = 1.018f, escY = 0.975f, rot = -30.14f, ghost = 0.086f, hurt = HURT_CAIDO),
+    QuadroAnim("esquiva2", 1, dy = -6.047f, escX = 1.023f, escY = 0.967f, rot = -41.239f, ghost = 0.1f, hurt = HURT_CAIDO),
+    QuadroAnim("esquiva3", 1, dy = -7.67f, escX = 1.028f, escY = 0.96f, rot = -53.159f, ghost = 0.114f, hurt = HURT_CAIDO),
+    QuadroAnim("esquiva3", 1, dy = -9.214f, escX = 1.033f, escY = 0.954f, rot = -66.014f, ghost = 0.126f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -10.638f, escX = 1.037f, escY = 0.948f, rot = -79.86f, ghost = 0.137f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -11.904f, escX = 1.041f, escY = 0.942f, rot = -94.697f, ghost = 0.147f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -12.983f, escX = 1.044f, escY = 0.938f, rot = -110.469f, ghost = 0.156f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -13.85f, escX = 1.047f, escY = 0.935f, rot = -127.063f, ghost = 0.162f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -14.484f, escX = 1.049f, escY = 0.932f, rot = -144.32f, ghost = 0.166f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -14.871f, escX = 1.05f, escY = 0.93f, rot = -162.04f, ghost = 0.169f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -15f, escX = 1.05f, escY = 0.93f, rot = -180f, ghost = 0.17f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -14.871f, escX = 1.05f, escY = 0.93f, rot = -197.96f, ghost = 0.169f, hurt = HURT_CAIDO),
+    QuadroAnim("esquiva4", 1, dy = -14.484f, escX = 1.049f, escY = 0.932f, rot = -215.68f, ghost = 0.166f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -13.85f, escX = 1.047f, escY = 0.935f, rot = -232.937f, ghost = 0.162f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -12.983f, escX = 1.044f, escY = 0.938f, rot = -249.531f, ghost = 0.156f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -11.904f, escX = 1.041f, escY = 0.942f, rot = -265.303f, ghost = 0.147f, hurt = HURT_CAIDO),
+    QuadroAnim("agachar2", 1, dy = -10.638f, escX = 1.037f, escY = 0.948f, rot = -280.14f, ghost = 0.137f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -9.214f, escX = 1.033f, escY = 0.954f, rot = -293.986f, ghost = 0.126f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -7.67f, escX = 1.028f, escY = 0.96f, rot = -306.841f, ghost = 0.114f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -6.047f, escX = 1.023f, escY = 0.967f, rot = -318.761f, ghost = 0.1f, hurt = HURT_CAIDO),
+    QuadroAnim("levantar", 1, dy = -4.39f, escX = 1.018f, escY = 0.975f, rot = -329.86f, ghost = 0.086f, hurt = HURT_CAIDO),
+    QuadroAnim("idle", 1, dy = -2.756f, escX = 1.012f, escY = 0.983f, rot = -340.296f, ghost = 0.071f, hurt = HURT_CAIDO),
+    QuadroAnim("idle", 1, dy = -1.226f, escX = 1.006f, escY = 0.992f, rot = -350.267f, ghost = 0.056f, hurt = HURT_CAIDO),
+    QuadroAnim("idle", 1, rot = -360f, ghost = 0.04f, hurt = HURT_CAIDO)), loop = false) }
+val CLIP_REC_AEREA_SOMBRA by lazy { ClipAnim("recAereaSombra", listOf(
+    QuadroAnim("hit4", 1, ghost = 0.16f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("hit4", 1, dy = -0.184f, escX = 1.008f, escY = 0.989f, rot = -37.217f, ghost = 0.159f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("cair3", 1, dy = -0.361f, escX = 1.015f, escY = 0.978f, rot = -72.619f, ghost = 0.157f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("cair2", 1, dy = -0.526f, escX = 1.021f, escY = 0.969f, rot = -106.181f, ghost = 0.155f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("agachar2", 1, dy = -0.674f, escX = 1.027f, escY = 0.959f, rot = -137.878f, ghost = 0.152f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("agachar2", 1, dy = -0.798f, escX = 1.032f, escY = 0.952f, rot = -167.682f, ghost = 0.149f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("agachar2", 1, dy = -0.895f, escX = 1.036f, escY = 0.946f, rot = -195.562f, ghost = 0.145f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("agachar2", 1, dy = -0.962f, escX = 1.039f, escY = 0.942f, rot = -221.486f, ghost = 0.14f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("pular4", 1, dy = -0.996f, escX = 1.04f, escY = 0.94f, rot = -245.414f, ghost = 0.134f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("pular4", 1, dy = -0.996f, escX = 1.04f, escY = 0.94f, rot = -267.305f, ghost = 0.126f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("pular4", 1, dy = -0.962f, escX = 1.039f, escY = 0.942f, rot = -287.11f, ghost = 0.118f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("pular4", 1, dy = -0.895f, escX = 1.036f, escY = 0.946f, rot = -304.771f, ghost = 0.109f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("pular6", 1, dy = -0.798f, escX = 1.032f, escY = 0.952f, rot = -320.222f, ghost = 0.099f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("pular6", 1, dy = -0.674f, escX = 1.027f, escY = 0.959f, rot = -333.38f, ghost = 0.088f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("pular6", 1, dy = -0.526f, escX = 1.021f, escY = 0.969f, rot = -344.14f, ghost = 0.077f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("pular6", 1, dy = -0.361f, escX = 1.015f, escY = 0.978f, rot = -352.356f, ghost = 0.065f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("pular6", 1, dy = -0.184f, escX = 1.008f, escY = 0.989f, rot = -357.805f, ghost = 0.053f, hurt = HURT_AR.copy(y = 19f)),
+    QuadroAnim("pular6", 1, rot = -360f, ghost = 0.04f, hurt = HURT_AR.copy(y = 19f))), loop = false) }
+val CLIP_DASH_TRAS_SOMBRA by lazy { ClipAnim("dashTrasSombra", listOf(
+    QuadroAnim("idle", 1, ghost = 0.04f, hurt = HURT_PE),
+    QuadroAnim("agachar2", 1, dy = 1.218f, escX = 1.01f, escY = 0.98f, rot = -1.423f, ghost = 0.058f, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, dy = 1.459f, escX = 1.015f, escY = 0.97f, rot = -2.811f, ghost = 0.076f, hurt = HURT_PE),
+    QuadroAnim("dash3", 1, dy = -4.756f, escX = 1.005f, escY = 0.99f, rot = -6.134f, ghost = 0.103f, hurt = HURT_PE),
+    QuadroAnim("dash3", 1, dy = -10.91f, escX = 0.995f, escY = 1.01f, rot = -8.364f, ghost = 0.127f, hurt = HURT_PE),
+    QuadroAnim("esquiva4", 1, dy = -14.99f, escX = 0.99f, escY = 1.015f, rot = -9.485f, ghost = 0.14f, hurt = HURT_PE),
+    QuadroAnim("esquiva4", 1, dy = -16.99f, escX = 0.99f, escY = 1.015f, rot = -9.485f, ghost = 0.15f, hurt = HURT_PE),
+    QuadroAnim("dash3", 1, dy = -14.91f, escX = 0.995f, escY = 1.01f, rot = -8.364f, ghost = 0.137f, hurt = HURT_PE),
+    QuadroAnim("dash4", 1, dy = -9.756f, escY = 1.005f, rot = -6.134f, ghost = 0.113f, hurt = HURT_PE),
+    QuadroAnim("dash4", 1, dy = -3.541f, escX = 1.01f, escY = 0.98f, rot = -3.811f, ghost = 0.086f, hurt = HURT_PE),
+    QuadroAnim("agachar2", 1, dy = 0.718f, escX = 1.005f, escY = 0.99f, rot = -1.423f, ghost = 0.058f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, ghost = 0.04f, hurt = HURT_PE)), loop = false) }
+val CLIP_VIRAR_SOMBRA by lazy { ClipAnim("virarSombra", listOf(
+    QuadroAnim("idle", 1, hurt = HURT_PE),
+    QuadroAnim("virar2", 1, dy = -1.217f, escX = 0.83f, escY = 1.005f, rot = -1.217f, ghost = 0.049f, hurt = HURT_PE),
+    QuadroAnim("virar", 1, dy = -2.391f, escX = 0.637f, escY = 1.01f, rot = -2.391f, ghost = 0.086f, hurt = HURT_PE),
+    QuadroAnim("virar", 1, dy = -3.487f, escX = 0.507f, escY = 1.012f, rot = -1.487f, ghost = 0.109f, hurt = HURT_PE),
+    QuadroAnim("virar2", 1, dy = -3.487f, escX = 0.507f, escY = 1.012f, rot = 1.487f, ghost = 0.109f, hurt = HURT_PE),
+    QuadroAnim("virar2", 1, dy = -2.391f, escX = 0.637f, escY = 1.01f, rot = 2.391f, ghost = 0.086f, hurt = HURT_PE),
+    QuadroAnim("virar2", 1, dy = -1.217f, escX = 0.83f, escY = 1.005f, rot = 1.217f, ghost = 0.049f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, hurt = HURT_PE)), loop = false) }
+val CLIP_VIRAR_AGACHADO_SOMBRA by lazy { ClipAnim("virarAgachadoSombra", listOf(
+    QuadroAnim("agachar", 1, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, dy = -1.217f, escX = 0.811f, escY = 1.004f, rot = -2.217f, ghost = 0.049f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, dy = -2.391f, escX = 0.619f, escY = 1.008f, rot = -2.391f, ghost = 0.086f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar2", 1, dy = -3.487f, escX = 0.479f, escY = 1.01f, rot = -1.487f, ghost = 0.109f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar2", 1, dy = -3.487f, escX = 0.479f, escY = 1.01f, rot = 1.487f, ghost = 0.109f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, dy = -2.391f, escX = 0.619f, escY = 1.008f, rot = 2.391f, ghost = 0.086f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, dy = -1.217f, escX = 0.811f, escY = 1.004f, rot = 2.217f, ghost = 0.049f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar", 1, hurt = HURT_AGACHADO)), loop = false) }
+val CLIP_VIRAR_DEFESA_SOMBRA by lazy { ClipAnim("virarDefesaSombra", listOf(
+    QuadroAnim("bloquear", 1, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear3", 1, dy = -1.217f, escX = 0.82f, escY = 1.004f, rot = -3.217f, ghost = 0.049f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear2", 1, dy = -2.391f, escX = 0.628f, escY = 1.008f, rot = -2.391f, ghost = 0.086f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear2", 1, dy = -2.487f, escX = 0.498f, escY = 1.01f, rot = -1.487f, ghost = 0.109f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear3", 1, dy = -2.487f, escX = 0.498f, escY = 1.01f, rot = 1.487f, ghost = 0.109f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear2", 1, dy = -2.391f, escX = 0.628f, escY = 1.008f, rot = 2.391f, ghost = 0.086f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear3", 1, dy = -1.217f, escX = 0.82f, escY = 1.004f, rot = 3.217f, ghost = 0.049f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear", 1, hurt = HURT_GUARDA)), loop = false) }
+val CLIP_VIRAR_CORRIDA_SOMBRA by lazy { ClipAnim("virarCorridaSombra", listOf(
+    QuadroAnim("correr", 1, rot = 4.0f, hurt = HURT_PE),
+    QuadroAnim("correr2", 1, dy = -2.171f, escX = 0.856f, escY = 1.004f, rot = 2.726f, smear = 0.007f, ghost = 0.057f, hurt = HURT_PE),
+    QuadroAnim("correr3", 1, dy = -4.321f, escX = 0.683f, escY = 1.008f, rot = 0.486f, smear = 0.013f, ghost = 0.093f, hurt = HURT_PE),
+    QuadroAnim("correr4", 1, dy = -5.433f, escX = 0.558f, escY = 1.01f, rot = -1.693f, smear = 0.017f, ghost = 0.117f, hurt = HURT_PE),
+    QuadroAnim("correr5", 1, dy = -3.492f, escX = 0.461f, escY = 1.012f, rot = -2.788f, smear = 0.02f, ghost = 0.13f, hurt = HURT_PE),
+    QuadroAnim("correr6", 1, dy = -3.492f, escX = 0.461f, escY = 1.012f, rot = -2.788f, smear = 0.02f, ghost = 0.13f, hurt = HURT_PE),
+    QuadroAnim("correr", 1, dy = -5.433f, escX = 0.558f, escY = 1.01f, rot = -1.693f, smear = 0.017f, ghost = 0.117f, hurt = HURT_PE),
+    QuadroAnim("correr2", 1, dy = -4.321f, escX = 0.683f, escY = 1.008f, rot = 0.486f, smear = 0.013f, ghost = 0.093f, hurt = HURT_PE),
+    QuadroAnim("correr3", 1, dy = -2.171f, escX = 0.856f, escY = 1.004f, rot = 2.726f, smear = 0.007f, ghost = 0.057f, hurt = HURT_PE),
+    QuadroAnim("correr4", 1, rot = 4.0f, hurt = HURT_PE)), loop = false) }
+val CLIP_DESCER_SOMBRA by lazy { ClipAnim("descerSombra", listOf(
+    QuadroAnim("idle", 1, hurt = HURT_AGACHADO),
+    QuadroAnim("idle", 1, dy = 0.283f, escX = 1.005f, escY = 0.97f, rot = 1.434f, ghost = 0.039f, hurt = HURT_AGACHADO),
+    QuadroAnim("idle", 1, dy = 0.609f, escX = 1.01f, escY = 0.93f, rot = 2.782f, ghost = 0.066f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar2", 1, dy = 1.013f, escX = 1.015f, escY = 1.02f, rot = 3.475f, ghost = 0.089f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar2", 1, dy = 1.513f, escX = 1.02f, escY = 0.98f, rot = 2.975f, ghost = 0.089f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar", 1, dy = 1.609f, escX = 1.02f, escY = 1.03f, rot = 2.282f, ghost = 0.066f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, dy = 0.783f, escX = 1.01f, escY = 0.99f, rot = 0.934f, ghost = 0.039f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, hurt = HURT_AGACHADO)), loop = false) }
+val CLIP_SUBIR_SOMBRA by lazy { ClipAnim("subirSombra", listOf(
+    QuadroAnim("agachar3", 1, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, dy = 0.783f, escX = 1.01f, escY = 0.99f, rot = 0.934f, ghost = 0.039f, hurt = HURT_PE),
+    QuadroAnim("agachar", 1, dy = 1.609f, escX = 1.02f, escY = 1.03f, rot = 2.282f, ghost = 0.066f, hurt = HURT_PE),
+    QuadroAnim("agachar2", 1, dy = 1.513f, escX = 1.02f, escY = 0.98f, rot = 2.975f, ghost = 0.089f, hurt = HURT_PE),
+    QuadroAnim("agachar2", 1, dy = 1.013f, escX = 1.015f, escY = 1.02f, rot = 3.475f, ghost = 0.089f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = 0.609f, escX = 1.01f, escY = 0.93f, rot = 2.782f, ghost = 0.066f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = 0.283f, escX = 1.005f, escY = 0.97f, rot = 1.434f, ghost = 0.039f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, hurt = HURT_PE)), loop = false) }
+val CLIP_DESCER_DEFESA_SOMBRA by lazy { ClipAnim("descerDefesaSombra", listOf(
+    QuadroAnim("bloquear", 1, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear2", 1, dy = 0.283f, escX = 1.005f, escY = 0.96f, rot = -0.566f, ghost = 0.039f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear2", 1, dy = 0.609f, escX = 1.01f, escY = 0.92f, rot = -0.718f, ghost = 0.066f, hurt = HURT_GUARDA),
+    QuadroAnim("agachar2", 1, dy = 1.013f, escX = 1.015f, escY = 1.02f, rot = -0.025f, ghost = 0.089f, hurt = HURT_GUARDA),
+    QuadroAnim("agachar2", 1, dy = 1.513f, escX = 1.02f, escY = 0.98f, rot = 0.975f, ghost = 0.089f, hurt = HURT_GUARDA),
+    QuadroAnim("agachar", 1, dy = 1.609f, escX = 1.02f, escY = 1.03f, rot = 1.282f, ghost = 0.066f, hurt = HURT_GUARDA),
+    QuadroAnim("agachar3", 1, dy = 0.783f, escX = 1.01f, escY = 0.99f, rot = 0.934f, ghost = 0.039f, hurt = HURT_GUARDA),
+    QuadroAnim("agachar3", 1, hurt = HURT_GUARDA)), loop = false) }
+val CLIP_SUBIR_DEFESA_SOMBRA by lazy { ClipAnim("subirDefesaSombra", listOf(
+    QuadroAnim("agachar3", 1, hurt = HURT_GUARDA),
+    QuadroAnim("agachar3", 1, dy = 0.783f, escX = 1.01f, escY = 0.99f, rot = 0.934f, ghost = 0.039f, hurt = HURT_GUARDA),
+    QuadroAnim("agachar", 1, dy = 1.609f, escX = 1.02f, escY = 1.03f, rot = 1.282f, ghost = 0.066f, hurt = HURT_GUARDA),
+    QuadroAnim("agachar2", 1, dy = 1.513f, escX = 1.02f, escY = 0.98f, rot = 0.975f, ghost = 0.089f, hurt = HURT_GUARDA),
+    QuadroAnim("agachar2", 1, dy = 1.013f, escX = 1.015f, escY = 1.02f, rot = -0.025f, ghost = 0.089f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear2", 1, dy = 0.609f, escX = 1.01f, escY = 0.92f, rot = -0.718f, ghost = 0.066f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear2", 1, dy = 0.283f, escX = 1.005f, escY = 0.96f, rot = -0.566f, ghost = 0.039f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear", 1, hurt = HURT_GUARDA)), loop = false) }
+val CLIP_DASH_FRENTE_SOMBRA by lazy { ClipAnim("dashFrenteSombra", listOf(
+    QuadroAnim("idle", 1, ghost = 0.04f, hurt = HURT_PE),
+    QuadroAnim("dash", 1, dy = -1.309f, escY = 0.99f, rot = 3.464f, smear = 0.049f, ghost = 0.079f, hurt = HURT_PE),
+    QuadroAnim("dash2", 1, dy = -2.588f, rot = 6.882f, smear = 0.118f, ghost = 0.118f, hurt = HURT_PE),
+    QuadroAnim("dash2", 1, dy = -5.809f, rot = 9.214f, smear = 0.224f, ghost = 0.174f, hurt = HURT_PE),
+    QuadroAnim("dash2", 1, dy = -8.951f, rot = 10.427f, smear = 0.269f, ghost = 0.199f, hurt = HURT_PE),
+    QuadroAnim("dash2", 1, dy = -10f, rot = 10.5f, smear = 0.25f, ghost = 0.2f, hurt = HURT_PE),
+    QuadroAnim("dash", 1, dy = -6.951f, rot = 9.427f, smear = 0.229f, ghost = 0.179f, hurt = HURT_PE),
+    QuadroAnim("correr", 1, dy = -3.809f, rot = 8.214f, smear = 0.184f, ghost = 0.144f, hurt = HURT_PE),
+    QuadroAnim("correr2", 1, dy = -4.588f, rot = 6.882f, smear = 0.138f, ghost = 0.118f, hurt = HURT_PE),
+    QuadroAnim("correr3", 1, dy = -5.309f, rot = 5.464f, smear = 0.089f, ghost = 0.089f, hurt = HURT_PE),
+    QuadroAnim("correr4", 1, dy = -3.0f, rot = 4.5f, smear = 0.05f, ghost = 0.06f, hurt = HURT_PE)), loop = false) }
+val CLIP_FREDA_SOMBRA by lazy { ClipAnim("freadaSombra", listOf(
+    QuadroAnim("correr3", 1, dy = -2.0f, rot = 4.5f, smear = 0.08f, ghost = 0.08f, hurt = HURT_PE),
+    QuadroAnim("correr4", 1, dy = -3.171f, rot = 2.158f, smear = 0.05f, ghost = 0.087f, hurt = HURT_PE),
+    QuadroAnim("correr5", 1, dy = -2.321f, escY = 0.99f, rot = -0.643f, ghost = 0.083f, hurt = HURT_PE),
+    QuadroAnim("correr6", 1, dy = -1.433f, escY = 0.985f, rot = -3.866f, ghost = 0.077f, hurt = HURT_PE),
+    QuadroAnim("correr6", 1, dy = -0.492f, escX = 1.015f, escY = 0.97f, rot = -5.985f, ghost = 0.07f, hurt = HURT_PE),
+    QuadroAnim("correr6", 1, dy = 0.008f, escX = 1.01f, escY = 0.975f, rot = -5.485f, ghost = 0.06f, hurt = HURT_PE),
+    QuadroAnim("dash4", 1, dy = -0.433f, escY = 0.985f, rot = -3.866f, ghost = 0.047f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -0.821f, rot = -2.143f, ghost = 0.033f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -0.171f, rot = -0.842f, ghost = 0.007f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, hurt = HURT_PE)), loop = false) }
+val CLIP_PRE_PULO_SOMBRA by lazy { ClipAnim("prePuloSombra", listOf(
+    QuadroAnim("idle", 1, escY = 0.93f, rot = 1.0f, ghost = 0.03f, hurt = HURT_AGACHADO),
+    QuadroAnim("pular3", 1, escY = 1.03f, rot = 2.2f, ghost = 0.064f, hurt = HURT_AGACHADO),
+    QuadroAnim("pular3", 1, escY = 0.99f, rot = 2.9f, ghost = 0.06f, hurt = HURT_AGACHADO),
+    QuadroAnim("pular3", 1, escY = 1.03f, rot = 3.6f, ghost = 0.044f, hurt = HURT_AGACHADO),
+    QuadroAnim("pular3", 1, rot = 4.3f, hurt = HURT_AGACHADO)), loop = false) }
+val CLIP_POUSO_SOMBRA by lazy { ClipAnim("pousoSombra", listOf(
+    QuadroAnim("pular4", 1, escY = 0.98f, rot = 5.0f, ghost = 0.06f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.155f, escY = 1.03f, rot = 3.747f, ghost = 0.056f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.294f, escY = 1.03f, rot = 2.47f, ghost = 0.052f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.405f, rot = 1.647f, ghost = 0.016f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = 0.024f, escY = 1.01f, rot = 1.261f, ghost = 0.019f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.5f, escY = 0.98f, rot = 0.8f, ghost = 0.02f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.476f, rot = 0.761f, ghost = 0.019f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -0.405f, escY = 0.93f, rot = 0.147f, ghost = 0.036f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -0.294f, escY = 0.97f, rot = 0.47f, ghost = 0.012f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -0.155f, escY = 0.99f, rot = 0.247f, ghost = 0.006f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, hurt = HURT_PE)), loop = false) }
+val CLIP_POUSO_CORRIDA_SOMBRA by lazy { ClipAnim("pousoCorridaSombra", listOf(
+    QuadroAnim("pular4", 1, escY = 0.98f, rot = 5.0f, ghost = 0.06f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.155f, escY = 1.03f, rot = 3.747f, ghost = 0.056f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.294f, escY = 1.03f, rot = 2.47f, ghost = 0.052f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.405f, rot = 1.647f, ghost = 0.016f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = 0.024f, escY = 1.01f, rot = 1.261f, ghost = 0.019f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.5f, escY = 0.98f, rot = 1.8f, ghost = 0.02f, hurt = HURT_PE),
+    QuadroAnim("correr", 1, dy = -0.476f, escY = 0.94f, rot = 3.261f, ghost = 0.059f, hurt = HURT_PE),
+    QuadroAnim("correr2", 1, dy = -0.405f, escY = 0.99f, rot = 4.647f, ghost = 0.066f, hurt = HURT_PE),
+    QuadroAnim("correr3", 1, dy = -0.294f, rot = 5.47f, smear = 0.06f, ghost = 0.072f, hurt = HURT_PE),
+    QuadroAnim("correr4", 1, dy = -0.155f, rot = 4.747f, smear = 0.05f, ghost = 0.066f, hurt = HURT_PE),
+    QuadroAnim("correr5", 1, rot = 5.0f, smear = 0.06f, ghost = 0.06f, hurt = HURT_PE)), loop = false) }
+val CLIP_POUSO_ANDAR_SOMBRA by lazy { ClipAnim("pousoAndarSombra", listOf(
+    QuadroAnim("pular4", 1, escY = 0.98f, rot = 5.0f, ghost = 0.06f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.155f, escY = 1.03f, rot = 3.747f, ghost = 0.056f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.294f, escY = 1.03f, rot = 2.47f, ghost = 0.052f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.405f, rot = 1.647f, ghost = 0.016f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = 0.024f, escY = 1.01f, rot = 1.261f, ghost = 0.019f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.5f, escY = 0.98f, rot = 0.8f, ghost = 0.02f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.476f, rot = 0.761f, ghost = 0.019f, hurt = HURT_PE),
+    QuadroAnim("andar", 1, dy = -0.405f, escY = 0.94f, rot = 1.647f, ghost = 0.046f, hurt = HURT_PE),
+    QuadroAnim("andar2", 1, dy = -0.294f, escY = 0.97f, rot = 1.47f, ghost = 0.012f, hurt = HURT_PE),
+    QuadroAnim("andar3", 1, dy = -0.155f, escY = 0.99f, rot = 0.247f, ghost = 0.006f, hurt = HURT_PE),
+    QuadroAnim("andar4", 1, rot = 1.0f, hurt = HURT_PE)), loop = false) }
+val CLIP_POUSO_AGACHADO_SOMBRA by lazy { ClipAnim("pousoAgachadoSombra", listOf(
+    QuadroAnim("pular4", 1, escY = 0.98f, rot = 5.0f, ghost = 0.06f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.155f, escY = 1.03f, rot = 3.747f, ghost = 0.056f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.294f, escY = 1.03f, rot = 2.47f, ghost = 0.052f, hurt = HURT_PE),
+    QuadroAnim("pular5", 1, dy = -0.405f, rot = 1.647f, ghost = 0.016f, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, dy = 0.024f, escY = 1.01f, rot = 1.261f, ghost = 0.019f, hurt = HURT_PE),
+    QuadroAnim("agachar2", 1, dy = -0.5f, escY = 0.98f, rot = 0.8f, ghost = 0.02f, hurt = HURT_PE),
+    QuadroAnim("agachar2", 1, dy = -0.476f, rot = 0.761f, ghost = 0.019f, hurt = HURT_PE),
+    QuadroAnim("agachar", 1, dy = -0.405f, escY = 1.03f, rot = 0.647f, ghost = 0.036f, hurt = HURT_PE),
+    QuadroAnim("agachar", 1, dy = -0.294f, rot = 0.47f, ghost = 0.012f, hurt = HURT_PE),
+    QuadroAnim("agachar", 1, dy = -1.155f, escY = 0.99f, rot = 0.247f, ghost = 0.006f, hurt = HURT_PE),
+    QuadroAnim("agachar", 1, hurt = HURT_PE)), loop = false) }
+val CLIP_ANDAR_INICIO_SOMBRA by lazy { ClipAnim("andarInicioSombra", listOf(
+    QuadroAnim("idle", 1, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -0.717f, escY = 0.995f, rot = 1.521f, ghost = 0.029f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -1.391f, escY = 0.99f, rot = 2.438f, ghost = 0.046f, hurt = HURT_PE),
+    QuadroAnim("andar", 1, dy = -2.487f, escY = 0.99f, rot = 3.17f, ghost = 0.059f, hurt = HURT_PE),
+    QuadroAnim("andar2", 1, dy = -3.487f, escY = 0.99f, rot = 3.67f, ghost = 0.059f, hurt = HURT_PE),
+    QuadroAnim("andar3", 1, dy = -4.391f, escY = 0.99f, rot = 2.938f, ghost = 0.046f, hurt = HURT_PE),
+    QuadroAnim("andar4", 1, dy = -2.717f, escY = 0.99f, rot = 2.521f, ghost = 0.029f, hurt = HURT_PE),
+    QuadroAnim("andar5", 1, dy = -1.0f, rot = 2.0f, hurt = HURT_PE)), loop = false) }
+val CLIP_ANDAR_FIM_SOMBRA by lazy { ClipAnim("andarFimSombra", listOf(
+    QuadroAnim("andar4", 1, dy = -4.0f, escY = 0.99f, rot = 1.5f, ghost = 0.03f, hurt = HURT_PE),
+    QuadroAnim("andar5", 1, dy = -2.63f, escY = 0.99f, rot = 1.347f, ghost = 0.037f, hurt = HURT_PE),
+    QuadroAnim("andar6", 1, dy = -1.235f, escY = 0.99f, rot = 1.125f, ghost = 0.032f, hurt = HURT_PE),
+    QuadroAnim("andar6", 1, dy = -0.292f, escX = 1.01f, escY = 0.98f, rot = -0.22f, ghost = 0.035f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -0.292f, escY = 0.985f, rot = -0.22f, ghost = 0.035f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -0.735f, escY = 0.99f, rot = 0.125f, ghost = 0.012f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -0.63f, escY = 0.995f, rot = 0.347f, ghost = 0.007f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, hurt = HURT_PE)), loop = false) }
+val CLIP_ENTRAR_GUARDA_SOMBRA by lazy { ClipAnim("entrarGuardaSombra", listOf(
+    QuadroAnim("idle", 1, hurt = HURT_GUARDA),
+    QuadroAnim("idle", 1, dy = -0.63f, escY = 0.99f, rot = -0.804f, ghost = 0.029f, hurt = HURT_GUARDA),
+    QuadroAnim("idle", 1, dy = -0.235f, escY = 0.985f, rot = -1.547f, ghost = 0.046f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear3", 1, dy = -0.292f, escY = 0.98f, rot = -2.682f, ghost = 0.059f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear", 1, dy = -0.292f, escY = 0.98f, rot = -3.182f, ghost = 0.059f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear", 1, dy = -0.235f, escY = 0.985f, rot = -2.547f, ghost = 0.046f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear3", 1, dy = -0.13f, escY = 0.99f, rot = -1.304f, ghost = 0.029f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear", 1, escY = 0.995f, rot = -0.5f, hurt = HURT_GUARDA)), loop = false) }
+val CLIP_SAIR_GUARDA_SOMBRA by lazy { ClipAnim("sairGuardaSombra", listOf(
+    QuadroAnim("bloquear3", 1, escY = 0.995f, rot = -0.5f, ghost = 0.02f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear2", 1, dy = -0.13f, escY = 0.99f, rot = -0.653f, ghost = 0.037f, hurt = HURT_GUARDA),
+    QuadroAnim("bloquear2", 1, dy = -0.235f, escY = 0.985f, rot = -0.875f, ghost = 0.042f, hurt = HURT_GUARDA),
+    QuadroAnim("idle", 1, dy = -0.292f, escY = 0.985f, rot = -0.22f, ghost = 0.045f, hurt = HURT_GUARDA),
+    QuadroAnim("idle", 1, dy = -0.792f, escY = 0.99f, rot = 0.28f, ghost = 0.035f, hurt = HURT_GUARDA),
+    QuadroAnim("idle", 1, dy = -1.235f, escY = 0.995f, rot = 1.125f, ghost = 0.012f, hurt = HURT_GUARDA),
+    QuadroAnim("idle", 1, dy = -0.63f, rot = 0.347f, ghost = 0.007f, hurt = HURT_GUARDA),
+    QuadroAnim("idle", 1, hurt = HURT_GUARDA)), loop = false) }
+val CLIP_SAIR_GUARDA_PASSO_SOMBRA by lazy { ClipAnim("sairGuardaPassoSombra", listOf(
+    QuadroAnim("bloquear3", 1, escY = 0.995f, rot = -0.5f, ghost = 0.02f, hurt = HURT_PE),
+    QuadroAnim("bloquear2", 1, dy = -0.13f, escY = 0.99f, rot = -0.653f, ghost = 0.037f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -0.235f, escY = 0.985f, rot = 0.625f, ghost = 0.042f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -1.292f, escY = 0.99f, rot = 1.78f, ghost = 0.045f, hurt = HURT_PE),
+    QuadroAnim("andar3", 1, dy = -2.292f, escY = 0.99f, rot = 2.78f, ghost = 0.055f, hurt = HURT_PE),
+    QuadroAnim("andar", 1, dy = -3.235f, escY = 0.99f, rot = 3.125f, ghost = 0.052f, hurt = HURT_PE),
+    QuadroAnim("andar2", 1, dy = -4.13f, escY = 0.99f, rot = 2.347f, ghost = 0.037f, hurt = HURT_PE),
+    QuadroAnim("andar", 1, dy = -1.0f, rot = 2.0f, hurt = HURT_PE)), loop = false) }
+val CLIP_ENTRAR_GUARDA_AGACHADO_SOMBRA by lazy { ClipAnim("entrarGuardaAgachadoSombra", listOf(
+    QuadroAnim("agachar2", 1, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar", 1, dy = 0.37f, escY = 0.99f, rot = -1.304f, ghost = 0.029f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar", 1, dy = 0.765f, escX = 1.01f, escY = 0.98f, rot = -2.547f, ghost = 0.046f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, dy = 0.708f, escY = 0.96f, rot = -3.182f, ghost = 0.059f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, dy = 0.208f, escY = 0.97f, rot = -2.682f, ghost = 0.049f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, dy = -0.235f, escY = 0.98f, rot = -2.047f, ghost = 0.046f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, dy = -0.13f, escY = 0.99f, rot = -1.304f, ghost = 0.029f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, rot = -0.5f, hurt = HURT_AGACHADO)), loop = false) }
+val CLIP_SAIR_GUARDA_AGACHADO_SOMBRA by lazy { ClipAnim("sairGuardaAgachadoSombra", listOf(
+    QuadroAnim("agachar3", 1, rot = -0.5f, ghost = 0.02f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, dy = -0.13f, escY = 0.99f, rot = -0.653f, ghost = 0.037f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar", 1, dy = 0.265f, escY = 0.97f, rot = -0.875f, ghost = 0.042f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar", 1, dy = 0.708f, escX = 1.01f, escY = 1.02f, rot = -0.22f, ghost = 0.045f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar2", 1, dy = 0.708f, escY = 1.01f, rot = 0.28f, ghost = 0.035f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar2", 1, dy = 0.265f, rot = 0.625f, ghost = 0.012f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar2", 1, dy = -0.63f, escY = 0.995f, rot = 0.347f, ghost = 0.007f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar2", 1, hurt = HURT_AGACHADO)), loop = false) }
+val CLIP_CORRIDA_INICIO_SOMBRA by lazy { ClipAnim("corridaInicioSombra", listOf(
+    QuadroAnim("correr", 1, dy = -1.0f, escY = 0.995f, rot = 2.0f, ghost = 0.02f, hurt = HURT_PE),
+    QuadroAnim("correr2", 1, dy = -2.671f, escY = 0.99f, rot = 2.91f, smear = 0.007f, ghost = 0.04f, hurt = HURT_PE),
+    QuadroAnim("correr3", 1, dy = -4.321f, escY = 0.99f, rot = 3.771f, smear = 0.033f, ghost = 0.059f, hurt = HURT_PE),
+    QuadroAnim("correr4", 1, dy = -3.433f, escY = 0.99f, rot = 4.539f, smear = 0.057f, ghost = 0.076f, hurt = HURT_PE),
+    QuadroAnim("correr5", 1, dy = -2.492f, rot = 5.182f, smear = 0.08f, ghost = 0.09f, hurt = HURT_PE),
+    QuadroAnim("correr6", 1, dy = -3.992f, rot = 5.582f, smear = 0.12f, ghost = 0.12f, hurt = HURT_PE),
+    QuadroAnim("correr", 1, dy = -5.933f, rot = 5.839f, smear = 0.177f, ghost = 0.156f, hurt = HURT_PE),
+    QuadroAnim("correr2", 1, dy = -8.321f, rot = 5.271f, smear = 0.153f, ghost = 0.179f, hurt = HURT_PE),
+    QuadroAnim("correr3", 1, dy = -8.771f, rot = 4.61f, smear = 0.057f, ghost = 0.14f, hurt = HURT_PE),
+    QuadroAnim("correr4", 1, dy = -4.5f, rot = 5.0f, smear = 0.16f, ghost = 0.08f, hurt = HURT_PE)), loop = false) }
+val CLIP_CORRIDA_INICIO_PARADO_SOMBRA by lazy { ClipAnim("corridaInicioParadoSombra", listOf(
+    QuadroAnim("idle", 1, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -0.671f, escY = 0.99f, rot = 1.41f, smear = 0.007f, ghost = 0.03f, hurt = HURT_PE),
+    QuadroAnim("idle", 1, dy = -1.321f, escY = 0.985f, rot = 2.771f, smear = 0.013f, ghost = 0.049f, hurt = HURT_PE),
+    QuadroAnim("correr", 1, dy = -2.433f, escY = 0.99f, rot = 3.539f, smear = 0.037f, ghost = 0.066f, hurt = HURT_PE),
+    QuadroAnim("correr2", 1, dy = -3.492f, escY = 0.99f, rot = 4.182f, smear = 0.06f, ghost = 0.08f, hurt = HURT_PE),
+    QuadroAnim("correr3", 1, dy = -4.992f, escY = 0.99f, rot = 4.682f, smear = 0.08f, ghost = 0.09f, hurt = HURT_PE),
+    QuadroAnim("correr4", 1, dy = -3.433f, rot = 5.239f, smear = 0.117f, ghost = 0.116f, hurt = HURT_PE),
+    QuadroAnim("correr5", 1, dy = -5.821f, rot = 5.571f, smear = 0.173f, ghost = 0.149f, hurt = HURT_PE),
+    QuadroAnim("correr6", 1, dy = -8.771f, rot = 4.61f, smear = 0.057f, ghost = 0.14f, hurt = HURT_PE),
+    QuadroAnim("correr", 1, dy = -4.5f, rot = 5.0f, smear = 0.16f, ghost = 0.08f, hurt = HURT_PE)), loop = false) }
+
 
 
 // 0.100.0 CLIPS PROPRIOS DOS GOLPES DO BATUTA
@@ -8278,8 +9292,8 @@ val CLIP_BATUTA_SOCO_PESADO by lazy { ClipAnim("batutaSocoPesado", listOf(
 val CLIP_BATUTA_SOCO_BAIXO by lazy { ClipAnim("batutaSocoBaixo", listOf(
     QuadroAnim("agachar2", 1, dx = -3f, dy = 2f, escY = 1.075f, rot = 2f),
     QuadroAnim("agachar2", 1, dx = -4.504f, dy = 2.4f, escX = 1.003f, escY = 1.067f, rot = 2.8f, smear = 0.024f),
-    QuadroAnim("agachar2", 1, dx = -6.002f, dy = 2.8f, escX = 1.008f, escY = 1.06f, rot = 3.6f, smear = 0.054f),
-    QuadroAnim("agachar2", 1, dx = -7.45f, dy = 3.2f, escX = 1.012f, escY = 1.052f, rot = 4.4f, smear = 0.086f),
+    QuadroAnim("agachar3", 1, dx = -6.002f, dy = 2.8f, escX = 1.008f, escY = 1.1098f, rot = 3.6f, smear = 0.054f),
+    QuadroAnim("agachar3", 1, dx = -7.45f, dy = 3.2f, escX = 1.012f, escY = 1.1014f, rot = 4.4f, smear = 0.086f),
     QuadroAnim("agachar2", 1, dx = -8.8f, dy = 3.6f, escX = 1.017f, escY = 1.045f, rot = 5.2f, smear = 0.118f),
     QuadroAnim("agachar2", 1, dx = -10f, dy = 4f, escX = 1.02f, escY = 1.037f, rot = 6f, smear = 0.15f),
     QuadroAnim("agachar2", 1, dx = 16f, dy = 6f, escX = 1.05f, escY = 1.025f, rot = 9f, smear = 1f, ghost = 0.35f, hurt = HURT_PE.copy(x = -46f, h = 306f), hit = HIT_SOCO),
@@ -8288,15 +9302,15 @@ val CLIP_BATUTA_SOCO_BAIXO by lazy { ClipAnim("batutaSocoBaixo", listOf(
     QuadroAnim("agachar2", 1, dx = 12.12f, dy = 5.25f, escX = 1.028f, escY = 1.034f, rot = 7.5f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 307f), hit = HIT_SOCO2),
     QuadroAnim("agachar2", 1, dx = 11f, dy = 5f, escX = 1.02f, escY = 1.037f, rot = 7f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 308f), hit = HIT_SOCO2),
     QuadroAnim("agachar2", 1, dx = 7f, dy = 4f, escX = 1.015f, escY = 1.05f, rot = 5f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("agachar2", 1, dx = 5.88f, dy = 3.333f, escX = 1.013f, escY = 1.067f, rot = 4.167f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("agachar2", 1, dx = 4.25f, dy = 2.667f, escX = 1.01f, escY = 1.083f, rot = 3.333f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
+    QuadroAnim("agachar3", 1, dx = 5.88f, dy = 3.333f, escX = 1.013f, escY = 1.1171f, rot = 4.167f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
+    QuadroAnim("agachar3", 1, dx = 4.25f, dy = 2.667f, escX = 1.01f, escY = 1.1339f, rot = 3.333f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("agachar2", 1, dx = 2.5f, dy = 2f, escX = 1.006f, escY = 1.1f, rot = 2.5f, smear = 0.09f, ghost = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("idle2", 1, dx = 1f, dy = 1f, escY = 0.92f, rot = 0.5f)), loop = false) }
 // Soco aereo: encolhe no ar e soca descendo sobre o oponente
 val CLIP_BATUTA_SOCO_AEREO by lazy { ClipAnim("batutaSocoAereo", listOf(
     QuadroAnim("pular2", 1, dx = -3f, dy = -2f, escY = 1.024f, rot = -3f),
-    QuadroAnim("pular2", 1, dx = -4.504f, dy = -1.6f, escX = 1.003f, escY = 1.027f, rot = -3.4f, smear = 0.024f),
-    QuadroAnim("pular2", 1, dx = -6.002f, dy = -1.2f, escX = 1.008f, escY = 1.029f, rot = -3.8f, smear = 0.054f),
+    QuadroAnim("pular", 1, dx = -4.504f, dy = -1.6f, escX = 1.003f, escY = 1.0784f, rot = -3.4f, smear = 0.024f),
+    QuadroAnim("pular", 1, dx = -6.002f, dy = -1.2f, escX = 1.008f, escY = 1.0805f, rot = -3.8f, smear = 0.054f),
     QuadroAnim("pular2", 1, dx = -7.45f, dy = -0.8f, escX = 1.012f, escY = 1.032f, rot = -4.2f, smear = 0.086f),
     QuadroAnim("pular2", 1, dx = -8.8f, dy = -0.4f, escX = 1.017f, escY = 1.034f, rot = -4.6f, smear = 0.118f),
     QuadroAnim("pular2", 1, dx = -10f, escX = 1.02f, escY = 1.037f, rot = -5f, smear = 0.15f),
@@ -8306,8 +9320,8 @@ val CLIP_BATUTA_SOCO_AEREO by lazy { ClipAnim("batutaSocoAereo", listOf(
     QuadroAnim("soco", 1, dx = 12.12f, dy = 5f, escX = 1.028f, escY = 0.94f, rot = 5.75f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 307f), hit = HIT_SOCO2),
     QuadroAnim("soco", 1, dx = 11f, dy = 6f, escX = 1.02f, escY = 0.935f, rot = 5f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 308f), hit = HIT_SOCO2),
     QuadroAnim("pular2", 1, dx = 7f, dy = 4f, escX = 1.015f, escY = 1.024f, rot = 3f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("pular2", 1, dx = 5.88f, dy = 3.333f, escX = 1.013f, escY = 1.024f, rot = 2.333f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("pular2", 1, dx = 4.25f, dy = 2.667f, escX = 1.01f, escY = 1.024f, rot = 1.667f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
+    QuadroAnim("pular6", 1, dx = 5.88f, dy = 3.333f, escX = 1.013f, escY = 1.0377f, rot = 2.333f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
+    QuadroAnim("pular6", 1, dx = 4.25f, dy = 2.667f, escX = 1.01f, escY = 1.0377f, rot = 1.667f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("pular2", 1, dx = 2.5f, dy = 2f, escX = 1.006f, escY = 1.024f, rot = 1f, smear = 0.09f, ghost = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("pular2", 1, dx = 1f, dy = 0.5f, escY = 1.024f, rot = 0.5f)), loop = false) }
 // Chute Pesado: joelho sobe fundo e a perna desce pesada
@@ -8334,8 +9348,8 @@ val CLIP_BATUTA_CHUTE_PESADO by lazy { ClipAnim("batutaChutePesado", listOf(
 val CLIP_BATUTA_RASTEIRA by lazy { ClipAnim("batutaRasteira", listOf(
     QuadroAnim("agachar2", 1, dx = -2f, dy = 2f, escY = 1.075f, rot = 2f),
     QuadroAnim("agachar2", 1, dx = -3.253f, dy = 2.333f, escX = 1.003f, escY = 1.069f, rot = 2.667f, smear = 0.02f),
-    QuadroAnim("agachar2", 1, dx = -4.503f, dy = 2.667f, escX = 1.006f, escY = 1.062f, rot = 3.333f, smear = 0.043f),
-    QuadroAnim("agachar2", 1, dx = -5.75f, dy = 3f, escX = 1.01f, escY = 1.056f, rot = 4f, smear = 0.07f),
+    QuadroAnim("agachar3", 1, dx = -4.503f, dy = 2.667f, escX = 1.006f, escY = 1.1119f, rot = 3.333f, smear = 0.043f),
+    QuadroAnim("agachar3", 1, dx = -5.75f, dy = 3f, escX = 1.01f, escY = 1.1056f, rot = 4f, smear = 0.07f),
     QuadroAnim("agachar2", 1, dx = -6.917f, dy = 3.333f, escX = 1.014f, escY = 1.05f, rot = 4.667f, smear = 0.097f),
     QuadroAnim("agachar2", 1, dx = -8f, dy = 3.667f, escX = 1.017f, escY = 1.044f, rot = 5.333f, smear = 0.123f),
     QuadroAnim("agachar2", 1, dx = -9f, dy = 4f, escX = 1.02f, escY = 1.037f, rot = 6f, smear = 0.15f),
@@ -8345,16 +9359,16 @@ val CLIP_BATUTA_RASTEIRA by lazy { ClipAnim("batutaRasteira", listOf(
     QuadroAnim("agachar2", 1, dx = 10.12f, dy = 6.25f, escX = 1.026f, escY = 1.034f, rot = 8.5f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 305f), hit = HIT_CHUTE2),
     QuadroAnim("agachar2", 1, dx = 9f, dy = 6f, escX = 1.02f, escY = 1.037f, rot = 8f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 306f), hit = HIT_CHUTE2),
     QuadroAnim("agachar2", 1, dx = 6f, dy = 5f, escX = 1.015f, escY = 1.05f, rot = 6f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("agachar2", 1, dx = 5.104f, dy = 4.375f, escX = 1.013f, escY = 1.062f, rot = 5.25f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("agachar2", 1, dx = 4.052f, dy = 3.75f, escX = 1.011f, escY = 1.075f, rot = 4.5f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("agachar3", 1, dx = 5.104f, dy = 4.375f, escX = 1.013f, escY = 1.1119f, rot = 5.25f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
+    QuadroAnim("agachar3", 1, dx = 4.052f, dy = 3.75f, escX = 1.011f, escY = 1.1255f, rot = 4.5f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("agachar2", 1, dx = 2.948f, dy = 3.125f, escX = 1.008f, escY = 1.087f, rot = 3.75f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("agachar2", 1, dx = 1.896f, dy = 2.5f, escX = 1.005f, escY = 1.1f, rot = 3f, smear = 0.072f, ghost = 0.04f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("idle2", 1, dx = 1f, dy = 1f, escY = 0.92f, rot = 0.5f)), loop = false) }
 // Chute aereo: encolhe no ar e estica a perna descendo
 val CLIP_BATUTA_CHUTE_AEREO by lazy { ClipAnim("batutaChuteAereo", listOf(
     QuadroAnim("pular2", 1, dx = -2f, dy = -2f, escY = 1.024f, rot = -2f),
-    QuadroAnim("pular2", 1, dx = -3.253f, dy = -1.667f, escX = 1.003f, escY = 1.028f, rot = -2.333f, smear = 0.02f),
-    QuadroAnim("pular2", 1, dx = -4.503f, dy = -1.333f, escX = 1.006f, escY = 1.033f, rot = -2.667f, smear = 0.043f),
+    QuadroAnim("pular", 1, dx = -3.253f, dy = -1.667f, escX = 1.003f, escY = 1.0795f, rot = -2.333f, smear = 0.02f),
+    QuadroAnim("pular", 1, dx = -4.503f, dy = -1.333f, escX = 1.006f, escY = 1.0847f, rot = -2.667f, smear = 0.043f),
     QuadroAnim("pular2", 1, dx = -5.75f, dy = -1f, escX = 1.01f, escY = 1.037f, rot = -3f, smear = 0.07f),
     QuadroAnim("pular2", 1, dx = -6.917f, dy = -0.667f, escX = 1.014f, escY = 1.041f, rot = -3.333f, smear = 0.097f),
     QuadroAnim("pular2", 1, dx = -8f, dy = -0.333f, escX = 1.017f, escY = 1.045f, rot = -3.667f, smear = 0.123f),
@@ -8366,8 +9380,8 @@ val CLIP_BATUTA_CHUTE_AEREO by lazy { ClipAnim("batutaChuteAereo", listOf(
     QuadroAnim("chute", 1, dx = 9f, dy = 4f, escX = 1.02f, escY = 0.917f, rot = 6f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 306f), hit = HIT_CHUTE2),
     QuadroAnim("pular2", 1, dx = 6f, dy = 3f, escX = 1.015f, escY = 1.037f, rot = 3f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
     QuadroAnim("pular2", 1, dx = 5.104f, dy = 2.625f, escX = 1.013f, escY = 1.034f, rot = 2.5f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("pular2", 1, dx = 4.052f, dy = 2.25f, escX = 1.011f, escY = 1.03f, rot = 2f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
-    QuadroAnim("pular2", 1, dx = 2.948f, dy = 1.875f, escX = 1.008f, escY = 1.027f, rot = 1.5f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("pular6", 1, dx = 4.052f, dy = 2.25f, escX = 1.011f, escY = 1.0438f, rot = 2f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("pular6", 1, dx = 2.948f, dy = 1.875f, escX = 1.008f, escY = 1.0407f, rot = 1.5f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("pular2", 1, dx = 1.896f, dy = 1.5f, escX = 1.005f, escY = 1.024f, rot = 1f, smear = 0.072f, ghost = 0.04f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("pular2", 1, dx = 1f, dy = 0.5f, escY = 1.024f, rot = 0.5f)), loop = false) }
 // Empurrao CD: fecha a guarda no ombro e joga o corpo pra frente
@@ -8642,10 +9656,10 @@ val CLIP_IDLE_BATUTA by lazy { ClipAnim("idleBatuta", listOf(
     QuadroAnim("idle2", 1, dy = -2.699f, escY = 0.999f, rot = 2.929f, hurt = HURT_PE.copy(h=319f)),
     QuadroAnim("idle2", 1, dy = -3.266f, escY = 1.002f, rot = 3.09f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("idle2", 1, dy = -3.312f, escY = 1.003f, rot = 3.1f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("idle2", 1, dy = -3.532f, escY = 1.004f, rot = 3.09f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("idle2", 1, dy = -3.581f, escY = 1.005f, rot = 3.061f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("idle2", 1, dy = -3.12f, escY = 1.004f, rot = 2.944f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("idle2", 1, dy = -2.398f, escY = 1.003f, rot = 2.752f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("idle3", 1, dy = -3.532f, escY = 1.004f, rot = 3.09f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("idle3", 1, dy = -3.581f, escY = 1.005f, rot = 3.061f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("idle3", 1, dy = -3.12f, escY = 1.004f, rot = 2.944f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("idle3", 1, dy = -2.398f, escY = 1.003f, rot = 2.752f, hurt = HURT_PE.copy(h=302f)),
     QuadroAnim("idle2", 1, dy = -1.963f, escY = 1.002f, rot = 2.602f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("idle2", 1, dy = -1.081f, escY = 0.999f, rot = 2.35f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("idle2", 1, dy = -0.219f, escY = 0.996f, rot = 2.087f, hurt = HURT_PE.copy(h=316f)),
@@ -8665,8 +9679,8 @@ val CLIP_IDLE_BATUTA by lazy { ClipAnim("idleBatuta", listOf(
     QuadroAnim("idle2", 1, dy = -1.986f, escY = 0.997f, rot = 0.662f, hurt = HURT_PE.copy(h=310f)),
     QuadroAnim("idle2", 1, dy = -1.889f, escY = 0.996f, rot = 0.847f, hurt = HURT_PE.copy(h=310f)),
     QuadroAnim("idle2", 1, dy = -1.784f, escY = 0.996f, rot = 1.051f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("idle2", 1, dy = -1.718f, escY = 0.995f, rot = 1.13f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("idle2", 1, dy = -1.467f, escY = 0.994f, rot = 1.234f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("idle3", 1, dy = -1.718f, escY = 0.995f, rot = 1.13f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("idle3", 1, dy = -1.467f, escY = 0.994f, rot = 1.234f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("idle2", 1, dy = -1.369f, escY = 0.993f, rot = 1.342f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("idle2", 1, dy = -1.061f, escY = 0.991f, rot = 1.369f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("idle2", 1, dy = -0.731f, escY = 0.989f, rot = 1.405f, hurt = HURT_PE.copy(h=318f)),
@@ -8846,9 +9860,9 @@ val CLIP_AGACHAR_BATUTA by lazy { ClipAnim("agacharBatuta", listOf(
     QuadroAnim("agachar2", 1, dy = 0.045f, escY = 0.985f, rot = 1.772f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = 0.078f, escY = 0.982f, rot = 1.92f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = 0.25f, escY = 0.981f, rot = 1.894f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = 0.107f, escY = 0.978f, rot = 1.88f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = 0.046f, escY = 0.976f, rot = 1.732f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = -0.516f, escY = 0.97f, rot = 1.725f, hurt = HURT_AGACHADO.copy(h = 198f)),
+    QuadroAnim("agachar3", 1, dy = 0.107f, escY = 0.978f, rot = 1.88f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = 0.046f, escY = 0.976f, rot = 1.732f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = -0.516f, escY = 0.97f, rot = 1.725f, hurt = HURT_AGACHADO.copy(h = 198f)),
     QuadroAnim("agachar", 1, dy = -0.268f, escY = 0.974f, rot = 1.338f, hurt = HURT_AGACHADO.copy(h = 198f)),
     QuadroAnim("agachar", 1, dy = -0.375f, escY = 0.975f, rot = 1.118f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = -0.424f, escY = 0.977f, rot = 0.932f, hurt = HURT_AGACHADO.copy(h = 202f)),
@@ -8889,10 +9903,10 @@ val CLIP_LEVANTAR_BATUTA by lazy { ClipAnim("levantarBatuta", listOf(
     QuadroAnim("cair5", 1, dy = 0.337f, escY = 0.92f, rot = -0.703f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("cair5", 1, dy = 0.408f, escY = 0.923f, rot = -0.228f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("cair5", 1, dy = 0.446f, escY = 0.926f, rot = 0.14f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = 0.444f, escY = 0.929f, rot = 0.381f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = 0.397f, escY = 0.932f, rot = 0.492f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = 0.299f, escY = 0.935f, rot = 0.477f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = 0.148f, escY = 0.939f, rot = 0.359f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = 0.444f, escY = 0.929f, rot = 0.381f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = 0.397f, escY = 0.932f, rot = 0.492f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = 0.299f, escY = 0.935f, rot = 0.477f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = 0.148f, escY = 0.939f, rot = 0.359f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("levantar", 1, dy = -0.057f, escY = 0.941f, rot = 0.181f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("levantar", 1, dy = -0.311f, escY = 0.944f, rot = -0.009f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("levantar", 1, dy = -0.618f, escY = 0.947f, rot = -0.177f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
@@ -9033,11 +10047,11 @@ val CLIP_DESCER_BATUTA by lazy { ClipAnim("descerBatuta", listOf(
     QuadroAnim("agachar2", 1, dy = 3.255f, escX = 1.015f, escY = 1.01f, rot = 3.488f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar2", 1, dy = 3.755f, escX = 1.02f, escY = 0.97f, rot = 2.527f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar", 1, dy = 3.407f, escX = 1.02f, escY = 1.02f, rot = 1.699f, ghost = 0.05f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, dy = 1.781f, escX = 1.01f, escY = 0.98f, rot = 0.746f, ghost = 0.03f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, escY = 0.99f, hurt = HURT_AGACHADO)), loop = false) }
+    QuadroAnim("agachar3", 1, dy = 1.781f, escX = 1.01f, escY = 0.98f, rot = 0.746f, ghost = 0.03f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, escY = 0.99f, hurt = HURT_AGACHADO)), loop = false) }
 val CLIP_SUBIR_BATUTA by lazy { ClipAnim("subirBatuta", listOf(
-    QuadroAnim("agachar", 1, escY = 0.99f, hurt = HURT_PE),
-    QuadroAnim("agachar", 1, dy = 1.521f, escX = 1.01f, escY = 0.98f, rot = 1.269f, ghost = 0.03f, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, escY = 0.99f, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, dy = 1.521f, escX = 1.01f, escY = 0.98f, rot = 1.269f, ghost = 0.03f, hurt = HURT_PE),
     QuadroAnim("agachar", 1, dy = 2.938f, escX = 1.02f, escY = 1.02f, rot = 2.684f, ghost = 0.05f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 3.17f, escX = 1.02f, escY = 0.97f, rot = 3.038f, ghost = 0.07f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 2.67f, escX = 1.015f, escY = 1.01f, rot = 2.977f, ghost = 0.07f, hurt = HURT_PE),
@@ -9277,8 +10291,8 @@ val CLIP_NUSCAS_SOCO_GIRATORIO by lazy { ClipAnim("nuscasSocoGiratorio", listOf(
 val CLIP_NUSCAS_SOCO_BAIXO by lazy { ClipAnim("nuscasSocoBaixo", listOf(
     QuadroAnim("agachar2", 1, dx = -3f, dy = 2f, escY = 1.075f, rot = 2f),
     QuadroAnim("agachar2", 1, dx = -4.504f, dy = 2.4f, escX = 1.003f, escY = 1.07f, rot = 2.8f, smear = 0.024f),
-    QuadroAnim("agachar2", 1, dx = -6.002f, dy = 2.8f, escX = 1.008f, escY = 1.065f, rot = 3.6f, smear = 0.054f),
-    QuadroAnim("agachar2", 1, dx = -7.45f, dy = 3.2f, escX = 1.012f, escY = 1.06f, rot = 4.4f, smear = 0.086f),
+    QuadroAnim("agachar3", 1, dx = -6.002f, dy = 2.8f, escX = 1.008f, escY = 1.1150f, rot = 3.6f, smear = 0.054f),
+    QuadroAnim("agachar3", 1, dx = -7.45f, dy = 3.2f, escX = 1.012f, escY = 1.1098f, rot = 4.4f, smear = 0.086f),
     QuadroAnim("agachar2", 1, dx = -8.8f, dy = 3.6f, escX = 1.017f, escY = 1.055f, rot = 5.2f, smear = 0.118f),
     QuadroAnim("agachar2", 1, dx = -10f, dy = 4f, escX = 1.02f, escY = 1.05f, rot = 6f, smear = 0.15f),
     QuadroAnim("agachar2", 1, dx = 16f, dy = 6f, escX = 1.05f, escY = 1.062f, rot = 10f, smear = 1f, ghost = 0.35f, hurt = HURT_PE.copy(x = -46f, h = 306f), hit = HIT_SOCO),
@@ -9287,15 +10301,15 @@ val CLIP_NUSCAS_SOCO_BAIXO by lazy { ClipAnim("nuscasSocoBaixo", listOf(
     QuadroAnim("agachar2", 1, dx = 12.12f, dy = 5.25f, escX = 1.028f, escY = 1.072f, rot = 7.75f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 307f), hit = HIT_SOCO2),
     QuadroAnim("agachar2", 1, dx = 11f, dy = 5f, escX = 1.02f, escY = 1.075f, rot = 7f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 308f), hit = HIT_SOCO2),
     QuadroAnim("agachar2", 1, dx = 7f, dy = 4f, escX = 1.015f, escY = 1.075f, rot = 5f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("agachar2", 1, dx = 5.88f, dy = 3.333f, escX = 1.013f, escY = 1.087f, rot = 4.167f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("agachar2", 1, dx = 4.25f, dy = 2.667f, escX = 1.01f, escY = 1.1f, rot = 3.333f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
+    QuadroAnim("agachar3", 1, dx = 5.88f, dy = 3.333f, escX = 1.013f, escY = 1.1381f, rot = 4.167f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
+    QuadroAnim("agachar3", 1, dx = 4.25f, dy = 2.667f, escX = 1.01f, escY = 1.1517f, rot = 3.333f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("agachar2", 1, dx = 2.5f, dy = 2f, escX = 1.006f, escY = 1.113f, rot = 2.5f, smear = 0.09f, ghost = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("idle2", 1, dx = 1f, dy = 1f, escY = 0.93f, rot = 0.5f)), loop = false) }
 // Soco aereo: encolhe no ar e gira o punho descendo
 val CLIP_NUSCAS_SOCO_AEREO by lazy { ClipAnim("nuscasSocoAereo", listOf(
     QuadroAnim("pular2", 1, dx = -3f, dy = -3f, escY = 1.049f, rot = -4f),
-    QuadroAnim("pular2", 1, dx = -4.504f, dy = -2.6f, escX = 1.003f, escY = 1.046f, rot = -4.8f, smear = 0.024f),
-    QuadroAnim("pular2", 1, dx = -6.002f, dy = -2.2f, escX = 1.008f, escY = 1.044f, rot = -5.6f, smear = 0.054f),
+    QuadroAnim("pular", 1, dx = -4.504f, dy = -2.6f, escX = 1.003f, escY = 1.0984f, rot = -4.8f, smear = 0.024f),
+    QuadroAnim("pular", 1, dx = -6.002f, dy = -2.2f, escX = 1.008f, escY = 1.0963f, rot = -5.6f, smear = 0.054f),
     QuadroAnim("pular2", 1, dx = -7.45f, dy = -1.8f, escX = 1.012f, escY = 1.041f, rot = -6.4f, smear = 0.086f),
     QuadroAnim("pular2", 1, dx = -8.8f, dy = -1.4f, escX = 1.017f, escY = 1.039f, rot = -7.2f, smear = 0.118f),
     QuadroAnim("pular2", 1, dx = -10f, dy = -1f, escX = 1.02f, escY = 1.037f, rot = -8f, smear = 0.15f),
@@ -9305,8 +10319,8 @@ val CLIP_NUSCAS_SOCO_AEREO by lazy { ClipAnim("nuscasSocoAereo", listOf(
     QuadroAnim("soco", 1, dx = 12.12f, dy = 3.75f, escX = 1.028f, escY = 0.97f, rot = 6f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 307f), hit = HIT_SOCO2),
     QuadroAnim("soco", 1, dx = 11f, dy = 5f, escX = 1.02f, escY = 0.967f, rot = 5f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 308f), hit = HIT_SOCO2),
     QuadroAnim("pular2", 1, dx = 7f, dy = 3f, escX = 1.015f, escY = 1.049f, rot = 3f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("pular2", 1, dx = 5.88f, dy = 2.375f, escX = 1.013f, escY = 1.046f, rot = 2.375f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("pular2", 1, dx = 4.25f, dy = 1.75f, escX = 1.01f, escY = 1.043f, rot = 1.75f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
+    QuadroAnim("pular6", 1, dx = 5.88f, dy = 2.375f, escX = 1.013f, escY = 1.0600f, rot = 2.375f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
+    QuadroAnim("pular6", 1, dx = 4.25f, dy = 1.75f, escX = 1.01f, escY = 1.0569f, rot = 1.75f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("pular2", 1, dx = 2.5f, dy = 1.125f, escX = 1.006f, escY = 1.04f, rot = 1.125f, smear = 0.09f, ghost = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("pular2", 1, dx = 1f, dy = 0.5f, escY = 1.037f, rot = 0.5f)), loop = false) }
 // Chute Rodado: joelho arma o giro e a perna varre alto (troca de lado no acerto)
@@ -9333,8 +10347,8 @@ val CLIP_NUSCAS_CHUTE_RODADO by lazy { ClipAnim("nuscasChuteRodado", listOf(
 val CLIP_NUSCAS_RASTEIRA by lazy { ClipAnim("nuscasRasteira", listOf(
     QuadroAnim("agachar2", 1, dx = -2f, dy = 2f, escY = 1.075f, rot = 2f),
     QuadroAnim("agachar2", 1, dx = -3.253f, dy = 2.333f, escX = 1.003f, escY = 1.071f, rot = 2.833f, smear = 0.02f),
-    QuadroAnim("agachar2", 1, dx = -4.503f, dy = 2.667f, escX = 1.006f, escY = 1.067f, rot = 3.667f, smear = 0.043f),
-    QuadroAnim("agachar2", 1, dx = -5.75f, dy = 3f, escX = 1.01f, escY = 1.062f, rot = 4.5f, smear = 0.07f),
+    QuadroAnim("agachar3", 1, dx = -4.503f, dy = 2.667f, escX = 1.006f, escY = 1.1171f, rot = 3.667f, smear = 0.043f),
+    QuadroAnim("agachar3", 1, dx = -5.75f, dy = 3f, escX = 1.01f, escY = 1.1119f, rot = 4.5f, smear = 0.07f),
     QuadroAnim("agachar2", 1, dx = -6.917f, dy = 3.333f, escX = 1.014f, escY = 1.058f, rot = 5.333f, smear = 0.097f),
     QuadroAnim("agachar2", 1, dx = -8f, dy = 3.667f, escX = 1.017f, escY = 1.054f, rot = 6.167f, smear = 0.123f),
     QuadroAnim("agachar2", 1, dx = -9f, dy = 4f, escX = 1.02f, escY = 1.05f, rot = 7f, smear = 0.15f),
@@ -9344,16 +10358,16 @@ val CLIP_NUSCAS_RASTEIRA by lazy { ClipAnim("nuscasRasteira", listOf(
     QuadroAnim("agachar2", 1, dx = 10.12f, dy = 6.25f, escX = 1.026f, escY = 1.072f, rot = 8.75f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 305f), hit = HIT_CHUTE2),
     QuadroAnim("agachar2", 1, dx = 9f, dy = 6f, escX = 1.02f, escY = 1.075f, rot = 8f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 306f), hit = HIT_CHUTE2),
     QuadroAnim("agachar2", 1, dx = 6f, dy = 5f, escX = 1.015f, escY = 1.075f, rot = 6f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("agachar2", 1, dx = 5.104f, dy = 4.375f, escX = 1.013f, escY = 1.084f, rot = 5.25f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("agachar2", 1, dx = 4.052f, dy = 3.75f, escX = 1.011f, escY = 1.094f, rot = 4.5f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("agachar3", 1, dx = 5.104f, dy = 4.375f, escX = 1.013f, escY = 1.1349f, rot = 5.25f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
+    QuadroAnim("agachar3", 1, dx = 4.052f, dy = 3.75f, escX = 1.011f, escY = 1.1454f, rot = 4.5f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("agachar2", 1, dx = 2.948f, dy = 3.125f, escX = 1.008f, escY = 1.103f, rot = 3.75f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("agachar2", 1, dx = 1.896f, dy = 2.5f, escX = 1.005f, escY = 1.113f, rot = 3f, smear = 0.072f, ghost = 0.04f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("idle2", 1, dx = 1f, dy = 1f, escY = 0.93f, rot = 0.5f)), loop = false) }
 // Chute aereo: encolhe no ar e roda a perna descendo
 val CLIP_NUSCAS_CHUTE_AEREO by lazy { ClipAnim("nuscasChuteAereo", listOf(
     QuadroAnim("pular2", 1, dx = -2f, dy = -3f, escY = 1.049f, rot = -3f),
-    QuadroAnim("pular2", 1, dx = -3.253f, dy = -2.667f, escX = 1.003f, escY = 1.047f, rot = -3.833f, smear = 0.02f),
-    QuadroAnim("pular2", 1, dx = -4.503f, dy = -2.333f, escX = 1.006f, escY = 1.045f, rot = -4.667f, smear = 0.043f),
+    QuadroAnim("pular", 1, dx = -3.253f, dy = -2.667f, escX = 1.003f, escY = 1.0994f, rot = -3.833f, smear = 0.02f),
+    QuadroAnim("pular", 1, dx = -4.503f, dy = -2.333f, escX = 1.006f, escY = 1.0973f, rot = -4.667f, smear = 0.043f),
     QuadroAnim("pular2", 1, dx = -5.75f, dy = -2f, escX = 1.01f, escY = 1.043f, rot = -5.5f, smear = 0.07f),
     QuadroAnim("pular2", 1, dx = -6.917f, dy = -1.667f, escX = 1.014f, escY = 1.041f, rot = -6.333f, smear = 0.097f),
     QuadroAnim("pular2", 1, dx = -8f, dy = -1.333f, escX = 1.017f, escY = 1.039f, rot = -7.167f, smear = 0.123f),
@@ -9365,8 +10379,8 @@ val CLIP_NUSCAS_CHUTE_AEREO by lazy { ClipAnim("nuscasChuteAereo", listOf(
     QuadroAnim("chute", 1, dx = 9f, dy = 3f, escX = 1.02f, escY = 0.927f, rot = 6f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 306f), hit = HIT_CHUTE2),
     QuadroAnim("pular2", 1, dx = 6f, dy = 2f, escX = 1.015f, escY = 1.049f, rot = 4f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
     QuadroAnim("pular2", 1, dx = 5.104f, dy = 1.7f, escX = 1.013f, escY = 1.046f, rot = 3.3f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("pular2", 1, dx = 4.052f, dy = 1.4f, escX = 1.011f, escY = 1.044f, rot = 2.6f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
-    QuadroAnim("pular2", 1, dx = 2.948f, dy = 1.1f, escX = 1.008f, escY = 1.041f, rot = 1.9f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("pular6", 1, dx = 4.052f, dy = 1.4f, escX = 1.011f, escY = 1.0579f, rot = 2.6f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("pular6", 1, dx = 2.948f, dy = 1.1f, escX = 1.008f, escY = 1.0549f, rot = 1.9f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("pular2", 1, dx = 1.896f, dy = 0.8f, escX = 1.005f, escY = 1.039f, rot = 1.2f, smear = 0.072f, ghost = 0.04f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("pular2", 1, dx = 1f, dy = 0.5f, escY = 1.037f, rot = 0.5f)), loop = false) }
 // Empurrao CD: fecha a guarda e joga o corpo girando pra frente
@@ -9900,9 +10914,9 @@ val CLIP_AGACHAR_NUSCAS by lazy { ClipAnim("agacharNuscas", listOf(
     QuadroAnim("agachar2", 1, dy = -1.56f, escY = 0.999f, rot = 2.847f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = -1.837f, escY = 0.996f, rot = 3.012f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = -1.866f, escY = 0.995f, rot = 2.888f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = -2.067f, escY = 0.992f, rot = 2.747f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = -2.038f, escY = 0.99f, rot = 2.422f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = -2.383f, escY = 0.984f, rot = 2.316f, hurt = HURT_AGACHADO.copy(h = 198f)),
+    QuadroAnim("agachar3", 1, dy = -2.067f, escY = 0.992f, rot = 2.747f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = -2.038f, escY = 0.99f, rot = 2.422f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = -2.383f, escY = 0.984f, rot = 2.316f, hurt = HURT_AGACHADO.copy(h = 198f)),
     QuadroAnim("agachar", 1, dy = -1.834f, escY = 0.988f, rot = 1.752f, hurt = HURT_AGACHADO.copy(h = 198f)),
     QuadroAnim("agachar", 1, dy = -1.613f, escY = 0.989f, rot = 1.488f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = -1.365f, escY = 0.991f, rot = 1.34f, hurt = HURT_AGACHADO.copy(h = 202f)),
@@ -9945,10 +10959,10 @@ val CLIP_LEVANTAR_NUSCAS by lazy { ClipAnim("levantarNuscas", listOf(
     QuadroAnim("cair5", 1, dy = -2.117f, escY = 0.933f, rot = -0.564f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("cair5", 1, dy = -2.402f, escY = 0.936f, rot = -0.332f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("cair5", 1, dy = -2.623f, escY = 0.939f, rot = -0.191f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -2.779f, escY = 0.942f, rot = -0.135f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -2.876f, escY = 0.945f, rot = -0.153f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -2.926f, escY = 0.948f, rot = -0.235f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -2.944f, escY = 0.952f, rot = -0.364f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = -2.779f, escY = 0.942f, rot = -0.135f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = -2.876f, escY = 0.945f, rot = -0.153f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = -2.926f, escY = 0.948f, rot = -0.235f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = -2.944f, escY = 0.952f, rot = -0.364f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("levantar", 1, dy = -2.951f, escY = 0.955f, rot = -0.508f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("levantar", 1, dy = -2.964f, escY = 0.958f, rot = -0.631f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("levantar", 1, dy = -3.009f, escY = 0.961f, rot = -0.713f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
@@ -10098,12 +11112,12 @@ val CLIP_DESCER_NUSCAS by lazy { ClipAnim("descerNuscas", listOf(
     QuadroAnim("agachar2", 1, dy = 0.61f, escX = 1.015f, escY = 1.024f, rot = 6.11f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar2", 1, dy = 1.11f, escX = 1.02f, escY = 0.984f, rot = 5.56f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar", 1, dy = 1.187f, escX = 1.02f, escY = 1.034f, rot = 4.701f, ghost = 0.05f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, dy = 0.326f, escX = 1.01f, escY = 0.994f, rot = 3.044f, ghost = 0.03f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, dy = -0.5f, escY = 1.004f, rot = 1.8f, hurt = HURT_AGACHADO)), loop = false) }
+    QuadroAnim("agachar3", 1, dy = 0.326f, escX = 1.01f, escY = 0.994f, rot = 3.044f, ghost = 0.03f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, dy = -0.5f, escY = 1.004f, rot = 1.8f, hurt = HURT_AGACHADO)), loop = false) }
 // subirNuscas: sobe desenrolando
 val CLIP_SUBIR_NUSCAS by lazy { ClipAnim("subirNuscas", listOf(
-    QuadroAnim("agachar", 1, dy = -1f, escY = 1.004f, rot = -1.2f, hurt = HURT_PE),
-    QuadroAnim("agachar", 1, dy = -0.26f, escX = 1.01f, escY = 0.994f, rot = 0.044f, ghost = 0.03f, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, dy = -1f, escY = 1.004f, rot = -1.2f, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, dy = -0.26f, escX = 1.01f, escY = 0.994f, rot = 0.044f, ghost = 0.03f, hurt = HURT_PE),
     QuadroAnim("agachar", 1, dy = 0.531f, escX = 1.02f, escY = 1.034f, rot = 1.701f, ghost = 0.05f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 0.415f, escX = 1.02f, escY = 0.984f, rot = 2.56f, ghost = 0.07f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = -0.085f, escX = 1.015f, escY = 1.024f, rot = 3.11f, ghost = 0.07f, hurt = HURT_PE),
@@ -10371,8 +11385,8 @@ val CLIP_ALEX_SOCO_PRECISO by lazy { ClipAnim("alexSocoPreciso", listOf(
 val CLIP_ALEX_SOCO_BAIXO by lazy { ClipAnim("alexSocoBaixo", listOf(
     QuadroAnim("agachar2", 1, dx = -3f, dy = 2f, escY = 1.075f, rot = 2f),
     QuadroAnim("agachar2", 1, dx = -4.504f, dy = 2.4f, escX = 1.003f, escY = 1.07f, rot = 2.6f, smear = 0.024f),
-    QuadroAnim("agachar2", 1, dx = -6.002f, dy = 2.8f, escX = 1.008f, escY = 1.065f, rot = 3.2f, smear = 0.054f),
-    QuadroAnim("agachar2", 1, dx = -7.45f, dy = 3.2f, escX = 1.012f, escY = 1.06f, rot = 3.8f, smear = 0.086f),
+    QuadroAnim("agachar3", 1, dx = -6.002f, dy = 2.8f, escX = 1.008f, escY = 1.1150f, rot = 3.2f, smear = 0.054f),
+    QuadroAnim("agachar3", 1, dx = -7.45f, dy = 3.2f, escX = 1.012f, escY = 1.1098f, rot = 3.8f, smear = 0.086f),
     QuadroAnim("agachar2", 1, dx = -8.8f, dy = 3.6f, escX = 1.017f, escY = 1.055f, rot = 4.4f, smear = 0.118f),
     QuadroAnim("agachar2", 1, dx = -10f, dy = 4f, escX = 1.02f, escY = 1.05f, rot = 5f, smear = 0.15f),
     QuadroAnim("agachar2", 1, dx = 16f, dy = 6f, escX = 1.05f, escY = 1.062f, rot = 9f, smear = 1f, ghost = 0.35f, hurt = HURT_PE.copy(x = -46f, h = 306f), hit = HIT_SOCO),
@@ -10381,15 +11395,15 @@ val CLIP_ALEX_SOCO_BAIXO by lazy { ClipAnim("alexSocoBaixo", listOf(
     QuadroAnim("agachar2", 1, dx = 12.12f, dy = 5f, escX = 1.028f, escY = 1.081f, rot = 6f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 307f), hit = HIT_SOCO2),
     QuadroAnim("agachar2", 1, dx = 11f, dy = 4f, escX = 1.02f, escY = 1.087f, rot = 5f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 308f), hit = HIT_SOCO2),
     QuadroAnim("agachar2", 1, dx = 7f, dy = 3.5f, escX = 1.015f, escY = 1.095f, rot = 4.25f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("agachar2", 1, dx = 5.88f, dy = 3f, escX = 1.013f, escY = 1.103f, rot = 3.5f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("agachar2", 1, dx = 4.25f, dy = 2.5f, escX = 1.01f, escY = 1.111f, rot = 2.75f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
+    QuadroAnim("agachar3", 1, dx = 5.88f, dy = 3f, escX = 1.013f, escY = 1.1548f, rot = 3.5f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
+    QuadroAnim("agachar3", 1, dx = 4.25f, dy = 2.5f, escX = 1.01f, escY = 1.1632f, rot = 2.75f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("agachar2", 1, dx = 2.5f, dy = 2f, escX = 1.006f, escY = 1.119f, rot = 2f, smear = 0.09f, ghost = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("idle2", 1, dx = 1f, escY = 0.939f, rot = 0.5f)), loop = false) }
 // Soco aereo: encolhe no ar, estica o punho e volta encolhido
 val CLIP_ALEX_SOCO_AEREO by lazy { ClipAnim("alexSocoAereo", listOf(
     QuadroAnim("pular2", 1, dx = -3f, escY = 1.049f, rot = -3f),
-    QuadroAnim("pular2", 1, dx = -4.504f, dy = -0.4f, escX = 1.003f, escY = 1.046f, rot = -3.6f, smear = 0.024f),
-    QuadroAnim("pular2", 1, dx = -6.002f, dy = -0.8f, escX = 1.008f, escY = 1.044f, rot = -4.2f, smear = 0.054f),
+    QuadroAnim("pular", 1, dx = -4.504f, dy = -0.4f, escX = 1.003f, escY = 1.0984f, rot = -3.6f, smear = 0.024f),
+    QuadroAnim("pular", 1, dx = -6.002f, dy = -0.8f, escX = 1.008f, escY = 1.0963f, rot = -4.2f, smear = 0.054f),
     QuadroAnim("pular2", 1, dx = -7.45f, dy = -1.2f, escX = 1.012f, escY = 1.041f, rot = -4.8f, smear = 0.086f),
     QuadroAnim("pular2", 1, dx = -8.8f, dy = -1.6f, escX = 1.017f, escY = 1.039f, rot = -5.4f, smear = 0.118f),
     QuadroAnim("pular2", 1, dx = -10f, dy = -2f, escX = 1.02f, escY = 1.037f, rot = -6f, smear = 0.15f),
@@ -10399,8 +11413,8 @@ val CLIP_ALEX_SOCO_AEREO by lazy { ClipAnim("alexSocoAereo", listOf(
     QuadroAnim("soco", 1, dx = 12.12f, dy = -1f, escX = 1.028f, escY = 0.984f, rot = 4.5f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 307f), hit = HIT_SOCO2),
     QuadroAnim("soco", 1, dx = 11f, escX = 1.02f, escY = 0.978f, rot = 4f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 308f), hit = HIT_SOCO2),
     QuadroAnim("pular2", 1, dx = 7f, escX = 1.015f, escY = 1.088f, rot = 3.25f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("pular2", 1, dx = 5.88f, escX = 1.013f, escY = 1.079f, rot = 2.5f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("pular2", 1, dx = 4.25f, escX = 1.01f, escY = 1.07f, rot = 1.75f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
+    QuadroAnim("pular6", 1, dx = 5.88f, escX = 1.013f, escY = 1.0934f, rot = 2.5f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
+    QuadroAnim("pular6", 1, dx = 4.25f, escX = 1.01f, escY = 1.0843f, rot = 1.75f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("pular2", 1, dx = 2.5f, escX = 1.006f, escY = 1.061f, rot = 1f, smear = 0.09f, ghost = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("pular2", 1, dx = 1f, escY = 1.049f)), loop = false) }
 // Chute Baixo Preciso: perna varre baixa, tronco contido (poser, sem exagero)
@@ -10427,8 +11441,8 @@ val CLIP_ALEX_CHUTE_BAIXO by lazy { ClipAnim("alexChuteBaixo", listOf(
 val CLIP_ALEX_RASTEIRA by lazy { ClipAnim("alexRasteira", listOf(
     QuadroAnim("agachar2", 1, dx = -2f, dy = 2f, escY = 1.075f, rot = 3f),
     QuadroAnim("agachar2", 1, dx = -3.253f, dy = 2.333f, escX = 1.003f, escY = 1.071f, rot = 3.5f, smear = 0.02f),
-    QuadroAnim("agachar2", 1, dx = -4.503f, dy = 2.667f, escX = 1.006f, escY = 1.067f, rot = 4f, smear = 0.043f),
-    QuadroAnim("agachar2", 1, dx = -5.75f, dy = 3f, escX = 1.01f, escY = 1.062f, rot = 4.5f, smear = 0.07f),
+    QuadroAnim("agachar3", 1, dx = -4.503f, dy = 2.667f, escX = 1.006f, escY = 1.1171f, rot = 4f, smear = 0.043f),
+    QuadroAnim("agachar3", 1, dx = -5.75f, dy = 3f, escX = 1.01f, escY = 1.1119f, rot = 4.5f, smear = 0.07f),
     QuadroAnim("agachar2", 1, dx = -6.917f, dy = 3.333f, escX = 1.014f, escY = 1.058f, rot = 5f, smear = 0.097f),
     QuadroAnim("agachar2", 1, dx = -8f, dy = 3.667f, escX = 1.017f, escY = 1.054f, rot = 5.5f, smear = 0.123f),
     QuadroAnim("agachar2", 1, dx = -9f, dy = 4f, escX = 1.02f, escY = 1.05f, rot = 6f, smear = 0.15f),
@@ -10438,16 +11452,16 @@ val CLIP_ALEX_RASTEIRA by lazy { ClipAnim("alexRasteira", listOf(
     QuadroAnim("chute", 1, dx = 10.12f, dy = 8f, escX = 1.026f, escY = 0.906f, rot = 6f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 305f), hit = HIT_CHUTE2),
     QuadroAnim("chute", 1, dx = 9f, dy = 7f, escX = 1.02f, escY = 0.911f, rot = 5f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 306f), hit = HIT_CHUTE2),
     QuadroAnim("agachar2", 1, dx = 6f, dy = 6.2f, escX = 1.015f, escY = 1.099f, rot = 4.4f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("agachar2", 1, dx = 5.104f, dy = 5.4f, escX = 1.013f, escY = 1.104f, rot = 3.8f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("agachar2", 1, dx = 4.052f, dy = 4.6f, escX = 1.011f, escY = 1.109f, rot = 3.2f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("agachar3", 1, dx = 5.104f, dy = 5.4f, escX = 1.013f, escY = 1.1558f, rot = 3.8f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
+    QuadroAnim("agachar3", 1, dx = 4.052f, dy = 4.6f, escX = 1.011f, escY = 1.1611f, rot = 3.2f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("agachar2", 1, dx = 2.948f, dy = 3.8f, escX = 1.008f, escY = 1.114f, rot = 2.6f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("agachar2", 1, dx = 1.896f, dy = 3f, escX = 1.005f, escY = 1.119f, rot = 2f, smear = 0.072f, ghost = 0.04f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("idle2", 1, dx = 1f, escY = 0.939f, rot = 0.5f)), loop = false) }
 // Chute aereo: encolhe, estica a perna no ar e assenta encolhido
 val CLIP_ALEX_CHUTE_AEREO by lazy { ClipAnim("alexChuteAereo", listOf(
     QuadroAnim("pular2", 1, dx = -2f, escY = 1.049f, rot = -3f),
-    QuadroAnim("pular2", 1, dx = -3.253f, dy = -0.333f, escX = 1.003f, escY = 1.047f, rot = -3.5f, smear = 0.02f),
-    QuadroAnim("pular2", 1, dx = -4.503f, dy = -0.667f, escX = 1.006f, escY = 1.045f, rot = -4f, smear = 0.043f),
+    QuadroAnim("pular", 1, dx = -3.253f, dy = -0.333f, escX = 1.003f, escY = 1.0994f, rot = -3.5f, smear = 0.02f),
+    QuadroAnim("pular", 1, dx = -4.503f, dy = -0.667f, escX = 1.006f, escY = 1.0973f, rot = -4f, smear = 0.043f),
     QuadroAnim("pular2", 1, dx = -5.75f, dy = -1f, escX = 1.01f, escY = 1.043f, rot = -4.5f, smear = 0.07f),
     QuadroAnim("pular2", 1, dx = -6.917f, dy = -1.333f, escX = 1.014f, escY = 1.041f, rot = -5f, smear = 0.097f),
     QuadroAnim("pular2", 1, dx = -8f, dy = -1.667f, escX = 1.017f, escY = 1.039f, rot = -5.5f, smear = 0.123f),
@@ -10459,8 +11473,8 @@ val CLIP_ALEX_CHUTE_AEREO by lazy { ClipAnim("alexChuteAereo", listOf(
     QuadroAnim("chute", 1, dx = 9f, dy = 1f, escX = 1.02f, escY = 0.938f, rot = 5f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 306f), hit = HIT_CHUTE2),
     QuadroAnim("pular2", 1, dx = 6f, dy = 0.8f, escX = 1.015f, escY = 1.09f, rot = 4.2f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
     QuadroAnim("pular2", 1, dx = 5.104f, dy = 0.6f, escX = 1.013f, escY = 1.083f, rot = 3.4f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("pular2", 1, dx = 4.052f, dy = 0.4f, escX = 1.011f, escY = 1.076f, rot = 2.6f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
-    QuadroAnim("pular2", 1, dx = 2.948f, dy = 0.2f, escX = 1.008f, escY = 1.068f, rot = 1.8f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("pular6", 1, dx = 4.052f, dy = 0.4f, escX = 1.011f, escY = 1.0904f, rot = 2.6f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("pular6", 1, dx = 2.948f, dy = 0.2f, escX = 1.008f, escY = 1.0823f, rot = 1.8f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("pular2", 1, dx = 1.896f, escX = 1.005f, escY = 1.061f, rot = 1f, smear = 0.072f, ghost = 0.04f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("pular2", 1, dx = 1f, escY = 1.049f)), loop = false) }
 // Empurrao CD: entra correndo de ombro/punho e empurra seco
@@ -11079,9 +12093,9 @@ val CLIP_AGACHAR_ALEX by lazy { ClipAnim("agacharAlex", listOf(
     QuadroAnim("agachar2", 1, dy = 1.238f, escY = 0.965f, rot = 2.638f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = 0.912f, escY = 0.962f, rot = 2.947f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = 0.806f, escY = 0.961f, rot = 3.205f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = 0.515f, escY = 0.958f, rot = 3.576f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = 0.46f, escY = 0.956f, rot = 3.818f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = 0.053f, escY = 0.951f, rot = 4.175f, hurt = HURT_AGACHADO.copy(h = 198f)),
+    QuadroAnim("agachar3", 1, dy = 0.515f, escY = 0.958f, rot = 3.576f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = 0.46f, escY = 0.956f, rot = 3.818f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = 0.053f, escY = 0.951f, rot = 4.175f, hurt = HURT_AGACHADO.copy(h = 198f)),
     QuadroAnim("agachar", 1, dy = 0.575f, escY = 0.954f, rot = 3.972f, hurt = HURT_AGACHADO.copy(h = 198f)),
     QuadroAnim("agachar", 1, dy = 0.809f, escY = 0.955f, rot = 3.809f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = 1.106f, escY = 0.957f, rot = 3.515f, hurt = HURT_AGACHADO.copy(h = 202f)),
@@ -11154,13 +12168,13 @@ val CLIP_LEVANTAR_ALEX by lazy { ClipAnim("levantarAlex", listOf(
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("cair5", 1, dy = 0.235f, escY = 0.916f, rot = 0.239f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = 0.141f, escY = 0.919f, rot = 0.412f,
+    QuadroAnim("cair6", 1, dy = 0.141f, escY = 0.919f, rot = 0.412f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = 0.051f, escY = 0.922f, rot = 0.545f,
+    QuadroAnim("cair6", 1, dy = 0.051f, escY = 0.922f, rot = 0.545f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -0.048f, escY = 0.925f, rot = 0.629f,
+    QuadroAnim("cair6", 1, dy = -0.048f, escY = 0.925f, rot = 0.629f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -0.169f, escY = 0.929f, rot = 0.661f,
+    QuadroAnim("cair6", 1, dy = -0.169f, escY = 0.929f, rot = 0.661f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("levantar", 1, dy = -0.319f, escY = 0.932f, rot = 0.654f,
         hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
@@ -11320,12 +12334,12 @@ val CLIP_DESCER_ALEX by lazy { ClipAnim("descerAlex", listOf(
     QuadroAnim("agachar2", 1, dy = 4.19f, escX = 1.015f, escY = 0.989f, rot = 5.519f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar2", 1, dy = 4.83f, escX = 1.02f, escY = 0.951f, rot = 4.733f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar", 1, dy = 4.706f, escX = 1.02f, escY = 0.999f, rot = 3.847f, ghost = 0.05f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, dy = 3.412f, escX = 1.01f, escY = 0.96f, rot = 2.651f, ghost = 0.03f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, rot = 2.293f, escY = 0.97f, dy = 2.169f, hurt = HURT_AGACHADO)), loop = false) }
+    QuadroAnim("agachar3", 1, dy = 3.412f, escX = 1.01f, escY = 0.96f, rot = 2.651f, ghost = 0.03f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, rot = 2.293f, escY = 0.97f, dy = 2.169f, hurt = HURT_AGACHADO)), loop = false) }
 // subirAlex: sobe so ate a guarda baixa inclinada
 val CLIP_SUBIR_ALEX by lazy { ClipAnim("subirAlex", listOf(
-    QuadroAnim("agachar", 1, rot = 2.288f, escY = 0.985f, dy = 0.859f, hurt = HURT_PE),
-    QuadroAnim("agachar", 1, dy = 2.047f, escX = 1.01f, escY = 0.975f, rot = 3.147f, ghost = 0.03f, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, rot = 2.288f, escY = 0.985f, dy = 0.859f, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, dy = 2.047f, escX = 1.01f, escY = 0.975f, rot = 3.147f, ghost = 0.03f, hurt = HURT_PE),
     QuadroAnim("agachar", 1, dy = 3.351f, escX = 1.02f, escY = 1.015f, rot = 4.253f, ghost = 0.05f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 3.541f, escX = 1.02f, escY = 0.965f, rot = 4.525f, ghost = 0.07f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 2.974f, escX = 1.015f, escY = 1.005f, rot = 4.635f, ghost = 0.07f, hurt = HURT_PE),
@@ -11365,8 +12379,8 @@ val CLIP_DASH_FRENTE_ALEX by lazy { ClipAnim("dashFrenteAlex", listOf(
     QuadroAnim("correr2", 1, escY = 0.98f, dy = -1.16f, rot = 9.791f, smear = 0.12f, ghost = 0.10f, hurt = HURT_PE),
     QuadroAnim("correr3", 1, escY = 0.98f, dy = -1.947f, rot = 8.915f, smear = 0.08f, ghost = 0.08f, hurt = HURT_PE),
     QuadroAnim("correr4", 1, escY = 0.98f, dy = 0.249f, rot = 8.369f, smear = 0.05f, ghost = 0.06f, hurt = HURT_PE)), loop = false) }
-// fredaAlex: freia jogando o tronco pra tras, dramatico
-val CLIP_FREDA_ALEX by lazy { ClipAnim("fredaAlex", listOf(
+// freadaAlex: freia jogando o tronco pra tras, dramatico
+val CLIP_FREDA_ALEX by lazy { ClipAnim("freadaAlex", listOf(
     QuadroAnim("correr3", 1, escY = 0.985f, dy = 0.027f, rot = 1.652f, smear = 0.08f, ghost = 0.08f, hurt = HURT_PE),
     QuadroAnim("correr4", 1, escY = 0.985f, dy = -1.027f, rot = -0.656f, smear = 0.05f, ghost = 0.08f, hurt = HURT_PE),
     QuadroAnim("correr5", 1, dy = -0.218f, escY = 0.975f, rot = -3.4f, ghost = 0.07f, hurt = HURT_PE),
@@ -11619,8 +12633,8 @@ val CLIP_PIU_SOCO_BAIXO by lazy { ClipAnim("piuSocoBaixo", listOf(
 // Soco aereo: encolhe no ar, estica e recolhe saltitante
 val CLIP_PIU_SOCO_AEREO by lazy { ClipAnim("piuSocoAereo", listOf(
     QuadroAnim("pular2", 1, dx = -3f, dy = -2f, escY = 1.0490f, rot = -4f),
-    QuadroAnim("pular2", 1, dx = -4.504f, dy = -1.204f, escX = 1.003f, escY = 1.0460f, rot = -3.189f, smear = 0.024f),
-    QuadroAnim("pular2", 1, dx = -6.002f, dy = -0.345f, escX = 1.008f, escY = 1.0400f, rot = -4.937f, smear = 0.054f),
+    QuadroAnim("pular", 1, dx = -4.504f, dy = -1.204f, escX = 1.003f, escY = 1.0984f, rot = -3.189f, smear = 0.024f),
+    QuadroAnim("pular", 1, dx = -6.002f, dy = -0.345f, escX = 1.008f, escY = 1.0921f, rot = -4.937f, smear = 0.054f),
     QuadroAnim("pular2", 1, dx = -7.45f, dy = 0.247f, escX = 1.012f, escY = 1.0330f, rot = -8.063f, smear = 0.086f),
     QuadroAnim("pular2", 1, dx = -8.8f, dy = 0.38f, escX = 1.017f, escY = 1.0270f, rot = -9.811f, smear = 0.118f),
     QuadroAnim("pular2", 1, dx = -10f, escX = 1.02f, escY = 1.0240f, rot = -9f, smear = 0.15f),
@@ -11630,8 +12644,8 @@ val CLIP_PIU_SOCO_AEREO by lazy { ClipAnim("piuSocoAereo", listOf(
     QuadroAnim("p_rastro", 1, dx = 12.12f, dy = -1.065f, escX = 1.028f, escY = 0.9580f, rot = 7.149f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 307f), hit = HIT_SOCO2),
     QuadroAnim("p_rastro", 1, dx = 11f, dy = -1f, escX = 1.02f, escY = 0.9570f, rot = 7f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 308f), hit = HIT_SOCO2),
     QuadroAnim("pular2", 1, dx = 7f, escX = 1.015f, escY = 1.0490f, rot = 4f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("pular2", 1, dx = 5.88f, dy = 1.385f, escX = 1.013f, escY = 1.0460f, rot = 3.485f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("pular2", 1, dx = 4.25f, dy = 2.348f, escX = 1.01f, escY = 1.0400f, rot = -3.485f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
+    QuadroAnim("pular6", 1, dx = 5.88f, dy = 1.385f, escX = 1.013f, escY = 1.0600f, rot = 3.485f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
+    QuadroAnim("pular6", 1, dx = 4.25f, dy = 2.348f, escX = 1.01f, escY = 1.0539f, rot = -3.485f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("pular2", 1, dx = 2.5f, dy = 2f, escX = 1.006f, escY = 1.0370f, rot = -4f, smear = 0.09f, ghost = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("pular2", 1, dx = 1f, dy = 2f, escY = 1.0370f, rot = -2f)), loop = false) }
 // Chute Rodado Atrapalhado: gira o tronco, perna alta, tropeca
@@ -11658,8 +12672,8 @@ val CLIP_PIU_CHUTE_RODADO by lazy { ClipAnim("piuChuteRodado", listOf(
 val CLIP_PIU_RASTEIRA by lazy { ClipAnim("piuRasteira", listOf(
     QuadroAnim("agachar2", 1, dx = -2f, dy = 3f, escY = 1.113f, rot = -4f),
     QuadroAnim("agachar2", 1, dx = -3.253f, dy = 3.522f, escX = 1.003f, escY = 1.109f, rot = -3.43f, smear = 0.02f),
-    QuadroAnim("agachar2", 1, dx = -4.503f, dy = 4.297f, escX = 1.006f, escY = 1.1f, rot = -4.171f, smear = 0.043f),
-    QuadroAnim("agachar2", 1, dx = -5.75f, dy = 5.1f, escX = 1.01f, escY = 1.087f, rot = -6f, smear = 0.07f),
+    QuadroAnim("agachar3", 1, dx = -4.503f, dy = 4.297f, escX = 1.006f, escY = 1.1517f, rot = -4.171f, smear = 0.043f),
+    QuadroAnim("agachar3", 1, dx = -5.75f, dy = 5.1f, escX = 1.01f, escY = 1.1381f, rot = -6f, smear = 0.07f),
     QuadroAnim("agachar2", 1, dx = -6.917f, dy = 5.742f, escX = 1.014f, escY = 1.075f, rot = -7.829f, smear = 0.097f),
     QuadroAnim("agachar2", 1, dx = -8f, dy = 6.078f, escX = 1.017f, escY = 1.066f, rot = -8.57f, smear = 0.123f),
     QuadroAnim("agachar2", 1, dx = -9f, dy = 6f, escX = 1.02f, escY = 1.062f, rot = -8f, smear = 0.15f),
@@ -11669,16 +12683,16 @@ val CLIP_PIU_RASTEIRA by lazy { ClipAnim("piuRasteira", listOf(
     QuadroAnim("chute", 1, dx = 10.12f, dy = 8.95f, escX = 1.026f, escY = 0.929f, rot = 6.269f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 305f), hit = HIT_CHUTE2),
     QuadroAnim("chute", 1, dx = 9f, dy = 9f, escX = 1.02f, escY = 0.927f, rot = 6f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 306f), hit = HIT_CHUTE2),
     QuadroAnim("agachar2", 1, dx = 6f, dy = 6f, escX = 1.015f, escY = 1.062f, rot = 3f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("agachar2", 1, dx = 5.104f, dy = 6.097f, escX = 1.013f, escY = 1.07f, rot = 3.462f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("agachar2", 1, dx = 4.052f, dy = 5.3f, escX = 1.011f, escY = 1.087f, rot = 0f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("agachar3", 1, dx = 5.104f, dy = 6.097f, escX = 1.013f, escY = 1.1203f, rot = 3.462f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
+    QuadroAnim("agachar3", 1, dx = 4.052f, dy = 5.3f, escX = 1.011f, escY = 1.1381f, rot = 0f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("agachar2", 1, dx = 2.948f, dy = 4.034f, escX = 1.008f, escY = 1.105f, rot = -3.462f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("agachar2", 1, dx = 1.896f, dy = 3f, escX = 1.005f, escY = 1.113f, rot = -3f, smear = 0.072f, ghost = 0.04f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("idle2", 1, dx = 1f, dy = 1f, escY = 0.93f, rot = -1f)), loop = false) }
 // Chute aereo: recolhe, gira a perna no ar, encolhe de novo
 val CLIP_PIU_CHUTE_AEREO by lazy { ClipAnim("piuChuteAereo", listOf(
     QuadroAnim("pular2", 1, dx = -2f, dy = -2f, escY = 1.049f, rot = -5f),
-    QuadroAnim("pular2", 1, dx = -3.253f, dy = -1.352f, escX = 1.003f, escY = 1.047f, rot = -4.059f, smear = 0.02f),
-    QuadroAnim("pular2", 1, dx = -4.503f, dy = -0.615f, escX = 1.006f, escY = 1.042f, rot = -5.17f, smear = 0.043f),
+    QuadroAnim("pular", 1, dx = -3.253f, dy = -1.352f, escX = 1.003f, escY = 1.0994f, rot = -4.059f, smear = 0.02f),
+    QuadroAnim("pular", 1, dx = -4.503f, dy = -0.615f, escX = 1.006f, escY = 1.0942f, rot = -5.17f, smear = 0.043f),
     QuadroAnim("pular2", 1, dx = -5.75f, escX = 1.01f, escY = 1.037f, rot = -8f, smear = 0.07f),
     QuadroAnim("pular2", 1, dx = -6.917f, dy = 0.348f, escX = 1.014f, escY = 1.031f, rot = -10.83f, smear = 0.097f),
     QuadroAnim("pular2", 1, dx = -8f, dy = 0.352f, escX = 1.017f, escY = 1.026f, rot = -11.941f, smear = 0.123f),
@@ -11690,8 +12704,8 @@ val CLIP_PIU_CHUTE_AEREO by lazy { ClipAnim("piuChuteAereo", listOf(
     QuadroAnim("chute", 1, dx = 9f, dy = -2f, escX = 1.02f, escY = 0.917f, rot = 9f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 306f), hit = HIT_CHUTE2),
     QuadroAnim("pular2", 1, dx = 6f, escX = 1.015f, escY = 1.049f, rot = 5f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
     QuadroAnim("pular2", 1, dx = 5.104f, dy = 1.02f, escX = 1.013f, escY = 1.047f, rot = 5.438f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("pular2", 1, dx = 4.052f, dy = 2f, escX = 1.011f, escY = 1.043f, rot = 0f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
-    QuadroAnim("pular2", 1, dx = 2.948f, dy = 2.395f, escX = 1.008f, escY = 1.038f, rot = -5.438f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("pular6", 1, dx = 4.052f, dy = 2f, escX = 1.011f, escY = 1.0569f, rot = 0f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("pular6", 1, dx = 2.948f, dy = 2.395f, escX = 1.008f, escY = 1.0519f, rot = -5.438f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("pular2", 1, dx = 1.896f, dy = 2f, escX = 1.005f, escY = 1.037f, rot = -5f, smear = 0.072f, ghost = 0.04f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("pular2", 1, dx = 1f, dy = 2f, escY = 1.037f, rot = -2f)), loop = false) }
 // Empurrao CD: vem correndo bobo e empurra de punho/ombro
@@ -12224,9 +13238,9 @@ val CLIP_AGACHAR_PIU by lazy { ClipAnim("agacharPiu", listOf(
     QuadroAnim("agachar2", 1, dy = 1.117f, escY = 1.011f, rot = 1.904f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = 0.252f, escY = 1.01f, rot = 0.359f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = -1.198f, escY = 1.01f, rot = -0.514f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = -2.417f, escY = 1.006f, rot = 0.346f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = -2.193f, escY = 1.001f, rot = 2.108f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = -1.464f, escY = 0.992f, rot = 3.515f, hurt = HURT_AGACHADO.copy(h = 198f)),
+    QuadroAnim("agachar3", 1, dy = -2.417f, escY = 1.006f, rot = 0.346f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = -2.193f, escY = 1.001f, rot = 2.108f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = -1.464f, escY = 0.992f, rot = 3.515f, hurt = HURT_AGACHADO.copy(h = 198f)),
     QuadroAnim("agachar", 1, dy = -0.108f, escY = 0.993f, rot = 2.872f, hurt = HURT_AGACHADO.copy(h = 198f)),
     QuadroAnim("agachar", 1, dy = -0.212f, escY = 0.991f, rot = 1.197f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = -1.194f, escY = 0.992f, rot = -0.22f, hurt = HURT_AGACHADO.copy(h = 202f)),
@@ -12269,10 +13283,10 @@ val CLIP_LEVANTAR_PIU by lazy { ClipAnim("levantarPiu", listOf(
     QuadroAnim("cair5", 1, dy = 1.299f, escY = 0.934f, rot = -2.435f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("cair5", 1, dy = 0.096f, escY = 0.937f, rot = -4.286f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("cair5", 1, dy = -1.422f, escY = 0.939f, rot = -4.657f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -2.261f, escY = 0.941f, rot = -3.028f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -1.941f, escY = 0.942f, rot = -0.417f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = -0.86f, escY = 0.942f, rot = 1.378f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = 0.009f, escY = 0.944f, rot = 1.142f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = -2.261f, escY = 0.941f, rot = -3.028f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = -1.941f, escY = 0.942f, rot = -0.417f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = -0.86f, escY = 0.942f, rot = 1.378f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = 0.009f, escY = 0.944f, rot = 1.142f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("levantar", 1, dy = -0.146f, escY = 0.946f, rot = -0.828f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("levantar", 1, dy = -1.359f, escY = 0.949f, rot = -2.962f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("levantar", 1, dy = -2.868f, escY = 0.952f, rot = -3.606f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
@@ -12422,12 +13436,12 @@ val CLIP_DESCER_PIU by lazy { ClipAnim("descerPiu", listOf(
     QuadroAnim("agachar2", 1, dy = 0.811f, escX = 1.015f, escY = 1.025f, rot = 4.066f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar2", 1, dy = 2.633f, escX = 1.02f, escY = 0.986f, rot = 4.682f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar", 1, dy = 3.557f, escX = 1.02f, escY = 1.038f, rot = 3.568f, ghost = 0.05f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, dy = 2.234f, escX = 1.01f, escY = 1.001f, rot = 0.788f, ghost = 0.03f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, dy = -0.04f, escY = 1.015f, rot = -1.021f, hurt = HURT_AGACHADO)), loop = false) }
+    QuadroAnim("agachar3", 1, dy = 2.234f, escX = 1.01f, escY = 1.001f, rot = 0.788f, ghost = 0.03f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, dy = -0.04f, escY = 1.015f, rot = -1.021f, hurt = HURT_AGACHADO)), loop = false) }
 // subirPiu: sobe quicando do agachado
 val CLIP_SUBIR_PIU by lazy { ClipAnim("subirPiu", listOf(
-    QuadroAnim("agachar", 1, dy = 0.429f, escY = 1.009f, rot = -0.678f, hurt = HURT_PE),
-    QuadroAnim("agachar", 1, dy = 0.233f, escX = 1.01f, escY = 0.996f, rot = -0.435f, ghost = 0.03f, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, dy = 0.429f, escY = 1.009f, rot = -0.678f, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, dy = 0.233f, escX = 1.01f, escY = 0.996f, rot = -0.435f, ghost = 0.03f, hurt = HURT_PE),
     QuadroAnim("agachar", 1, dy = 0.926f, escX = 1.02f, escY = 1.035f, rot = 1.903f, ghost = 0.05f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 1.79f, escX = 1.02f, escY = 0.985f, rot = 4.106f, ghost = 0.07f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 2.531f, escX = 1.015f, escY = 1.028f, rot = 5.109f, ghost = 0.07f, hurt = HURT_PE),
@@ -12728,8 +13742,8 @@ val CLIP_MUSHI_PALMA_BAIXA by lazy { ClipAnim("mushiPalmaBaixa", listOf(
 // Palma aerea: encolhe no ar, palma desce, recolhe no ar
 val CLIP_MUSHI_PALMA_AEREA by lazy { ClipAnim("mushiPalmaAerea", listOf(
     QuadroAnim("pular2", 1, dx = -3f, dy = -2f, escY = 1.098f, rot = -4f),
-    QuadroAnim("pular2", 1, dx = -4.504f, dy = -1.792f, escX = 1.003f, escY = 1.095f, rot = -4.416f, smear = 0.024f),
-    QuadroAnim("pular2", 1, dx = -6.002f, dy = -1.296f, escX = 1.008f, escY = 1.089f, rot = -5.408f, smear = 0.054f),
+    QuadroAnim("pular", 1, dx = -4.504f, dy = -1.792f, escX = 1.003f, escY = 1.1498f, rot = -4.416f, smear = 0.024f),
+    QuadroAnim("pular", 1, dx = -6.002f, dy = -1.296f, escX = 1.008f, escY = 1.1435f, rot = -5.408f, smear = 0.054f),
     QuadroAnim("pular2", 1, dx = -7.45f, dy = -0.704f, escX = 1.012f, escY = 1.082f, rot = -6.592f, smear = 0.086f),
     QuadroAnim("pular2", 1, dx = -8.8f, dy = -0.208f, escX = 1.017f, escY = 1.076f, rot = -7.584f, smear = 0.118f),
     QuadroAnim("pular2", 1, dx = -10f, escX = 1.02f, escY = 1.073f, rot = -8f, smear = 0.15f),
@@ -12739,8 +13753,8 @@ val CLIP_MUSHI_PALMA_AEREA by lazy { ClipAnim("mushiPalmaAerea", listOf(
     QuadroAnim("m_palma", 1, dx = 12.12f, dy = -1.312f, escX = 1.028f, escY = 0.9780f, rot = 5.312f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 307f), hit = HIT_SOCO2),
     QuadroAnim("m_palma", 1, dx = 11f, dy = -1f, escX = 1.02f, escY = 0.9780f, rot = 5f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 308f), hit = HIT_SOCO2),
     QuadroAnim("pular2", 1, dx = 7f, dy = 1f, escX = 1.015f, escY = 1.098f, rot = 3f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("pular2", 1, dx = 5.88f, dy = 1.156f, escX = 1.013f, escY = 1.098f, rot = 2.219f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("pular2", 1, dx = 4.25f, dy = 1.5f, escX = 1.01f, escY = 1.098f, rot = 0.5f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
+    QuadroAnim("pular6", 1, dx = 5.88f, dy = 1.156f, escX = 1.013f, escY = 1.1127f, rot = 2.219f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
+    QuadroAnim("pular6", 1, dx = 4.25f, dy = 1.5f, escX = 1.01f, escY = 1.1127f, rot = 0.5f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("pular2", 1, dx = 2.5f, dy = 1.844f, escX = 1.006f, escY = 1.098f, rot = -1.219f, smear = 0.09f, ghost = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("pular2", 1, dx = 1f, dy = 2f, escY = 1.098f, rot = -2f)), loop = false) }
 // Chute de Judo: joelho arma, perna controlada, volta na base
@@ -12767,8 +13781,8 @@ val CLIP_MUSHI_CHUTE_JUDO by lazy { ClipAnim("mushiChuteJudo", listOf(
 val CLIP_MUSHI_RASTEIRA_JUDO by lazy { ClipAnim("mushiRasteiraJudo", listOf(
     QuadroAnim("agachar2", 1, dx = -2f, dy = 3f, escY = 1.1f, rot = -3f),
     QuadroAnim("agachar2", 1, dx = -3.253f, dy = 3.222f, escX = 1.003f, escY = 1.096f, rot = -3.37f, smear = 0.02f),
-    QuadroAnim("agachar2", 1, dx = -4.503f, dy = 3.778f, escX = 1.006f, escY = 1.087f, rot = -4.296f, smear = 0.043f),
-    QuadroAnim("agachar2", 1, dx = -5.75f, dy = 4.5f, escX = 1.01f, escY = 1.075f, rot = -5.5f, smear = 0.07f),
+    QuadroAnim("agachar3", 1, dx = -4.503f, dy = 3.778f, escX = 1.006f, escY = 1.1381f, rot = -4.296f, smear = 0.043f),
+    QuadroAnim("agachar3", 1, dx = -5.75f, dy = 4.5f, escX = 1.01f, escY = 1.1255f, rot = -5.5f, smear = 0.07f),
     QuadroAnim("agachar2", 1, dx = -6.917f, dy = 5.222f, escX = 1.014f, escY = 1.063f, rot = -6.704f, smear = 0.097f),
     QuadroAnim("agachar2", 1, dx = -8f, dy = 5.778f, escX = 1.017f, escY = 1.054f, rot = -7.63f, smear = 0.123f),
     QuadroAnim("agachar2", 1, dx = -9f, dy = 6f, escX = 1.02f, escY = 1.05f, rot = -8f, smear = 0.15f),
@@ -12778,16 +13792,16 @@ val CLIP_MUSHI_RASTEIRA_JUDO by lazy { ClipAnim("mushiRasteiraJudo", listOf(
     QuadroAnim("chute", 1, dx = 10.12f, dy = 9f, escX = 1.026f, escY = 0.896f, rot = 5.156f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 305f), hit = HIT_CHUTE2),
     QuadroAnim("chute", 1, dx = 9f, dy = 9f, escX = 1.02f, escY = 0.896f, rot = 5f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 306f), hit = HIT_CHUTE2),
     QuadroAnim("agachar2", 1, dx = 6f, dy = 6f, escX = 1.015f, escY = 1.062f, rot = 2f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("agachar2", 1, dx = 5.104f, dy = 5.48f, escX = 1.013f, escY = 1.069f, rot = 1.688f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("agachar2", 1, dx = 4.052f, dy = 4.24f, escX = 1.011f, escY = 1.085f, rot = 0.944f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("agachar3", 1, dx = 5.104f, dy = 5.48f, escX = 1.013f, escY = 1.1192f, rot = 1.688f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
+    QuadroAnim("agachar3", 1, dx = 4.052f, dy = 4.24f, escX = 1.011f, escY = 1.1360f, rot = 0.944f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("agachar2", 1, dx = 2.948f, dy = 2.76f, escX = 1.008f, escY = 1.103f, rot = 0.056f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("agachar2", 1, dx = 1.896f, dy = 1.52f, escX = 1.005f, escY = 1.119f, rot = -0.688f, smear = 0.072f, ghost = 0.04f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("idle", 1, dx = 1f, dy = 1f, escY = 0.9000f, rot = -1f)), loop = false) }
 // Chute aereo: encolhe, perna estica no ar, recolhe
 val CLIP_MUSHI_CHUTE_AEREO by lazy { ClipAnim("mushiChuteAereo", listOf(
     QuadroAnim("pular2", 1, dx = -2f, dy = -2f, escY = 1.098f, rot = -4f),
-    QuadroAnim("pular2", 1, dx = -3.253f, dy = -1.852f, escX = 1.003f, escY = 1.096f, rot = -4.296f, smear = 0.02f),
-    QuadroAnim("pular2", 1, dx = -4.503f, dy = -1.481f, escX = 1.006f, escY = 1.091f, rot = -5.037f, smear = 0.043f),
+    QuadroAnim("pular", 1, dx = -3.253f, dy = -1.852f, escX = 1.003f, escY = 1.1509f, rot = -4.296f, smear = 0.02f),
+    QuadroAnim("pular", 1, dx = -4.503f, dy = -1.481f, escX = 1.006f, escY = 1.1456f, rot = -5.037f, smear = 0.043f),
     QuadroAnim("pular2", 1, dx = -5.75f, dy = -1f, escX = 1.01f, escY = 1.085f, rot = -6f, smear = 0.07f),
     QuadroAnim("pular2", 1, dx = -6.917f, dy = -0.519f, escX = 1.014f, escY = 1.079f, rot = -6.963f, smear = 0.097f),
     QuadroAnim("pular2", 1, dx = -8f, dy = -0.148f, escX = 1.017f, escY = 1.075f, rot = -7.704f, smear = 0.123f),
@@ -12799,8 +13813,8 @@ val CLIP_MUSHI_CHUTE_AEREO by lazy { ClipAnim("mushiChuteAereo", listOf(
     QuadroAnim("chute", 1, dx = 9f, escX = 1.02f, escY = 0.948f, rot = 6f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 306f), hit = HIT_CHUTE2),
     QuadroAnim("pular2", 1, dx = 6f, dy = 2f, escX = 1.015f, escY = 1.098f, rot = 3f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
     QuadroAnim("pular2", 1, dx = 5.104f, dy = 2f, escX = 1.013f, escY = 1.098f, rot = 2.48f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("pular2", 1, dx = 4.052f, dy = 2f, escX = 1.011f, escY = 1.098f, rot = 1.24f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
-    QuadroAnim("pular2", 1, dx = 2.948f, dy = 2f, escX = 1.008f, escY = 1.098f, rot = -0.24f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("pular6", 1, dx = 4.052f, dy = 2f, escX = 1.011f, escY = 1.1127f, rot = 1.24f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("pular6", 1, dx = 2.948f, dy = 2f, escX = 1.008f, escY = 1.1127f, rot = -0.24f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("pular2", 1, dx = 1.896f, dy = 2f, escX = 1.005f, escY = 1.098f, rot = -1.48f, smear = 0.072f, ghost = 0.04f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("pular2", 1, dx = 1f, dy = 2f, escY = 1.098f, rot = -2f)), loop = false) }
 // Empurrao CD: vem correndo, empurra com a perna e a pegada, freia
@@ -13309,9 +14323,9 @@ val CLIP_AGACHAR_MUSHI by lazy { ClipAnim("agacharMushi", listOf(
     QuadroAnim("agachar2", 1, dy = 1.09f, escY = 0.984f, rot = -0.15f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = 1.032f, escY = 0.98f, rot = -0.089f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = 1.034f, escY = 0.978f, rot = -0.235f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = 0.84f, escY = 0.974f, rot = -0.344f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = 0.705f, escY = 0.973f, rot = -0.501f, hurt = HURT_AGACHADO.copy(h = 202f)),
-    QuadroAnim("agachar", 1, dy = 0.298f, escY = 0.968f, rot = -0.39f, hurt = HURT_AGACHADO.copy(h = 198f)),
+    QuadroAnim("agachar3", 1, dy = 0.84f, escY = 0.974f, rot = -0.344f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = 0.705f, escY = 0.973f, rot = -0.501f, hurt = HURT_AGACHADO.copy(h = 202f)),
+    QuadroAnim("agachar3", 1, dy = 0.298f, escY = 0.968f, rot = -0.39f, hurt = HURT_AGACHADO.copy(h = 198f)),
     QuadroAnim("agachar", 1, dy = 0.419f, escY = 0.973f, rot = -0.527f, hurt = HURT_AGACHADO.copy(h = 198f)),
     QuadroAnim("agachar", 1, dy = 0.378f, escY = 0.976f, rot = -0.413f, hurt = HURT_AGACHADO.copy(h = 202f)),
     QuadroAnim("agachar", 1, dy = 0.425f, escY = 0.979f, rot = -0.267f, hurt = HURT_AGACHADO.copy(h = 202f)),
@@ -13354,10 +14368,10 @@ val CLIP_LEVANTAR_MUSHI by lazy { ClipAnim("levantarMushi", listOf(
     QuadroAnim("cair5", 1, dy = 0.359f, escY = 0.925f, rot = -3.075f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("cair5", 1, dy = 0.304f, escY = 0.927f, rot = -2.789f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("cair5", 1, dy = 0.268f, escY = 0.93f, rot = -2.51f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = 0.239f, escY = 0.932f, rot = -2.272f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = 0.204f, escY = 0.934f, rot = -2.101f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = 0.152f, escY = 0.937f, rot = -2.017f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("levantar", 1, dy = 0.072f, escY = 0.941f, rot = -2.024f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = 0.239f, escY = 0.932f, rot = -2.272f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = 0.204f, escY = 0.934f, rot = -2.101f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = 0.152f, escY = 0.937f, rot = -2.017f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("cair6", 1, dy = 0.072f, escY = 0.941f, rot = -2.024f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("levantar", 1, dy = -0.041f, escY = 0.943f, rot = -2.099f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("levantar", 1, dy = -0.187f, escY = 0.946f, rot = -2.206f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("levantar", 1, dy = -0.368f, escY = 0.95f, rot = -2.311f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
@@ -13507,12 +14521,12 @@ val CLIP_DESCER_MUSHI by lazy { ClipAnim("descerMushi", listOf(
     QuadroAnim("agachar2", 1, dy = 3.228f, escX = 1.015f, escY = 1.008f, rot = 0.889f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar2", 1, dy = 3.525f, escX = 1.02f, escY = 0.969f, rot = 0.811f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar", 1, dy = 3.36f, escX = 1.02f, escY = 1.02f, rot = 0.834f, ghost = 0.05f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, dy = 2.553f, escX = 1.01f, escY = 0.983f, rot = 0.025f, ghost = 0.03f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, dy = 1.851f, escY = 0.994f, rot = -0.811f, hurt = HURT_AGACHADO)), loop = false) }
+    QuadroAnim("agachar3", 1, dy = 2.553f, escX = 1.01f, escY = 0.983f, rot = 0.025f, ghost = 0.03f, hurt = HURT_AGACHADO),
+    QuadroAnim("agachar3", 1, dy = 1.851f, escY = 0.994f, rot = -0.811f, hurt = HURT_AGACHADO)), loop = false) }
 // subirMushi: sobe da base baixa firme, sem impulso saltitante
 val CLIP_SUBIR_MUSHI by lazy { ClipAnim("subirMushi", listOf(
-    QuadroAnim("agachar", 1, dy = 1.698f, escY = 0.994f, rot = -0.717f, hurt = HURT_PE),
-    QuadroAnim("agachar", 1, dy = 2.535f, escX = 1.01f, escY = 0.982f, rot = -0.688f, ghost = 0.03f, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, dy = 1.698f, escY = 0.994f, rot = -0.717f, hurt = HURT_PE),
+    QuadroAnim("agachar3", 1, dy = 2.535f, escX = 1.01f, escY = 0.982f, rot = -0.688f, ghost = 0.03f, hurt = HURT_PE),
     QuadroAnim("agachar", 1, dy = 3.348f, escX = 1.02f, escY = 1.02f, rot = 0.234f, ghost = 0.05f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 3.378f, escX = 1.02f, escY = 0.97f, rot = 1.117f, ghost = 0.07f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 2.913f, escX = 1.015f, escY = 1.011f, rot = 1.867f, ghost = 0.07f, hurt = HURT_PE),
@@ -14020,6 +15034,50 @@ val CLIPS_ANIM by lazy { listOf(CLIP_IDLE, CLIP_ANDAR, CLIP_CORRER,
     CLIP_SAIR_GUARDA_AGACHADO_MUSHI,
     CLIP_CORRIDA_INICIO_MUSHI,
     CLIP_CORRIDA_INICIO_PARADO_MUSHI,
+    CLIP_ENTRADA_SOMBRA,
+    CLIP_TAUNT_SOMBRA,
+    CLIP_VITORIA_SOMBRA,
+    CLIP_MAX_SOMBRA,
+    CLIP_IDLE_SOMBRA,
+    CLIP_ANDAR_SOMBRA,
+    CLIP_CORRER_SOMBRA,
+    CLIP_PULAR_SOMBRA,
+    CLIP_APANHAR_SOMBRA,
+    CLIP_APANHAR_AEREO_SOMBRA,
+    CLIP_TONTO_SOMBRA,
+    CLIP_BLOQUEAR_SOMBRA,
+    CLIP_BLOQUEAR_AGACHADO_SOMBRA,
+    CLIP_AGACHAR_SOMBRA,
+    CLIP_CAIR_SOMBRA,
+    CLIP_LEVANTAR_SOMBRA,
+    CLIP_ROLAMENTO_SOMBRA,
+    CLIP_ESQUIVA_SOMBRA,
+    CLIP_REC_AEREA_SOMBRA,
+    CLIP_DASH_TRAS_SOMBRA,
+    CLIP_VIRAR_SOMBRA,
+    CLIP_VIRAR_AGACHADO_SOMBRA,
+    CLIP_VIRAR_DEFESA_SOMBRA,
+    CLIP_VIRAR_CORRIDA_SOMBRA,
+    CLIP_DESCER_SOMBRA,
+    CLIP_SUBIR_SOMBRA,
+    CLIP_DESCER_DEFESA_SOMBRA,
+    CLIP_SUBIR_DEFESA_SOMBRA,
+    CLIP_DASH_FRENTE_SOMBRA,
+    CLIP_FREDA_SOMBRA,
+    CLIP_PRE_PULO_SOMBRA,
+    CLIP_POUSO_SOMBRA,
+    CLIP_POUSO_CORRIDA_SOMBRA,
+    CLIP_POUSO_ANDAR_SOMBRA,
+    CLIP_POUSO_AGACHADO_SOMBRA,
+    CLIP_ANDAR_INICIO_SOMBRA,
+    CLIP_ANDAR_FIM_SOMBRA,
+    CLIP_ENTRAR_GUARDA_SOMBRA,
+    CLIP_SAIR_GUARDA_SOMBRA,
+    CLIP_SAIR_GUARDA_PASSO_SOMBRA,
+    CLIP_ENTRAR_GUARDA_AGACHADO_SOMBRA,
+    CLIP_SAIR_GUARDA_AGACHADO_SOMBRA,
+    CLIP_CORRIDA_INICIO_SOMBRA,
+    CLIP_CORRIDA_INICIO_PARADO_SOMBRA,
     CLIP_MAX) }
 
 
@@ -14549,7 +15607,7 @@ class EstadoEntrada {
 class JogoView(context: Context) : View(context) {
 
     // Resolucao virtual: tudo e desenhado em 960x540 e escalado pra tela.
-    private val VERSAO_JOGO = "0.155.0" // fonte unica da versao exibida
+    private val VERSAO_JOGO = "0.161.0" // fonte unica da versao exibida
     private val VW = 960f
     private val VH = 540f
     // 0.9.33: lutador GRANDE tipo video de luta 2D - 330px de base
@@ -15427,6 +16485,22 @@ class JogoView(context: Context) : View(context) {
     // Tela VS cheia antes da luta (paridade com o 3DS): fase 4
     private var vsPendente = false
     private var anuncioGuardadoVs = ""
+    /** 0.160.0 narrador do combo em pt-BR: texto do
+     *  HUD e anuncio falado (TalkBack, se a leitura
+     *  de acessibilidade estiver ligada) nos marcos
+     *  5/10/15... -- 1x por marco, sem spam. Vale
+     *  pros dois lados, treino/desafios e pro
+     *  convidado do PvP/replay (snapshot). Attract
+     *  (demo) nao anuncia. Sem TTS/voz imitada. */
+    private fun textoNarradorCombo(): String =
+        "Combinação de $comboHits golpes!"
+    private fun narrarCombo() {
+        if (comboHits < 5 || comboHits % 5 != 0) return
+        if (!acessLeitura || attractAtivo) return
+        try {
+            announceForAccessibility(textoNarradorCombo())
+        } catch (e: Throwable) { }
+    }
     private var comboHits = 0
     private var comboLado = 0 // 0 = j1 batendo, 1 = j2 (0.27.0)
     private var comboT = 0f
@@ -16037,6 +17111,9 @@ class JogoView(context: Context) : View(context) {
     // Mushi (os outros nao tem esses arquivos)
     private val POSES_PRELOAD_MUSHI = listOf(
         "m_judo", "m_agarra", "m_palma")
+    // 0.156.0 poses de assinatura do Sombra D
+    private val POSES_PRELOAD_SOMBRA = listOf(
+        "d_guarda2", "d_garra", "d_cruzado2")
 
     init {
         isFocusable = true
@@ -18664,7 +19741,13 @@ class JogoView(context: Context) : View(context) {
     private fun precarregarSpritesLuta() {
         if (!this::j1.isInitialized ||
             !this::j2.isInitialized) return
-        val defs = listOf(j1.def, j2.def)
+        // 0.156.0 Sombra em campo: pre-carrega tambem
+        // o corpo encapuzado (pasta sombra), alem do
+        // estilo copiado dos golpes
+        val defs = (listOf(j1.def, j2.def) +
+            if (j1.assombrado || j2.assombrado)
+                listOf(LUTADORES[ASSOMBRADO_IDX])
+            else emptyList())
             .distinctBy { it.pasta }
         val geracao = ++geracaoPreload
         Thread {
@@ -18683,6 +19766,8 @@ class JogoView(context: Context) : View(context) {
                         POSES_PRELOAD_PIU
                     "mushi" -> POSES_PRELOAD +
                         POSES_PRELOAD_MUSHI
+                    "sombra" -> POSES_PRELOAD +
+                        POSES_PRELOAD_SOMBRA
                     else -> POSES_PRELOAD
                 }
                 for (pose in posesPreload) {
@@ -19230,7 +20315,7 @@ class JogoView(context: Context) : View(context) {
     /** Nome do cenario atual (VS/canto/TalkBack). */
     private fun nomeCenario(): String = when (cenario) {
         2 -> "USINA DO METAL"; 3 -> "CORREDOR DO TERROR"
-        4 -> "PRAÇA DA TURMA"; else -> "PRÁTICA" }
+        4 -> "PRAÇA DA ROLDÃO"; else -> "PRÁTICA" }
 
     /**
      * Cenario da proxima luta (0.80.0, paridade R36S
@@ -25068,6 +26153,9 @@ class JogoView(context: Context) : View(context) {
         // (Assombrado copiando segue no generico)
         val soloDark = l.def.nome == "DARKNESS" &&
             !l.assombrado
+        // 0.156.0 corpo/assinatura do Sombra: clips
+        // proprios encapuzados (golpe segue copiado)
+        val soloSombra = l.assombrado
         // 0.101.0 corpo/transicoes/entrada/taunt/
         // vitoria/MAX do Batuta so dele (Assombrado
         // copiando segue no generico, igual Darkness)
@@ -25103,7 +26191,8 @@ class JogoView(context: Context) : View(context) {
         val soloMushi = l.def.nome == "MUSHI" &&
             !l.assombrado
         if (idleForcado) {
-            val clipIdleF = if (soloDark)
+            val clipIdleF = if (soloSombra)
+                CLIP_IDLE_SOMBRA else if (soloDark)
                 CLIP_IDLE_DARKNESS else if (soloBatuta) CLIP_IDLE_BATUTA else if (soloNuscas) CLIP_IDLE_NUSCAS else if (soloAlex) CLIP_IDLE_ALEX else if (soloPiu) CLIP_IDLE_PIU else if (soloMushi) CLIP_IDLE_MUSHI else CLIP_IDLE
             val (i, f) = indiceLoopFrac(clipIdleF, ritmo)
             return Triple(clipIdleF, i, f)
@@ -25114,14 +26203,16 @@ class JogoView(context: Context) : View(context) {
             // rolar, o cair de sempre
             if (l.rolamentoT > 0f && l.vida > 0f) {
                 // 0.97.0 rolamento dele (giro sombrio)
-                val clipRol = if (soloDark)
+                val clipRol = if (soloSombra)
+                    CLIP_ROLAMENTO_SOMBRA else if (soloDark)
                     CLIP_ROLAMENTO_DARKNESS else if (soloBatuta) CLIP_ROLAMENTO_BATUTA else if (soloNuscas) CLIP_ROLAMENTO_NUSCAS else if (soloAlex) CLIP_ROLAMENTO_ALEX else if (soloPiu) CLIP_ROLAMENTO_PIU else if (soloMushi) CLIP_ROLAMENTO_MUSHI else CLIP_ROLAMENTO
                 val (i, f) = indiceFaseFrac(clipRol, 0,
                     clipRol.quadros.size,
                     1f - (l.rolamentoT / 0.40f).coerceIn(0f, 1f))
                 return Triple(clipRol, i, f)
             }
-            val clipCair = if (soloDark)
+            val clipCair = if (soloSombra)
+                CLIP_CAIR_SOMBRA else if (soloDark)
                 CLIP_CAIR_DARKNESS else if (soloBatuta) CLIP_CAIR_BATUTA else if (soloNuscas) CLIP_CAIR_NUSCAS else if (soloAlex) CLIP_CAIR_ALEX else if (soloPiu) CLIP_CAIR_PIU else if (soloMushi) CLIP_CAIR_MUSHI else CLIP_CAIR
             var pos = l.caidoT * 60f
             for ((i, q) in clipCair.quadros.withIndex()) {
@@ -25135,7 +26226,8 @@ class JogoView(context: Context) : View(context) {
         }
         if (fase >= 2 && vencedorRound === l) {
             // 0.95.0 vitoria assinatura do Darkness
-            val clipVit = if (l.def.nome == "DARKNESS" &&
+            val clipVit = if (soloSombra) CLIP_VITORIA_SOMBRA
+                else if (l.def.nome == "DARKNESS" &&
                     !l.assombrado) CLIP_VITORIA_DARKNESS
                 else if (soloBatuta) CLIP_VITORIA_BATUTA
                 else if (l.def.nome == "NUSCAS")
@@ -25463,7 +26555,8 @@ class JogoView(context: Context) : View(context) {
         }
         if (l.ataque == 4 && l.ataqueDur > 0f) {
             // 0.95.0 taunt de garra do Darkness
-            val clipTaunt = if (l.def.nome == "DARKNESS" &&
+            val clipTaunt = if (soloSombra) CLIP_TAUNT_SOMBRA
+                else if (l.def.nome == "DARKNESS" &&
                     !l.assombrado) CLIP_TAUNT_DARKNESS
                 else if (soloBatuta) CLIP_TAUNT_BATUTA
                 else if (soloNuscas) CLIP_TAUNT_NUSCAS
@@ -25483,6 +26576,8 @@ class JogoView(context: Context) : View(context) {
             // mesmo indice/progresso e caixa 1:1 do
             // apanhar de chao, que segue igual no chao
             val clipHit = when {
+                !l.noChao() && soloSombra ->
+                    CLIP_APANHAR_AEREO_SOMBRA
                 !l.noChao() && soloDark ->
                     CLIP_APANHAR_AEREO_DARKNESS
                 !l.noChao() && soloBatuta ->
@@ -25496,6 +26591,7 @@ class JogoView(context: Context) : View(context) {
                 !l.noChao() && soloMushi ->
                     CLIP_APANHAR_AEREO_MUSHI
                 !l.noChao() -> CLIP_APANHAR_AEREO
+                soloSombra -> CLIP_APANHAR_SOMBRA
                 soloDark -> CLIP_APANHAR_DARKNESS
                 soloBatuta -> CLIP_APANHAR_BATUTA
 
@@ -25514,7 +26610,8 @@ class JogoView(context: Context) : View(context) {
             // (CLIP_TONTO, 36 subquadros/36 ticks) no ritmo do
             // personagem; vale pra tontura e pra guarda
             // quebrada, sem sprite novo nem cair sozinho
-            val clipTonto = if (soloDark)
+            val clipTonto = if (soloSombra)
+                CLIP_TONTO_SOMBRA else if (soloDark)
                 CLIP_TONTO_DARKNESS else if (soloBatuta) CLIP_TONTO_BATUTA else if (soloNuscas) CLIP_TONTO_NUSCAS else if (soloAlex) CLIP_TONTO_ALEX else if (soloPiu) CLIP_TONTO_PIU else if (soloMushi) CLIP_TONTO_MUSHI else CLIP_TONTO
             val (i, f) = indiceLoopFrac(clipTonto, ritmo)
             return Triple(clipTonto, i, f)
@@ -25540,7 +26637,9 @@ class JogoView(context: Context) : View(context) {
                     0.367f).coerceIn(0f, 1f)
                 // 0.95.0 entrada assinatura dele:
                 // bracos cruzados, abre e volta
-                val clipIntro = if (l.def.nome ==
+                val clipIntro = if (soloSombra)
+                    CLIP_ENTRADA_SOMBRA
+                    else if (l.def.nome ==
                         "DARKNESS" && !l.assombrado)
                     CLIP_ENTRADA_DARKNESS
                     else if (soloBatuta) CLIP_ENTRADA_BATUTA
@@ -25558,7 +26657,8 @@ class JogoView(context: Context) : View(context) {
             // (18 subquadros em 0,30s); golpe/hitstun
             // acima cancelam, pouso limpa o relogio
             // 0.97.0 recuperacao aerea dele
-            val clipRec = if (soloDark)
+            val clipRec = if (soloSombra)
+                CLIP_REC_AEREA_SOMBRA else if (soloDark)
                 CLIP_REC_AEREA_DARKNESS else if (soloBatuta) CLIP_REC_AEREA_BATUTA else if (soloNuscas) CLIP_REC_AEREA_NUSCAS else if (soloAlex) CLIP_REC_AEREA_ALEX else if (soloPiu) CLIP_REC_AEREA_PIU else if (soloMushi) CLIP_REC_AEREA_MUSHI else CLIP_REC_AEREA
             val (i, f) = indiceFaseFrac(clipRec, 0,
                 clipRec.quadros.size,
@@ -25570,7 +26670,8 @@ class JogoView(context: Context) : View(context) {
             // 0.68.0 rolamento disparado tarde termina
             // de girar ja no levantar (invuln de wakeup
             // cobre); reversal/hitstun acima cancelam
-            val clipRol = if (soloDark)
+            val clipRol = if (soloSombra)
+                CLIP_ROLAMENTO_SOMBRA else if (soloDark)
                 CLIP_ROLAMENTO_DARKNESS else if (soloBatuta) CLIP_ROLAMENTO_BATUTA else if (soloNuscas) CLIP_ROLAMENTO_NUSCAS else if (soloAlex) CLIP_ROLAMENTO_ALEX else if (soloPiu) CLIP_ROLAMENTO_PIU else if (soloMushi) CLIP_ROLAMENTO_MUSHI else CLIP_ROLAMENTO
             val (i, f) = indiceFaseFrac(clipRol, 0,
                 clipRol.quadros.size,
@@ -25584,7 +26685,8 @@ class JogoView(context: Context) : View(context) {
             // gira e sai pra guarda nos 8f puniveis;
             // hurtbox HURT_CAIDO igual a de antes)
             // 0.97.0 esquiva dele (sai cruzado)
-            val clipEsq = if (soloDark)
+            val clipEsq = if (soloSombra)
+                CLIP_ESQUIVA_SOMBRA else if (soloDark)
                 CLIP_ESQUIVA_DARKNESS else if (soloBatuta) CLIP_ESQUIVA_BATUTA else if (soloNuscas) CLIP_ESQUIVA_NUSCAS else if (soloAlex) CLIP_ESQUIVA_ALEX else if (soloPiu) CLIP_ESQUIVA_PIU else if (soloMushi) CLIP_ESQUIVA_MUSHI else CLIP_ESQUIVA
             val (i, f) = indiceFaseFrac(clipEsq, 0,
                 clipEsq.quadros.size,
@@ -25593,7 +26695,8 @@ class JogoView(context: Context) : View(context) {
             return Triple(clipEsq, i, f)
         }
         if (l.levantarT > 0.02f) {
-            val clipLev = if (soloDark)
+            val clipLev = if (soloSombra)
+                CLIP_LEVANTAR_SOMBRA else if (soloDark)
                 CLIP_LEVANTAR_DARKNESS else if (soloBatuta) CLIP_LEVANTAR_BATUTA else if (soloNuscas) CLIP_LEVANTAR_NUSCAS else if (soloAlex) CLIP_LEVANTAR_ALEX else if (soloPiu) CLIP_LEVANTAR_PIU else if (soloMushi) CLIP_LEVANTAR_MUSHI else CLIP_LEVANTAR
             val (i, f) = indiceFaseFrac(clipLev, 0,
                 clipLev.quadros.size,
@@ -25605,8 +26708,10 @@ class JogoView(context: Context) : View(context) {
             // (agachado fundo -> guarda baixa); mesmo
             // indice e caixa 1:1 do bloquear em pe
             val clipDef = when {
+                l.agachado && soloSombra ->
+CLIP_BLOQUEAR_AGACHADO_SOMBRA
                 l.agachado && soloDark ->
-                    CLIP_BLOQUEAR_AGACHADO_DARKNESS
+CLIP_BLOQUEAR_AGACHADO_DARKNESS
                 l.agachado && soloBatuta ->
                     CLIP_BLOQUEAR_AGACHADO_BATUTA
                 l.agachado && soloNuscas ->
@@ -25618,6 +26723,7 @@ class JogoView(context: Context) : View(context) {
                 l.agachado && soloMushi ->
                     CLIP_BLOQUEAR_AGACHADO_MUSHI
                 l.agachado -> CLIP_BLOQUEAR_AGACHADO
+                soloSombra -> CLIP_BLOQUEAR_SOMBRA
                 soloDark -> CLIP_BLOQUEAR_DARKNESS
                 soloBatuta -> CLIP_BLOQUEAR_BATUTA
 
@@ -25653,19 +26759,22 @@ class JogoView(context: Context) : View(context) {
             // (caixaHurtMundo le o quadro debaixo)
             // 0.97.0 virar dele em cada postura
             val clipVirar = when (l.animViradaTipo) {
-                2 -> if (soloDark)
+                2 -> if (soloSombra)
+                    CLIP_VIRAR_AGACHADO_SOMBRA else if (soloDark)
                     CLIP_VIRAR_AGACHADO_DARKNESS
                 else if (soloBatuta) CLIP_VIRAR_AGACHADO_BATUTA
                 else if (soloNuscas) CLIP_VIRAR_AGACHADO_NUSCAS
                 else if (soloAlex) CLIP_VIRAR_AGACHADO_ALEX else if (soloPiu) CLIP_VIRAR_AGACHADO_PIU else if (soloMushi) CLIP_VIRAR_AGACHADO_MUSHI
                 else CLIP_VIRAR_AGACHADO
-                3 -> if (soloDark)
+                3 -> if (soloSombra)
+                    CLIP_VIRAR_DEFESA_SOMBRA else if (soloDark)
                     CLIP_VIRAR_DEFESA_DARKNESS
                 else if (soloBatuta) CLIP_VIRAR_DEFESA_BATUTA
                 else if (soloNuscas) CLIP_VIRAR_DEFESA_NUSCAS
                 else if (soloAlex) CLIP_VIRAR_DEFESA_ALEX else if (soloPiu) CLIP_VIRAR_DEFESA_PIU else if (soloMushi) CLIP_VIRAR_DEFESA_MUSHI
                 else CLIP_VIRAR_DEFESA
-                else -> if (soloDark)
+                else -> if (soloSombra)
+                    CLIP_VIRAR_CORRIDA_SOMBRA else if (soloDark)
                     CLIP_VIRAR_CORRIDA_DARKNESS
                 else if (soloBatuta) CLIP_VIRAR_CORRIDA_BATUTA
                 else if (soloNuscas) CLIP_VIRAR_CORRIDA_NUSCAS
@@ -25704,23 +26813,25 @@ class JogoView(context: Context) : View(context) {
             // 0.97.0 descer/subir dele (defendendo
             // inclusive no blockstun/mixup)
             val clipPostura = when (l.animPosturaTipo) {
-                1 -> if (soloDark) CLIP_DESCER_DARKNESS
+                1 -> if (soloSombra) CLIP_DESCER_SOMBRA else if (soloDark) CLIP_DESCER_DARKNESS
                 else if (soloBatuta) CLIP_DESCER_BATUTA
                 else if (soloNuscas) CLIP_DESCER_NUSCAS
                 else if (soloAlex) CLIP_DESCER_ALEX else if (soloPiu) CLIP_DESCER_PIU else if (soloMushi) CLIP_DESCER_MUSHI
                 else CLIP_DESCER
-                2 -> if (soloDark) CLIP_SUBIR_DARKNESS
+                2 -> if (soloSombra) CLIP_SUBIR_SOMBRA else if (soloDark) CLIP_SUBIR_DARKNESS
                 else if (soloBatuta) CLIP_SUBIR_BATUTA
                 else if (soloNuscas) CLIP_SUBIR_NUSCAS
                 else if (soloAlex) CLIP_SUBIR_ALEX else if (soloPiu) CLIP_SUBIR_PIU else if (soloMushi) CLIP_SUBIR_MUSHI
                 else CLIP_SUBIR
-                3 -> if (soloDark)
+                3 -> if (soloSombra)
+                    CLIP_DESCER_DEFESA_SOMBRA else if (soloDark)
                     CLIP_DESCER_DEFESA_DARKNESS
                 else if (soloBatuta) CLIP_DESCER_DEFESA_BATUTA
                 else if (soloNuscas) CLIP_DESCER_DEFESA_NUSCAS
                 else if (soloAlex) CLIP_DESCER_DEFESA_ALEX else if (soloPiu) CLIP_DESCER_DEFESA_PIU else if (soloMushi) CLIP_DESCER_DEFESA_MUSHI
                 else CLIP_DESCER_DEFESA
-                else -> if (soloDark)
+                else -> if (soloSombra)
+                    CLIP_SUBIR_DEFESA_SOMBRA else if (soloDark)
                     CLIP_SUBIR_DEFESA_DARKNESS
                 else if (soloBatuta) CLIP_SUBIR_DEFESA_BATUTA
                 else if (soloNuscas) CLIP_SUBIR_DEFESA_NUSCAS
@@ -25751,7 +26862,8 @@ class JogoView(context: Context) : View(context) {
             // cancelam o desenho; caixa continua a
             // do estado real (caixaHurtMundo)
             // 0.97.0 freada dele (assenta cruzado)
-            val clipFreada = if (soloDark)
+            val clipFreada = if (soloSombra)
+                CLIP_FREDA_SOMBRA else if (soloDark)
                 CLIP_FREDA_DARKNESS else if (soloBatuta) CLIP_FREDA_BATUTA else if (soloNuscas) CLIP_FREDA_NUSCAS else if (soloAlex) CLIP_FREDA_ALEX else if (soloPiu) CLIP_FREDA_PIU else if (soloMushi) CLIP_FREDA_MUSHI else CLIP_FREDA
             val (i, f) = indiceFaseFrac(clipFreada, 0,
                 clipFreada.quadros.size,
@@ -25765,7 +26877,8 @@ class JogoView(context: Context) : View(context) {
             // estilo); caixa continua a da fatia antiga
             // do agachar (caixaHurtMundo)
             // 0.97.0 pre-pulo dele (carrega cruzado)
-            val clipPre = if (soloDark)
+            val clipPre = if (soloSombra)
+                CLIP_PRE_PULO_SOMBRA else if (soloDark)
                 CLIP_PRE_PULO_DARKNESS else if (soloBatuta) CLIP_PRE_PULO_BATUTA else if (soloNuscas) CLIP_PRE_PULO_NUSCAS else if (soloAlex) CLIP_PRE_PULO_ALEX else if (soloPiu) CLIP_PRE_PULO_PIU else if (soloMushi) CLIP_PRE_PULO_MUSHI else CLIP_PRE_PULO
             val (i, f) = indiceFaseFrac(clipPre, 0,
                 clipPre.quadros.size,
@@ -25788,50 +26901,57 @@ class JogoView(context: Context) : View(context) {
             // (caixaHurtMundo)
             // 0.97.0 pouso dele em toda saida
             val clipPouso = when (l.animPousoTipo) {
-                4 -> if (soloDark)
+                4 -> if (soloSombra)
+                    CLIP_POUSO_AGACHADO_SOMBRA else if (soloDark)
                     CLIP_POUSO_AGACHADO_DARKNESS
                 else if (soloBatuta) CLIP_POUSO_AGACHADO_BATUTA
                 else if (soloNuscas) CLIP_POUSO_AGACHADO_NUSCAS
                 else if (soloAlex) CLIP_POUSO_AGACHADO_ALEX else if (soloPiu) CLIP_POUSO_AGACHADO_PIU else if (soloMushi) CLIP_POUSO_AGACHADO_MUSHI
                 else CLIP_POUSO_AGACHADO
-                2 -> if (soloDark)
+                2 -> if (soloSombra)
+                    CLIP_POUSO_CORRIDA_SOMBRA else if (soloDark)
                     CLIP_POUSO_CORRIDA_DARKNESS
                 else if (soloBatuta) CLIP_POUSO_CORRIDA_BATUTA
                 else if (soloNuscas) CLIP_POUSO_CORRIDA_NUSCAS
                 else if (soloAlex) CLIP_POUSO_CORRIDA_ALEX else if (soloPiu) CLIP_POUSO_CORRIDA_PIU else if (soloMushi) CLIP_POUSO_CORRIDA_MUSHI
                 else CLIP_POUSO_CORRIDA
-                3 -> if (soloDark)
+                3 -> if (soloSombra)
+                    CLIP_POUSO_ANDAR_SOMBRA else if (soloDark)
                     CLIP_POUSO_ANDAR_DARKNESS
                 else if (soloBatuta) CLIP_POUSO_ANDAR_BATUTA
                 else if (soloNuscas) CLIP_POUSO_ANDAR_NUSCAS
                 else if (soloAlex) CLIP_POUSO_ANDAR_ALEX else if (soloPiu) CLIP_POUSO_ANDAR_PIU else if (soloMushi) CLIP_POUSO_ANDAR_MUSHI
                 else CLIP_POUSO_ANDAR
-                1 -> if (soloDark) CLIP_POUSO_DARKNESS
+                1 -> if (soloSombra) CLIP_POUSO_SOMBRA else if (soloDark) CLIP_POUSO_DARKNESS
                 else if (soloBatuta) CLIP_POUSO_BATUTA
                 else if (soloNuscas) CLIP_POUSO_NUSCAS
                 else if (soloAlex) CLIP_POUSO_ALEX else if (soloPiu) CLIP_POUSO_PIU else if (soloMushi) CLIP_POUSO_MUSHI
                 else CLIP_POUSO
                 else -> when {
-                    l.agachado -> if (soloDark)
+                    l.agachado -> if (soloSombra)
+                        CLIP_POUSO_AGACHADO_SOMBRA else if (soloDark)
                         CLIP_POUSO_AGACHADO_DARKNESS
                 else if (soloBatuta) CLIP_POUSO_AGACHADO_BATUTA
                 else if (soloNuscas) CLIP_POUSO_AGACHADO_NUSCAS
                 else if (soloAlex) CLIP_POUSO_AGACHADO_ALEX else if (soloPiu) CLIP_POUSO_AGACHADO_PIU else if (soloMushi) CLIP_POUSO_AGACHADO_MUSHI
                 else CLIP_POUSO_AGACHADO
-                    l.correndo -> if (soloDark)
+                    l.correndo -> if (soloSombra)
+                        CLIP_POUSO_CORRIDA_SOMBRA else if (soloDark)
                         CLIP_POUSO_CORRIDA_DARKNESS
                 else if (soloBatuta) CLIP_POUSO_CORRIDA_BATUTA
                 else if (soloNuscas) CLIP_POUSO_CORRIDA_NUSCAS
                 else if (soloAlex) CLIP_POUSO_CORRIDA_ALEX else if (soloPiu) CLIP_POUSO_CORRIDA_PIU else if (soloMushi) CLIP_POUSO_CORRIDA_MUSHI
                 else CLIP_POUSO_CORRIDA
                     l.andando != 0 && !l.defendendo ->
-                        if (soloDark)
+                        if (soloSombra)
+                            CLIP_POUSO_ANDAR_SOMBRA else if (soloDark)
                             CLIP_POUSO_ANDAR_DARKNESS
                 else if (soloBatuta) CLIP_POUSO_ANDAR_BATUTA
                 else if (soloNuscas) CLIP_POUSO_ANDAR_NUSCAS
                 else if (soloAlex) CLIP_POUSO_ANDAR_ALEX else if (soloPiu) CLIP_POUSO_ANDAR_PIU else if (soloMushi) CLIP_POUSO_ANDAR_MUSHI
                 else CLIP_POUSO_ANDAR
-                    else -> if (soloDark)
+                    else -> if (soloSombra)
+                        CLIP_POUSO_SOMBRA else if (soloDark)
                         CLIP_POUSO_DARKNESS else if (soloBatuta) CLIP_POUSO_BATUTA else if (soloNuscas) CLIP_POUSO_NUSCAS else if (soloAlex) CLIP_POUSO_ALEX else if (soloPiu) CLIP_POUSO_PIU else if (soloMushi) CLIP_POUSO_MUSHI else CLIP_POUSO
                 }
             }
@@ -25878,43 +26998,50 @@ class JogoView(context: Context) : View(context) {
             // 0.97.0 andar/guarda dele
             val clipPassoGuarda =
                 when (l.animPassoGuardaTipo) {
-                    1 -> if (soloDark)
+                    1 -> if (soloSombra)
+                        CLIP_ANDAR_INICIO_SOMBRA else if (soloDark)
                         CLIP_ANDAR_INICIO_DARKNESS
                 else if (soloBatuta) CLIP_ANDAR_INICIO_BATUTA
                 else if (soloNuscas) CLIP_ANDAR_INICIO_NUSCAS
                 else if (soloAlex) CLIP_ANDAR_INICIO_ALEX else if (soloPiu) CLIP_ANDAR_INICIO_PIU else if (soloMushi) CLIP_ANDAR_INICIO_MUSHI
                 else CLIP_ANDAR_INICIO
-                    2 -> if (soloDark)
+                    2 -> if (soloSombra)
+                        CLIP_ANDAR_FIM_SOMBRA else if (soloDark)
                         CLIP_ANDAR_FIM_DARKNESS
                 else if (soloBatuta) CLIP_ANDAR_FIM_BATUTA
                 else if (soloNuscas) CLIP_ANDAR_FIM_NUSCAS
                 else if (soloAlex) CLIP_ANDAR_FIM_ALEX else if (soloPiu) CLIP_ANDAR_FIM_PIU else if (soloMushi) CLIP_ANDAR_FIM_MUSHI
                 else CLIP_ANDAR_FIM
-                    3 -> if (soloDark)
+                    3 -> if (soloSombra)
+                        CLIP_ENTRAR_GUARDA_SOMBRA else if (soloDark)
                         CLIP_ENTRAR_GUARDA_DARKNESS
                 else if (soloBatuta) CLIP_ENTRAR_GUARDA_BATUTA
                 else if (soloNuscas) CLIP_ENTRAR_GUARDA_NUSCAS
                 else if (soloAlex) CLIP_ENTRAR_GUARDA_ALEX else if (soloPiu) CLIP_ENTRAR_GUARDA_PIU else if (soloMushi) CLIP_ENTRAR_GUARDA_MUSHI
                 else CLIP_ENTRAR_GUARDA
-                    4 -> if (soloDark)
+                    4 -> if (soloSombra)
+                        CLIP_SAIR_GUARDA_SOMBRA else if (soloDark)
                         CLIP_SAIR_GUARDA_DARKNESS
                 else if (soloBatuta) CLIP_SAIR_GUARDA_BATUTA
                 else if (soloNuscas) CLIP_SAIR_GUARDA_NUSCAS
                 else if (soloAlex) CLIP_SAIR_GUARDA_ALEX else if (soloPiu) CLIP_SAIR_GUARDA_PIU else if (soloMushi) CLIP_SAIR_GUARDA_MUSHI
                 else CLIP_SAIR_GUARDA
-                    5 -> if (soloDark)
+                    5 -> if (soloSombra)
+                        CLIP_SAIR_GUARDA_PASSO_SOMBRA else if (soloDark)
                         CLIP_SAIR_GUARDA_PASSO_DARKNESS
                 else if (soloBatuta) CLIP_SAIR_GUARDA_PASSO_BATUTA
                 else if (soloNuscas) CLIP_SAIR_GUARDA_PASSO_NUSCAS
                 else if (soloAlex) CLIP_SAIR_GUARDA_PASSO_ALEX else if (soloPiu) CLIP_SAIR_GUARDA_PASSO_PIU else if (soloMushi) CLIP_SAIR_GUARDA_PASSO_MUSHI
                 else CLIP_SAIR_GUARDA_PASSO
-                    6 -> if (soloDark)
+                    6 -> if (soloSombra)
+                        CLIP_ENTRAR_GUARDA_AGACHADO_SOMBRA else if (soloDark)
                         CLIP_ENTRAR_GUARDA_AGACHADO_DARKNESS
                 else if (soloBatuta) CLIP_ENTRAR_GUARDA_AGACHADO_BATUTA
                 else if (soloNuscas) CLIP_ENTRAR_GUARDA_AGACHADO_NUSCAS
                 else if (soloAlex) CLIP_ENTRAR_GUARDA_AGACHADO_ALEX else if (soloPiu) CLIP_ENTRAR_GUARDA_AGACHADO_PIU else if (soloMushi) CLIP_ENTRAR_GUARDA_AGACHADO_MUSHI
                 else CLIP_ENTRAR_GUARDA_AGACHADO
-                    else -> if (soloDark)
+                    else -> if (soloSombra)
+                        CLIP_SAIR_GUARDA_AGACHADO_SOMBRA else if (soloDark)
                         CLIP_SAIR_GUARDA_AGACHADO_DARKNESS
                 else if (soloBatuta) CLIP_SAIR_GUARDA_AGACHADO_BATUTA
                 else if (soloNuscas) CLIP_SAIR_GUARDA_AGACHADO_NUSCAS
@@ -25929,8 +27056,10 @@ class JogoView(context: Context) : View(context) {
         }
         if (l.defendendo) {
             val clipDef = when {
+                l.agachado && soloSombra ->
+CLIP_BLOQUEAR_AGACHADO_SOMBRA
                 l.agachado && soloDark ->
-                    CLIP_BLOQUEAR_AGACHADO_DARKNESS
+CLIP_BLOQUEAR_AGACHADO_DARKNESS
                 l.agachado && soloBatuta ->
                     CLIP_BLOQUEAR_AGACHADO_BATUTA
                 l.agachado && soloNuscas ->
@@ -25942,6 +27071,7 @@ class JogoView(context: Context) : View(context) {
                 l.agachado && soloMushi ->
                     CLIP_BLOQUEAR_AGACHADO_MUSHI
                 l.agachado -> CLIP_BLOQUEAR_AGACHADO
+                soloSombra -> CLIP_BLOQUEAR_SOMBRA
                 soloDark -> CLIP_BLOQUEAR_DARKNESS
                 soloBatuta -> CLIP_BLOQUEAR_BATUTA
 
@@ -25965,7 +27095,8 @@ class JogoView(context: Context) : View(context) {
             // ate o fim) e o pre-pulo ate o fundo, sem
             // tocar fisica/frame data.
             val (i, f) = indicePularFrac(l.vy)
-            return Triple(if (soloDark)
+            return Triple(if (soloSombra)
+                CLIP_PULAR_SOMBRA else if (soloDark)
                 CLIP_PULAR_DARKNESS else if (soloBatuta) CLIP_PULAR_BATUTA else if (soloNuscas) CLIP_PULAR_NUSCAS else if (soloAlex) CLIP_PULAR_ALEX else if (soloPiu) CLIP_PULAR_PIU else if (soloMushi) CLIP_PULAR_MUSHI else CLIP_PULAR, i, f)
         }
         if (l.maxT > 8f - 22f / 60f && l.noChao() &&
@@ -25978,7 +27109,8 @@ class JogoView(context: Context) : View(context) {
             // o desenho, sem trava mecanica nova
             // 0.95.0 MAX dele: carrega cruzado e
             // explode abrindo as garras
-            val clipMax = if (l.def.nome == "DARKNESS" &&
+            val clipMax = if (soloSombra) CLIP_MAX_SOMBRA
+                else if (l.def.nome == "DARKNESS" &&
                     !l.assombrado) CLIP_MAX_DARKNESS
                 else if (soloBatuta) CLIP_MAX_BATUTA
                 else if (soloNuscas) CLIP_MAX_NUSCAS
@@ -25990,7 +27122,8 @@ class JogoView(context: Context) : View(context) {
             return Triple(clipMax, i, f)
         }
         if (l.agachado) {
-            val clipAg = if (soloDark)
+            val clipAg = if (soloSombra)
+                CLIP_AGACHAR_SOMBRA else if (soloDark)
                 CLIP_AGACHAR_DARKNESS else if (soloBatuta) CLIP_AGACHAR_BATUTA else if (soloNuscas) CLIP_AGACHAR_NUSCAS else if (soloAlex) CLIP_AGACHAR_ALEX else if (soloPiu) CLIP_AGACHAR_PIU else if (soloMushi) CLIP_AGACHAR_MUSHI else CLIP_AGACHAR
             val (i, f) = indiceLoopFrac(clipAg, ritmo * 0.6f)
             return Triple(clipAg, i, f)
@@ -26004,7 +27137,8 @@ class JogoView(context: Context) : View(context) {
             // estilo, caixa continua a do correr pela
             // fase do passo (caixaHurtMundo)
             // 0.97.0 dash frente dele (dispara de garra)
-            val clipDashF = if (soloDark)
+            val clipDashF = if (soloSombra)
+                CLIP_DASH_FRENTE_SOMBRA else if (soloDark)
                 CLIP_DASH_FRENTE_DARKNESS else if (soloBatuta) CLIP_DASH_FRENTE_BATUTA else if (soloNuscas) CLIP_DASH_FRENTE_NUSCAS else if (soloAlex) CLIP_DASH_FRENTE_ALEX else if (soloPiu) CLIP_DASH_FRENTE_PIU else if (soloMushi) CLIP_DASH_FRENTE_MUSHI else CLIP_DASH_FRENTE
             val (i, f) = indiceFaseFrac(clipDashF, 0,
                 clipDashF.quadros.size,
@@ -26035,8 +27169,10 @@ class JogoView(context: Context) : View(context) {
             // (caixaHurtMundo)
             // 0.97.0 entrada na corrida dele
             val clipCorridaInicio = when {
+                l.animCorridaInicioTipo == 2 && soloSombra ->
+CLIP_CORRIDA_INICIO_PARADO_SOMBRA
                 l.animCorridaInicioTipo == 2 && soloDark ->
-                    CLIP_CORRIDA_INICIO_PARADO_DARKNESS
+CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 l.animCorridaInicioTipo == 2 && soloBatuta ->
                     CLIP_CORRIDA_INICIO_PARADO_BATUTA
                 l.animCorridaInicioTipo == 2 && soloNuscas ->
@@ -26049,6 +27185,7 @@ class JogoView(context: Context) : View(context) {
                     CLIP_CORRIDA_INICIO_PARADO_MUSHI
                 l.animCorridaInicioTipo == 2 ->
                     CLIP_CORRIDA_INICIO_PARADO
+                soloSombra -> CLIP_CORRIDA_INICIO_SOMBRA
                 soloDark -> CLIP_CORRIDA_INICIO_DARKNESS
                 soloBatuta -> CLIP_CORRIDA_INICIO_BATUTA
 
@@ -26066,7 +27203,8 @@ class JogoView(context: Context) : View(context) {
             return Triple(clipCorridaInicio, i, f)
         }
         if (l.correndo) {
-            val clipCor = if (soloDark)
+            val clipCor = if (soloSombra)
+                CLIP_CORRER_SOMBRA else if (soloDark)
                 CLIP_CORRER_DARKNESS else if (soloBatuta) CLIP_CORRER_BATUTA else if (soloNuscas) CLIP_CORRER_NUSCAS else if (soloAlex) CLIP_CORRER_ALEX else if (soloPiu) CLIP_CORRER_PIU else if (soloMushi) CLIP_CORRER_MUSHI else CLIP_CORRER
             val (i, f) = indicePassoFrac(clipCor, l.fasePasso)
             return Triple(clipCor, i, f)
@@ -26078,7 +27216,8 @@ class JogoView(context: Context) : View(context) {
             // progresso pelo dashTrasT do estilo, caixa
             // continua a do andar (caixaHurtMundo)
             // 0.97.0 dash tras dele (salto sombrio)
-            val clipDashT = if (soloDark)
+            val clipDashT = if (soloSombra)
+                CLIP_DASH_TRAS_SOMBRA else if (soloDark)
                 CLIP_DASH_TRAS_DARKNESS else if (soloBatuta) CLIP_DASH_TRAS_BATUTA else if (soloNuscas) CLIP_DASH_TRAS_NUSCAS else if (soloAlex) CLIP_DASH_TRAS_ALEX else if (soloPiu) CLIP_DASH_TRAS_PIU else if (soloMushi) CLIP_DASH_TRAS_MUSHI else CLIP_DASH_TRAS
             val (i, f) = indiceFaseFrac(clipDashT, 0,
                 clipDashT.quadros.size,
@@ -26101,7 +27240,8 @@ class JogoView(context: Context) : View(context) {
             // cancelam; caixa continua a do idle/andar
             // real (caixaHurtMundo)
             // 0.97.0 virar dele em pe (perfil estreito)
-            val clipVirar1 = if (soloDark)
+            val clipVirar1 = if (soloSombra)
+                CLIP_VIRAR_SOMBRA else if (soloDark)
                 CLIP_VIRAR_DARKNESS else if (soloBatuta) CLIP_VIRAR_BATUTA else if (soloNuscas) CLIP_VIRAR_NUSCAS else if (soloAlex) CLIP_VIRAR_ALEX else if (soloPiu) CLIP_VIRAR_PIU else if (soloMushi) CLIP_VIRAR_MUSHI else CLIP_VIRAR
             val (i, f) = indiceFaseFrac(clipVirar1, 0,
                 clipVirar1.quadros.size,
@@ -26110,12 +27250,14 @@ class JogoView(context: Context) : View(context) {
             return Triple(clipVirar1, i, f)
         }
         if (l.andando != 0 || l.dashT > 0f) {
-            val clipAnd = if (soloDark)
+            val clipAnd = if (soloSombra)
+                CLIP_ANDAR_SOMBRA else if (soloDark)
                 CLIP_ANDAR_DARKNESS else if (soloBatuta) CLIP_ANDAR_BATUTA else if (soloNuscas) CLIP_ANDAR_NUSCAS else if (soloAlex) CLIP_ANDAR_ALEX else if (soloPiu) CLIP_ANDAR_PIU else if (soloMushi) CLIP_ANDAR_MUSHI else CLIP_ANDAR
             val (i, f) = indicePassoFrac(clipAnd, l.fasePasso)
             return Triple(clipAnd, i, f)
         }
-        val clipIdle = if (soloDark)
+        val clipIdle = if (soloSombra)
+            CLIP_IDLE_SOMBRA else if (soloDark)
             CLIP_IDLE_DARKNESS else if (soloBatuta) CLIP_IDLE_BATUTA else if (soloNuscas) CLIP_IDLE_NUSCAS else if (soloAlex) CLIP_IDLE_ALEX else if (soloPiu) CLIP_IDLE_PIU else if (soloMushi) CLIP_IDLE_MUSHI else CLIP_IDLE
         val (i, f) = indiceLoopFrac(clipIdle, ritmo)
         return Triple(clipIdle, i, f)
@@ -26154,79 +27296,79 @@ class JogoView(context: Context) : View(context) {
         // cresce (0,04 -> 0,18, assenta na guarda sem
         // deslizar). Ativo mantem o hold de sempre (0,12).
         val hold = when {
-            clip.nome == "idle" || clip.nome == "idleDarkness" || clip.nome == "idleBatuta" || clip.nome == "idleNuscas" || clip.nome == "idleAlex" || clip.nome == "idlePiu" || clip.nome == "idleMushi" ||
+            clip.nome == "idle" || (clip.nome == "idleDarkness" || clip.nome == "idleSombra") || clip.nome == "idleBatuta" || clip.nome == "idleNuscas" || clip.nome == "idleAlex" || clip.nome == "idlePiu" || clip.nome == "idleMushi" ||
                 clip.nome == "vitoria" ||
-                clip.nome == "vitoriaDarkness" || clip.nome == "vitoriaBatuta" || clip.nome == "vitoriaNuscas" || clip.nome == "vitoriaAlex" || clip.nome == "vitoriaPiu" || clip.nome == "vitoriaMushi" -> 0f
+                (clip.nome == "vitoriaDarkness" || clip.nome == "vitoriaSombra") || clip.nome == "vitoriaBatuta" || clip.nome == "vitoriaNuscas" || clip.nome == "vitoriaAlex" || clip.nome == "vitoriaPiu" || clip.nome == "vitoriaMushi" -> 0f
             clip.nome == "pular" ||
-                clip.nome == "pularDarkness" || clip.nome == "pularBatuta" || clip.nome == "pularNuscas" || clip.nome == "pularAlex" || clip.nome == "pularPiu" || clip.nome == "pularMushi" -> 0f // vy continua
+                (clip.nome == "pularDarkness" || clip.nome == "pularSombra") || clip.nome == "pularBatuta" || clip.nome == "pularNuscas" || clip.nome == "pularAlex" || clip.nome == "pularPiu" || clip.nome == "pularMushi" -> 0f // vy continua
             // 0.68.0 giro continuo do rolamento e da
             // cambalhota: sem hold, senao a volta trava
             clip.nome == "rolamento" ||
-            clip.nome == "rolamentoDarkness" || clip.nome == "rolamentoBatuta" || clip.nome == "rolamentoNuscas" || clip.nome == "rolamentoAlex" || clip.nome == "rolamentoPiu" || clip.nome == "rolamentoMushi" ||
+            (clip.nome == "rolamentoDarkness" || clip.nome == "rolamentoSombra") || clip.nome == "rolamentoBatuta" || clip.nome == "rolamentoNuscas" || clip.nome == "rolamentoAlex" || clip.nome == "rolamentoPiu" || clip.nome == "rolamentoMushi" ||
                 clip.nome == "esquiva" ||
-                clip.nome == "esquivaDarkness" || clip.nome == "esquivaBatuta" || clip.nome == "esquivaNuscas" || clip.nome == "esquivaAlex" || clip.nome == "esquivaPiu" || clip.nome == "esquivaMushi" ||
+                (clip.nome == "esquivaDarkness" || clip.nome == "esquivaSombra") || clip.nome == "esquivaBatuta" || clip.nome == "esquivaNuscas" || clip.nome == "esquivaAlex" || clip.nome == "esquivaPiu" || clip.nome == "esquivaMushi" ||
                 clip.nome == "recAerea" ||
-                clip.nome == "recAereaDarkness" || clip.nome == "recAereaBatuta" || clip.nome == "recAereaNuscas" || clip.nome == "recAereaAlex" || clip.nome == "recAereaPiu" || clip.nome == "recAereaMushi" ||
+                (clip.nome == "recAereaDarkness" || clip.nome == "recAereaSombra") || clip.nome == "recAereaBatuta" || clip.nome == "recAereaNuscas" || clip.nome == "recAereaAlex" || clip.nome == "recAereaPiu" || clip.nome == "recAereaMushi" ||
                 clip.nome == "virar" ||
-                clip.nome == "virarDarkness" || clip.nome == "virarBatuta" || clip.nome == "virarNuscas" || clip.nome == "virarAlex" || clip.nome == "virarPiu" || clip.nome == "virarMushi" ||
+                (clip.nome == "virarDarkness" || clip.nome == "virarSombra") || clip.nome == "virarBatuta" || clip.nome == "virarNuscas" || clip.nome == "virarAlex" || clip.nome == "virarPiu" || clip.nome == "virarMushi" ||
                 clip.nome == "virarAgachado" ||
-                clip.nome == "virarAgachadoDarkness" || clip.nome == "virarAgachadoBatuta" || clip.nome == "virarAgachadoNuscas" || clip.nome == "virarAgachadoAlex" || clip.nome == "virarAgachadoPiu" || clip.nome == "virarAgachadoMushi" ||
+                (clip.nome == "virarAgachadoDarkness" || clip.nome == "virarAgachadoSombra") || clip.nome == "virarAgachadoBatuta" || clip.nome == "virarAgachadoNuscas" || clip.nome == "virarAgachadoAlex" || clip.nome == "virarAgachadoPiu" || clip.nome == "virarAgachadoMushi" ||
                 clip.nome == "virarDefesa" ||
-                clip.nome == "virarDefesaDarkness" || clip.nome == "virarDefesaBatuta" || clip.nome == "virarDefesaNuscas" || clip.nome == "virarDefesaAlex" || clip.nome == "virarDefesaPiu" || clip.nome == "virarDefesaMushi" ||
+                (clip.nome == "virarDefesaDarkness" || clip.nome == "virarDefesaSombra") || clip.nome == "virarDefesaBatuta" || clip.nome == "virarDefesaNuscas" || clip.nome == "virarDefesaAlex" || clip.nome == "virarDefesaPiu" || clip.nome == "virarDefesaMushi" ||
                 clip.nome == "virarCorrida" ||
-                clip.nome == "virarCorridaDarkness" || clip.nome == "virarCorridaBatuta" || clip.nome == "virarCorridaNuscas" || clip.nome == "virarCorridaAlex" || clip.nome == "virarCorridaPiu" || clip.nome == "virarCorridaMushi" ||
+                (clip.nome == "virarCorridaDarkness" || clip.nome == "virarCorridaSombra") || clip.nome == "virarCorridaBatuta" || clip.nome == "virarCorridaNuscas" || clip.nome == "virarCorridaAlex" || clip.nome == "virarCorridaPiu" || clip.nome == "virarCorridaMushi" ||
                 // 0.89.0 descer/subir continuo, sem hold
                 clip.nome == "descer" ||
-                clip.nome == "descerDarkness" || clip.nome == "descerBatuta" || clip.nome == "descerNuscas" || clip.nome == "descerAlex" || clip.nome == "descerPiu" || clip.nome == "descerMushi" ||
+                (clip.nome == "descerDarkness" || clip.nome == "descerSombra") || clip.nome == "descerBatuta" || clip.nome == "descerNuscas" || clip.nome == "descerAlex" || clip.nome == "descerPiu" || clip.nome == "descerMushi" ||
                 clip.nome == "subir" ||
-                clip.nome == "subirDarkness" || clip.nome == "subirBatuta" || clip.nome == "subirNuscas" || clip.nome == "subirAlex" || clip.nome == "subirPiu" || clip.nome == "subirMushi" ||
+                (clip.nome == "subirDarkness" || clip.nome == "subirSombra") || clip.nome == "subirBatuta" || clip.nome == "subirNuscas" || clip.nome == "subirAlex" || clip.nome == "subirPiu" || clip.nome == "subirMushi" ||
                 clip.nome == "descerDefesa" ||
-                clip.nome == "descerDefesaDarkness" || clip.nome == "descerDefesaBatuta" || clip.nome == "descerDefesaNuscas" || clip.nome == "descerDefesaAlex" || clip.nome == "descerDefesaPiu" || clip.nome == "descerDefesaMushi" ||
+                (clip.nome == "descerDefesaDarkness" || clip.nome == "descerDefesaSombra") || clip.nome == "descerDefesaBatuta" || clip.nome == "descerDefesaNuscas" || clip.nome == "descerDefesaAlex" || clip.nome == "descerDefesaPiu" || clip.nome == "descerDefesaMushi" ||
                 clip.nome == "subirDefesa" ||
-                clip.nome == "subirDefesaDarkness" || clip.nome == "subirDefesaBatuta" || clip.nome == "subirDefesaNuscas" || clip.nome == "subirDefesaAlex" || clip.nome == "subirDefesaPiu" || clip.nome == "subirDefesaMushi" -> 0f
-            clip.nome == "andar" || clip.nome == "andarDarkness" || clip.nome == "andarBatuta" || clip.nome == "andarNuscas" || clip.nome == "andarAlex" || clip.nome == "andarPiu" || clip.nome == "andarMushi" ||
+                (clip.nome == "subirDefesaDarkness" || clip.nome == "subirDefesaSombra") || clip.nome == "subirDefesaBatuta" || clip.nome == "subirDefesaNuscas" || clip.nome == "subirDefesaAlex" || clip.nome == "subirDefesaPiu" || clip.nome == "subirDefesaMushi" -> 0f
+            clip.nome == "andar" || (clip.nome == "andarDarkness" || clip.nome == "andarSombra") || clip.nome == "andarBatuta" || clip.nome == "andarNuscas" || clip.nome == "andarAlex" || clip.nome == "andarPiu" || clip.nome == "andarMushi" ||
                 clip.nome == "correr" ||
-                clip.nome == "correrDarkness" || clip.nome == "correrBatuta" || clip.nome == "correrNuscas" || clip.nome == "correrAlex" || clip.nome == "correrPiu" || clip.nome == "correrMushi" ||
+                (clip.nome == "correrDarkness" || clip.nome == "correrSombra") || clip.nome == "correrBatuta" || clip.nome == "correrNuscas" || clip.nome == "correrAlex" || clip.nome == "correrPiu" || clip.nome == "correrMushi" ||
                 clip.nome == "dashTras" ||
-                clip.nome == "dashTrasDarkness" || clip.nome == "dashTrasBatuta" || clip.nome == "dashTrasNuscas" || clip.nome == "dashTrasAlex" || clip.nome == "dashTrasPiu" || clip.nome == "dashTrasMushi" ||
+                (clip.nome == "dashTrasDarkness" || clip.nome == "dashTrasSombra") || clip.nome == "dashTrasBatuta" || clip.nome == "dashTrasNuscas" || clip.nome == "dashTrasAlex" || clip.nome == "dashTrasPiu" || clip.nome == "dashTrasMushi" ||
                 // 0.90.0 dash frente igual ao dash tras
                 clip.nome == "dashFrente" ||
-                clip.nome == "dashFrenteDarkness" || clip.nome == "dashFrenteBatuta" || clip.nome == "dashFrenteNuscas" || clip.nome == "dashFrenteAlex" || clip.nome == "dashFrentePiu" || clip.nome == "dashFrenteMushi" -> 0.22f
+                (clip.nome == "dashFrenteDarkness" || clip.nome == "dashFrenteSombra") || clip.nome == "dashFrenteBatuta" || clip.nome == "dashFrenteNuscas" || clip.nome == "dashFrenteAlex" || clip.nome == "dashFrentePiu" || clip.nome == "dashFrenteMushi" -> 0.22f
             // 0.90.0 freada solta, sem hold (ease-out)
             clip.nome == "freada" ||
-            clip.nome == "freadaDarkness" || clip.nome == "freadaBatuta" || clip.nome == "freadaNuscas" || clip.nome == "freadaAlex" || clip.nome == "freadaPiu" || clip.nome == "freadaMushi" -> 0f
+            (clip.nome == "freadaDarkness" || clip.nome == "freadaSombra") || clip.nome == "freadaBatuta" || clip.nome == "freadaNuscas" || clip.nome == "freadaAlex" || clip.nome == "freadaPiu" || clip.nome == "freadaMushi" -> 0f
             // 0.93.0 entrada na corrida solta, sem
             // hold (acelera continuo, igual freada)
             clip.nome == "corridaInicio" ||
-            clip.nome == "corridaInicioDarkness" || clip.nome == "corridaInicioBatuta" || clip.nome == "corridaInicioNuscas" || clip.nome == "corridaInicioAlex" || clip.nome == "corridaInicioPiu" || clip.nome == "corridaInicioMushi" ||
+            (clip.nome == "corridaInicioDarkness" || clip.nome == "corridaInicioSombra") || clip.nome == "corridaInicioBatuta" || clip.nome == "corridaInicioNuscas" || clip.nome == "corridaInicioAlex" || clip.nome == "corridaInicioPiu" || clip.nome == "corridaInicioMushi" ||
                 clip.nome == "corridaInicioParado" ||
-                clip.nome == "corridaInicioParadoDarkness" || clip.nome == "corridaInicioParadoBatuta" || clip.nome == "corridaInicioParadoNuscas" || clip.nome == "corridaInicioParadoAlex" || clip.nome == "corridaInicioParadoPiu" || clip.nome == "corridaInicioParadoMushi" -> 0f
+                (clip.nome == "corridaInicioParadoDarkness" || clip.nome == "corridaInicioParadoSombra") || clip.nome == "corridaInicioParadoBatuta" || clip.nome == "corridaInicioParadoNuscas" || clip.nome == "corridaInicioParadoAlex" || clip.nome == "corridaInicioParadoPiu" || clip.nome == "corridaInicioParadoMushi" -> 0f
             // 0.92.0 andar/guarda soltos, sem hold
             clip.nome == "andarInicio" ||
-            clip.nome == "andarInicioDarkness" || clip.nome == "andarInicioBatuta" || clip.nome == "andarInicioNuscas" || clip.nome == "andarInicioAlex" || clip.nome == "andarInicioPiu" || clip.nome == "andarInicioMushi" ||
+            (clip.nome == "andarInicioDarkness" || clip.nome == "andarInicioSombra") || clip.nome == "andarInicioBatuta" || clip.nome == "andarInicioNuscas" || clip.nome == "andarInicioAlex" || clip.nome == "andarInicioPiu" || clip.nome == "andarInicioMushi" ||
                 clip.nome == "andarFim" ||
-                clip.nome == "andarFimDarkness" || clip.nome == "andarFimBatuta" || clip.nome == "andarFimNuscas" || clip.nome == "andarFimAlex" || clip.nome == "andarFimPiu" || clip.nome == "andarFimMushi" ||
+                (clip.nome == "andarFimDarkness" || clip.nome == "andarFimSombra") || clip.nome == "andarFimBatuta" || clip.nome == "andarFimNuscas" || clip.nome == "andarFimAlex" || clip.nome == "andarFimPiu" || clip.nome == "andarFimMushi" ||
                 clip.nome == "entrarGuarda" ||
-                clip.nome == "entrarGuardaDarkness" || clip.nome == "entrarGuardaBatuta" || clip.nome == "entrarGuardaNuscas" || clip.nome == "entrarGuardaAlex" || clip.nome == "entrarGuardaPiu" || clip.nome == "entrarGuardaMushi" ||
+                (clip.nome == "entrarGuardaDarkness" || clip.nome == "entrarGuardaSombra") || clip.nome == "entrarGuardaBatuta" || clip.nome == "entrarGuardaNuscas" || clip.nome == "entrarGuardaAlex" || clip.nome == "entrarGuardaPiu" || clip.nome == "entrarGuardaMushi" ||
                 clip.nome == "sairGuarda" ||
-                clip.nome == "sairGuardaDarkness" || clip.nome == "sairGuardaBatuta" || clip.nome == "sairGuardaNuscas" || clip.nome == "sairGuardaAlex" || clip.nome == "sairGuardaPiu" || clip.nome == "sairGuardaMushi" ||
+                (clip.nome == "sairGuardaDarkness" || clip.nome == "sairGuardaSombra") || clip.nome == "sairGuardaBatuta" || clip.nome == "sairGuardaNuscas" || clip.nome == "sairGuardaAlex" || clip.nome == "sairGuardaPiu" || clip.nome == "sairGuardaMushi" ||
                 clip.nome == "sairGuardaPasso" ||
-                clip.nome == "sairGuardaPassoDarkness" || clip.nome == "sairGuardaPassoBatuta" || clip.nome == "sairGuardaPassoNuscas" || clip.nome == "sairGuardaPassoAlex" || clip.nome == "sairGuardaPassoPiu" || clip.nome == "sairGuardaPassoMushi" ||
+                (clip.nome == "sairGuardaPassoDarkness" || clip.nome == "sairGuardaPassoSombra") || clip.nome == "sairGuardaPassoBatuta" || clip.nome == "sairGuardaPassoNuscas" || clip.nome == "sairGuardaPassoAlex" || clip.nome == "sairGuardaPassoPiu" || clip.nome == "sairGuardaPassoMushi" ||
                 clip.nome == "entrarGuardaAgachado" ||
-                clip.nome == "entrarGuardaAgachadoDarkness" || clip.nome == "entrarGuardaAgachadoBatuta" || clip.nome == "entrarGuardaAgachadoNuscas" || clip.nome == "entrarGuardaAgachadoAlex" || clip.nome == "entrarGuardaAgachadoPiu" || clip.nome == "entrarGuardaAgachadoMushi" ||
+                (clip.nome == "entrarGuardaAgachadoDarkness" || clip.nome == "entrarGuardaAgachadoSombra") || clip.nome == "entrarGuardaAgachadoBatuta" || clip.nome == "entrarGuardaAgachadoNuscas" || clip.nome == "entrarGuardaAgachadoAlex" || clip.nome == "entrarGuardaAgachadoPiu" || clip.nome == "entrarGuardaAgachadoMushi" ||
                 clip.nome == "sairGuardaAgachado" ||
-                clip.nome == "sairGuardaAgachadoDarkness" || clip.nome == "sairGuardaAgachadoBatuta" || clip.nome == "sairGuardaAgachadoNuscas" || clip.nome == "sairGuardaAgachadoAlex" || clip.nome == "sairGuardaAgachadoPiu" || clip.nome == "sairGuardaAgachadoMushi" -> 0f
+                (clip.nome == "sairGuardaAgachadoDarkness" || clip.nome == "sairGuardaAgachadoSombra") || clip.nome == "sairGuardaAgachadoBatuta" || clip.nome == "sairGuardaAgachadoNuscas" || clip.nome == "sairGuardaAgachadoAlex" || clip.nome == "sairGuardaAgachadoPiu" || clip.nome == "sairGuardaAgachadoMushi" -> 0f
             // 0.91.0 pre-pulo/pouso soltos, sem hold
             clip.nome == "prePulo" ||
-            clip.nome == "prePuloDarkness" || clip.nome == "prePuloBatuta" || clip.nome == "prePuloNuscas" || clip.nome == "prePuloAlex" || clip.nome == "prePuloPiu" || clip.nome == "prePuloMushi" ||
+            (clip.nome == "prePuloDarkness" || clip.nome == "prePuloSombra") || clip.nome == "prePuloBatuta" || clip.nome == "prePuloNuscas" || clip.nome == "prePuloAlex" || clip.nome == "prePuloPiu" || clip.nome == "prePuloMushi" ||
                 clip.nome == "pouso" ||
-                clip.nome == "pousoDarkness" || clip.nome == "pousoBatuta" || clip.nome == "pousoNuscas" || clip.nome == "pousoAlex" || clip.nome == "pousoPiu" || clip.nome == "pousoMushi" ||
+                (clip.nome == "pousoDarkness" || clip.nome == "pousoSombra") || clip.nome == "pousoBatuta" || clip.nome == "pousoNuscas" || clip.nome == "pousoAlex" || clip.nome == "pousoPiu" || clip.nome == "pousoMushi" ||
                 clip.nome == "pousoCorrida" ||
-                clip.nome == "pousoCorridaDarkness" || clip.nome == "pousoCorridaBatuta" || clip.nome == "pousoCorridaNuscas" || clip.nome == "pousoCorridaAlex" || clip.nome == "pousoCorridaPiu" || clip.nome == "pousoCorridaMushi" ||
+                (clip.nome == "pousoCorridaDarkness" || clip.nome == "pousoCorridaSombra") || clip.nome == "pousoCorridaBatuta" || clip.nome == "pousoCorridaNuscas" || clip.nome == "pousoCorridaAlex" || clip.nome == "pousoCorridaPiu" || clip.nome == "pousoCorridaMushi" ||
                 clip.nome == "pousoAndar" ||
-                clip.nome == "pousoAndarDarkness" || clip.nome == "pousoAndarBatuta" || clip.nome == "pousoAndarNuscas" || clip.nome == "pousoAndarAlex" || clip.nome == "pousoAndarPiu" || clip.nome == "pousoAndarMushi" ||
+                (clip.nome == "pousoAndarDarkness" || clip.nome == "pousoAndarSombra") || clip.nome == "pousoAndarBatuta" || clip.nome == "pousoAndarNuscas" || clip.nome == "pousoAndarAlex" || clip.nome == "pousoAndarPiu" || clip.nome == "pousoAndarMushi" ||
                 clip.nome == "pousoAgachado" ||
-                clip.nome == "pousoAgachadoDarkness" || clip.nome == "pousoAgachadoBatuta" || clip.nome == "pousoAgachadoNuscas" || clip.nome == "pousoAgachadoAlex" || clip.nome == "pousoAgachadoPiu" || clip.nome == "pousoAgachadoMushi" -> 0f
+                (clip.nome == "pousoAgachadoDarkness" || clip.nome == "pousoAgachadoSombra") || clip.nome == "pousoAgachadoBatuta" || clip.nome == "pousoAgachadoNuscas" || clip.nome == "pousoAgachadoAlex" || clip.nome == "pousoAgachadoPiu" || clip.nome == "pousoAgachadoMushi" -> 0f
             ehGolpe && idx in 0 until clip.inicioAtivo -> {
                 val n = max(1, clip.inicioAtivo - 1)
                 0.16f - 0.12f * (idx.toFloat() / n)
@@ -26245,22 +27387,22 @@ class JogoView(context: Context) : View(context) {
             // levantar segurado no esforco inicial (0,14)
             // e solto chegando na guarda (0,06)
             clip.nome == "apanhar" ||
-                clip.nome == "apanharDarkness" || clip.nome == "apanharBatuta" || clip.nome == "apanharNuscas" || clip.nome == "apanharAlex" || clip.nome == "apanharPiu" || clip.nome == "apanharMushi" ||
+                (clip.nome == "apanharDarkness" || clip.nome == "apanharSombra") || clip.nome == "apanharBatuta" || clip.nome == "apanharNuscas" || clip.nome == "apanharAlex" || clip.nome == "apanharPiu" || clip.nome == "apanharMushi" ||
                 clip.nome == "apanharAereo" ||
-                clip.nome == "apanharAereoDarkness" || clip.nome == "apanharAereoBatuta" || clip.nome == "apanharAereoNuscas" || clip.nome == "apanharAereoAlex" || clip.nome == "apanharAereoPiu" || clip.nome == "apanharAereoMushi" ||
+                (clip.nome == "apanharAereoDarkness" || clip.nome == "apanharAereoSombra") || clip.nome == "apanharAereoBatuta" || clip.nome == "apanharAereoNuscas" || clip.nome == "apanharAereoAlex" || clip.nome == "apanharAereoPiu" || clip.nome == "apanharAereoMushi" ||
                 clip.nome == "bloquear" ||
-                clip.nome == "bloquearDarkness" || clip.nome == "bloquearBatuta" || clip.nome == "bloquearNuscas" || clip.nome == "bloquearAlex" || clip.nome == "bloquearPiu" || clip.nome == "bloquearMushi" ||
+                (clip.nome == "bloquearDarkness" || clip.nome == "bloquearSombra") || clip.nome == "bloquearBatuta" || clip.nome == "bloquearNuscas" || clip.nome == "bloquearAlex" || clip.nome == "bloquearPiu" || clip.nome == "bloquearMushi" ||
                 clip.nome == "bloquearAgachado" ||
-                clip.nome == "bloquearAgachadoDarkness" || clip.nome == "bloquearAgachadoBatuta" || clip.nome == "bloquearAgachadoNuscas" || clip.nome == "bloquearAgachadoAlex" || clip.nome == "bloquearAgachadoPiu" || clip.nome == "bloquearAgachadoMushi" -> {
+                (clip.nome == "bloquearAgachadoDarkness" || clip.nome == "bloquearAgachadoSombra") || clip.nome == "bloquearAgachadoBatuta" || clip.nome == "bloquearAgachadoNuscas" || clip.nome == "bloquearAgachadoAlex" || clip.nome == "bloquearAgachadoPiu" || clip.nome == "bloquearAgachadoMushi" -> {
                 val n = max(1, clip.quadros.size - 1)
                 0.04f + 0.14f * (idx.coerceAtLeast(0)
                     .toFloat() / n)
             }
             clip.nome == "cair" ||
-                clip.nome == "cairDarkness" || clip.nome == "cairBatuta" || clip.nome == "cairNuscas" || clip.nome == "cairAlex" || clip.nome == "cairPiu" || clip.nome == "cairMushi" ->
+                (clip.nome == "cairDarkness" || clip.nome == "cairSombra") || clip.nome == "cairBatuta" || clip.nome == "cairNuscas" || clip.nome == "cairAlex" || clip.nome == "cairPiu" || clip.nome == "cairMushi" ->
                 if (idx < 16) 0.02f else 0.16f
             clip.nome == "levantar" ||
-                clip.nome == "levantarDarkness" || clip.nome == "levantarBatuta" || clip.nome == "levantarNuscas" || clip.nome == "levantarAlex" || clip.nome == "levantarPiu" || clip.nome == "levantarMushi" -> {
+                (clip.nome == "levantarDarkness" || clip.nome == "levantarSombra") || clip.nome == "levantarBatuta" || clip.nome == "levantarNuscas" || clip.nome == "levantarAlex" || clip.nome == "levantarPiu" || clip.nome == "levantarMushi" -> {
                 val n = max(1, clip.quadros.size - 1)
                 0.14f - 0.08f * (idx.coerceAtLeast(0)
                     .toFloat() / n)
@@ -26273,7 +27415,7 @@ class JogoView(context: Context) : View(context) {
             // guarda (0,04 -> 0,14/0,16). Vitoria segue
             // hold 0 (respira, igual ao idle).
             clip.nome == "agachar" ||
-                clip.nome == "agacharDarkness" || clip.nome == "agacharBatuta" || clip.nome == "agacharNuscas" || clip.nome == "agacharAlex" || clip.nome == "agacharPiu" || clip.nome == "agacharMushi" -> {
+                (clip.nome == "agacharDarkness" || clip.nome == "agacharSombra") || clip.nome == "agacharBatuta" || clip.nome == "agacharNuscas" || clip.nome == "agacharAlex" || clip.nome == "agacharPiu" || clip.nome == "agacharMushi" -> {
                 if (idx < AGACHAR_FUNDO)
                     0.12f - 0.08f * (idx.coerceAtLeast(0)
                         .toFloat() / AGACHAR_FUNDO)
@@ -26283,9 +27425,9 @@ class JogoView(context: Context) : View(context) {
                             AGACHAR_FUNDO))
             }
             clip.nome == "taunt" || clip.nome == "max" ||
-                clip.nome == "tauntDarkness" || clip.nome == "tauntBatuta" || clip.nome == "tauntNuscas" || clip.nome == "tauntAlex" || clip.nome == "tauntPiu" || clip.nome == "tauntMushi" ||
-                clip.nome == "entradaDarkness" || clip.nome == "entradaBatuta" || clip.nome == "entradaNuscas" || clip.nome == "entradaAlex" || clip.nome == "entradaPiu" || clip.nome == "entradaMushi" ||
-                clip.nome == "maxDarkness" || clip.nome == "maxBatuta" || clip.nome == "maxNuscas" || clip.nome == "maxAlex" || clip.nome == "maxPiu" || clip.nome == "maxMushi" -> {
+                (clip.nome == "tauntDarkness" || clip.nome == "tauntSombra") || clip.nome == "tauntBatuta" || clip.nome == "tauntNuscas" || clip.nome == "tauntAlex" || clip.nome == "tauntPiu" || clip.nome == "tauntMushi" ||
+                (clip.nome == "entradaDarkness" || clip.nome == "entradaSombra") || clip.nome == "entradaBatuta" || clip.nome == "entradaNuscas" || clip.nome == "entradaAlex" || clip.nome == "entradaPiu" || clip.nome == "entradaMushi" ||
+                (clip.nome == "maxDarkness" || clip.nome == "maxSombra") || clip.nome == "maxBatuta" || clip.nome == "maxNuscas" || clip.nome == "maxAlex" || clip.nome == "maxPiu" || clip.nome == "maxMushi" -> {
                 val pico = 10
                 if (idx < pico)
                     0.12f - 0.08f * (idx.coerceAtLeast(0)
@@ -26306,27 +27448,27 @@ class JogoView(context: Context) : View(context) {
         // a cada subquadro nem degrau na fronteira.
         return when {
             clip.nome == "pular" ||
-                clip.nome == "pularDarkness" || clip.nome == "pularBatuta" || clip.nome == "pularNuscas" || clip.nome == "pularAlex" || clip.nome == "pularPiu" || clip.nome == "pularMushi" -> u
+                (clip.nome == "pularDarkness" || clip.nome == "pularSombra") || clip.nome == "pularBatuta" || clip.nome == "pularNuscas" || clip.nome == "pularAlex" || clip.nome == "pularPiu" || clip.nome == "pularMushi" -> u
             // 0.87.0/0.88.0 virada em velocidade
             // constante: smoothstep por quadro
             // pulsaria o giro
             clip.nome == "virar" ||
-            clip.nome == "virarDarkness" || clip.nome == "virarBatuta" || clip.nome == "virarNuscas" || clip.nome == "virarAlex" || clip.nome == "virarPiu" || clip.nome == "virarMushi" ||
+            (clip.nome == "virarDarkness" || clip.nome == "virarSombra") || clip.nome == "virarBatuta" || clip.nome == "virarNuscas" || clip.nome == "virarAlex" || clip.nome == "virarPiu" || clip.nome == "virarMushi" ||
                 clip.nome == "virarAgachado" ||
-                clip.nome == "virarAgachadoDarkness" || clip.nome == "virarAgachadoBatuta" || clip.nome == "virarAgachadoNuscas" || clip.nome == "virarAgachadoAlex" || clip.nome == "virarAgachadoPiu" || clip.nome == "virarAgachadoMushi" ||
+                (clip.nome == "virarAgachadoDarkness" || clip.nome == "virarAgachadoSombra") || clip.nome == "virarAgachadoBatuta" || clip.nome == "virarAgachadoNuscas" || clip.nome == "virarAgachadoAlex" || clip.nome == "virarAgachadoPiu" || clip.nome == "virarAgachadoMushi" ||
                 clip.nome == "virarDefesa" ||
-                clip.nome == "virarDefesaDarkness" || clip.nome == "virarDefesaBatuta" || clip.nome == "virarDefesaNuscas" || clip.nome == "virarDefesaAlex" || clip.nome == "virarDefesaPiu" || clip.nome == "virarDefesaMushi" ||
+                (clip.nome == "virarDefesaDarkness" || clip.nome == "virarDefesaSombra") || clip.nome == "virarDefesaBatuta" || clip.nome == "virarDefesaNuscas" || clip.nome == "virarDefesaAlex" || clip.nome == "virarDefesaPiu" || clip.nome == "virarDefesaMushi" ||
                 clip.nome == "virarCorrida" ||
-                clip.nome == "virarCorridaDarkness" || clip.nome == "virarCorridaBatuta" || clip.nome == "virarCorridaNuscas" || clip.nome == "virarCorridaAlex" || clip.nome == "virarCorridaPiu" || clip.nome == "virarCorridaMushi" ||
+                (clip.nome == "virarCorridaDarkness" || clip.nome == "virarCorridaSombra") || clip.nome == "virarCorridaBatuta" || clip.nome == "virarCorridaNuscas" || clip.nome == "virarCorridaAlex" || clip.nome == "virarCorridaPiu" || clip.nome == "virarCorridaMushi" ||
                 // 0.89.0 altura em velocidade constante
                 clip.nome == "descer" ||
-                clip.nome == "descerDarkness" || clip.nome == "descerBatuta" || clip.nome == "descerNuscas" || clip.nome == "descerAlex" || clip.nome == "descerPiu" || clip.nome == "descerMushi" ||
+                (clip.nome == "descerDarkness" || clip.nome == "descerSombra") || clip.nome == "descerBatuta" || clip.nome == "descerNuscas" || clip.nome == "descerAlex" || clip.nome == "descerPiu" || clip.nome == "descerMushi" ||
                 clip.nome == "subir" ||
-                clip.nome == "subirDarkness" || clip.nome == "subirBatuta" || clip.nome == "subirNuscas" || clip.nome == "subirAlex" || clip.nome == "subirPiu" || clip.nome == "subirMushi" ||
+                (clip.nome == "subirDarkness" || clip.nome == "subirSombra") || clip.nome == "subirBatuta" || clip.nome == "subirNuscas" || clip.nome == "subirAlex" || clip.nome == "subirPiu" || clip.nome == "subirMushi" ||
                 clip.nome == "descerDefesa" ||
-                clip.nome == "descerDefesaDarkness" || clip.nome == "descerDefesaBatuta" || clip.nome == "descerDefesaNuscas" || clip.nome == "descerDefesaAlex" || clip.nome == "descerDefesaPiu" || clip.nome == "descerDefesaMushi" ||
+                (clip.nome == "descerDefesaDarkness" || clip.nome == "descerDefesaSombra") || clip.nome == "descerDefesaBatuta" || clip.nome == "descerDefesaNuscas" || clip.nome == "descerDefesaAlex" || clip.nome == "descerDefesaPiu" || clip.nome == "descerDefesaMushi" ||
                 clip.nome == "subirDefesa" ||
-                clip.nome == "subirDefesaDarkness" || clip.nome == "subirDefesaBatuta" || clip.nome == "subirDefesaNuscas" || clip.nome == "subirDefesaAlex" || clip.nome == "subirDefesaPiu" || clip.nome == "subirDefesaMushi" -> u
+                (clip.nome == "subirDefesaDarkness" || clip.nome == "subirDefesaSombra") || clip.nome == "subirDefesaBatuta" || clip.nome == "subirDefesaNuscas" || clip.nome == "subirDefesaAlex" || clip.nome == "subirDefesaPiu" || clip.nome == "subirDefesaMushi" -> u
             ehGolpe && idx in 0 until clip.inicioAtivo -> u * u
             ehGolpe && idx >= clip.fimAtivo ->
                 1f - (1f - u) * (1f - u)
@@ -26338,60 +27480,60 @@ class JogoView(context: Context) : View(context) {
             // curva passa de 1: sem overshoot que
             // desloque rosto ou pes.
             clip.nome == "apanhar" ||
-                clip.nome == "apanharDarkness" || clip.nome == "apanharBatuta" || clip.nome == "apanharNuscas" || clip.nome == "apanharAlex" || clip.nome == "apanharPiu" || clip.nome == "apanharMushi" ||
+                (clip.nome == "apanharDarkness" || clip.nome == "apanharSombra") || clip.nome == "apanharBatuta" || clip.nome == "apanharNuscas" || clip.nome == "apanharAlex" || clip.nome == "apanharPiu" || clip.nome == "apanharMushi" ||
                 clip.nome == "apanharAereo" ||
-                clip.nome == "apanharAereoDarkness" || clip.nome == "apanharAereoBatuta" || clip.nome == "apanharAereoNuscas" || clip.nome == "apanharAereoAlex" || clip.nome == "apanharAereoPiu" || clip.nome == "apanharAereoMushi" ||
+                (clip.nome == "apanharAereoDarkness" || clip.nome == "apanharAereoSombra") || clip.nome == "apanharAereoBatuta" || clip.nome == "apanharAereoNuscas" || clip.nome == "apanharAereoAlex" || clip.nome == "apanharAereoPiu" || clip.nome == "apanharAereoMushi" ||
                 clip.nome == "bloquear" ||
-                clip.nome == "bloquearDarkness" || clip.nome == "bloquearBatuta" || clip.nome == "bloquearNuscas" || clip.nome == "bloquearAlex" || clip.nome == "bloquearPiu" || clip.nome == "bloquearMushi" ||
+                (clip.nome == "bloquearDarkness" || clip.nome == "bloquearSombra") || clip.nome == "bloquearBatuta" || clip.nome == "bloquearNuscas" || clip.nome == "bloquearAlex" || clip.nome == "bloquearPiu" || clip.nome == "bloquearMushi" ||
                 clip.nome == "bloquearAgachado" ||
-                clip.nome == "bloquearAgachadoDarkness" || clip.nome == "bloquearAgachadoBatuta" || clip.nome == "bloquearAgachadoNuscas" || clip.nome == "bloquearAgachadoAlex" || clip.nome == "bloquearAgachadoPiu" || clip.nome == "bloquearAgachadoMushi" ||
+                (clip.nome == "bloquearAgachadoDarkness" || clip.nome == "bloquearAgachadoSombra") || clip.nome == "bloquearAgachadoBatuta" || clip.nome == "bloquearAgachadoNuscas" || clip.nome == "bloquearAgachadoAlex" || clip.nome == "bloquearAgachadoPiu" || clip.nome == "bloquearAgachadoMushi" ||
                 // 0.90.0 freada desacelera (ease-out)
                 clip.nome == "freada" ||
-                clip.nome == "freadaDarkness" || clip.nome == "freadaBatuta" || clip.nome == "freadaNuscas" || clip.nome == "freadaAlex" || clip.nome == "freadaPiu" || clip.nome == "freadaMushi" ||
+                (clip.nome == "freadaDarkness" || clip.nome == "freadaSombra") || clip.nome == "freadaBatuta" || clip.nome == "freadaNuscas" || clip.nome == "freadaAlex" || clip.nome == "freadaPiu" || clip.nome == "freadaMushi" ||
                 // 0.91.0 pouso assenta ease-out
                 clip.nome == "pouso" ||
-                clip.nome == "pousoDarkness" || clip.nome == "pousoBatuta" || clip.nome == "pousoNuscas" || clip.nome == "pousoAlex" || clip.nome == "pousoPiu" || clip.nome == "pousoMushi" ||
+                (clip.nome == "pousoDarkness" || clip.nome == "pousoSombra") || clip.nome == "pousoBatuta" || clip.nome == "pousoNuscas" || clip.nome == "pousoAlex" || clip.nome == "pousoPiu" || clip.nome == "pousoMushi" ||
                 clip.nome == "pousoCorrida" ||
-                clip.nome == "pousoCorridaDarkness" || clip.nome == "pousoCorridaBatuta" || clip.nome == "pousoCorridaNuscas" || clip.nome == "pousoCorridaAlex" || clip.nome == "pousoCorridaPiu" || clip.nome == "pousoCorridaMushi" ||
+                (clip.nome == "pousoCorridaDarkness" || clip.nome == "pousoCorridaSombra") || clip.nome == "pousoCorridaBatuta" || clip.nome == "pousoCorridaNuscas" || clip.nome == "pousoCorridaAlex" || clip.nome == "pousoCorridaPiu" || clip.nome == "pousoCorridaMushi" ||
                 clip.nome == "pousoAndar" ||
-                clip.nome == "pousoAndarDarkness" || clip.nome == "pousoAndarBatuta" || clip.nome == "pousoAndarNuscas" || clip.nome == "pousoAndarAlex" || clip.nome == "pousoAndarPiu" || clip.nome == "pousoAndarMushi" ||
+                (clip.nome == "pousoAndarDarkness" || clip.nome == "pousoAndarSombra") || clip.nome == "pousoAndarBatuta" || clip.nome == "pousoAndarNuscas" || clip.nome == "pousoAndarAlex" || clip.nome == "pousoAndarPiu" || clip.nome == "pousoAndarMushi" ||
                 clip.nome == "pousoAgachado" ||
-                clip.nome == "pousoAgachadoDarkness" || clip.nome == "pousoAgachadoBatuta" || clip.nome == "pousoAgachadoNuscas" || clip.nome == "pousoAgachadoAlex" || clip.nome == "pousoAgachadoPiu" || clip.nome == "pousoAgachadoMushi" ->
+                (clip.nome == "pousoAgachadoDarkness" || clip.nome == "pousoAgachadoSombra") || clip.nome == "pousoAgachadoBatuta" || clip.nome == "pousoAgachadoNuscas" || clip.nome == "pousoAgachadoAlex" || clip.nome == "pousoAgachadoPiu" || clip.nome == "pousoAgachadoMushi" ->
                 1f - (1f - u) * (1f - u)
             // 0.92.0 comecar a andar/entrar na
             // guarda carrega ease-in; parar/sair
             // assenta ease-out, sem overshoot
             clip.nome == "andarInicio" ||
-            clip.nome == "andarInicioDarkness" || clip.nome == "andarInicioBatuta" || clip.nome == "andarInicioNuscas" || clip.nome == "andarInicioAlex" || clip.nome == "andarInicioPiu" || clip.nome == "andarInicioMushi" ||
+            (clip.nome == "andarInicioDarkness" || clip.nome == "andarInicioSombra") || clip.nome == "andarInicioBatuta" || clip.nome == "andarInicioNuscas" || clip.nome == "andarInicioAlex" || clip.nome == "andarInicioPiu" || clip.nome == "andarInicioMushi" ||
                 clip.nome == "entrarGuarda" ||
-                clip.nome == "entrarGuardaDarkness" || clip.nome == "entrarGuardaBatuta" || clip.nome == "entrarGuardaNuscas" || clip.nome == "entrarGuardaAlex" || clip.nome == "entrarGuardaPiu" || clip.nome == "entrarGuardaMushi" ||
+                (clip.nome == "entrarGuardaDarkness" || clip.nome == "entrarGuardaSombra") || clip.nome == "entrarGuardaBatuta" || clip.nome == "entrarGuardaNuscas" || clip.nome == "entrarGuardaAlex" || clip.nome == "entrarGuardaPiu" || clip.nome == "entrarGuardaMushi" ||
                 clip.nome == "entrarGuardaAgachado" ||
-                clip.nome == "entrarGuardaAgachadoDarkness" || clip.nome == "entrarGuardaAgachadoBatuta" || clip.nome == "entrarGuardaAgachadoNuscas" || clip.nome == "entrarGuardaAgachadoAlex" || clip.nome == "entrarGuardaAgachadoPiu" || clip.nome == "entrarGuardaAgachadoMushi" ->
+                (clip.nome == "entrarGuardaAgachadoDarkness" || clip.nome == "entrarGuardaAgachadoSombra") || clip.nome == "entrarGuardaAgachadoBatuta" || clip.nome == "entrarGuardaAgachadoNuscas" || clip.nome == "entrarGuardaAgachadoAlex" || clip.nome == "entrarGuardaAgachadoPiu" || clip.nome == "entrarGuardaAgachadoMushi" ->
                 u * u
             // 0.93.0 acelerar carrega ease-in, sem
             // overshoot (o voo sobe e emenda)
             clip.nome == "corridaInicio" ||
-            clip.nome == "corridaInicioDarkness" || clip.nome == "corridaInicioBatuta" || clip.nome == "corridaInicioNuscas" || clip.nome == "corridaInicioAlex" || clip.nome == "corridaInicioPiu" || clip.nome == "corridaInicioMushi" ||
+            (clip.nome == "corridaInicioDarkness" || clip.nome == "corridaInicioSombra") || clip.nome == "corridaInicioBatuta" || clip.nome == "corridaInicioNuscas" || clip.nome == "corridaInicioAlex" || clip.nome == "corridaInicioPiu" || clip.nome == "corridaInicioMushi" ||
                 clip.nome == "corridaInicioParado" ||
-                clip.nome == "corridaInicioParadoDarkness" || clip.nome == "corridaInicioParadoBatuta" || clip.nome == "corridaInicioParadoNuscas" || clip.nome == "corridaInicioParadoAlex" || clip.nome == "corridaInicioParadoPiu" || clip.nome == "corridaInicioParadoMushi" ->
+                (clip.nome == "corridaInicioParadoDarkness" || clip.nome == "corridaInicioParadoSombra") || clip.nome == "corridaInicioParadoBatuta" || clip.nome == "corridaInicioParadoNuscas" || clip.nome == "corridaInicioParadoAlex" || clip.nome == "corridaInicioParadoPiu" || clip.nome == "corridaInicioParadoMushi" ->
                 u * u
             clip.nome == "andarFim" ||
-            clip.nome == "andarFimDarkness" || clip.nome == "andarFimBatuta" || clip.nome == "andarFimNuscas" || clip.nome == "andarFimAlex" || clip.nome == "andarFimPiu" || clip.nome == "andarFimMushi" ||
+            (clip.nome == "andarFimDarkness" || clip.nome == "andarFimSombra") || clip.nome == "andarFimBatuta" || clip.nome == "andarFimNuscas" || clip.nome == "andarFimAlex" || clip.nome == "andarFimPiu" || clip.nome == "andarFimMushi" ||
                 clip.nome == "sairGuarda" ||
-                clip.nome == "sairGuardaDarkness" || clip.nome == "sairGuardaBatuta" || clip.nome == "sairGuardaNuscas" || clip.nome == "sairGuardaAlex" || clip.nome == "sairGuardaPiu" || clip.nome == "sairGuardaMushi" ||
+                (clip.nome == "sairGuardaDarkness" || clip.nome == "sairGuardaSombra") || clip.nome == "sairGuardaBatuta" || clip.nome == "sairGuardaNuscas" || clip.nome == "sairGuardaAlex" || clip.nome == "sairGuardaPiu" || clip.nome == "sairGuardaMushi" ||
                 clip.nome == "sairGuardaPasso" ||
-                clip.nome == "sairGuardaPassoDarkness" || clip.nome == "sairGuardaPassoBatuta" || clip.nome == "sairGuardaPassoNuscas" || clip.nome == "sairGuardaPassoAlex" || clip.nome == "sairGuardaPassoPiu" || clip.nome == "sairGuardaPassoMushi" ||
+                (clip.nome == "sairGuardaPassoDarkness" || clip.nome == "sairGuardaPassoSombra") || clip.nome == "sairGuardaPassoBatuta" || clip.nome == "sairGuardaPassoNuscas" || clip.nome == "sairGuardaPassoAlex" || clip.nome == "sairGuardaPassoPiu" || clip.nome == "sairGuardaPassoMushi" ||
                 clip.nome == "sairGuardaAgachado" ||
-                clip.nome == "sairGuardaAgachadoDarkness" || clip.nome == "sairGuardaAgachadoBatuta" || clip.nome == "sairGuardaAgachadoNuscas" || clip.nome == "sairGuardaAgachadoAlex" || clip.nome == "sairGuardaAgachadoPiu" || clip.nome == "sairGuardaAgachadoMushi" ->
+                (clip.nome == "sairGuardaAgachadoDarkness" || clip.nome == "sairGuardaAgachadoSombra") || clip.nome == "sairGuardaAgachadoBatuta" || clip.nome == "sairGuardaAgachadoNuscas" || clip.nome == "sairGuardaAgachadoAlex" || clip.nome == "sairGuardaAgachadoPiu" || clip.nome == "sairGuardaAgachadoMushi" ->
                 1f - (1f - u) * (1f - u)
             // 0.91.0 pre-pulo dobra ease-in (carrega)
             clip.nome == "prePulo" ||
-            clip.nome == "prePuloDarkness" || clip.nome == "prePuloBatuta" || clip.nome == "prePuloNuscas" || clip.nome == "prePuloAlex" || clip.nome == "prePuloPiu" || clip.nome == "prePuloMushi" -> u * u
+            (clip.nome == "prePuloDarkness" || clip.nome == "prePuloSombra") || clip.nome == "prePuloBatuta" || clip.nome == "prePuloNuscas" || clip.nome == "prePuloAlex" || clip.nome == "prePuloPiu" || clip.nome == "prePuloMushi" -> u * u
             (clip.nome == "cair" ||
-                clip.nome == "cairDarkness" || clip.nome == "cairBatuta" || clip.nome == "cairNuscas" || clip.nome == "cairAlex" || clip.nome == "cairPiu" || clip.nome == "cairMushi") &&
+                (clip.nome == "cairDarkness" || clip.nome == "cairSombra") || clip.nome == "cairBatuta" || clip.nome == "cairNuscas" || clip.nome == "cairAlex" || clip.nome == "cairPiu" || clip.nome == "cairMushi") &&
                 idx < 16 -> u * u
             clip.nome == "cair" ||
-                clip.nome == "cairDarkness" || clip.nome == "cairBatuta" || clip.nome == "cairNuscas" || clip.nome == "cairAlex" || clip.nome == "cairPiu" || clip.nome == "cairMushi" ->
+                (clip.nome == "cairDarkness" || clip.nome == "cairSombra") || clip.nome == "cairBatuta" || clip.nome == "cairNuscas" || clip.nome == "cairAlex" || clip.nome == "cairPiu" || clip.nome == "cairMushi" ->
                 1f - (1f - u) * (1f - u)
             // 0.65.0: agachar desce ease-in e sobe
             // ease-out; taunt sobe ease-in ate o pico
@@ -26399,20 +27541,20 @@ class JogoView(context: Context) : View(context) {
             // Nenhuma curva passa de 1: sem overshoot
             // que desloque rosto ou pes.
             (clip.nome == "agachar" ||
-                clip.nome == "agacharDarkness" || clip.nome == "agacharBatuta" || clip.nome == "agacharNuscas" || clip.nome == "agacharAlex" || clip.nome == "agacharPiu" || clip.nome == "agacharMushi") &&
+                (clip.nome == "agacharDarkness" || clip.nome == "agacharSombra") || clip.nome == "agacharBatuta" || clip.nome == "agacharNuscas" || clip.nome == "agacharAlex" || clip.nome == "agacharPiu" || clip.nome == "agacharMushi") &&
                 idx < AGACHAR_FUNDO -> u * u
             clip.nome == "agachar" ||
-                clip.nome == "agacharDarkness" || clip.nome == "agacharBatuta" || clip.nome == "agacharNuscas" || clip.nome == "agacharAlex" || clip.nome == "agacharPiu" || clip.nome == "agacharMushi" ->
+                (clip.nome == "agacharDarkness" || clip.nome == "agacharSombra") || clip.nome == "agacharBatuta" || clip.nome == "agacharNuscas" || clip.nome == "agacharAlex" || clip.nome == "agacharPiu" || clip.nome == "agacharMushi" ->
                 1f - (1f - u) * (1f - u)
             (clip.nome == "taunt" ||
-                clip.nome == "tauntDarkness" || clip.nome == "tauntBatuta" || clip.nome == "tauntNuscas" || clip.nome == "tauntAlex" || clip.nome == "tauntPiu" || clip.nome == "tauntMushi" ||
-                clip.nome == "entradaDarkness" || clip.nome == "entradaBatuta" || clip.nome == "entradaNuscas" || clip.nome == "entradaAlex" || clip.nome == "entradaPiu" || clip.nome == "entradaMushi" ||
-                clip.nome == "maxDarkness" || clip.nome == "maxBatuta" || clip.nome == "maxNuscas" || clip.nome == "maxAlex" || clip.nome == "maxPiu" || clip.nome == "maxMushi") &&
+                (clip.nome == "tauntDarkness" || clip.nome == "tauntSombra") || clip.nome == "tauntBatuta" || clip.nome == "tauntNuscas" || clip.nome == "tauntAlex" || clip.nome == "tauntPiu" || clip.nome == "tauntMushi" ||
+                (clip.nome == "entradaDarkness" || clip.nome == "entradaSombra") || clip.nome == "entradaBatuta" || clip.nome == "entradaNuscas" || clip.nome == "entradaAlex" || clip.nome == "entradaPiu" || clip.nome == "entradaMushi" ||
+                (clip.nome == "maxDarkness" || clip.nome == "maxSombra") || clip.nome == "maxBatuta" || clip.nome == "maxNuscas" || clip.nome == "maxAlex" || clip.nome == "maxPiu" || clip.nome == "maxMushi") &&
                 idx < 10 -> u * u
             clip.nome == "taunt" ||
-                clip.nome == "tauntDarkness" || clip.nome == "tauntBatuta" || clip.nome == "tauntNuscas" || clip.nome == "tauntAlex" || clip.nome == "tauntPiu" || clip.nome == "tauntMushi" ||
-                clip.nome == "entradaDarkness" || clip.nome == "entradaBatuta" || clip.nome == "entradaNuscas" || clip.nome == "entradaAlex" || clip.nome == "entradaPiu" || clip.nome == "entradaMushi" ||
-                clip.nome == "maxDarkness" || clip.nome == "maxBatuta" || clip.nome == "maxNuscas" || clip.nome == "maxAlex" || clip.nome == "maxPiu" || clip.nome == "maxMushi" ->
+                (clip.nome == "tauntDarkness" || clip.nome == "tauntSombra") || clip.nome == "tauntBatuta" || clip.nome == "tauntNuscas" || clip.nome == "tauntAlex" || clip.nome == "tauntPiu" || clip.nome == "tauntMushi" ||
+                (clip.nome == "entradaDarkness" || clip.nome == "entradaSombra") || clip.nome == "entradaBatuta" || clip.nome == "entradaNuscas" || clip.nome == "entradaAlex" || clip.nome == "entradaPiu" || clip.nome == "entradaMushi" ||
+                (clip.nome == "maxDarkness" || clip.nome == "maxSombra") || clip.nome == "maxBatuta" || clip.nome == "maxNuscas" || clip.nome == "maxAlex" || clip.nome == "maxPiu" || clip.nome == "maxMushi" ->
                 1f - (1f - u) * (1f - u)
             else -> u * u * (3f - 2f * u) // smoothstep
         }
@@ -26499,20 +27641,20 @@ class JogoView(context: Context) : View(context) {
             // 0.85.0 dash tras so visual: hurtbox e a
             // do CLIP_ANDAR pela fase do passo, igual
             // a de antes do clip (dx=0 nos dois)
-            "dashTras", "dashTrasDarkness", "dashTrasBatuta", "dashTrasNuscas", "dashTrasAlex", "dashTrasPiu", "dashTrasMushi" -> CLIP_ANDAR.quadros[
+            "dashTras", "dashTrasDarkness", "dashTrasSombra", "dashTrasBatuta", "dashTrasNuscas", "dashTrasAlex", "dashTrasPiu", "dashTrasMushi" -> CLIP_ANDAR.quadros[
                 indicePassoFrac(CLIP_ANDAR,
                     l.fasePasso).first].hurt
             // 0.90.0 dash frente so visual: hurtbox e
             // a do CLIP_CORRER pela fase do passo,
             // igual a de antes do clip (dx=0 nos dois)
-            "dashFrente", "dashFrenteDarkness", "dashFrenteBatuta", "dashFrenteNuscas", "dashFrenteAlex", "dashFrentePiu", "dashFrenteMushi" -> CLIP_CORRER.quadros[
+            "dashFrente", "dashFrenteDarkness", "dashFrenteSombra", "dashFrenteBatuta", "dashFrenteNuscas", "dashFrenteAlex", "dashFrentePiu", "dashFrenteMushi" -> CLIP_CORRER.quadros[
                 indicePassoFrac(CLIP_CORRER,
                     l.fasePasso).first].hurt
             // 0.93.0 entrada na corrida so visual:
             // hurtbox e a do CLIP_CORRER pela fase
             // do passo, igual a de antes do clip
             // (correndo ja ligado; dx=0 nos dois)
-            "corridaInicio", "corridaInicioDarkness", "corridaInicioBatuta", "corridaInicioNuscas", "corridaInicioAlex", "corridaInicioPiu", "corridaInicioMushi", "corridaInicioParado", "corridaInicioParadoDarkness", "corridaInicioParadoBatuta", "corridaInicioParadoNuscas", "corridaInicioParadoAlex", "corridaInicioParadoPiu", "corridaInicioParadoMushi" -> {
+            "corridaInicio", "corridaInicioDarkness", "corridaInicioSombra", "corridaInicioBatuta", "corridaInicioNuscas", "corridaInicioAlex", "corridaInicioPiu", "corridaInicioMushi", "corridaInicioParado", "corridaInicioParadoDarkness", "corridaInicioParadoSombra", "corridaInicioParadoBatuta", "corridaInicioParadoNuscas", "corridaInicioParadoAlex", "corridaInicioParadoPiu", "corridaInicioParadoMushi" -> {
                 quadro = CLIP_CORRER.quadros[
                     indicePassoFrac(CLIP_CORRER,
                         l.fasePasso).first]
@@ -26528,33 +27670,33 @@ class JogoView(context: Context) : View(context) {
             // pelo ritmo; agachado: loop do agachar;
             // defesa: loop do bloquear (baixo se
             // agachado); corrida: passo do correr
-            "virar", "virarDarkness", "virarBatuta", "virarNuscas", "virarAlex", "virarPiu", "virarMushi", "virarAgachado", "virarAgachadoDarkness", "virarAgachadoBatuta", "virarAgachadoNuscas", "virarAgachadoAlex", "virarAgachadoPiu", "virarAgachadoMushi", "virarDefesa", "virarDefesaDarkness", "virarDefesaBatuta", "virarDefesaNuscas", "virarDefesaAlex", "virarDefesaPiu", "virarDefesaMushi",
-            "virarCorrida", "virarCorridaDarkness", "virarCorridaBatuta", "virarCorridaNuscas", "virarCorridaAlex", "virarCorridaPiu", "virarCorridaMushi",
+            "virar", "virarDarkness", "virarSombra", "virarBatuta", "virarNuscas", "virarAlex", "virarPiu", "virarMushi", "virarAgachado", "virarAgachadoDarkness", "virarAgachadoSombra", "virarAgachadoBatuta", "virarAgachadoNuscas", "virarAgachadoAlex", "virarAgachadoPiu", "virarAgachadoMushi", "virarDefesa", "virarDefesaDarkness", "virarDefesaSombra", "virarDefesaBatuta", "virarDefesaNuscas", "virarDefesaAlex", "virarDefesaPiu", "virarDefesaMushi",
+            "virarCorrida", "virarCorridaDarkness", "virarCorridaSombra", "virarCorridaBatuta", "virarCorridaNuscas", "virarCorridaAlex", "virarCorridaPiu", "virarCorridaMushi",
             // 0.89.0 descer/subir so visual: mesma
             // regra -- descer le o loop do agachar,
             // subir o idle/andar, defendendo o loop
             // de guarda (baixo se agachado, com dx)
-            "descer", "descerDarkness", "descerBatuta", "descerNuscas", "descerAlex", "descerPiu", "descerMushi", "subir", "subirDarkness", "subirBatuta", "subirNuscas", "subirAlex", "subirPiu", "subirMushi", "descerDefesa", "descerDefesaDarkness", "descerDefesaBatuta", "descerDefesaNuscas", "descerDefesaAlex", "descerDefesaPiu", "descerDefesaMushi",
-            "subirDefesa", "subirDefesaDarkness", "subirDefesaBatuta", "subirDefesaNuscas", "subirDefesaAlex", "subirDefesaPiu", "subirDefesaMushi",
+            "descer", "descerDarkness", "descerSombra", "descerBatuta", "descerNuscas", "descerAlex", "descerPiu", "descerMushi", "subir", "subirDarkness", "subirSombra", "subirBatuta", "subirNuscas", "subirAlex", "subirPiu", "subirMushi", "descerDefesa", "descerDefesaDarkness", "descerDefesaSombra", "descerDefesaBatuta", "descerDefesaNuscas", "descerDefesaAlex", "descerDefesaPiu", "descerDefesaMushi",
+            "subirDefesa", "subirDefesaDarkness", "subirDefesaSombra", "subirDefesaBatuta", "subirDefesaNuscas", "subirDefesaAlex", "subirDefesaPiu", "subirDefesaMushi",
             // 0.92.0 andar/guarda so visual: mesma
             // regra -- o quadro real debaixo manda
             // (guarda com dx, andar pela fase, idle/
             // agachar pelo ritmo), igual a antes
-            "andarInicio", "andarInicioDarkness", "andarInicioBatuta", "andarInicioNuscas", "andarInicioAlex", "andarInicioPiu", "andarInicioMushi", "andarFim", "andarFimDarkness", "andarFimBatuta", "andarFimNuscas", "andarFimAlex", "andarFimPiu", "andarFimMushi", "entrarGuarda", "entrarGuardaDarkness", "entrarGuardaBatuta", "entrarGuardaNuscas", "entrarGuardaAlex", "entrarGuardaPiu", "entrarGuardaMushi",
-            "sairGuarda", "sairGuardaDarkness", "sairGuardaBatuta", "sairGuardaNuscas", "sairGuardaAlex", "sairGuardaPiu", "sairGuardaMushi", "sairGuardaPasso", "sairGuardaPassoDarkness", "sairGuardaPassoBatuta", "sairGuardaPassoNuscas", "sairGuardaPassoAlex", "sairGuardaPassoPiu", "sairGuardaPassoMushi",
-            "entrarGuardaAgachado", "entrarGuardaAgachadoDarkness", "entrarGuardaAgachadoBatuta", "entrarGuardaAgachadoNuscas", "entrarGuardaAgachadoAlex", "entrarGuardaAgachadoPiu", "entrarGuardaAgachadoMushi",
-            "sairGuardaAgachado", "sairGuardaAgachadoDarkness", "sairGuardaAgachadoBatuta", "sairGuardaAgachadoNuscas", "sairGuardaAgachadoAlex", "sairGuardaAgachadoPiu", "sairGuardaAgachadoMushi",
+            "andarInicio", "andarInicioDarkness", "andarInicioSombra", "andarInicioBatuta", "andarInicioNuscas", "andarInicioAlex", "andarInicioPiu", "andarInicioMushi", "andarFim", "andarFimDarkness", "andarFimSombra", "andarFimBatuta", "andarFimNuscas", "andarFimAlex", "andarFimPiu", "andarFimMushi", "entrarGuarda", "entrarGuardaDarkness", "entrarGuardaSombra", "entrarGuardaBatuta", "entrarGuardaNuscas", "entrarGuardaAlex", "entrarGuardaPiu", "entrarGuardaMushi",
+            "sairGuarda", "sairGuardaDarkness", "sairGuardaSombra", "sairGuardaBatuta", "sairGuardaNuscas", "sairGuardaAlex", "sairGuardaPiu", "sairGuardaMushi", "sairGuardaPasso", "sairGuardaPassoDarkness", "sairGuardaPassoSombra", "sairGuardaPassoBatuta", "sairGuardaPassoNuscas", "sairGuardaPassoAlex", "sairGuardaPassoPiu", "sairGuardaPassoMushi",
+            "entrarGuardaAgachado", "entrarGuardaAgachadoDarkness", "entrarGuardaAgachadoSombra", "entrarGuardaAgachadoBatuta", "entrarGuardaAgachadoNuscas", "entrarGuardaAgachadoAlex", "entrarGuardaAgachadoPiu", "entrarGuardaAgachadoMushi",
+            "sairGuardaAgachado", "sairGuardaAgachadoDarkness", "sairGuardaAgachadoSombra", "sairGuardaAgachadoBatuta", "sairGuardaAgachadoNuscas", "sairGuardaAgachadoAlex", "sairGuardaAgachadoPiu", "sairGuardaAgachadoMushi",
             // 0.90.0 freada so visual: mesma regra --
             // defendendo le o loop de guarda (com dx),
             // andando o passo, parado o idle
-            "freada", "freadaDarkness", "freadaBatuta", "freadaNuscas", "freadaAlex", "freadaPiu", "freadaMushi" -> {
+            "freada", "freadaDarkness", "freadaSombra", "freadaBatuta", "freadaNuscas", "freadaAlex", "freadaPiu", "freadaMushi" -> {
                 quadro = when (clip.nome) {
-                    "virarAgachado", "virarAgachadoDarkness", "virarAgachadoBatuta", "virarAgachadoNuscas", "virarAgachadoAlex", "virarAgachadoPiu", "virarAgachadoMushi", "descer", "descerDarkness", "descerBatuta", "descerNuscas", "descerAlex", "descerPiu", "descerMushi" ->
+                    "virarAgachado", "virarAgachadoDarkness", "virarAgachadoSombra", "virarAgachadoBatuta", "virarAgachadoNuscas", "virarAgachadoAlex", "virarAgachadoPiu", "virarAgachadoMushi", "descer", "descerDarkness", "descerSombra", "descerBatuta", "descerNuscas", "descerAlex", "descerPiu", "descerMushi" ->
                         CLIP_AGACHAR.quadros[
                         indiceLoopFrac(CLIP_AGACHAR,
                             ritmoAnim(l) * 0.6f).first]
-                    "virarDefesa", "virarDefesaDarkness", "virarDefesaBatuta", "virarDefesaNuscas", "virarDefesaAlex", "virarDefesaPiu", "virarDefesaMushi", "descerDefesa", "descerDefesaDarkness", "descerDefesaBatuta", "descerDefesaNuscas", "descerDefesaAlex", "descerDefesaPiu", "descerDefesaMushi",
-                    "subirDefesa", "subirDefesaDarkness", "subirDefesaBatuta", "subirDefesaNuscas", "subirDefesaAlex", "subirDefesaPiu", "subirDefesaMushi" -> (if (l.agachado)
+                    "virarDefesa", "virarDefesaDarkness", "virarDefesaSombra", "virarDefesaBatuta", "virarDefesaNuscas", "virarDefesaAlex", "virarDefesaPiu", "virarDefesaMushi", "descerDefesa", "descerDefesaDarkness", "descerDefesaSombra", "descerDefesaBatuta", "descerDefesaNuscas", "descerDefesaAlex", "descerDefesaPiu", "descerDefesaMushi",
+                    "subirDefesa", "subirDefesaDarkness", "subirDefesaSombra", "subirDefesaBatuta", "subirDefesaNuscas", "subirDefesaAlex", "subirDefesaPiu", "subirDefesaMushi" -> (if (l.agachado)
                         CLIP_BLOQUEAR_AGACHADO
                         else CLIP_BLOQUEAR).quadros[
                         indiceLoopFrac(
@@ -26562,10 +27704,10 @@ class JogoView(context: Context) : View(context) {
                                 CLIP_BLOQUEAR_AGACHADO
                             else CLIP_BLOQUEAR,
                             ritmoAnim(l) * 0.7f).first]
-                    "virarCorrida", "virarCorridaDarkness", "virarCorridaBatuta", "virarCorridaNuscas", "virarCorridaAlex", "virarCorridaPiu", "virarCorridaMushi" -> CLIP_CORRER.quadros[
+                    "virarCorrida", "virarCorridaDarkness", "virarCorridaSombra", "virarCorridaBatuta", "virarCorridaNuscas", "virarCorridaAlex", "virarCorridaPiu", "virarCorridaMushi" -> CLIP_CORRER.quadros[
                         indicePassoFrac(CLIP_CORRER,
                             l.fasePasso).first]
-                    "freada", "freadaDarkness", "freadaBatuta", "freadaNuscas", "freadaAlex", "freadaPiu", "freadaMushi" -> when {
+                    "freada", "freadaDarkness", "freadaSombra", "freadaBatuta", "freadaNuscas", "freadaAlex", "freadaPiu", "freadaMushi" -> when {
                         l.defendendo -> (if (l.agachado)
                             CLIP_BLOQUEAR_AGACHADO
                             else CLIP_BLOQUEAR).quadros[
@@ -26581,11 +27723,11 @@ class JogoView(context: Context) : View(context) {
                             indiceLoopFrac(CLIP_IDLE,
                                 ritmoAnim(l)).first]
                     }
-                    "andarInicio", "andarInicioDarkness", "andarInicioBatuta", "andarInicioNuscas", "andarInicioAlex", "andarInicioPiu", "andarInicioMushi", "andarFim", "andarFimDarkness", "andarFimBatuta", "andarFimNuscas", "andarFimAlex", "andarFimPiu", "andarFimMushi",
-                    "entrarGuarda", "entrarGuardaDarkness", "entrarGuardaBatuta", "entrarGuardaNuscas", "entrarGuardaAlex", "entrarGuardaPiu", "entrarGuardaMushi", "sairGuarda", "sairGuardaDarkness", "sairGuardaBatuta", "sairGuardaNuscas", "sairGuardaAlex", "sairGuardaPiu", "sairGuardaMushi",
-                    "sairGuardaPasso", "sairGuardaPassoDarkness", "sairGuardaPassoBatuta", "sairGuardaPassoNuscas", "sairGuardaPassoAlex", "sairGuardaPassoPiu", "sairGuardaPassoMushi",
-                    "entrarGuardaAgachado", "entrarGuardaAgachadoDarkness", "entrarGuardaAgachadoBatuta", "entrarGuardaAgachadoNuscas", "entrarGuardaAgachadoAlex", "entrarGuardaAgachadoPiu", "entrarGuardaAgachadoMushi",
-                    "sairGuardaAgachado", "sairGuardaAgachadoDarkness", "sairGuardaAgachadoBatuta", "sairGuardaAgachadoNuscas", "sairGuardaAgachadoAlex", "sairGuardaAgachadoPiu", "sairGuardaAgachadoMushi" -> when {
+                    "andarInicio", "andarInicioDarkness", "andarInicioSombra", "andarInicioBatuta", "andarInicioNuscas", "andarInicioAlex", "andarInicioPiu", "andarInicioMushi", "andarFim", "andarFimDarkness", "andarFimSombra", "andarFimBatuta", "andarFimNuscas", "andarFimAlex", "andarFimPiu", "andarFimMushi",
+                    "entrarGuarda", "entrarGuardaDarkness", "entrarGuardaSombra", "entrarGuardaBatuta", "entrarGuardaNuscas", "entrarGuardaAlex", "entrarGuardaPiu", "entrarGuardaMushi", "sairGuarda", "sairGuardaDarkness", "sairGuardaSombra", "sairGuardaBatuta", "sairGuardaNuscas", "sairGuardaAlex", "sairGuardaPiu", "sairGuardaMushi",
+                    "sairGuardaPasso", "sairGuardaPassoDarkness", "sairGuardaPassoSombra", "sairGuardaPassoBatuta", "sairGuardaPassoNuscas", "sairGuardaPassoAlex", "sairGuardaPassoPiu", "sairGuardaPassoMushi",
+                    "entrarGuardaAgachado", "entrarGuardaAgachadoDarkness", "entrarGuardaAgachadoSombra", "entrarGuardaAgachadoBatuta", "entrarGuardaAgachadoNuscas", "entrarGuardaAgachadoAlex", "entrarGuardaAgachadoPiu", "entrarGuardaAgachadoMushi",
+                    "sairGuardaAgachado", "sairGuardaAgachadoDarkness", "sairGuardaAgachadoSombra", "sairGuardaAgachadoBatuta", "sairGuardaAgachadoNuscas", "sairGuardaAgachadoAlex", "sairGuardaAgachadoPiu", "sairGuardaAgachadoMushi" -> when {
                         l.defendendo -> (if (l.agachado)
                             CLIP_BLOQUEAR_AGACHADO
                             else CLIP_BLOQUEAR).quadros[
@@ -26617,7 +27759,7 @@ class JogoView(context: Context) : View(context) {
             // 0.91.0 pre-pulo so visual: hurtbox e a
             // da fatia antiga do CLIP_AGACHAR (0..9)
             // pelo mesmo progresso de antes do clip
-            "prePulo", "prePuloDarkness", "prePuloBatuta", "prePuloNuscas", "prePuloAlex", "prePuloPiu", "prePuloMushi" -> {
+            "prePulo", "prePuloDarkness", "prePuloSombra", "prePuloBatuta", "prePuloNuscas", "prePuloAlex", "prePuloPiu", "prePuloMushi" -> {
                 quadro = CLIP_AGACHAR.quadros[
                     indiceFaseFrac(CLIP_AGACHAR, 0,
                         AGACHAR_FUNDO + 2,
@@ -26632,8 +27774,8 @@ class JogoView(context: Context) : View(context) {
             // outras saidas le o QUADRO REAL debaixo
             // (guarda com dx, agachar/corrida/andar/
             // idle), igual a antes do clip
-            "pouso", "pousoDarkness", "pousoBatuta", "pousoNuscas", "pousoAlex", "pousoPiu", "pousoMushi", "pousoCorrida", "pousoCorridaDarkness", "pousoCorridaBatuta", "pousoCorridaNuscas", "pousoCorridaAlex", "pousoCorridaPiu", "pousoCorridaMushi", "pousoAndar", "pousoAndarDarkness", "pousoAndarBatuta", "pousoAndarNuscas", "pousoAndarAlex", "pousoAndarPiu", "pousoAndarMushi",
-            "pousoAgachado", "pousoAgachadoDarkness", "pousoAgachadoBatuta", "pousoAgachadoNuscas", "pousoAgachadoAlex", "pousoAgachadoPiu", "pousoAgachadoMushi" -> {
+            "pouso", "pousoDarkness", "pousoSombra", "pousoBatuta", "pousoNuscas", "pousoAlex", "pousoPiu", "pousoMushi", "pousoCorrida", "pousoCorridaDarkness", "pousoCorridaSombra", "pousoCorridaBatuta", "pousoCorridaNuscas", "pousoCorridaAlex", "pousoCorridaPiu", "pousoCorridaMushi", "pousoAndar", "pousoAndarDarkness", "pousoAndarSombra", "pousoAndarBatuta", "pousoAndarNuscas", "pousoAndarAlex", "pousoAndarPiu", "pousoAndarMushi",
+            "pousoAgachado", "pousoAgachadoDarkness", "pousoAgachadoSombra", "pousoAgachadoBatuta", "pousoAgachadoNuscas", "pousoAgachadoAlex", "pousoAgachadoPiu", "pousoAgachadoMushi" -> {
                 quadro = when {
                     !l.correndo && l.andando == 0 &&
                         !l.defendendo && !l.agachado ->
@@ -26668,9 +27810,9 @@ class JogoView(context: Context) : View(context) {
                 }
                 quadro.hurt
             }
-            "recAerea", "recAereaDarkness", "recAereaBatuta", "recAereaNuscas", "recAereaAlex", "recAereaPiu", "recAereaMushi" -> CLIP_PULAR.quadros[
+            "recAerea", "recAereaDarkness", "recAereaSombra", "recAereaBatuta", "recAereaNuscas", "recAereaAlex", "recAereaPiu", "recAereaMushi" -> CLIP_PULAR.quadros[
                 indicePularFrac(l.vy).first].hurt
-            "max", "maxDarkness", "maxBatuta", "maxNuscas", "maxAlex", "maxPiu", "maxMushi" -> if (l.agachado)
+            "max", "maxDarkness", "maxSombra", "maxBatuta", "maxNuscas", "maxAlex", "maxPiu", "maxMushi" -> if (l.agachado)
                     CLIP_AGACHAR.quadros[
                     indiceLoopFrac(CLIP_AGACHAR,
                         ritmoAnim(l) * 0.6f).first].hurt
@@ -28694,6 +29836,7 @@ class JogoView(context: Context) : View(context) {
                 comboSeq.clear()
             }
             comboT = 0.85f; comboPopT = 0.18f
+            narrarCombo() // 0.160.0 marco 5/10/15...
             comboSeq.add(tipo)
             // 0.73.0 Desafios: so acerto limpo conta
             registrarAcertoDesafio(atacante, tipo)
@@ -31693,7 +32836,14 @@ class JogoView(context: Context) : View(context) {
             if (!replay) pvpPausaAmigo =
                 campos[5] == "1" && !pausado
             tremer(campos[6].toFloat(), 1, 0.20f) // shake do host
+            val comboAnterior = comboHits
             comboHits = campos[7].toInt()
+            // 0.160.0 narrador no convidado/replay:
+            // anuncia so ao cruzar o marco (salto de
+            // replay nao dispara rajada retroativa)
+            if (comboHits > comboAnterior &&
+                comboHits - comboAnterior <= 2)
+                narrarCombo()
             comboLado = campos.getOrNull(17)?.toIntOrNull() ?: 0
             defesaPerfeitaT =
                 campos.getOrNull(18)?.toFloatOrNull() ?: 0f
@@ -35965,7 +37115,7 @@ class JogoView(context: Context) : View(context) {
         p.color = Color.rgb(250, 204, 21)
         c.drawRect(cx - 150f, 188f, cx + 150f, 222f, p)
         p.style = Paint.Style.FILL
-        texto(c, "PRAÇA DA TURMA", cx, 212f, 25f,
+        texto(c, "PRAÇA DA ROLDÃO", cx, 212f, 25f,
             Color.rgb(250, 204, 21))
         // Barraca de churrasco (direita): brasa + fumaca
         val bx2 = 836f + dx * 1.6f
@@ -36596,9 +37746,10 @@ class JogoView(context: Context) : View(context) {
     private fun desenharPoseCutscene(c: Canvas, idx: Int,
             pose: String, cx: Float, baseY: Float,
             altura: Float, flip: Boolean, alfa: Float = 1f) {
-        val sombra = idx == ASSOMBRADO_IDX
-        desenharPoseIntro(c, if (sombra) DARKNESS_IDX else idx,
-            pose, cx, baseY, altura, flip, alfa, sombra)
+        // 0.156.0 Sombra na cutscene: corpo encapuzado
+        // proprio (pasta sombra), sem tint de silhueta
+        desenharPoseIntro(c, idx,
+            pose, cx, baseY, altura, flip, alfa, false)
     }
 
     private fun sombraChaoCutscene(c: Canvas, cx: Float,
@@ -37548,20 +38699,22 @@ class JogoView(context: Context) : View(context) {
     }
 
 
-    /** ASSOMBRADO forma padrao (0.9.32): silhueta de PESSOA em
-     *  proporcao KOF, reaproveitando o sprite idle do Darkness
-     *  escurecido (preto solido + contorno roxo fino + olhos em
-     *  fenda na cor da skin). Antes era um boneco vetorial de
-     *  poligonos, fora de proporcao e feio; agora e o mesmo corpo,
-     *  altura e pixel-art dos outros lutadores. Usado no retrato,
-     *  na celula da grade e na reserva sem sprite; na luta/selecao
-     *  grande quem desenha e o desenharSprite (silhueta do estilo
-     *  copiado, na pose do momento). Origem = pes, olhando pra
-     *  direita (quem chama espelha se precisar). */
+    /** SOMBRA forma padrao (0.156.0, folha D aprovada):
+     *  encapuzado desenhado da pasta sombra/skin1 (capuz
+     *  escuro, rosto preto, olhos vermelhos no sprite,
+     *  magrinho, garras), sem tint. Usado na celula da
+     *  grade e na reserva sem sprite; na luta o corpo/
+     *  assinatura sao os clips proprios dele e o golpe
+     *  segue na silhueta do estilo copiado. Origem =
+     *  pes, olhando pra direita (quem chama espelha). */
     private fun desenharAssombradoForma(c: Canvas, altura: Float,
             corOlhos: Int, piscando: Boolean = false,
             alfa: Int = 255, aura: Boolean = true) {
-        val bmp = obterSprite(LUTADORES[0], 1, "idle") ?: return
+        // 0.156.0 forma padrao encapuzada desenhada
+        // (folha D), sem tint: olhos vermelhos ja
+        // estao no sprite
+        val bmp = obterSprite(
+            LUTADORES[ASSOMBRADO_IDX], 1, "idle") ?: return
         val largura = altura * bmp.width / bmp.height
         val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
         p.colorFilter = null; p.style = Paint.Style.FILL
@@ -37586,32 +38739,23 @@ class JogoView(context: Context) : View(context) {
                 destino.top + oy, destino.right + ox,
                 destino.bottom + oy), p)
         }
-        // Corpo preto solido (piscando = roxo no impacto)
-        p.colorFilter = ColorMatrixColorFilter(ColorMatrix(floatArrayOf(
-            0f, 0f, 0f, 0f, if (piscando) 110f else 4f,
-            0f, 0f, 0f, 0f, if (piscando) 36f else 2f,
-            0f, 0f, 0f, 0f, if (piscando) 160f else 12f,
-            0f, 0f, 0f, alfa / 255f, 0f)))
+        // Corpo encapuzado como desenhado (piscando =
+        // roxo no impacto; alfa da cutscene aplicado)
+        p.colorFilter = if (piscando)
+            ColorMatrixColorFilter(ColorMatrix(floatArrayOf(
+                0f, 0f, 0f, 0f, 110f,
+                0f, 0f, 0f, 0f, 36f,
+                0f, 0f, 0f, 0f, 160f,
+                0f, 0f, 0f, alfa / 255f, 0f)))
+            else if (alfa < 255)
+            ColorMatrixColorFilter(ColorMatrix(floatArrayOf(
+                1f, 0f, 0f, 0f, 0f,
+                0f, 1f, 0f, 0f, 0f,
+                0f, 0f, 1f, 0f, 0f,
+                0f, 0f, 0f, alfa / 255f, 0f)))
+            else null
         c.drawBitmap(bmp, null, destino, p)
         p.colorFilter = null
-        // Olhos em fenda na altura do rosto (idle do Darkness:
-        // rosto a direita do centro), brilhando na cor da skin
-        val olhoY = -altura * 0.918f
-        val olhoX = largura * 0.13f
-        val sep = largura * 0.055f
-        val raio = max(1.2f, altura * 0.008f)
-        p.color = Color.argb(alfa * 110 / 255, Color.red(corOlhos),
-            Color.green(corOlhos), Color.blue(corOlhos))
-        c.drawCircle(olhoX - sep, olhoY, raio * 1.5f, p)
-        c.drawCircle(olhoX + sep, olhoY, raio * 1.5f, p)
-        p.style = Paint.Style.STROKE; p.strokeCap = Paint.Cap.ROUND
-        p.strokeWidth = raio * 1.15f
-        p.color = Color.argb(alfa, Color.red(corOlhos),
-            Color.green(corOlhos), Color.blue(corOlhos))
-        c.drawLine(olhoX - sep - raio * 1.8f, olhoY - raio * 0.7f,
-            olhoX - sep + raio * 1.8f, olhoY + raio * 0.4f, p)
-        c.drawLine(olhoX + sep + raio * 1.8f, olhoY - raio * 0.7f,
-            olhoX + sep - raio * 1.8f, olhoY + raio * 0.4f, p)
         p.style = Paint.Style.FILL
     }
 
@@ -37629,7 +38773,8 @@ class JogoView(context: Context) : View(context) {
             "piu" -> 0.50f to 0.95f // piu C (0.147.0)
             "mushi" -> 0.40f to 0.95f // mushi E (0.149.0)
             "alex" -> 0.50f to 0.92f // alex D (0.145.0)
-            else -> 0.38f to 1.0f // guigo D (0.132.0) / Assombrado
+            "sombra" -> 0.42f to 0.98f // sombra D (0.156.0)
+            else -> 0.38f to 1.0f // guigo D (0.132.0)
         }
 
     /** Centro dos olhos dentro do recorte do rosto (fracao do
@@ -37642,7 +38787,8 @@ class JogoView(context: Context) : View(context) {
             "piu" -> 0.58f to 0.50f // piu C (0.147.0)
             "mushi" -> 0.77f to 0.29f // mushi E
             "alex" -> 0.62f to 0.40f // alex D (0.145.0)
-            else -> 0.55f to 0.32f // guigo D (0.132.0) / Assombrado
+            "sombra" -> 0.62f to 0.34f // sombra D (0.156.0)
+            else -> 0.55f to 0.32f // guigo D (0.132.0)
         }
 
     /** Retrato FIXO (foto, sem animacao): recorte quadrado do
@@ -37667,9 +38813,16 @@ class JogoView(context: Context) : View(context) {
             caixa(c, r, Color.rgb(26, 12, 48),
                 Color.rgb(139, 92, 246), 10f)
         }
-        val bmp = obterSprite(def, skin, "idle")
+        // 0.156.0 retrato do Sombra: capuz desenhado
+        // da pasta sombra, sem tint de silhueta (na
+        // luta o def e o estilo copiado, chefe marca
+        // que quem esta em campo e o Sombra)
+        val defRetrato = if (chefe ||
+                def.nome == "ASSOMBRADO")
+            LUTADORES[ASSOMBRADO_IDX] else def
+        val bmp = obterSprite(defRetrato, skin, "idle")
         if (bmp != null) {
-            val (fx0, fx1) = recorteRosto(def.pasta)
+            val (fx0, fx1) = recorteRosto(defRetrato.pasta)
             val srcX0 = (bmp.width * fx0).toInt()
             val srcX1 = (bmp.width * fx1).toInt()
             val srcLado = min(srcX1 - srcX0, bmp.height)
@@ -37681,8 +38834,8 @@ class JogoView(context: Context) : View(context) {
                 r.centerY() - lado / 2f,
                 r.centerX() + lado / 2f,
                 r.centerY() + lado / 2f)
-            val emSilhueta = silhueta || chefe ||
-                def.nome == "ASSOMBRADO"
+            val emSilhueta = silhueta && !chefe &&
+                def.nome != "ASSOMBRADO"
             c.save()
             c.clipRect(dst)
             // Lado direito espelha: rosto olhando pro centro
@@ -37725,7 +38878,8 @@ class JogoView(context: Context) : View(context) {
                         def.nome == "ASSOMBRADO")
                     corOlhosAssombrado(skin)
                     else Color.rgb(255, 60, 60)
-                val (fox, foy) = olhosNoRecorte(def.pasta)
+                val (fox, foy) =
+                    olhosNoRecorte(defRetrato.pasta)
                 val olhoX = dst.left + dst.width() * fox
                 val olhoY = dst.top + dst.height() * foy
                 val sep = dst.width() * 0.055f
@@ -38430,7 +39584,7 @@ class JogoView(context: Context) : View(context) {
                         else "Desligada"
                     4 -> when (cenarioOpcao) {
                         1 -> "Prática"; 2 -> "Usina do Metal"
-                        3 -> "Terror"; 4 -> "Praça da Turma"
+                        3 -> "Terror"; 4 -> "Praça da Roldão"
                         else -> "Aleatório" }
                     5 -> if (hitboxTreino) "Ligada"
                         else "Desligada"
@@ -39776,6 +40930,7 @@ class JogoView(context: Context) : View(context) {
             "Pulo de aproximação pode tomar ANTI-AÉREO da CPU: varie distância e altura, pulo vazio repetido é derrubado",
             "Toque durante golpe/defesa/pouso fica no buffer e sai depois",
             "TREINO: OPÇÕES > Hitbox mostra quadros, tempos e o nome do golpe",
+            "COMBO E NARRADOR: acertos seguidos sem o oponente se recuperar somam no contador e o narrador avisa em português — combinação de 5 golpes, de 10, de 15... (com a leitura de acessibilidade ligada, o aparelho anuncia em voz alta). A janela é de 0,85s sem acertar e o dano cai a cada golpe (100/90/80/68/56/45%), sem combo infinito",
             "DESAFIOS (menu): 5 combos guiados por lutador contra boneco parado, energia cheia — só acerto limpo conta, um passo por golpe (multi-acerto do SUPER conta 1) e a janela é a do combo: 0,85s sem acertar zera o progresso. ◀ ▶ troca de desafio, REPOSICIONAR volta os dois pra perto; progresso fica salvo no aparelho (35 no total; os 5 do Sombra depois de liberar ele)",
             "ESPECIAL (30) · forte BAIXO+ESPECIAL (50) · só o BATUTA solta projétil",
             "MODO MAX: BAIXO+TAUNT ou o botão do Modo MAX com 50 de energia = 8s de dano +15% (especial/projétil/chip) · TAUNT sozinho provoca (+6)",
@@ -39799,7 +40954,7 @@ class JogoView(context: Context) : View(context) {
             "ALEX Sumiço pelas Costas (20: surge baixo atrás protegido, próximo soco/chute +3 — troque a direção da guarda! A CPU também precisa trocar e nem sempre consegue a tempo, igual ao cruzado)",
             "FORMATOS 1v1 SOLO · 2v2 DUPLA · 3v3 TEAM (Arcade e VS):",
             "eliminação KOF, vencedor fica com a vida restante +15%",
-            "SOMBRA (7º): chefão final do Arcade, depois do Darkness penúltimo; silhueta de pessoa em guarda, o ESPECIAL alterna a silhueta pro próximo lutador e usa o estilo dele; também troca a cada ~8s ou ao perder 1/3 da vida",
+            "SOMBRA (7º): chefão final do Arcade, depois do Darkness penúltimo; forma padrão encapuzada de olhos vermelhos, nos golpes ele assume a silhueta do lutador copiado e usa o estilo dele; o ESPECIAL alterna pro próximo lutador; também troca a cada ~8s ou ao perder 1/3 da vida",
             "SOMBRA JOGÁVEL: só depois de zerar o Arcade a primeira vez — antes disso ele fica bloqueado em toda seleção (solo, time, VS, treino, desafios, sobrevivência e VS Jogador) e continua só chefão da CPU. Cada zerada soma no contador salvo no aparelho (zeradas: $arcadeZeradas). Ao voltar ao menu principal depois do final, o jogo salva automaticamente no slot ativo; são 3 slots de save: em OPÇÕES > Carregar jogo salvo, Slot 1, Slot 2 ou Slot 3, você escolhe o slot pra continuar daquele progresso (ativo, vazio ou com as zeradas dele) e começa de novo já com o Sombra liberado, porque ele libera uma vez e fica liberado em todos os slots",
             "CONTROLE FÍSICO (gamepad/teclado): direcional ou analógico anda/defende/pula igual ao toque — remapeie em OPÇÕES > CONTROLES (e os botões de toque em OPÇÕES > TOQUE)",
             "Na luta: " + nomesBotoesFisicos[mapaFisico[0]] +
@@ -39820,7 +40975,7 @@ class JogoView(context: Context) : View(context) {
             "TREINO PROFISSIONAL (OPÇÕES > TREINO): boneco Parado/Defende tudo/Defende baixo/Defende em pé/Agachado/Pula/CPU · energia Normal/Cheia (SUPER e MAX sempre prontos) · vida dele Regenera/Cheia · histórico de comandos e dano do combo com recorde na tela · RESETAR POSIÇÃO na pausa do treino",
             "BONECO QUE GRAVA (0.75.0): na pausa do treino, GRAVAR SEQUÊNCIA — você controla o boneco (seu lutador fica parado) por até 15s, com dash/pulo/golpes/especial/super; PARAR E REPRODUZIR salva no aparelho e ele repete em loop (respiro de 0,6s entre voltas, sem teleporte) pra você treinar defesa por altura, escape e punição. Frente/trás são relativos: cruzou de lado, a sequência acompanha. GRAVAR NOVA SEQUÊNCIA substitui a anterior; nos Desafios o boneco segue sempre parado",
             "SOBREVIVÊNCIA (menu): 1 contra 1 sem parar — a fila embaralha os 6 amigos e o SOMBRA forte fecha cada ciclo de 7. A vida CARREGA: venceu, recupera 30% (cai 2% por vitória, piso 10%) e a energia também fica; o oponente entra com mais energia a cada vitória sua. Perdeu ou empatou, a sequência acaba e o recorde entra na tabela do Arcade!",
-            "CENÁRIOS (OPÇÕES > Cenário): Prática · Usina do Metal · Corredor do Terror · Praça da Turma (coreto, relógio, fonte e churrasco da turma) ou Aleatório — no Aleatório a penúltima luta do Arcade (Darkness) é na Praça e o chefão Sombra na Usina, e a Sobrevivência alterna Praça/Usina a cada vitória. O palco é só visual: não muda dano nem alcance",
+            "CENÁRIOS (OPÇÕES > Cenário): Prática · Usina do Metal · Corredor do Terror · Praça da Roldão (coreto, relógio, fonte e churrasco da turma) ou Aleatório — no Aleatório a penúltima luta do Arcade (Darkness) é na Praça e o chefão Sombra na Usina, e a Sobrevivência alterna Praça/Usina a cada vitória. O palco é só visual: não muda dano nem alcance",
             "ACESSIBILIDADE (OPÇÕES, página 5): flashes e tremor Normal/Reduzido/Desligado · vibração Leve/Forte nos seus impactos · indicadores por forma (▲ J1, ■ J2, % de vida e forma em cada botão) · alto contraste do HUD · leitura de tela TalkBack anuncia tela, foco e avisos da luta · pausa automática ao sair do app (fora do PvP). Tudo fica salvo no aparelho",
             "DIREÇÕES OPOSTAS (0.77.0): segurar ◀+▶ ou ▲+▼ ao mesmo tempo (teclado, controle ou dois dedos) anula o eixo — não anda nem defende até soltar um lado; soltou, o outro volta a valer na hora. Diagonal normal (▼+trás defende agachado) continua igual",
             "CANTO DO PALCO: a CPU lê o canto — encurralando você, ela pressiona sem recuar nem cruzar por cima, planta mais perto no seu levantar e chama mais o Empurrão CD; encurralada, ela pula pra frente pra sair e planta a guarda sem andar pra parede. Não fique preso no canto: ESQUIVA rolando atravessa, CANCELA DEFESA empurra e rolamento de recuperação troca posição por tempo!",
@@ -40263,6 +41418,13 @@ class JogoView(context: Context) : View(context) {
             if (ehEliminacao()) 216f else 172f,
             36f + 14f * (comboPopT / 0.18f).coerceIn(0f, 1f),
             Color.rgb(250, 204, 21), Color.rgb(120, 40, 0))
+        // 0.160.0 narrador em portugues sob o contador
+        if (comboHits >= 2 && comboT > 0f) textoContornoSelecao(c,
+            textoNarradorCombo(),
+            if (comboLado == 0 && !desafiosAtivo)
+                200f else 760f,
+            (if (ehEliminacao()) 216f else 172f) + 34f,
+            22f, Color.WHITE, Color.rgb(120, 40, 0))
         if (comboTextoT > 0f) texto(c, "COMBO SOCO-SOCO-CHUTE +4!", 480f, 166f, 28f, Color.rgb(216,180,254))
         // 0.74.0 HUD do TREINO PROFISSIONAL: boneco
         // atual no centro, dano do combo + recorde
@@ -42473,109 +43635,109 @@ class JogoView(context: Context) : View(context) {
         val alfaMaxPose = when {
             ehGolpe -> 0.26f
             clipAtual.nome == "andar" ||
-                clipAtual.nome == "andarDarkness" || clipAtual.nome == "andarBatuta" || clipAtual.nome == "andarNuscas" || clipAtual.nome == "andarAlex" || clipAtual.nome == "andarPiu" || clipAtual.nome == "andarMushi" ||
+                (clipAtual.nome == "andarDarkness" || clipAtual.nome == "andarSombra") || clipAtual.nome == "andarBatuta" || clipAtual.nome == "andarNuscas" || clipAtual.nome == "andarAlex" || clipAtual.nome == "andarPiu" || clipAtual.nome == "andarMushi" ||
                 clipAtual.nome == "correr" ||
-                clipAtual.nome == "correrDarkness" || clipAtual.nome == "correrBatuta" || clipAtual.nome == "correrNuscas" || clipAtual.nome == "correrAlex" || clipAtual.nome == "correrPiu" || clipAtual.nome == "correrMushi" ||
+                (clipAtual.nome == "correrDarkness" || clipAtual.nome == "correrSombra") || clipAtual.nome == "correrBatuta" || clipAtual.nome == "correrNuscas" || clipAtual.nome == "correrAlex" || clipAtual.nome == "correrPiu" || clipAtual.nome == "correrMushi" ||
                 clipAtual.nome == "dashTras" ||
-                clipAtual.nome == "dashTrasDarkness" || clipAtual.nome == "dashTrasBatuta" || clipAtual.nome == "dashTrasNuscas" || clipAtual.nome == "dashTrasAlex" || clipAtual.nome == "dashTrasPiu" || clipAtual.nome == "dashTrasMushi" ||
+                (clipAtual.nome == "dashTrasDarkness" || clipAtual.nome == "dashTrasSombra") || clipAtual.nome == "dashTrasBatuta" || clipAtual.nome == "dashTrasNuscas" || clipAtual.nome == "dashTrasAlex" || clipAtual.nome == "dashTrasPiu" || clipAtual.nome == "dashTrasMushi" ||
                 // 0.90.0 dash frente/freada idem
                 clipAtual.nome == "dashFrente" ||
-                clipAtual.nome == "dashFrenteDarkness" || clipAtual.nome == "dashFrenteBatuta" || clipAtual.nome == "dashFrenteNuscas" || clipAtual.nome == "dashFrenteAlex" || clipAtual.nome == "dashFrentePiu" || clipAtual.nome == "dashFrenteMushi" ||
+                (clipAtual.nome == "dashFrenteDarkness" || clipAtual.nome == "dashFrenteSombra") || clipAtual.nome == "dashFrenteBatuta" || clipAtual.nome == "dashFrenteNuscas" || clipAtual.nome == "dashFrenteAlex" || clipAtual.nome == "dashFrentePiu" || clipAtual.nome == "dashFrenteMushi" ||
                 clipAtual.nome == "freada" ||
-                clipAtual.nome == "freadaDarkness" || clipAtual.nome == "freadaBatuta" || clipAtual.nome == "freadaNuscas" || clipAtual.nome == "freadaAlex" || clipAtual.nome == "freadaPiu" || clipAtual.nome == "freadaMushi" ||
+                (clipAtual.nome == "freadaDarkness" || clipAtual.nome == "freadaSombra") || clipAtual.nome == "freadaBatuta" || clipAtual.nome == "freadaNuscas" || clipAtual.nome == "freadaAlex" || clipAtual.nome == "freadaPiu" || clipAtual.nome == "freadaMushi" ||
                 // 0.91.0 pre-pulo/pouso idem
                 clipAtual.nome == "prePulo" ||
-                clipAtual.nome == "prePuloDarkness" || clipAtual.nome == "prePuloBatuta" || clipAtual.nome == "prePuloNuscas" || clipAtual.nome == "prePuloAlex" || clipAtual.nome == "prePuloPiu" || clipAtual.nome == "prePuloMushi" ||
+                (clipAtual.nome == "prePuloDarkness" || clipAtual.nome == "prePuloSombra") || clipAtual.nome == "prePuloBatuta" || clipAtual.nome == "prePuloNuscas" || clipAtual.nome == "prePuloAlex" || clipAtual.nome == "prePuloPiu" || clipAtual.nome == "prePuloMushi" ||
                 clipAtual.nome == "pouso" ||
-                clipAtual.nome == "pousoDarkness" || clipAtual.nome == "pousoBatuta" || clipAtual.nome == "pousoNuscas" || clipAtual.nome == "pousoAlex" || clipAtual.nome == "pousoPiu" || clipAtual.nome == "pousoMushi" ||
+                (clipAtual.nome == "pousoDarkness" || clipAtual.nome == "pousoSombra") || clipAtual.nome == "pousoBatuta" || clipAtual.nome == "pousoNuscas" || clipAtual.nome == "pousoAlex" || clipAtual.nome == "pousoPiu" || clipAtual.nome == "pousoMushi" ||
                 clipAtual.nome == "pousoCorrida" ||
-                clipAtual.nome == "pousoCorridaDarkness" || clipAtual.nome == "pousoCorridaBatuta" || clipAtual.nome == "pousoCorridaNuscas" || clipAtual.nome == "pousoCorridaAlex" || clipAtual.nome == "pousoCorridaPiu" || clipAtual.nome == "pousoCorridaMushi" ||
+                (clipAtual.nome == "pousoCorridaDarkness" || clipAtual.nome == "pousoCorridaSombra") || clipAtual.nome == "pousoCorridaBatuta" || clipAtual.nome == "pousoCorridaNuscas" || clipAtual.nome == "pousoCorridaAlex" || clipAtual.nome == "pousoCorridaPiu" || clipAtual.nome == "pousoCorridaMushi" ||
                 clipAtual.nome == "pousoAndar" ||
-                clipAtual.nome == "pousoAndarDarkness" || clipAtual.nome == "pousoAndarBatuta" || clipAtual.nome == "pousoAndarNuscas" || clipAtual.nome == "pousoAndarAlex" || clipAtual.nome == "pousoAndarPiu" || clipAtual.nome == "pousoAndarMushi" ||
+                (clipAtual.nome == "pousoAndarDarkness" || clipAtual.nome == "pousoAndarSombra") || clipAtual.nome == "pousoAndarBatuta" || clipAtual.nome == "pousoAndarNuscas" || clipAtual.nome == "pousoAndarAlex" || clipAtual.nome == "pousoAndarPiu" || clipAtual.nome == "pousoAndarMushi" ||
                 clipAtual.nome == "pousoAgachado" ||
-                clipAtual.nome == "pousoAgachadoDarkness" || clipAtual.nome == "pousoAgachadoBatuta" || clipAtual.nome == "pousoAgachadoNuscas" || clipAtual.nome == "pousoAgachadoAlex" || clipAtual.nome == "pousoAgachadoPiu" || clipAtual.nome == "pousoAgachadoMushi" ||
+                (clipAtual.nome == "pousoAgachadoDarkness" || clipAtual.nome == "pousoAgachadoSombra") || clipAtual.nome == "pousoAgachadoBatuta" || clipAtual.nome == "pousoAgachadoNuscas" || clipAtual.nome == "pousoAgachadoAlex" || clipAtual.nome == "pousoAgachadoPiu" || clipAtual.nome == "pousoAgachadoMushi" ||
                 clipAtual.nome == "virar" ||
-                clipAtual.nome == "virarDarkness" || clipAtual.nome == "virarBatuta" || clipAtual.nome == "virarNuscas" || clipAtual.nome == "virarAlex" || clipAtual.nome == "virarPiu" || clipAtual.nome == "virarMushi" ||
+                (clipAtual.nome == "virarDarkness" || clipAtual.nome == "virarSombra") || clipAtual.nome == "virarBatuta" || clipAtual.nome == "virarNuscas" || clipAtual.nome == "virarAlex" || clipAtual.nome == "virarPiu" || clipAtual.nome == "virarMushi" ||
                 clipAtual.nome == "virarAgachado" ||
-                clipAtual.nome == "virarAgachadoDarkness" || clipAtual.nome == "virarAgachadoBatuta" || clipAtual.nome == "virarAgachadoNuscas" || clipAtual.nome == "virarAgachadoAlex" || clipAtual.nome == "virarAgachadoPiu" || clipAtual.nome == "virarAgachadoMushi" ||
+                (clipAtual.nome == "virarAgachadoDarkness" || clipAtual.nome == "virarAgachadoSombra") || clipAtual.nome == "virarAgachadoBatuta" || clipAtual.nome == "virarAgachadoNuscas" || clipAtual.nome == "virarAgachadoAlex" || clipAtual.nome == "virarAgachadoPiu" || clipAtual.nome == "virarAgachadoMushi" ||
                 clipAtual.nome == "virarDefesa" ||
-                clipAtual.nome == "virarDefesaDarkness" || clipAtual.nome == "virarDefesaBatuta" || clipAtual.nome == "virarDefesaNuscas" || clipAtual.nome == "virarDefesaAlex" || clipAtual.nome == "virarDefesaPiu" || clipAtual.nome == "virarDefesaMushi" ||
+                (clipAtual.nome == "virarDefesaDarkness" || clipAtual.nome == "virarDefesaSombra") || clipAtual.nome == "virarDefesaBatuta" || clipAtual.nome == "virarDefesaNuscas" || clipAtual.nome == "virarDefesaAlex" || clipAtual.nome == "virarDefesaPiu" || clipAtual.nome == "virarDefesaMushi" ||
                 clipAtual.nome == "virarCorrida" ||
-                clipAtual.nome == "virarCorridaDarkness" || clipAtual.nome == "virarCorridaBatuta" || clipAtual.nome == "virarCorridaNuscas" || clipAtual.nome == "virarCorridaAlex" || clipAtual.nome == "virarCorridaPiu" || clipAtual.nome == "virarCorridaMushi" ||
+                (clipAtual.nome == "virarCorridaDarkness" || clipAtual.nome == "virarCorridaSombra") || clipAtual.nome == "virarCorridaBatuta" || clipAtual.nome == "virarCorridaNuscas" || clipAtual.nome == "virarCorridaAlex" || clipAtual.nome == "virarCorridaPiu" || clipAtual.nome == "virarCorridaMushi" ||
                 // 0.89.0 descer/subir idem (sem 2o rosto)
                 clipAtual.nome == "descer" ||
-                clipAtual.nome == "descerDarkness" || clipAtual.nome == "descerBatuta" || clipAtual.nome == "descerNuscas" || clipAtual.nome == "descerAlex" || clipAtual.nome == "descerPiu" || clipAtual.nome == "descerMushi" ||
+                (clipAtual.nome == "descerDarkness" || clipAtual.nome == "descerSombra") || clipAtual.nome == "descerBatuta" || clipAtual.nome == "descerNuscas" || clipAtual.nome == "descerAlex" || clipAtual.nome == "descerPiu" || clipAtual.nome == "descerMushi" ||
                 clipAtual.nome == "subir" ||
-                clipAtual.nome == "subirDarkness" || clipAtual.nome == "subirBatuta" || clipAtual.nome == "subirNuscas" || clipAtual.nome == "subirAlex" || clipAtual.nome == "subirPiu" || clipAtual.nome == "subirMushi" ||
+                (clipAtual.nome == "subirDarkness" || clipAtual.nome == "subirSombra") || clipAtual.nome == "subirBatuta" || clipAtual.nome == "subirNuscas" || clipAtual.nome == "subirAlex" || clipAtual.nome == "subirPiu" || clipAtual.nome == "subirMushi" ||
                 clipAtual.nome == "descerDefesa" ||
-                clipAtual.nome == "descerDefesaDarkness" || clipAtual.nome == "descerDefesaBatuta" || clipAtual.nome == "descerDefesaNuscas" || clipAtual.nome == "descerDefesaAlex" || clipAtual.nome == "descerDefesaPiu" || clipAtual.nome == "descerDefesaMushi" ||
+                (clipAtual.nome == "descerDefesaDarkness" || clipAtual.nome == "descerDefesaSombra") || clipAtual.nome == "descerDefesaBatuta" || clipAtual.nome == "descerDefesaNuscas" || clipAtual.nome == "descerDefesaAlex" || clipAtual.nome == "descerDefesaPiu" || clipAtual.nome == "descerDefesaMushi" ||
                 clipAtual.nome == "subirDefesa" ||
-                clipAtual.nome == "subirDefesaDarkness" || clipAtual.nome == "subirDefesaBatuta" || clipAtual.nome == "subirDefesaNuscas" || clipAtual.nome == "subirDefesaAlex" || clipAtual.nome == "subirDefesaPiu" || clipAtual.nome == "subirDefesaMushi" ||
+                (clipAtual.nome == "subirDefesaDarkness" || clipAtual.nome == "subirDefesaSombra") || clipAtual.nome == "subirDefesaBatuta" || clipAtual.nome == "subirDefesaNuscas" || clipAtual.nome == "subirDefesaAlex" || clipAtual.nome == "subirDefesaPiu" || clipAtual.nome == "subirDefesaMushi" ||
                 // 0.92.0 andar/guarda idem
                 clipAtual.nome == "andarInicio" ||
-                clipAtual.nome == "andarInicioDarkness" || clipAtual.nome == "andarInicioBatuta" || clipAtual.nome == "andarInicioNuscas" || clipAtual.nome == "andarInicioAlex" || clipAtual.nome == "andarInicioPiu" || clipAtual.nome == "andarInicioMushi" ||
+                (clipAtual.nome == "andarInicioDarkness" || clipAtual.nome == "andarInicioSombra") || clipAtual.nome == "andarInicioBatuta" || clipAtual.nome == "andarInicioNuscas" || clipAtual.nome == "andarInicioAlex" || clipAtual.nome == "andarInicioPiu" || clipAtual.nome == "andarInicioMushi" ||
                 clipAtual.nome == "andarFim" ||
-                clipAtual.nome == "andarFimDarkness" || clipAtual.nome == "andarFimBatuta" || clipAtual.nome == "andarFimNuscas" || clipAtual.nome == "andarFimAlex" || clipAtual.nome == "andarFimPiu" || clipAtual.nome == "andarFimMushi" ||
+                (clipAtual.nome == "andarFimDarkness" || clipAtual.nome == "andarFimSombra") || clipAtual.nome == "andarFimBatuta" || clipAtual.nome == "andarFimNuscas" || clipAtual.nome == "andarFimAlex" || clipAtual.nome == "andarFimPiu" || clipAtual.nome == "andarFimMushi" ||
                 clipAtual.nome == "entrarGuarda" ||
-                clipAtual.nome == "entrarGuardaDarkness" || clipAtual.nome == "entrarGuardaBatuta" || clipAtual.nome == "entrarGuardaNuscas" || clipAtual.nome == "entrarGuardaAlex" || clipAtual.nome == "entrarGuardaPiu" || clipAtual.nome == "entrarGuardaMushi" ||
+                (clipAtual.nome == "entrarGuardaDarkness" || clipAtual.nome == "entrarGuardaSombra") || clipAtual.nome == "entrarGuardaBatuta" || clipAtual.nome == "entrarGuardaNuscas" || clipAtual.nome == "entrarGuardaAlex" || clipAtual.nome == "entrarGuardaPiu" || clipAtual.nome == "entrarGuardaMushi" ||
                 clipAtual.nome == "sairGuarda" ||
-                clipAtual.nome == "sairGuardaDarkness" || clipAtual.nome == "sairGuardaBatuta" || clipAtual.nome == "sairGuardaNuscas" || clipAtual.nome == "sairGuardaAlex" || clipAtual.nome == "sairGuardaPiu" || clipAtual.nome == "sairGuardaMushi" ||
+                (clipAtual.nome == "sairGuardaDarkness" || clipAtual.nome == "sairGuardaSombra") || clipAtual.nome == "sairGuardaBatuta" || clipAtual.nome == "sairGuardaNuscas" || clipAtual.nome == "sairGuardaAlex" || clipAtual.nome == "sairGuardaPiu" || clipAtual.nome == "sairGuardaMushi" ||
                 clipAtual.nome == "sairGuardaPasso" ||
-                clipAtual.nome == "sairGuardaPassoDarkness" || clipAtual.nome == "sairGuardaPassoBatuta" || clipAtual.nome == "sairGuardaPassoNuscas" || clipAtual.nome == "sairGuardaPassoAlex" || clipAtual.nome == "sairGuardaPassoPiu" || clipAtual.nome == "sairGuardaPassoMushi" ||
+                (clipAtual.nome == "sairGuardaPassoDarkness" || clipAtual.nome == "sairGuardaPassoSombra") || clipAtual.nome == "sairGuardaPassoBatuta" || clipAtual.nome == "sairGuardaPassoNuscas" || clipAtual.nome == "sairGuardaPassoAlex" || clipAtual.nome == "sairGuardaPassoPiu" || clipAtual.nome == "sairGuardaPassoMushi" ||
                 clipAtual.nome == "entrarGuardaAgachado" ||
-                clipAtual.nome == "entrarGuardaAgachadoDarkness" || clipAtual.nome == "entrarGuardaAgachadoBatuta" || clipAtual.nome == "entrarGuardaAgachadoNuscas" || clipAtual.nome == "entrarGuardaAgachadoAlex" || clipAtual.nome == "entrarGuardaAgachadoPiu" || clipAtual.nome == "entrarGuardaAgachadoMushi" ||
+                (clipAtual.nome == "entrarGuardaAgachadoDarkness" || clipAtual.nome == "entrarGuardaAgachadoSombra") || clipAtual.nome == "entrarGuardaAgachadoBatuta" || clipAtual.nome == "entrarGuardaAgachadoNuscas" || clipAtual.nome == "entrarGuardaAgachadoAlex" || clipAtual.nome == "entrarGuardaAgachadoPiu" || clipAtual.nome == "entrarGuardaAgachadoMushi" ||
                 clipAtual.nome == "sairGuardaAgachado" ||
-                clipAtual.nome == "sairGuardaAgachadoDarkness" || clipAtual.nome == "sairGuardaAgachadoBatuta" || clipAtual.nome == "sairGuardaAgachadoNuscas" || clipAtual.nome == "sairGuardaAgachadoAlex" || clipAtual.nome == "sairGuardaAgachadoPiu" || clipAtual.nome == "sairGuardaAgachadoMushi" ||
+                (clipAtual.nome == "sairGuardaAgachadoDarkness" || clipAtual.nome == "sairGuardaAgachadoSombra") || clipAtual.nome == "sairGuardaAgachadoBatuta" || clipAtual.nome == "sairGuardaAgachadoNuscas" || clipAtual.nome == "sairGuardaAgachadoAlex" || clipAtual.nome == "sairGuardaAgachadoPiu" || clipAtual.nome == "sairGuardaAgachadoMushi" ||
                 // 0.93.0 entrada na corrida idem
                 clipAtual.nome == "corridaInicio" ||
-                clipAtual.nome == "corridaInicioDarkness" || clipAtual.nome == "corridaInicioBatuta" || clipAtual.nome == "corridaInicioNuscas" || clipAtual.nome == "corridaInicioAlex" || clipAtual.nome == "corridaInicioPiu" || clipAtual.nome == "corridaInicioMushi" ||
+                (clipAtual.nome == "corridaInicioDarkness" || clipAtual.nome == "corridaInicioSombra") || clipAtual.nome == "corridaInicioBatuta" || clipAtual.nome == "corridaInicioNuscas" || clipAtual.nome == "corridaInicioAlex" || clipAtual.nome == "corridaInicioPiu" || clipAtual.nome == "corridaInicioMushi" ||
                 clipAtual.nome == "corridaInicioParado" ||
-                clipAtual.nome == "corridaInicioParadoDarkness" || clipAtual.nome == "corridaInicioParadoBatuta" || clipAtual.nome == "corridaInicioParadoNuscas" || clipAtual.nome == "corridaInicioParadoAlex" || clipAtual.nome == "corridaInicioParadoPiu" || clipAtual.nome == "corridaInicioParadoMushi" ->
+                (clipAtual.nome == "corridaInicioParadoDarkness" || clipAtual.nome == "corridaInicioParadoSombra") || clipAtual.nome == "corridaInicioParadoBatuta" || clipAtual.nome == "corridaInicioParadoNuscas" || clipAtual.nome == "corridaInicioParadoAlex" || clipAtual.nome == "corridaInicioParadoPiu" || clipAtual.nome == "corridaInicioParadoMushi" ->
                 0.18f
             // 0.64.0: reacao (apanhar/bloquear/cair/
             // levantar/tonto) com teto BAIXO -- a pose
             // vizinha atras nunca vira segundo rosto;
             // o rosto atual segue opaco na frente
             clipAtual.nome == "apanhar" ||
-                clipAtual.nome == "apanharDarkness" || clipAtual.nome == "apanharBatuta" || clipAtual.nome == "apanharNuscas" || clipAtual.nome == "apanharAlex" || clipAtual.nome == "apanharPiu" || clipAtual.nome == "apanharMushi" ||
+                (clipAtual.nome == "apanharDarkness" || clipAtual.nome == "apanharSombra") || clipAtual.nome == "apanharBatuta" || clipAtual.nome == "apanharNuscas" || clipAtual.nome == "apanharAlex" || clipAtual.nome == "apanharPiu" || clipAtual.nome == "apanharMushi" ||
                 clipAtual.nome == "apanharAereo" ||
-                clipAtual.nome == "apanharAereoDarkness" || clipAtual.nome == "apanharAereoBatuta" || clipAtual.nome == "apanharAereoNuscas" || clipAtual.nome == "apanharAereoAlex" || clipAtual.nome == "apanharAereoPiu" || clipAtual.nome == "apanharAereoMushi" ||
+                (clipAtual.nome == "apanharAereoDarkness" || clipAtual.nome == "apanharAereoSombra") || clipAtual.nome == "apanharAereoBatuta" || clipAtual.nome == "apanharAereoNuscas" || clipAtual.nome == "apanharAereoAlex" || clipAtual.nome == "apanharAereoPiu" || clipAtual.nome == "apanharAereoMushi" ||
                 clipAtual.nome == "bloquear" ||
-                clipAtual.nome == "bloquearDarkness" || clipAtual.nome == "bloquearBatuta" || clipAtual.nome == "bloquearNuscas" || clipAtual.nome == "bloquearAlex" || clipAtual.nome == "bloquearPiu" || clipAtual.nome == "bloquearMushi" ||
+                (clipAtual.nome == "bloquearDarkness" || clipAtual.nome == "bloquearSombra") || clipAtual.nome == "bloquearBatuta" || clipAtual.nome == "bloquearNuscas" || clipAtual.nome == "bloquearAlex" || clipAtual.nome == "bloquearPiu" || clipAtual.nome == "bloquearMushi" ||
                 clipAtual.nome == "bloquearAgachado" ||
                 clipAtual.nome ==
                     "bloquearAgachadoDarkness" ||
                 clipAtual.nome == "bloquearAgachadoBatuta" || clipAtual.nome == "bloquearAgachadoNuscas" || clipAtual.nome == "bloquearAgachadoAlex" || clipAtual.nome == "bloquearAgachadoPiu" || clipAtual.nome == "bloquearAgachadoMushi" ||
                 clipAtual.nome == "cair" ||
-                clipAtual.nome == "cairDarkness" || clipAtual.nome == "cairBatuta" || clipAtual.nome == "cairNuscas" || clipAtual.nome == "cairAlex" || clipAtual.nome == "cairPiu" || clipAtual.nome == "cairMushi" ||
+                (clipAtual.nome == "cairDarkness" || clipAtual.nome == "cairSombra") || clipAtual.nome == "cairBatuta" || clipAtual.nome == "cairNuscas" || clipAtual.nome == "cairAlex" || clipAtual.nome == "cairPiu" || clipAtual.nome == "cairMushi" ||
                 clipAtual.nome == "levantar" ||
-                clipAtual.nome == "levantarDarkness" || clipAtual.nome == "levantarBatuta" || clipAtual.nome == "levantarNuscas" || clipAtual.nome == "levantarAlex" || clipAtual.nome == "levantarPiu" || clipAtual.nome == "levantarMushi" ||
+                (clipAtual.nome == "levantarDarkness" || clipAtual.nome == "levantarSombra") || clipAtual.nome == "levantarBatuta" || clipAtual.nome == "levantarNuscas" || clipAtual.nome == "levantarAlex" || clipAtual.nome == "levantarPiu" || clipAtual.nome == "levantarMushi" ||
                 clipAtual.nome == "tonto" ||
-                clipAtual.nome == "tontoDarkness" || clipAtual.nome == "tontoBatuta" || clipAtual.nome == "tontoNuscas" || clipAtual.nome == "tontoAlex" || clipAtual.nome == "tontoPiu" || clipAtual.nome == "tontoMushi" -> 0.22f
+                (clipAtual.nome == "tontoDarkness" || clipAtual.nome == "tontoSombra") || clipAtual.nome == "tontoBatuta" || clipAtual.nome == "tontoNuscas" || clipAtual.nome == "tontoAlex" || clipAtual.nome == "tontoPiu" || clipAtual.nome == "tontoMushi" -> 0.22f
             // 0.65.0: agachar/taunt/vitoria tambem com
             // teto baixo (0,22) -- pose vizinha atras
             // nunca vira segundo rosto na provocacao
             // nem na comemoracao; 0.66.0: idle idem
             // (era 0,30, o ultimo teto alto)
             clipAtual.nome == "agachar" ||
-                clipAtual.nome == "agacharDarkness" || clipAtual.nome == "agacharBatuta" || clipAtual.nome == "agacharNuscas" || clipAtual.nome == "agacharAlex" || clipAtual.nome == "agacharPiu" || clipAtual.nome == "agacharMushi" ||
+                (clipAtual.nome == "agacharDarkness" || clipAtual.nome == "agacharSombra") || clipAtual.nome == "agacharBatuta" || clipAtual.nome == "agacharNuscas" || clipAtual.nome == "agacharAlex" || clipAtual.nome == "agacharPiu" || clipAtual.nome == "agacharMushi" ||
                 clipAtual.nome == "taunt" ||
-                clipAtual.nome == "tauntDarkness" || clipAtual.nome == "tauntBatuta" || clipAtual.nome == "tauntNuscas" || clipAtual.nome == "tauntAlex" || clipAtual.nome == "tauntPiu" || clipAtual.nome == "tauntMushi" ||
-                clipAtual.nome == "entradaDarkness" || clipAtual.nome == "entradaBatuta" || clipAtual.nome == "entradaNuscas" || clipAtual.nome == "entradaAlex" || clipAtual.nome == "entradaPiu" || clipAtual.nome == "entradaMushi" ||
+                (clipAtual.nome == "tauntDarkness" || clipAtual.nome == "tauntSombra") || clipAtual.nome == "tauntBatuta" || clipAtual.nome == "tauntNuscas" || clipAtual.nome == "tauntAlex" || clipAtual.nome == "tauntPiu" || clipAtual.nome == "tauntMushi" ||
+                (clipAtual.nome == "entradaDarkness" || clipAtual.nome == "entradaSombra") || clipAtual.nome == "entradaBatuta" || clipAtual.nome == "entradaNuscas" || clipAtual.nome == "entradaAlex" || clipAtual.nome == "entradaPiu" || clipAtual.nome == "entradaMushi" ||
                 clipAtual.nome == "vitoria" ||
-                clipAtual.nome == "vitoriaDarkness" || clipAtual.nome == "vitoriaBatuta" || clipAtual.nome == "vitoriaNuscas" || clipAtual.nome == "vitoriaAlex" || clipAtual.nome == "vitoriaPiu" || clipAtual.nome == "vitoriaMushi" ||
+                (clipAtual.nome == "vitoriaDarkness" || clipAtual.nome == "vitoriaSombra") || clipAtual.nome == "vitoriaBatuta" || clipAtual.nome == "vitoriaNuscas" || clipAtual.nome == "vitoriaAlex" || clipAtual.nome == "vitoriaPiu" || clipAtual.nome == "vitoriaMushi" ||
                 clipAtual.nome == "idle" ||
-                clipAtual.nome == "idleDarkness" || clipAtual.nome == "idleBatuta" || clipAtual.nome == "idleNuscas" || clipAtual.nome == "idleAlex" || clipAtual.nome == "idlePiu" || clipAtual.nome == "idleMushi" -> 0.22f
+                (clipAtual.nome == "idleDarkness" || clipAtual.nome == "idleSombra") || clipAtual.nome == "idleBatuta" || clipAtual.nome == "idleNuscas" || clipAtual.nome == "idleAlex" || clipAtual.nome == "idlePiu" || clipAtual.nome == "idleMushi" -> 0.22f
             // 0.68.0 rolamento/cambalhota/MAX idem
             // teto baixo atras do corpo opaco
             clipAtual.nome == "rolamento" ||
-            clipAtual.nome == "rolamentoDarkness" || clipAtual.nome == "rolamentoBatuta" || clipAtual.nome == "rolamentoNuscas" || clipAtual.nome == "rolamentoAlex" || clipAtual.nome == "rolamentoPiu" || clipAtual.nome == "rolamentoMushi" ||
+            (clipAtual.nome == "rolamentoDarkness" || clipAtual.nome == "rolamentoSombra") || clipAtual.nome == "rolamentoBatuta" || clipAtual.nome == "rolamentoNuscas" || clipAtual.nome == "rolamentoAlex" || clipAtual.nome == "rolamentoPiu" || clipAtual.nome == "rolamentoMushi" ||
                 clipAtual.nome == "esquiva" ||
-                clipAtual.nome == "esquivaDarkness" || clipAtual.nome == "esquivaBatuta" || clipAtual.nome == "esquivaNuscas" || clipAtual.nome == "esquivaAlex" || clipAtual.nome == "esquivaPiu" || clipAtual.nome == "esquivaMushi" ||
+                (clipAtual.nome == "esquivaDarkness" || clipAtual.nome == "esquivaSombra") || clipAtual.nome == "esquivaBatuta" || clipAtual.nome == "esquivaNuscas" || clipAtual.nome == "esquivaAlex" || clipAtual.nome == "esquivaPiu" || clipAtual.nome == "esquivaMushi" ||
                 clipAtual.nome == "recAerea" ||
-                clipAtual.nome == "recAereaDarkness" || clipAtual.nome == "recAereaBatuta" || clipAtual.nome == "recAereaNuscas" || clipAtual.nome == "recAereaAlex" || clipAtual.nome == "recAereaPiu" || clipAtual.nome == "recAereaMushi" ||
+                (clipAtual.nome == "recAereaDarkness" || clipAtual.nome == "recAereaSombra") || clipAtual.nome == "recAereaBatuta" || clipAtual.nome == "recAereaNuscas" || clipAtual.nome == "recAereaAlex" || clipAtual.nome == "recAereaPiu" || clipAtual.nome == "recAereaMushi" ||
                 clipAtual.nome == "max" ||
-                clipAtual.nome == "maxDarkness" || clipAtual.nome == "maxBatuta" || clipAtual.nome == "maxNuscas" || clipAtual.nome == "maxAlex" || clipAtual.nome == "maxPiu" || clipAtual.nome == "maxMushi" -> 0.22f
+                (clipAtual.nome == "maxDarkness" || clipAtual.nome == "maxSombra") || clipAtual.nome == "maxBatuta" || clipAtual.nome == "maxNuscas" || clipAtual.nome == "maxAlex" || clipAtual.nome == "maxPiu" || clipAtual.nome == "maxMushi" -> 0.22f
             else -> 0.30f
         }
         val antQuadro = when {
@@ -42688,17 +43850,17 @@ class JogoView(context: Context) : View(context) {
                 l.animClipAnterior == clipAtual.nome &&
                 idxQuadro < l.animIdxAnterior
             val impactoSnap = clipAtual.nome == "apanhar" ||
-                clipAtual.nome == "apanharDarkness" || clipAtual.nome == "apanharBatuta" || clipAtual.nome == "apanharNuscas" || clipAtual.nome == "apanharAlex" || clipAtual.nome == "apanharPiu" || clipAtual.nome == "apanharMushi" ||
+                (clipAtual.nome == "apanharDarkness" || clipAtual.nome == "apanharSombra") || clipAtual.nome == "apanharBatuta" || clipAtual.nome == "apanharNuscas" || clipAtual.nome == "apanharAlex" || clipAtual.nome == "apanharPiu" || clipAtual.nome == "apanharMushi" ||
                 clipAtual.nome == "apanharAereo" ||
-                clipAtual.nome == "apanharAereoDarkness" || clipAtual.nome == "apanharAereoBatuta" || clipAtual.nome == "apanharAereoNuscas" || clipAtual.nome == "apanharAereoAlex" || clipAtual.nome == "apanharAereoPiu" || clipAtual.nome == "apanharAereoMushi" ||
+                (clipAtual.nome == "apanharAereoDarkness" || clipAtual.nome == "apanharAereoSombra") || clipAtual.nome == "apanharAereoBatuta" || clipAtual.nome == "apanharAereoNuscas" || clipAtual.nome == "apanharAereoAlex" || clipAtual.nome == "apanharAereoPiu" || clipAtual.nome == "apanharAereoMushi" ||
                 clipAtual.nome == "cair" ||
-                clipAtual.nome == "cairDarkness" || clipAtual.nome == "cairBatuta" || clipAtual.nome == "cairNuscas" || clipAtual.nome == "cairAlex" || clipAtual.nome == "cairPiu" || clipAtual.nome == "cairMushi" ||
+                (clipAtual.nome == "cairDarkness" || clipAtual.nome == "cairSombra") || clipAtual.nome == "cairBatuta" || clipAtual.nome == "cairNuscas" || clipAtual.nome == "cairAlex" || clipAtual.nome == "cairPiu" || clipAtual.nome == "cairMushi" ||
                 // 0.68.0 escapada aerea entra em SNAP
                 // (alpha zero, sem fantasma do impacto)
                 clipAtual.nome == "recAerea" ||
-                clipAtual.nome == "recAereaDarkness" || clipAtual.nome == "recAereaBatuta" || clipAtual.nome == "recAereaNuscas" || clipAtual.nome == "recAereaAlex" || clipAtual.nome == "recAereaPiu" || clipAtual.nome == "recAereaMushi" ||
+                (clipAtual.nome == "recAereaDarkness" || clipAtual.nome == "recAereaSombra") || clipAtual.nome == "recAereaBatuta" || clipAtual.nome == "recAereaNuscas" || clipAtual.nome == "recAereaAlex" || clipAtual.nome == "recAereaPiu" || clipAtual.nome == "recAereaMushi" ||
                 ((clipAtual.nome == "bloquear" ||
-                    clipAtual.nome == "bloquearDarkness" || clipAtual.nome == "bloquearBatuta" || clipAtual.nome == "bloquearNuscas" || clipAtual.nome == "bloquearAlex" || clipAtual.nome == "bloquearPiu" || clipAtual.nome == "bloquearMushi" ||
+                    (clipAtual.nome == "bloquearDarkness" || clipAtual.nome == "bloquearSombra") || clipAtual.nome == "bloquearBatuta" || clipAtual.nome == "bloquearNuscas" || clipAtual.nome == "bloquearAlex" || clipAtual.nome == "bloquearPiu" || clipAtual.nome == "bloquearMushi" ||
                     clipAtual.nome == "bloquearAgachado" ||
                     clipAtual.nome ==
                         "bloquearAgachadoDarkness" ||
@@ -42722,15 +43884,15 @@ class JogoView(context: Context) : View(context) {
                         clipAtual.nome == "pularBatuta" || clipAtual.nome == "pularNuscas" || clipAtual.nome == "pularAlex" || clipAtual.nome == "pularPiu" || clipAtual.nome == "pularMushi" -> 0.07f
                     // 0.91.0 pre-pulo/pouso curtos idem
                     clipAtual.nome == "prePulo" ||
-                    clipAtual.nome == "prePuloDarkness" || clipAtual.nome == "prePuloBatuta" || clipAtual.nome == "prePuloNuscas" || clipAtual.nome == "prePuloAlex" || clipAtual.nome == "prePuloPiu" || clipAtual.nome == "prePuloMushi" ||
+                    (clipAtual.nome == "prePuloDarkness" || clipAtual.nome == "prePuloSombra") || clipAtual.nome == "prePuloBatuta" || clipAtual.nome == "prePuloNuscas" || clipAtual.nome == "prePuloAlex" || clipAtual.nome == "prePuloPiu" || clipAtual.nome == "prePuloMushi" ||
                         clipAtual.nome == "pouso" ||
-                        clipAtual.nome == "pousoDarkness" || clipAtual.nome == "pousoBatuta" || clipAtual.nome == "pousoNuscas" || clipAtual.nome == "pousoAlex" || clipAtual.nome == "pousoPiu" || clipAtual.nome == "pousoMushi" ||
+                        (clipAtual.nome == "pousoDarkness" || clipAtual.nome == "pousoSombra") || clipAtual.nome == "pousoBatuta" || clipAtual.nome == "pousoNuscas" || clipAtual.nome == "pousoAlex" || clipAtual.nome == "pousoPiu" || clipAtual.nome == "pousoMushi" ||
                         clipAtual.nome == "pousoCorrida" ||
-                        clipAtual.nome == "pousoCorridaDarkness" || clipAtual.nome == "pousoCorridaBatuta" || clipAtual.nome == "pousoCorridaNuscas" || clipAtual.nome == "pousoCorridaAlex" || clipAtual.nome == "pousoCorridaPiu" || clipAtual.nome == "pousoCorridaMushi" ||
+                        (clipAtual.nome == "pousoCorridaDarkness" || clipAtual.nome == "pousoCorridaSombra") || clipAtual.nome == "pousoCorridaBatuta" || clipAtual.nome == "pousoCorridaNuscas" || clipAtual.nome == "pousoCorridaAlex" || clipAtual.nome == "pousoCorridaPiu" || clipAtual.nome == "pousoCorridaMushi" ||
                         clipAtual.nome == "pousoAndar" ||
-                        clipAtual.nome == "pousoAndarDarkness" || clipAtual.nome == "pousoAndarBatuta" || clipAtual.nome == "pousoAndarNuscas" || clipAtual.nome == "pousoAndarAlex" || clipAtual.nome == "pousoAndarPiu" || clipAtual.nome == "pousoAndarMushi" ||
+                        (clipAtual.nome == "pousoAndarDarkness" || clipAtual.nome == "pousoAndarSombra") || clipAtual.nome == "pousoAndarBatuta" || clipAtual.nome == "pousoAndarNuscas" || clipAtual.nome == "pousoAndarAlex" || clipAtual.nome == "pousoAndarPiu" || clipAtual.nome == "pousoAndarMushi" ||
                         clipAtual.nome == "pousoAgachado" ||
-                        clipAtual.nome == "pousoAgachadoDarkness" || clipAtual.nome == "pousoAgachadoBatuta" || clipAtual.nome == "pousoAgachadoNuscas" || clipAtual.nome == "pousoAgachadoAlex" || clipAtual.nome == "pousoAgachadoPiu" || clipAtual.nome == "pousoAgachadoMushi" ->
+                        (clipAtual.nome == "pousoAgachadoDarkness" || clipAtual.nome == "pousoAgachadoSombra") || clipAtual.nome == "pousoAgachadoBatuta" || clipAtual.nome == "pousoAgachadoNuscas" || clipAtual.nome == "pousoAgachadoAlex" || clipAtual.nome == "pousoAgachadoPiu" || clipAtual.nome == "pousoAgachadoMushi" ->
                         0.07f
                     clipAtual.nome == "agachar" ||
                         clipAtual.nome ==
@@ -42751,33 +43913,33 @@ class JogoView(context: Context) : View(context) {
                     "bloquear", "bloquearAgachado",
                     "cair", "levantar", "tonto",
                     "agachar", "taunt", "vitoria",
-                    "idle", "andar", "correr", "dashTras", "dashTrasDarkness", "dashTrasBatuta", "dashTrasNuscas", "dashTrasAlex", "dashTrasPiu", "dashTrasMushi",
+                    "idle", "andar", "correr", "dashTras", "dashTrasDarkness", "dashTrasSombra", "dashTrasBatuta", "dashTrasNuscas", "dashTrasAlex", "dashTrasPiu", "dashTrasMushi",
                     // 0.96.0 nomes dele no mesmo teto
                     // (e os da 0.95.0 que faltavam aqui)
-                    "idleDarkness", "idleBatuta", "idleNuscas", "idleAlex", "idlePiu", "idleMushi", "andarDarkness", "andarBatuta", "andarNuscas", "andarAlex", "andarPiu", "andarMushi",
-                    "correrDarkness", "correrBatuta", "correrNuscas", "correrAlex", "correrPiu", "correrMushi", "pularDarkness", "pularBatuta", "pularNuscas", "pularAlex", "pularPiu", "pularMushi",
-                    "apanharDarkness", "apanharBatuta", "apanharNuscas", "apanharAlex", "apanharPiu", "apanharMushi",
-                    "apanharAereoDarkness", "apanharAereoBatuta", "apanharAereoNuscas", "apanharAereoAlex", "apanharAereoPiu", "apanharAereoMushi",
-                    "tontoDarkness", "tontoBatuta", "tontoNuscas", "tontoAlex", "tontoPiu", "tontoMushi", "bloquearDarkness", "bloquearBatuta", "bloquearNuscas", "bloquearAlex", "bloquearPiu", "bloquearMushi",
-                    "bloquearAgachadoDarkness", "bloquearAgachadoBatuta", "bloquearAgachadoNuscas", "bloquearAgachadoAlex", "bloquearAgachadoPiu", "bloquearAgachadoMushi",
-                    "agacharDarkness", "agacharBatuta", "agacharNuscas", "agacharAlex", "agacharPiu", "agacharMushi", "cairDarkness", "cairBatuta", "cairNuscas", "cairAlex", "cairPiu", "cairMushi",
-                    "levantarDarkness", "levantarBatuta", "levantarNuscas", "levantarAlex", "levantarPiu", "levantarMushi", "tauntDarkness", "tauntBatuta", "tauntNuscas", "tauntAlex", "tauntPiu", "tauntMushi",
-                    "entradaDarkness", "entradaBatuta", "entradaNuscas", "entradaAlex", "entradaPiu", "entradaMushi", "vitoriaDarkness", "vitoriaBatuta", "vitoriaNuscas", "vitoriaAlex", "vitoriaPiu", "vitoriaMushi",
-                    "maxDarkness", "maxBatuta", "maxNuscas", "maxAlex", "maxPiu", "maxMushi",
-                    "dashFrente", "dashFrenteDarkness", "dashFrenteBatuta", "dashFrenteNuscas", "dashFrenteAlex", "dashFrentePiu", "dashFrenteMushi", "freada", "freadaDarkness", "freadaBatuta", "freadaNuscas", "freadaAlex", "freadaPiu", "freadaMushi",
-                    "prePulo", "prePuloDarkness", "prePuloBatuta", "prePuloNuscas", "prePuloAlex", "prePuloPiu", "prePuloMushi", "pouso", "pousoDarkness", "pousoBatuta", "pousoNuscas", "pousoAlex", "pousoPiu", "pousoMushi", "pousoCorrida", "pousoCorridaDarkness", "pousoCorridaBatuta", "pousoCorridaNuscas", "pousoCorridaAlex", "pousoCorridaPiu", "pousoCorridaMushi",
-                    "pousoAndar", "pousoAndarDarkness", "pousoAndarBatuta", "pousoAndarNuscas", "pousoAndarAlex", "pousoAndarPiu", "pousoAndarMushi", "pousoAgachado", "pousoAgachadoDarkness", "pousoAgachadoBatuta", "pousoAgachadoNuscas", "pousoAgachadoAlex", "pousoAgachadoPiu", "pousoAgachadoMushi",
-                    "rolamento", "rolamentoDarkness", "rolamentoBatuta", "rolamentoNuscas", "rolamentoAlex", "rolamentoPiu", "rolamentoMushi", "esquiva", "esquivaDarkness", "esquivaBatuta", "esquivaNuscas", "esquivaAlex", "esquivaPiu", "esquivaMushi", "recAerea", "recAereaDarkness", "recAereaBatuta", "recAereaNuscas", "recAereaAlex", "recAereaPiu", "recAereaMushi", "max",
-                    "virar", "virarDarkness", "virarBatuta", "virarNuscas", "virarAlex", "virarPiu", "virarMushi", "virarAgachado", "virarAgachadoDarkness", "virarAgachadoBatuta", "virarAgachadoNuscas", "virarAgachadoAlex", "virarAgachadoPiu", "virarAgachadoMushi", "virarDefesa", "virarDefesaDarkness", "virarDefesaBatuta", "virarDefesaNuscas", "virarDefesaAlex", "virarDefesaPiu", "virarDefesaMushi",
-                    "virarCorrida", "virarCorridaDarkness", "virarCorridaBatuta", "virarCorridaNuscas", "virarCorridaAlex", "virarCorridaPiu", "virarCorridaMushi", "descer", "descerDarkness", "descerBatuta", "descerNuscas", "descerAlex", "descerPiu", "descerMushi", "subir", "subirDarkness", "subirBatuta", "subirNuscas", "subirAlex", "subirPiu", "subirMushi",
-                    "descerDefesa", "descerDefesaDarkness", "descerDefesaBatuta", "descerDefesaNuscas", "descerDefesaAlex", "descerDefesaPiu", "descerDefesaMushi", "subirDefesa", "subirDefesaDarkness", "subirDefesaBatuta", "subirDefesaNuscas", "subirDefesaAlex", "subirDefesaPiu", "subirDefesaMushi",
-                    "andarInicio", "andarInicioDarkness", "andarInicioBatuta", "andarInicioNuscas", "andarInicioAlex", "andarInicioPiu", "andarInicioMushi", "andarFim", "andarFimDarkness", "andarFimBatuta", "andarFimNuscas", "andarFimAlex", "andarFimPiu", "andarFimMushi",
-                    "entrarGuarda", "entrarGuardaDarkness", "entrarGuardaBatuta", "entrarGuardaNuscas", "entrarGuardaAlex", "entrarGuardaPiu", "entrarGuardaMushi", "sairGuarda", "sairGuardaDarkness", "sairGuardaBatuta", "sairGuardaNuscas", "sairGuardaAlex", "sairGuardaPiu", "sairGuardaMushi",
-                    "sairGuardaPasso", "sairGuardaPassoDarkness", "sairGuardaPassoBatuta", "sairGuardaPassoNuscas", "sairGuardaPassoAlex", "sairGuardaPassoPiu", "sairGuardaPassoMushi",
-                    "entrarGuardaAgachado", "entrarGuardaAgachadoDarkness", "entrarGuardaAgachadoBatuta", "entrarGuardaAgachadoNuscas", "entrarGuardaAgachadoAlex", "entrarGuardaAgachadoPiu", "entrarGuardaAgachadoMushi",
-                    "sairGuardaAgachado", "sairGuardaAgachadoDarkness", "sairGuardaAgachadoBatuta", "sairGuardaAgachadoNuscas", "sairGuardaAgachadoAlex", "sairGuardaAgachadoPiu", "sairGuardaAgachadoMushi",
-                    "corridaInicio", "corridaInicioDarkness", "corridaInicioBatuta", "corridaInicioNuscas", "corridaInicioAlex", "corridaInicioPiu", "corridaInicioMushi",
-                    "corridaInicioParado", "corridaInicioParadoDarkness", "corridaInicioParadoBatuta", "corridaInicioParadoNuscas", "corridaInicioParadoAlex", "corridaInicioParadoPiu", "corridaInicioParadoMushi")
+                    "idleDarkness", "idleSombra", "idleBatuta", "idleNuscas", "idleAlex", "idlePiu", "idleMushi", "andarDarkness", "andarSombra", "andarBatuta", "andarNuscas", "andarAlex", "andarPiu", "andarMushi",
+                    "correrDarkness", "correrSombra", "correrBatuta", "correrNuscas", "correrAlex", "correrPiu", "correrMushi", "pularDarkness", "pularSombra", "pularBatuta", "pularNuscas", "pularAlex", "pularPiu", "pularMushi",
+                    "apanharDarkness", "apanharSombra", "apanharBatuta", "apanharNuscas", "apanharAlex", "apanharPiu", "apanharMushi",
+                    "apanharAereoDarkness", "apanharAereoSombra", "apanharAereoBatuta", "apanharAereoNuscas", "apanharAereoAlex", "apanharAereoPiu", "apanharAereoMushi",
+                    "tontoDarkness", "tontoSombra", "tontoBatuta", "tontoNuscas", "tontoAlex", "tontoPiu", "tontoMushi", "bloquearDarkness", "bloquearSombra", "bloquearBatuta", "bloquearNuscas", "bloquearAlex", "bloquearPiu", "bloquearMushi",
+                    "bloquearAgachadoDarkness", "bloquearAgachadoSombra", "bloquearAgachadoBatuta", "bloquearAgachadoNuscas", "bloquearAgachadoAlex", "bloquearAgachadoPiu", "bloquearAgachadoMushi",
+                    "agacharDarkness", "agacharSombra", "agacharBatuta", "agacharNuscas", "agacharAlex", "agacharPiu", "agacharMushi", "cairDarkness", "cairSombra", "cairBatuta", "cairNuscas", "cairAlex", "cairPiu", "cairMushi",
+                    "levantarDarkness", "levantarSombra", "levantarBatuta", "levantarNuscas", "levantarAlex", "levantarPiu", "levantarMushi", "tauntDarkness", "tauntSombra", "tauntBatuta", "tauntNuscas", "tauntAlex", "tauntPiu", "tauntMushi",
+                    "entradaDarkness", "entradaSombra", "entradaBatuta", "entradaNuscas", "entradaAlex", "entradaPiu", "entradaMushi", "vitoriaDarkness", "vitoriaSombra", "vitoriaBatuta", "vitoriaNuscas", "vitoriaAlex", "vitoriaPiu", "vitoriaMushi",
+                    "maxDarkness", "maxSombra", "maxBatuta", "maxNuscas", "maxAlex", "maxPiu", "maxMushi",
+                    "dashFrente", "dashFrenteDarkness", "dashFrenteSombra", "dashFrenteBatuta", "dashFrenteNuscas", "dashFrenteAlex", "dashFrentePiu", "dashFrenteMushi", "freada", "freadaDarkness", "freadaSombra", "freadaBatuta", "freadaNuscas", "freadaAlex", "freadaPiu", "freadaMushi",
+                    "prePulo", "prePuloDarkness", "prePuloSombra", "prePuloBatuta", "prePuloNuscas", "prePuloAlex", "prePuloPiu", "prePuloMushi", "pouso", "pousoDarkness", "pousoSombra", "pousoBatuta", "pousoNuscas", "pousoAlex", "pousoPiu", "pousoMushi", "pousoCorrida", "pousoCorridaDarkness", "pousoCorridaSombra", "pousoCorridaBatuta", "pousoCorridaNuscas", "pousoCorridaAlex", "pousoCorridaPiu", "pousoCorridaMushi",
+                    "pousoAndar", "pousoAndarDarkness", "pousoAndarSombra", "pousoAndarBatuta", "pousoAndarNuscas", "pousoAndarAlex", "pousoAndarPiu", "pousoAndarMushi", "pousoAgachado", "pousoAgachadoDarkness", "pousoAgachadoSombra", "pousoAgachadoBatuta", "pousoAgachadoNuscas", "pousoAgachadoAlex", "pousoAgachadoPiu", "pousoAgachadoMushi",
+                    "rolamento", "rolamentoDarkness", "rolamentoSombra", "rolamentoBatuta", "rolamentoNuscas", "rolamentoAlex", "rolamentoPiu", "rolamentoMushi", "esquiva", "esquivaDarkness", "esquivaSombra", "esquivaBatuta", "esquivaNuscas", "esquivaAlex", "esquivaPiu", "esquivaMushi", "recAerea", "recAereaDarkness", "recAereaSombra", "recAereaBatuta", "recAereaNuscas", "recAereaAlex", "recAereaPiu", "recAereaMushi", "max",
+                    "virar", "virarDarkness", "virarSombra", "virarBatuta", "virarNuscas", "virarAlex", "virarPiu", "virarMushi", "virarAgachado", "virarAgachadoDarkness", "virarAgachadoSombra", "virarAgachadoBatuta", "virarAgachadoNuscas", "virarAgachadoAlex", "virarAgachadoPiu", "virarAgachadoMushi", "virarDefesa", "virarDefesaDarkness", "virarDefesaSombra", "virarDefesaBatuta", "virarDefesaNuscas", "virarDefesaAlex", "virarDefesaPiu", "virarDefesaMushi",
+                    "virarCorrida", "virarCorridaDarkness", "virarCorridaSombra", "virarCorridaBatuta", "virarCorridaNuscas", "virarCorridaAlex", "virarCorridaPiu", "virarCorridaMushi", "descer", "descerDarkness", "descerSombra", "descerBatuta", "descerNuscas", "descerAlex", "descerPiu", "descerMushi", "subir", "subirDarkness", "subirSombra", "subirBatuta", "subirNuscas", "subirAlex", "subirPiu", "subirMushi",
+                    "descerDefesa", "descerDefesaDarkness", "descerDefesaSombra", "descerDefesaBatuta", "descerDefesaNuscas", "descerDefesaAlex", "descerDefesaPiu", "descerDefesaMushi", "subirDefesa", "subirDefesaDarkness", "subirDefesaSombra", "subirDefesaBatuta", "subirDefesaNuscas", "subirDefesaAlex", "subirDefesaPiu", "subirDefesaMushi",
+                    "andarInicio", "andarInicioDarkness", "andarInicioSombra", "andarInicioBatuta", "andarInicioNuscas", "andarInicioAlex", "andarInicioPiu", "andarInicioMushi", "andarFim", "andarFimDarkness", "andarFimSombra", "andarFimBatuta", "andarFimNuscas", "andarFimAlex", "andarFimPiu", "andarFimMushi",
+                    "entrarGuarda", "entrarGuardaDarkness", "entrarGuardaSombra", "entrarGuardaBatuta", "entrarGuardaNuscas", "entrarGuardaAlex", "entrarGuardaPiu", "entrarGuardaMushi", "sairGuarda", "sairGuardaDarkness", "sairGuardaSombra", "sairGuardaBatuta", "sairGuardaNuscas", "sairGuardaAlex", "sairGuardaPiu", "sairGuardaMushi",
+                    "sairGuardaPasso", "sairGuardaPassoDarkness", "sairGuardaPassoSombra", "sairGuardaPassoBatuta", "sairGuardaPassoNuscas", "sairGuardaPassoAlex", "sairGuardaPassoPiu", "sairGuardaPassoMushi",
+                    "entrarGuardaAgachado", "entrarGuardaAgachadoDarkness", "entrarGuardaAgachadoSombra", "entrarGuardaAgachadoBatuta", "entrarGuardaAgachadoNuscas", "entrarGuardaAgachadoAlex", "entrarGuardaAgachadoPiu", "entrarGuardaAgachadoMushi",
+                    "sairGuardaAgachado", "sairGuardaAgachadoDarkness", "sairGuardaAgachadoSombra", "sairGuardaAgachadoBatuta", "sairGuardaAgachadoNuscas", "sairGuardaAgachadoAlex", "sairGuardaAgachadoPiu", "sairGuardaAgachadoMushi",
+                    "corridaInicio", "corridaInicioDarkness", "corridaInicioSombra", "corridaInicioBatuta", "corridaInicioNuscas", "corridaInicioAlex", "corridaInicioPiu", "corridaInicioMushi",
+                    "corridaInicioParado", "corridaInicioParadoDarkness", "corridaInicioParadoSombra", "corridaInicioParadoBatuta", "corridaInicioParadoNuscas", "corridaInicioParadoAlex", "corridaInicioParadoPiu", "corridaInicioParadoMushi")
                 l.animAlfaTransicaoMax =
                     if (l.animClipAnterior in reacao ||
                         clipAtual.nome in reacao) 0.22f
@@ -42933,7 +44095,17 @@ class JogoView(context: Context) : View(context) {
             smearAtual = max(smearAtual, rampa * rampa * 0.45f)
         }
         val pose = quadro.pose
-        val bmp = obterSprite(l.def, l.skin, pose) ?: return false
+        // 0.156.0 clip proprio do Sombra (corpo/
+        // assinatura encapuzado): sprite da pasta
+        // sombra, sem tint de silhueta; golpe do
+        // estilo copiado segue em silhueta (leitura
+        // de quem ele esta copiando)
+        val sombraProprio = l.assombrado &&
+            clipAtual.nome.endsWith("Sombra")
+        val defSprite = if (sombraProprio)
+            LUTADORES[ASSOMBRADO_IDX] else l.def
+        val bmp = obterSprite(defSprite, l.skin, pose)
+            ?: return false
         // Frente a frente sempre: todos os sprites nascem olhando pra
         // direita, EXCETO o idle do Darkness skin 1 (Trevas Profundas),
         // que nasce olhando pra esquerda. Sem esta correcao ele ficava
@@ -42944,9 +44116,9 @@ class JogoView(context: Context) : View(context) {
         // estreito. So o desenho -- caixa/defesa/golpe
         // leem o virado mecanico, que trocou na hora.
         val viradoEfetivo = if (!idleForcado &&
-                clipAtual.nome in setOf("virar", "virarDarkness", "virarBatuta", "virarNuscas", "virarAlex", "virarPiu", "virarMushi",
-                    "virarAgachado", "virarAgachadoDarkness", "virarAgachadoBatuta", "virarAgachadoNuscas", "virarAgachadoAlex", "virarAgachadoPiu", "virarAgachadoMushi", "virarDefesa", "virarDefesaDarkness", "virarDefesaBatuta", "virarDefesaNuscas", "virarDefesaAlex", "virarDefesaPiu", "virarDefesaMushi",
-                    "virarCorrida", "virarCorridaDarkness", "virarCorridaBatuta", "virarCorridaNuscas", "virarCorridaAlex", "virarCorridaPiu", "virarCorridaMushi") &&
+                clipAtual.nome in setOf("virar", "virarDarkness", "virarSombra", "virarBatuta", "virarNuscas", "virarAlex", "virarPiu", "virarMushi",
+                    "virarAgachado", "virarAgachadoDarkness", "virarAgachadoSombra", "virarAgachadoBatuta", "virarAgachadoNuscas", "virarAgachadoAlex", "virarAgachadoPiu", "virarAgachadoMushi", "virarDefesa", "virarDefesaDarkness", "virarDefesaSombra", "virarDefesaBatuta", "virarDefesaNuscas", "virarDefesaAlex", "virarDefesaPiu", "virarDefesaMushi",
+                    "virarCorrida", "virarCorridaDarkness", "virarCorridaSombra", "virarCorridaBatuta", "virarCorridaNuscas", "virarCorridaAlex", "virarCorridaPiu", "virarCorridaMushi") &&
                 idxQuadro < clipAtual.quadros.size / 2)
             l.animViradaDe else virado
         val t = tempoGlobal
@@ -43179,18 +44351,18 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
         // desenho: dx=0 nos quadros, caixas intactas.
         val giroCentro = !idleForcado &&
             (clipAtual.nome == "rolamento" ||
-            clipAtual.nome == "rolamentoDarkness" || clipAtual.nome == "rolamentoBatuta" || clipAtual.nome == "rolamentoNuscas" || clipAtual.nome == "rolamentoAlex" || clipAtual.nome == "rolamentoPiu" || clipAtual.nome == "rolamentoMushi" ||
+            (clipAtual.nome == "rolamentoDarkness" || clipAtual.nome == "rolamentoSombra") || clipAtual.nome == "rolamentoBatuta" || clipAtual.nome == "rolamentoNuscas" || clipAtual.nome == "rolamentoAlex" || clipAtual.nome == "rolamentoPiu" || clipAtual.nome == "rolamentoMushi" ||
                 clipAtual.nome == "esquiva" ||
-                clipAtual.nome == "esquivaDarkness" || clipAtual.nome == "esquivaBatuta" || clipAtual.nome == "esquivaNuscas" || clipAtual.nome == "esquivaAlex" || clipAtual.nome == "esquivaPiu" || clipAtual.nome == "esquivaMushi" ||
+                (clipAtual.nome == "esquivaDarkness" || clipAtual.nome == "esquivaSombra") || clipAtual.nome == "esquivaBatuta" || clipAtual.nome == "esquivaNuscas" || clipAtual.nome == "esquivaAlex" || clipAtual.nome == "esquivaPiu" || clipAtual.nome == "esquivaMushi" ||
                 clipAtual.nome == "recAerea" ||
-                clipAtual.nome == "recAereaDarkness" || clipAtual.nome == "recAereaBatuta" || clipAtual.nome == "recAereaNuscas" || clipAtual.nome == "recAereaAlex" || clipAtual.nome == "recAereaPiu" || clipAtual.nome == "recAereaMushi")
+                (clipAtual.nome == "recAereaDarkness" || clipAtual.nome == "recAereaSombra") || clipAtual.nome == "recAereaBatuta" || clipAtual.nome == "recAereaNuscas" || clipAtual.nome == "recAereaAlex" || clipAtual.nome == "recAereaPiu" || clipAtual.nome == "recAereaMushi")
         if (giroCentro) {
             // 0.84.0: esquiva gira pelo evasaoDir dela
             // (antes lia o rolamentoDir velho: sentido
             // errado quando diferia do rolamento)
             val dirGiro = when (clipAtual.nome) {
-                "rolamento", "rolamentoDarkness", "rolamentoBatuta", "rolamentoNuscas", "rolamentoAlex", "rolamentoPiu", "rolamentoMushi" -> l.rolamentoDir
-                "esquiva", "esquivaDarkness", "esquivaBatuta", "esquivaNuscas", "esquivaAlex", "esquivaPiu", "esquivaMushi" -> l.evasaoDir
+                "rolamento", "rolamentoDarkness", "rolamentoSombra", "rolamentoBatuta", "rolamentoNuscas", "rolamentoAlex", "rolamentoPiu", "rolamentoMushi" -> l.rolamentoDir
+                "esquiva", "esquivaDarkness", "esquivaSombra", "esquivaBatuta", "esquivaNuscas", "esquivaAlex", "esquivaPiu", "esquivaMushi" -> l.evasaoDir
                 else -> l.recAereaDir
             }
             val sinalGiro = if (dirGiro == virado) -1f else 1f
@@ -43263,7 +44435,8 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
         // forma padrao era um boneco vetorial fora de proporcao).
         // Copiando outro estilo, o corpo muda junto: e assim que
         // se ve quem ele esta imitando, com olhos na cor da skin.
-        val emSilhueta = l.assombrado || l.silhuetaVisual
+        val emSilhueta = (l.assombrado &&
+            !sombraProprio) || l.silhuetaVisual
         val corOlhos = if (l.assombrado)
             corOlhosAssombrado(l.skin) else Color.rgb(255, 60, 60)
         // Fantasma da reacao: silhueta deslocada pra tras no impacto
@@ -43450,8 +44623,8 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                     antQuadro to alfaAntPose,
                     proxQuadro to alfaProxPose)) {
                 if (quadroPose == null || alfaPose <= 0.01f) continue
-                val bmpPose = obterSprite(l.def, l.skin,
-                    quadroPose.pose) ?: continue
+                val bmpPose = obterSprite(defSprite,
+                    l.skin, quadroPose.pose) ?: continue
                 // 0.60.0: a pose fantasma nasce na posicao
                 // DELA (dx/dy/escY proprios relativos ao
                 // quadro atual), nao colada no quadro atual
@@ -43489,8 +44662,8 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
         // opaco e na frente, nunca e coberto. No flash pula.
         if (!piscando && alfaTransicao > 0.01f &&
                 poseTransicao.isNotEmpty()) {
-            val bmpTrans = obterSprite(l.def, l.skin,
-                poseTransicao)
+            val bmpTrans = obterSprite(defSprite,
+                l.skin, poseTransicao)
             if (bmpTrans != null) {
                 val salvoFiltroTrans = p.colorFilter
                 val alturaTrans = ALTURA_LUTADOR * s *
@@ -43829,7 +45002,7 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
         // a frase dele sai no soco apontado do
         // tauntAlex, sem perder a provocacao
         if (pose == "taunt" ||
-                clipAtual.nome == "tauntDarkness" ||
+                (clipAtual.nome == "tauntDarkness" || clipAtual.nome == "tauntSombra") ||
                 (clipAtual.nome == "tauntAlex" || clipAtual.nome == "tauntPiu" &&
                     pose == "soco")) {
             val fraseTaunt = when (l.def.nome) {
