@@ -1,4 +1,4 @@
-# Aquela Galera The Fighting Game — Mobile 0.151.0 (code 210)
+# Aquela Galera The Fighting Game — Mobile 0.161.0 (code 220)
 name: Build APK debug
 
 on:
@@ -24,19 +24,19 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      # Sprites em 6 zips por personagem (65 PNGs cada, 390 no total,
+      # Sprites em 7 zips por personagem (65 PNGs cada, 455 no total,
       # uma skin so): extrai pra app/src/main/assets/ antes de compilar
       # e confere a contagem. Cenarios e logo vao soltos no repositorio.
       - name: Extrair sprites
         run: |
           mkdir -p app/src/main/assets
-          for c in guigo rodolpho nuscas alex piu mushi; do
+          for c in guigo rodolpho nuscas alex piu mushi sombra; do
             unzip -o "tools/sprites-$c.zip" -d app/src/main/assets
           done
           total=$(find app/src/main/assets/sprites -name '*.png' | wc -l)
-          echo "Sprites extraidos: $total (esperado: 390)"
-          if [ "$total" -ne 390 ]; then
-            echo "::error::Contagem de sprites errada: $total, esperado 390"
+          echo "Sprites extraidos: $total (esperado: 455)"
+          if [ "$total" -ne 455 ]; then
+            echo "::error::Contagem de sprites errada: $total, esperado 455"
             exit 1
           fi
           for f in cenarios/bar.png cenarios/terror.png cenarios/treino.png logo.png; do
