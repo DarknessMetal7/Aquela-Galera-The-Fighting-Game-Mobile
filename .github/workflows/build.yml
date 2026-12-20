@@ -1,4 +1,4 @@
-# 0.20.0
+# Aquela Galera The Fighting Game — Mobile 0.151.0 (code 210)
 name: Build APK debug
 
 on:
@@ -24,29 +24,38 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      # Sprites empacotados em tools/sprites.zip (900 PNGs): extrai pra
-      # app/src/main/assets/ antes de compilar e confere a contagem.
+      # Sprites em 6 zips por personagem (65 PNGs cada, 390 no total,
+      # uma skin so): extrai pra app/src/main/assets/ antes de compilar
+      # e confere a contagem. Cenarios e logo vao soltos no repositorio.
       - name: Extrair sprites
         run: |
           mkdir -p app/src/main/assets
-          unzip -o tools/sprites.zip -d app/src/main/assets
+          for c in guigo rodolpho nuscas alex piu mushi; do
+            unzip -o "tools/sprites-$c.zip" -d app/src/main/assets
+          done
           total=$(find app/src/main/assets/sprites -name '*.png' | wc -l)
-          echo "Sprites extraidos: $total  (esperado: 900)"
-          if [ "$total" -ne 900 ]; then
-            echo "::error::Contagem de sprites errada: $total, esperado 900"
+          echo "Sprites extraidos: $total (esperado: 390)"
+          if [ "$total" -ne 390 ]; then
+            echo "::error::Contagem de sprites errada: $total, esperado 390"
             exit 1
           fi
+          for f in cenarios/bar.png cenarios/terror.png cenarios/treino.png logo.png; do
+            if [ ! -f "app/src/main/assets/$f" ]; then
+              echo "::error::Asset faltando: app/src/main/assets/$f"
+              exit 1
+            fi
+          done
 
       # Sem wrapper jar no repositorio: usa o Gradle instalado acima.
       - name: APK debug
         run: gradle assembleDebug --stacktrace
 
       - name: Renomear APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk Guigo-Fighters-Mobile-debug.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk Aquela-Galera-Mobile-debug.apk
 
       - name: Enviar APK como artefato
         uses: actions/upload-artifact@v4
         with:
-          name: Guigo-Fighters-Mobile-debug
-          path: Guigo-Fighters-Mobile-debug.apk
+          name: Aquela-Galera-Mobile-debug
+          path: Aquela-Galera-Mobile-debug.apk
           if-no-files-found: error
