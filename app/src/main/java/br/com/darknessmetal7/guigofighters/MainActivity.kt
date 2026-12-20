@@ -89,7 +89,47 @@ import java.util.zip.GZIPOutputStream
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- *  Mobile 0.161.1 (AUDITORIA LOCAL): o HUD do combo
+ *  Mobile 0.161.2 (TONTO COM 3a POSE DISTINTA):
+ *  resto conhecido da 0.161.0 -- o clip do tonto
+ *  dos sete (36 subquadros/36 ticks) alternava so
+ *  tonto/tonto2, duas poses distintas + balanco
+ *  por transformacao. Auditoria visual das poses
+ *  em pe ja aprovadas/existentes: idle/idle2/idle3/
+ *  hit6 sao guarda erguida (leria recuperado),
+ *  bloquear e defesa, virar e costas, andar e
+ *  passo, hit e cabeca pra tras (no Sombra e
+ *  aereo) -- rejeitados. O hit5 dos sete e
+ *  curvado, cabeca baixa, bracos pendurados e pes
+ *  no chao, familia visual do tonto: religado nos
+ *  subquadros 12-17 (pico do balanco pra frente)
+ *  dos 8 clips de tonto (generico + sete), 48
+ *  subquadros, sem PNG novo. So o nome da pose
+ *  muda: ticks/dx/dy/escX/escY/rot/smear/ghost/
+ *  hurt identicos ao backup da 0.161.1, sem
+ *  hitbox, dano/caixas/timing intocados. Sem
+ *  compensar escX/escY: o hit5 entra na altura
+ *  propria (fatorPose 0,864, mesmo uso que ja tem
+ *  no apanhar); compensar uniforme fazia Piu/
+ *  Nuscas/Sombra crescerem de repente e so-escY
+ *  esticava 15,7% o sprite aprovado (simulacao
+ *  local conferida). Poses distintas no tonto:
+ *  2 -> 3 por lutador. Honestidade: pose religada
+ *  de asset existente, intermediarios seguem
+ *  derivados por codigo -- nao e desenho a mao
+ *  quadro a quadro padrao KOF 2002 nem 100%.
+ *  Folhas aprovadas Darkness D, Batuta D, Nuscas
+ *  D, Alex D, Piu C cordao reto, Mushi E, Sombra
+ *  D; uma skin, proporcao do Darkness, sem
+ *  raposa, Darkness so garras e penultimo, Praca
+ *  da Roldao, narrador "Combinacao de N golpes!",
+ *  super 70, Sombra apos zerar (3 slots/autosave/
+ *  Carregar jogo salvo sem relock). Teste novo
+ *  tools/testar_tonto_v1612.py. Sem Java/Kotlin
+ *  local: APK nao compilado aqui, sem teste em
+ *  aparelho; sem upload (ainda nao e a vez do
+ *  Guigo testar, sem declarar igual ao video).
+ *
+ *  Antes: 0.161.1 (AUDITORIA LOCAL): o HUD do combo
  *  mostrava "N ACERTOS!" grande E a frase do narrador
  *  pequena embaixo, duplicando a contagem -- o 3DS
  *  (0.154.0) e o R36S (2.36.0) ja mostravam so
@@ -6292,12 +6332,12 @@ val CLIP_TONTO by lazy { ClipAnim("tonto", listOf(
     QuadroAnim("tonto2", 1, dx = -1f, dy = -2f, escY = 1.01f, rot = -0.5f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.688f, dy = -2.104f, escY = 1.0102f, rot = -0.292f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.056f, dy = -2.352f, escY = 1.0107f, rot = 0.204f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 0.944f, dy = -2.648f, escY = 1.0113f, rot = 0.796f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto2", 1, dx = 1.688f, dy = -2.896f, escY = 1.0118f, rot = 1.292f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 2f, dy = -3f, escY = 1.012f, rot = 1.5f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.844f, dy = -2.844f, escY = 1.0117f, rot = 1.344f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto", 1, dx = 1.5f, dy = -2.5f, escY = 1.011f, rot = 1f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.156f, dy = -2.156f, escY = 1.0103f, rot = 0.656f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 0.944f, dy = -2.648f, escY = 1.0113f, rot = 0.796f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 1.688f, dy = -2.896f, escY = 1.0118f, rot = 1.292f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 2f, dy = -3f, escY = 1.012f, rot = 1.5f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.844f, dy = -2.844f, escY = 1.0117f, rot = 1.344f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.5f, dy = -2.5f, escY = 1.011f, rot = 1f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.156f, dy = -2.156f, escY = 1.0103f, rot = 0.656f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("tonto", 1, dx = 1f, dy = -2f, escY = 1.01f, rot = 0.5f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.584f, dy = -1.792f, escY = 1.0074f, rot = 0.292f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.408f, dy = -1.296f, escY = 1.0012f, rot = -0.204f, hurt = HURT_PE.copy(h=309f)),
@@ -7918,12 +7958,12 @@ val CLIP_TONTO_DARKNESS by lazy { ClipAnim("tontoDarkness", listOf(
     QuadroAnim("tonto2", 1, dx = -1f, dy = -1.000f, escY = 1.010f, rot = 2.700f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.688f, dy = -1.104f, escY = 1.010f, rot = 2.859f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.056f, dy = -1.352f, escY = 1.011f, rot = 3.211f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 0.944f, dy = -1.648f, escY = 1.011f, rot = 3.567f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto2", 1, dx = 1.688f, dy = -1.896f, escY = 1.012f, rot = 3.743f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 2f, dy = -2.000f, escY = 1.012f, rot = 3.557f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.844f, dy = -1.844f, escY = 1.012f, rot = 2.944f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto", 1, dx = 1.5f, dy = -1.500f, escY = 1.011f, rot = 2.094f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.156f, dy = -1.156f, escY = 1.010f, rot = 1.212f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 0.944f, dy = -1.648f, escY = 1.011f, rot = 3.567f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 1.688f, dy = -1.896f, escY = 1.012f, rot = 3.743f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 2f, dy = -2.000f, escY = 1.012f, rot = 3.557f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.844f, dy = -1.844f, escY = 1.012f, rot = 2.944f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.5f, dy = -1.500f, escY = 1.011f, rot = 2.094f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.156f, dy = -1.156f, escY = 1.010f, rot = 1.212f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("tonto", 1, dx = 1f, dy = -1.000f, escY = 1.010f, rot = 0.500f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.584f, dy = -0.792f, escY = 1.007f, rot = -0.264f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.408f, dy = -0.296f, escY = 1.001f, rot = -1.298f, hurt = HURT_PE.copy(h=309f)),
@@ -8777,12 +8817,12 @@ val CLIP_TONTO_SOMBRA by lazy { ClipAnim("tontoSombra", listOf(
     QuadroAnim("tonto2", 1, dx = -1f, dy = -1.000f, escY = 1.010f, rot = 2.700f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.688f, dy = -1.104f, escY = 1.010f, rot = 2.859f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.056f, dy = -1.352f, escY = 1.011f, rot = 3.211f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 0.944f, dy = -1.648f, escY = 1.011f, rot = 3.567f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto2", 1, dx = 1.688f, dy = -1.896f, escY = 1.012f, rot = 3.743f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 2f, dy = -2.000f, escY = 1.012f, rot = 3.557f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.844f, dy = -1.844f, escY = 1.012f, rot = 2.944f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto", 1, dx = 1.5f, dy = -1.500f, escY = 1.011f, rot = 2.094f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.156f, dy = -1.156f, escY = 1.010f, rot = 1.212f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 0.944f, dy = -1.648f, escY = 1.011f, rot = 3.567f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 1.688f, dy = -1.896f, escY = 1.012f, rot = 3.743f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 2f, dy = -2.000f, escY = 1.012f, rot = 3.557f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.844f, dy = -1.844f, escY = 1.012f, rot = 2.944f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.5f, dy = -1.500f, escY = 1.011f, rot = 2.094f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.156f, dy = -1.156f, escY = 1.010f, rot = 1.212f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("tonto", 1, dx = 1f, dy = -1.000f, escY = 1.010f, rot = 0.500f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.584f, dy = -0.792f, escY = 1.007f, rot = -0.264f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.408f, dy = -0.296f, escY = 1.001f, rot = -1.298f, hurt = HURT_PE.copy(h=309f)),
@@ -9821,12 +9861,12 @@ val CLIP_TONTO_BATUTA by lazy { ClipAnim("tontoBatuta", listOf(
     QuadroAnim("tonto2", 1, dx = -1f, dy = -1f, rot = -0.3f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.688f, dy = -1.134f, rot = -0.312f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.056f, dy = -1.469f, escY = 1.001f, rot = -0.135f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 0.944f, dy = -1.898f, escY = 1.001f, rot = 0.131f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto2", 1, dx = 1.688f, dy = -2.309f, escY = 1.002f, rot = 0.381f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 2f, dy = -2.587f, escY = 1.002f, rot = 0.506f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.844f, dy = -2.594f, escY = 1.002f, rot = 0.46f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto", 1, dx = 1.5f, dy = -2.383f, escY = 1.001f, rot = 0.343f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.156f, dy = -2.126f, rot = 0.257f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 0.944f, dy = -1.898f, escY = 1.001f, rot = 0.131f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 1.688f, dy = -2.309f, escY = 1.002f, rot = 0.381f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 2f, dy = -2.587f, escY = 1.002f, rot = 0.506f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.844f, dy = -2.594f, escY = 1.002f, rot = 0.46f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.5f, dy = -2.383f, escY = 1.001f, rot = 0.343f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.156f, dy = -2.126f, rot = 0.257f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("tonto", 1, dx = 1f, dy = -2f, rot = 0.3f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.584f, dy = -1.762f, escY = 0.997f, rot = 0.312f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.408f, dy = -1.179f, escY = 0.991f, rot = 0.135f, hurt = HURT_PE.copy(h=309f)),
@@ -10872,12 +10912,12 @@ val CLIP_TONTO_NUSCAS by lazy { ClipAnim("tontoNuscas", listOf(
     QuadroAnim("tonto2", 1, dx = -1f, dy = -2.328f, escY = 1.013f, rot = -0.854f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.688f, dy = -2.157f, escY = 1.013f, rot = -1.262f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.056f, dy = -2.174f, escY = 1.014f, rot = -1.17f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 0.944f, dy = -2.312f, escY = 1.014f, rot = -0.764f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto2", 1, dx = 1.688f, dy = -2.497f, escY = 1.015f, rot = -0.254f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 2f, dy = -2.639f, escY = 1.015f, rot = 0.123f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.844f, dy = -2.619f, escY = 1.015f, rot = 0.251f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto", 1, dx = 1.5f, dy = -2.49f, escY = 1.014f, rot = 0.324f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.156f, dy = -2.413f, escY = 1.013f, rot = 0.528f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 0.944f, dy = -2.312f, escY = 1.014f, rot = -0.764f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 1.688f, dy = -2.497f, escY = 1.015f, rot = -0.254f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 2f, dy = -2.639f, escY = 1.015f, rot = 0.123f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.844f, dy = -2.619f, escY = 1.015f, rot = 0.251f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.5f, dy = -2.49f, escY = 1.014f, rot = 0.324f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.156f, dy = -2.413f, escY = 1.013f, rot = 0.528f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("tonto", 1, dx = 1f, dy = -2.543f, escY = 1.013f, rot = 1.032f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.584f, dy = -2.602f, escY = 1.01f, rot = 1.42f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.408f, dy = -2.321f, escY = 1.004f, rot = 1.288f, hurt = HURT_PE.copy(h=309f)),
@@ -12039,12 +12079,12 @@ val CLIP_TONTO_ALEX by lazy { ClipAnim("tontoAlex", listOf(
     QuadroAnim("tonto2", 1, dx = -1f, dy = 0.843f, escY = 0.99f, rot = 3.696f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.688f, dy = 0.423f, escY = 0.99f, rot = 3.803f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.056f, dy = -0.185f, escY = 0.99f, rot = 4.066f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 0.944f, dy = -0.862f, escY = 0.991f, rot = 4.301f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto2", 1, dx = 1.688f, dy = -1.486f, escY = 0.992f, rot = 4.328f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 2f, dy = -1.936f, escY = 0.992f, rot = 3.969f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.844f, dy = -2.075f, escY = 0.991f, rot = 3.166f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto", 1, dx = 1.5f, dy = -1.955f, escY = 0.991f, rot = 2.117f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.156f, dy = -1.751f, escY = 0.99f, rot = 1.032f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 0.944f, dy = -0.862f, escY = 0.991f, rot = 4.301f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 1.688f, dy = -1.486f, escY = 0.992f, rot = 4.328f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 2f, dy = -1.936f, escY = 0.992f, rot = 3.969f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.844f, dy = -2.075f, escY = 0.991f, rot = 3.166f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.5f, dy = -1.955f, escY = 0.991f, rot = 2.117f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.156f, dy = -1.751f, escY = 0.99f, rot = 1.032f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("tonto", 1, dx = 1f, dy = -1.642f, escY = 0.99f, rot = 0.124f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.584f, dy = -1.387f, escY = 0.987f, rot = -0.825f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.408f, dy = -0.756f, escY = 0.981f, rot = -2.026f, hurt = HURT_PE.copy(h=309f)),
@@ -13196,12 +13236,12 @@ val CLIP_TONTO_PIU by lazy { ClipAnim("tontoPiu", listOf(
     QuadroAnim("tonto2", 1, dx = -1f, dy = -2.923f, escY = 1.015f, rot = -3.239f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.688f, dy = -3.122f, escY = 1.015f, rot = -0.118f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.056f, dy = -2.575f, escY = 1.015f, rot = 3.684f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 0.944f, dy = -1.622f, escY = 1.014f, rot = 6.206f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto2", 1, dx = 1.688f, dy = -0.856f, escY = 1.013f, rot = 6.239f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 2f, dy = -0.739f, escY = 1.011f, rot = 3.884f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.844f, dy = -1.275f, escY = 1.009f, rot = 0.507f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto", 1, dx = 1.5f, dy = -2.157f, escY = 1.007f, rot = -1.922f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.156f, dy = -2.897f, escY = 1.005f, rot = -2.05f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 0.944f, dy = -1.622f, escY = 1.014f, rot = 6.206f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 1.688f, dy = -0.856f, escY = 1.013f, rot = 6.239f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 2f, dy = -0.739f, escY = 1.011f, rot = 3.884f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.844f, dy = -1.275f, escY = 1.009f, rot = 0.507f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.5f, dy = -2.157f, escY = 1.007f, rot = -1.922f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.156f, dy = -2.897f, escY = 1.005f, rot = -2.05f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("tonto", 1, dx = 1f, dy = -3.087f, escY = 1.005f, rot = 0.199f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.584f, dy = -2.297f, escY = 1.003f, rot = 3.261f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.408f, dy = -0.61f, escY = 0.998f, rot = 5.094f, hurt = HURT_PE.copy(h=309f)),
@@ -14281,12 +14321,12 @@ val CLIP_TONTO_MUSHI by lazy { ClipAnim("tontoMushi", listOf(
     QuadroAnim("tonto2", 1, dx = -1f, dy = -0.679f, escY = 1.004f, rot = 1.335f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.688f, dy = -0.897f, escY = 1.005f, rot = 1.835f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.056f, dy = -1.226f, escY = 1.006f, rot = 2.523f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 0.944f, dy = -1.582f, escY = 1.007f, rot = 3.194f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto2", 1, dx = 1.688f, dy = -1.878f, escY = 1.007f, rot = 3.652f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("tonto", 1, dx = 2f, dy = -2.029f, escY = 1.008f, rot = 3.707f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.844f, dy = -1.936f, escY = 1.008f, rot = 3.292f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto", 1, dx = 1.5f, dy = -1.656f, escY = 1.007f, rot = 2.6f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("tonto2", 1, dx = 1.156f, dy = -1.351f, escY = 1.006f, rot = 1.84f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 0.944f, dy = -1.582f, escY = 1.007f, rot = 3.194f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 1.688f, dy = -1.878f, escY = 1.007f, rot = 3.652f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("hit5", 1, dx = 2f, dy = -2.029f, escY = 1.008f, rot = 3.707f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.844f, dy = -1.936f, escY = 1.008f, rot = 3.292f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.5f, dy = -1.656f, escY = 1.007f, rot = 2.6f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("hit5", 1, dx = 1.156f, dy = -1.351f, escY = 1.006f, rot = 1.84f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("tonto", 1, dx = 1f, dy = -1.179f, escY = 1.006f, rot = 1.225f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto2", 1, dx = 0.584f, dy = -0.939f, escY = 1.003f, rot = 0.545f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("tonto", 1, dx = -0.408f, dy = -0.433f, escY = 0.997f, rot = -0.409f, hurt = HURT_PE.copy(h=309f)),
@@ -15627,7 +15667,7 @@ class EstadoEntrada {
 class JogoView(context: Context) : View(context) {
 
     // Resolucao virtual: tudo e desenhado em 960x540 e escalado pra tela.
-    private val VERSAO_JOGO = "0.161.1" // fonte unica da versao exibida
+    private val VERSAO_JOGO = "0.161.2" // fonte unica da versao exibida
     private val VW = 960f
     private val VH = 540f
     // 0.9.33: lutador GRANDE tipo video de luta 2D - 330px de base
