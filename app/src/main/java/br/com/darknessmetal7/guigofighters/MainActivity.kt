@@ -89,7 +89,42 @@ import java.util.zip.GZIPOutputStream
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- *  Mobile 0.152.0 (SOMBRA: CHEFAO COM NOME NOVO E
+ *  Mobile 0.153.0 (JOGO SALVO: AUTOSAVE AO VOLTAR
+ *  AO MENU + CARREGAR NAS OPCOES): depois de zerar
+ *  e ver o final (cutscene/ending/pontuacoes), TODA
+ *  vez que voltar ao menu principal o jogo SALVA
+ *  automaticamente (commit sincrono em
+ *  jogo_salvo_zeradas + jogo_salvo_em, junto do
+ *  arcade_zeradas de sempre; aviso no menu). Em
+ *  OPCOES (pagina GERAL) entra o item exato
+ *  "Carregar jogo salvo": se ja zerou uma vez,
+ *  carrega o save, o Sombra fica liberado e volta
+ *  ao menu principal pra comecar de novo com ele
+ *  jogavel; sem zerada nenhuma, avisa que ainda
+ *  nao ha jogo salvo e nao inventa desbloqueio.
+ *  Save da 0.152.0 (so arcade_zeradas > 0, sem as
+ *  chaves novas) tambem carrega: a zerada antiga
+ *  vale e o carregar grava as chaves novas. Se
+ *  so o jogo salvo existir (arcade_zeradas zerado/
+ *  perdido), o Sombra so libera ao carregar.
+ *  Nas Opcoes abertas da pausa da luta, carregar
+ *  nao arranca o jogador da luta: libera e avisa,
+ *  voltar segue pra luta. A soma da zerada segue
+ *  exatamente 1 por campanha na queda do chefao
+ *  (0.152.0, intacta); o autosave nao soma nada.
+ *  Folha A-E do Sombra segue NAO aplicada, sem
+ *  letra aprovada do Guigo. Frame data/dano/
+ *  caixas/balanceamento/super canonico 70, logo/
+ *  HUD retrato A, uma skin, magrinho na proporcao
+ *  do Darkness, sem raposa, Darkness so garra e
+ *  penultimo, pt-BR, Aquela Galera - The Fighting
+ *  Game. Teste novo
+ *  tools/testar_save_v153.py. Sem Java/Kotlin
+ *  local: APK nao compilado aqui, sem teste em
+ *  aparelho; sem upload (Regras: ainda nao e a
+ *  vez do Guigo testar).
+ *
+ *  Antes: 0.152.0 (SOMBRA: CHEFAO COM NOME NOVO E
  *  TRAVA ATE ZERAR): o chefao visivel vira SOMBRA
  *  (id interno ASSOMBRADO mantido so pra save/PvP/
  *  replay antigos nao quebrarem; texto antigo que
@@ -2984,7 +3019,7 @@ import java.util.concurrent.ConcurrentLinkedQueue
  *  varre reto fechando. Fallback dele na selecao
  *  (etapa fora de 1..3 de snapshot velho nao cai
  *  no generico). E o ehGolpe do DESENHO ganha
- *  garra*/teleporteSombrio (o ease ja sabia desde
+ *  garra/teleporteSombrio (o ease ja sabia desde
  *  a 0.95.0): snap do impacto, ativo travado,
  *  alfa 0,26, transicao 0,09 e cancel no mesmo
  *  clip valem pras 14 leituras de garra dele.
@@ -7529,7 +7564,7 @@ val CLIP_PULAR_DARKNESS = ClipAnim("pularDarkness", listOf(
     QuadroAnim("pular4", 1, escX = 1.024f, escY = 0.972f, rot = 8.631f, smear = 0.062f,
         hurt = HURT_AR.copy(y = 14f), dy = -2.000f, ghost = 0.050f),
     QuadroAnim("pular4", 2, escX = 1.03f, escY = 0.966f, rot = 10.000f, smear = 0.15f,
-        hurt = HURT_AR.copy(y = 10f), dy = -2.000f, ghost = 0.050f), loop = false)
+        hurt = HURT_AR.copy(y = 10f), dy = -2.000f, ghost = 0.050f)), loop = false)
 // Apanhar dele: recoil maior pra tras e volta
 // fechando nos bracos cruzados (idle aprovado).
 val CLIP_APANHAR_DARKNESS = ClipAnim("apanharDarkness", listOf(
@@ -7566,7 +7601,7 @@ val CLIP_APANHAR_DARKNESS = ClipAnim("apanharDarkness", listOf(
     QuadroAnim("hit6", 1, dx = -1.8f, escY = 0.994f, rot = -3.740f,
         hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f), dy = 1.000f),
     QuadroAnim("idle", 1, dx = -1f, rot = -3.500f,
-        hurt = HURT_PE.copy(x = -47f), dy = 1.000f), loop = false)
+        hurt = HURT_PE.copy(x = -47f), dy = 1.000f)), loop = false)
 // Apanhar no ar dele: tomba mais, com fantasma
 // da queda -- corpo solto de garra, nao generico.
 val CLIP_APANHAR_AEREO_DARKNESS = ClipAnim("apanharAereoDarkness", listOf(
@@ -7586,7 +7621,7 @@ val CLIP_APANHAR_AEREO_DARKNESS = ClipAnim("apanharAereoDarkness", listOf(
     QuadroAnim("pular5", 1, dx = -4.1f, dy = -5.625f, escY = 0.987f, rot = -15.608f, ghost = 0.060f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("pular5", 1, dx = -2.9f, dy = -4.194f, escY = 0.990f, rot = -13.580f, ghost = 0.060f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("pular6", 1, dx = -1.8f, dy = -2.631f, escY = 0.994f, rot = -11.476f, ghost = 0.060f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
-    QuadroAnim("pular6", 1, dx = -1f, dy = -1.000f, rot = -9.500f, ghost = 0.060f, hurt = HURT_PE.copy(x = -47f)), loop = false)
+    QuadroAnim("pular6", 1, dx = -1f, dy = -1.000f, rot = -9.500f, ghost = 0.060f, hurt = HURT_PE.copy(x = -47f))), loop = false)
 // Tonto dele: balanco maior de um lado pro
 // outro tentando fechar os bracos cruzados.
 val CLIP_TONTO_DARKNESS = ClipAnim("tontoDarkness", listOf(
@@ -7740,7 +7775,7 @@ val CLIP_CAIR_DARKNESS = ClipAnim("cairDarkness", listOf(
     QuadroAnim("cair", 2, dx = -32f, dy = 0.208f, rot = -1.895f,
         hurt = HURT_CAIDO),
     QuadroAnim("cair", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO),
-    QuadroAnim("cair", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO), loop = false)
+    QuadroAnim("cair", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO)), loop = false)
 // Levantar dele: sobe inclinado e fecha nos
 // bracos cruzados (idle aprovado) no fim.
 val CLIP_LEVANTAR_DARKNESS = ClipAnim("levantarDarkness", listOf(
@@ -7782,7 +7817,7 @@ val CLIP_LEVANTAR_DARKNESS = ClipAnim("levantarDarkness", listOf(
         hurt = CaixaAnim(-50f, 4f, 100f, 172f)),
     QuadroAnim("pular6", 1, dy = -1.767f, escY = 0.992f,
         hurt = HURT_AGACHADO, rot = 2.000f),
-    QuadroAnim("idle", 1, dy = -1.000f, rot = 2.000f, hurt = HURT_PE), loop = false)
+    QuadroAnim("idle", 1, dy = -1.000f, rot = 2.000f, hurt = HURT_PE)), loop = false)
 
 // 0.97.0 TRANSICOES CURTAS DO DARKNESS (so ele,
 // Assombrado copiando segue no generico): era a
@@ -10602,7 +10637,7 @@ val CLIP_ENTRADA_ALEX = ClipAnim("entradaAlex", listOf(
     QuadroAnim("idle3", 1, escY = 0.9706f, dy = -0.296f, rot = 2.98f),
     QuadroAnim("idle3", 1, escY = 0.9706f, dy = 0.665f, rot = 3.555f),
     QuadroAnim("idle", 1, escY = 0.99f, dy = 1.471f, rot = 3.698f),
-    QuadroAnim("idle", 1, escY = 0.99f, dy = 2.2f, rot = 2.854f))), loop = false)
+    QuadroAnim("idle", 1, escY = 0.99f, dy = 2.2f, rot = 2.854f)), loop = false)
 // tauntAlex (0.145.0 D): guarda, aponta de poser (frase dele) e fecha na guarda
 val CLIP_TAUNT_ALEX = ClipAnim("tauntAlex", listOf(
     QuadroAnim("idle", 1, escY = 0.9706f, dy = 2.095f, rot = 3.189f),
@@ -10626,7 +10661,7 @@ val CLIP_TAUNT_ALEX = ClipAnim("tauntAlex", listOf(
     QuadroAnim("idle3", 1, escY = 0.97f, dy = -0.161f, rot = 2.249f),
     QuadroAnim("idle3", 1, escY = 0.97f, dy = 0.744f, rot = 2.613f),
     QuadroAnim("idle", 1, escY = 0.99f, dy = 1.47f, rot = 2.524f),
-    QuadroAnim("idle", 1, escY = 0.99f, dy = 2.095f, rot = 1.439f))), loop = false)
+    QuadroAnim("idle", 1, escY = 0.99f, dy = 2.095f, rot = 1.439f)), loop = false)
 // vitoriaAlex (0.145.0 D): prepara, some e fecha apontando dramatico
 val CLIP_VITORIA_ALEX = ClipAnim("vitoriaAlex", listOf(
     QuadroAnim("idle2", 1, rot = -0.918f, escY = 0.9898f, dy = 1.985f),
@@ -10678,7 +10713,7 @@ val CLIP_MAX_ALEX = ClipAnim("maxAlex", listOf(
     QuadroAnim("idle3", 1, dy = -1.912f, escX = 0.989f, escY = 0.975f, rot = 4.728f, ghost = 0.033f),
     QuadroAnim("idle3", 1, dy = 0.425f, escX = 0.994f, escY = 0.969f, rot = 3.816f, ghost = 0.017f),
     QuadroAnim("idle3", 1, dy = 2.437f, escX = 0.998f, escY = 0.962f, rot = 3.109f),
-    QuadroAnim("idle", 1, rot = 2.885f, escY = 0.96f, dy = 3.712f))), loop = false)
+    QuadroAnim("idle", 1, rot = 2.885f, escY = 0.96f, dy = 3.712f)), loop = false)
 // idleAlex: guarda baixa inclinada, bounce curto e seco de poser
 val CLIP_IDLE_ALEX = ClipAnim("idleAlex", listOf(
     QuadroAnim("idle", 1, rot = 2.699f, dy = 2.797f, escY = 0.98f, hurt = HURT_PE),
@@ -10834,7 +10869,7 @@ val CLIP_PULAR_ALEX = ClipAnim("pularAlex", listOf(
     QuadroAnim("pular4", 1, dy = 0.999f, escX = 1.024f, escY = 0.966f, rot = 6.551f, smear = 0.062f,
         hurt = HURT_AR.copy(y = 14f)),
     QuadroAnim("pular4", 2, dy = 0.996f, escX = 1.03f, escY = 0.96f, rot = 7.633f, smear = 0.15f,
-        hurt = HURT_AR.copy(y = 10f)))), loop = false)
+        hurt = HURT_AR.copy(y = 10f))), loop = false)
 // apanharAlex: recoil dramatico pra tras, sem camiseta branca do hit
 val CLIP_APANHAR_ALEX = ClipAnim("apanharAlex", listOf(
     QuadroAnim("hit2", 1, dx = -7f, dy = 0.989f, escX = 1.02f, escY = 0.894f, rot = -6.86f, ghost = 0.16f,
@@ -10870,7 +10905,7 @@ val CLIP_APANHAR_ALEX = ClipAnim("apanharAlex", listOf(
     QuadroAnim("hit6", 1, dx = -1.8f, dy = 0.902f, escY = 0.916f, rot = -4.26f,
         hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("idle2", 1, dx = -1f, escY = 0.98f, dy = 0.989f, rot = -3.86f,
-        hurt = HURT_PE.copy(x = -47f)))), loop = false)
+        hurt = HURT_PE.copy(x = -47f))), loop = false)
 // apanharAereoAlex: tomba pra tras no ar e abre encolhido
 val CLIP_APANHAR_AEREO_ALEX = ClipAnim("apanharAereoAlex", listOf(
     QuadroAnim("hit4", 1, dx = -7f, dy = -1.214f, escX = 1.02f, escY = 0.894f, rot = -6.974f, ghost = 0.16f, hurt = HURT_PE.copy(x = -52f, w = 92f, h = 302f)),
@@ -10889,7 +10924,7 @@ val CLIP_APANHAR_AEREO_ALEX = ClipAnim("apanharAereoAlex", listOf(
     QuadroAnim("pular5", 1, dx = -4.1f, dy = -8.166f, escY = 0.967f, rot = -15.456f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("pular5", 1, dx = -2.9f, dy = -6.657f, escY = 0.97f, rot = -13.262f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("pular6", 1, dx = -1.8f, dy = -4.979f, escY = 0.974f, rot = -11.027f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
-    QuadroAnim("pular6", 1, dx = -1f, escY = 0.98f, dy = -3.214f, rot = -8.974f, hurt = HURT_PE.copy(x = -47f)))), loop = false)
+    QuadroAnim("pular6", 1, dx = -1f, escY = 0.98f, dy = -3.214f, rot = -8.974f, hurt = HURT_PE.copy(x = -47f))), loop = false)
 // tontoAlex: cambaleia dramatico de um lado pro outro, baixo
 val CLIP_TONTO_ALEX = ClipAnim("tontoAlex", listOf(
     QuadroAnim("tonto", 1, dx = -6f, dy = 2.03f, escX = 1.02f, escY = 0.894f, rot = -3.5f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
@@ -11038,7 +11073,7 @@ val CLIP_CAIR_ALEX = ClipAnim("cairAlex", listOf(
     QuadroAnim("cair", 2, dx = -32f, escY = 0.99f, dy = 1.332f, rot = -2.44f,
         hurt = HURT_CAIDO),
     QuadroAnim("cair", 2, dx = -32f, rot = -2.575f, escY = 0.99f, dy = 1.037f, hurt = HURT_CAIDO),
-    QuadroAnim("cair", 2, dx = -32f, rot = -2.578f, escY = 0.99f, dy = 0.952f, hurt = HURT_CAIDO))), loop = false)
+    QuadroAnim("cair", 2, dx = -32f, rot = -2.578f, escY = 0.99f, dy = 0.952f, hurt = HURT_CAIDO)), loop = false)
 // levantarAlex: levanta ja baixo e inclinado, pronto
 val CLIP_LEVANTAR_ALEX = ClipAnim("levantarAlex", listOf(
     QuadroAnim("cair5", 1, dy = 1.092f, escY = 0.902f, rot = -0.932f,
@@ -11079,7 +11114,7 @@ val CLIP_LEVANTAR_ALEX = ClipAnim("levantarAlex", listOf(
         hurt = CaixaAnim(-50f, 4f, 100f, 172f)),
     QuadroAnim("pular6", 1, rot = 1.98f, dy = 0.343f, escY = 0.972f,
         hurt = HURT_AGACHADO),
-    QuadroAnim("idle2", 1, rot = 2.068f, escY = 0.98f, dy = 1.092f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("idle2", 1, rot = 2.068f, escY = 0.98f, dy = 1.092f, hurt = HURT_PE)), loop = false)
 // rolamentoAlex: rola encolhido e rapido, sai baixo
 val CLIP_ROLAMENTO_ALEX = ClipAnim("rolamentoAlex", listOf(
     QuadroAnim("esquiva", 1, rot = -2.64f, escY = 0.98f, dy = 0.927f, ghost = 0.05f, hurt = HURT_CAIDO),
@@ -11105,7 +11140,7 @@ val CLIP_ROLAMENTO_ALEX = ClipAnim("rolamentoAlex", listOf(
     QuadroAnim("levantar", 1, dy = -4.594f, escX = 1.016f, escY = 0.956f, rot = -349.126f, ghost = 0.086f, hurt = HURT_CAIDO),
     QuadroAnim("levantar", 1, dy = -2.837f, escX = 1.011f, escY = 0.964f, rot = -355.638f, ghost = 0.074f, hurt = HURT_CAIDO),
     QuadroAnim("levantar", 1, dy = -0.985f, escX = 1.005f, escY = 0.972f, rot = -360.375f, ghost = 0.062f, hurt = HURT_CAIDO),
-    QuadroAnim("levantar", 1, escY = 0.98f, dy = 0.927f, rot = -362.64f, ghost = 0.05f, hurt = HURT_CAIDO))), loop = false)
+    QuadroAnim("levantar", 1, escY = 0.98f, dy = 0.927f, rot = -362.64f, ghost = 0.05f, hurt = HURT_CAIDO)), loop = false)
 // esquivaAlex: some baixo pra tras, esquiva seca
 val CLIP_ESQUIVA_ALEX = ClipAnim("esquivaAlex", listOf(
     QuadroAnim("idle2", 1, dy = 2.324f, escX = 1.0000f, escY = 0.97f, rot = -1.734f, ghost = 0.040f, hurt = HURT_CAIDO),
@@ -11134,7 +11169,7 @@ val CLIP_ESQUIVA_ALEX = ClipAnim("esquivaAlex", listOf(
     QuadroAnim("levantar", 1, dy = -1.839f, escX = 1.0142f, escY = 0.949f, rot = -331.901f, ghost = 0.075f, hurt = HURT_CAIDO),
     QuadroAnim("idle2", 1, dy = -0.296f, escX = 1.0096f, escY = 0.956f, rot = -342.229f, ghost = 0.064f, hurt = HURT_CAIDO),
     QuadroAnim("idle2", 1, dy = 1.159f, escX = 1.0048f, escY = 0.963f, rot = -352.095f, ghost = 0.052f, hurt = HURT_CAIDO),
-    QuadroAnim("idle2", 1, dy = 2.324f, escX = 1.0000f, escY = 0.97f, rot = -361.734f, ghost = 0.040f, hurt = HURT_CAIDO))), loop = false)
+    QuadroAnim("idle2", 1, dy = 2.324f, escX = 1.0000f, escY = 0.97f, rot = -361.734f, ghost = 0.040f, hurt = HURT_CAIDO)), loop = false)
 // recAereaAlex: recupera no ar inclinado pra frente
 val CLIP_REC_AEREA_ALEX = ClipAnim("recAereaAlex", listOf(
     QuadroAnim("idle3", 1, rot = 3.347f, escY = 0.931f, dy = 0.822f, ghost = 0.16f, hurt = HURT_AR.copy(y = 19f)),
@@ -11154,7 +11189,7 @@ val CLIP_REC_AEREA_ALEX = ClipAnim("recAereaAlex", listOf(
     QuadroAnim("pular6", 1, dy = 0.502f, escX = 1.016f, escY = 0.964f, rot = -341.13f, ghost = 0.061f, hurt = HURT_AR.copy(y = 19f)),
     QuadroAnim("pular6", 1, dy = 0.583f, escX = 1.011f, escY = 0.972f, rot = -349.194f, ghost = 0.054f, hurt = HURT_AR.copy(y = 19f)),
     QuadroAnim("pular6", 1, dy = 0.695f, escX = 1.006f, escY = 0.981f, rot = -354.525f, ghost = 0.047f, hurt = HURT_AR.copy(y = 19f)),
-    QuadroAnim("pular6", 1, escY = 0.99f, dy = 0.822f, rot = -356.653f, ghost = 0.04f, hurt = HURT_AR.copy(y = 19f)))), loop = false)
+    QuadroAnim("pular6", 1, escY = 0.99f, dy = 0.822f, rot = -356.653f, ghost = 0.04f, hurt = HURT_AR.copy(y = 19f))), loop = false)
 // dashTrasAlex: recua baixo jogando o tronco pra tras
 val CLIP_DASH_TRAS_ALEX = ClipAnim("dashTrasAlex", listOf(
     QuadroAnim("idle2", 1, rot = -2.977f, escY = 0.98f, dy = 2.514f, ghost = 0.04f, hurt = HURT_PE),
@@ -11168,7 +11203,7 @@ val CLIP_DASH_TRAS_ALEX = ClipAnim("dashTrasAlex", listOf(
     QuadroAnim("dash4", 1, dy = -7.011f, escY = 0.985f, rot = -8.238f, ghost = 0.09f, hurt = HURT_PE),
     QuadroAnim("dash4", 1, dy = -0.859f, escX = 1.01f, escY = 0.96f, rot = -6.03f, ghost = 0.07f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 3.337f, escX = 1.005f, escY = 0.97f, rot = -3.933f, ghost = 0.05f, hurt = HURT_PE),
-    QuadroAnim("idle2", 1, rot = -2.977f, escY = 0.98f, dy = 2.514f, ghost = 0.04f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("idle2", 1, rot = -2.977f, escY = 0.98f, dy = 2.514f, ghost = 0.04f, hurt = HURT_PE)), loop = false)
 // virarAlex: vira seco e baixo, sem perder a guarda
 val CLIP_VIRAR_ALEX = ClipAnim("virarAlex", listOf(
     QuadroAnim("idle2", 1, rot = 3.509f, escY = 0.985f, dy = 2.147f, hurt = HURT_PE),
@@ -11178,7 +11213,7 @@ val CLIP_VIRAR_ALEX = ClipAnim("virarAlex", listOf(
     QuadroAnim("virar2", 1, dy = -1.533f, escX = 0.55f, escY = 0.997f, rot = 4.348f, ghost = 0.09f, hurt = HURT_PE),
     QuadroAnim("virar2", 1, dy = -0.324f, escX = 0.68f, escY = 0.995f, rot = 5.693f, ghost = 0.07f, hurt = HURT_PE),
     QuadroAnim("virar2", 1, dy = 0.979f, escX = 0.86f, escY = 0.99f, rot = 4.764f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("idle2", 1, rot = 3.509f, escY = 0.985f, dy = 2.147f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("idle2", 1, rot = 3.509f, escY = 0.985f, dy = 2.147f, hurt = HURT_PE)), loop = false)
 // virarAgachadoAlex: vira agachado fundo e rapido
 val CLIP_VIRAR_AGACHADO_ALEX = ClipAnim("virarAgachadoAlex", listOf(
     QuadroAnim("agachar", 1, rot = 2.74f, escY = 0.97f, dy = 1.966f, hurt = HURT_AGACHADO),
@@ -11188,7 +11223,7 @@ val CLIP_VIRAR_AGACHADO_ALEX = ClipAnim("virarAgachadoAlex", listOf(
     QuadroAnim("agachar2", 1, dy = -1.516f, escX = 0.52f, escY = 0.98f, rot = 4.174f, ghost = 0.09f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar3", 1, dy = -0.214f, escX = 0.66f, escY = 0.978f, rot = 5.319f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar3", 1, dy = 1.001f, escX = 0.84f, escY = 0.974f, rot = 5.126f, ghost = 0.04f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, rot = 2.74f, escY = 0.97f, dy = 1.966f, hurt = HURT_AGACHADO))), loop = false)
+    QuadroAnim("agachar", 1, rot = 2.74f, escY = 0.97f, dy = 1.966f, hurt = HURT_AGACHADO)), loop = false)
 // virarDefesaAlex: vira defendendo baixo, so bloquear limpa
 val CLIP_VIRAR_DEFESA_ALEX = ClipAnim("virarDefesaAlex", listOf(
     QuadroAnim("bloquear", 1, rot = 1.403f, escY = 0.98f, dy = 2.646f, hurt = HURT_GUARDA),
@@ -11198,7 +11233,7 @@ val CLIP_VIRAR_DEFESA_ALEX = ClipAnim("virarDefesaAlex", listOf(
     QuadroAnim("bloquear3", 1, dy = 0.589f, escX = 0.54f, escY = 0.99f, rot = 3.226f, ghost = 0.09f, hurt = HURT_GUARDA),
     QuadroAnim("bloquear2", 1, dy = 0.842f, escX = 0.67f, escY = 0.988f, rot = 4.104f, ghost = 0.07f, hurt = HURT_GUARDA),
     QuadroAnim("bloquear3", 1, dy = 1.867f, escX = 0.85f, escY = 0.984f, rot = 4.738f, ghost = 0.04f, hurt = HURT_GUARDA),
-    QuadroAnim("bloquear", 1, rot = 1.403f, escY = 0.98f, dy = 2.646f, hurt = HURT_GUARDA))), loop = false)
+    QuadroAnim("bloquear", 1, rot = 1.403f, escY = 0.98f, dy = 2.646f, hurt = HURT_GUARDA)), loop = false)
 // virarCorridaAlex: vira correndo inclinado, sem frear o drama
 val CLIP_VIRAR_CORRIDA_ALEX = ClipAnim("virarCorridaAlex", listOf(
     QuadroAnim("correr", 1, escY = 0.985f, dy = 2.276f, rot = 6.843f, hurt = HURT_PE),
@@ -11210,7 +11245,7 @@ val CLIP_VIRAR_CORRIDA_ALEX = ClipAnim("virarCorridaAlex", listOf(
     QuadroAnim("correr", 1, dy = -2.243f, escX = 0.60f, escY = 0.995f, rot = 2.466f, ghost = 0.10f, hurt = HURT_PE),
     QuadroAnim("correr2", 1, dy = -1.295f, escX = 0.72f, escY = 0.993f, rot = 4.159f, ghost = 0.08f, hurt = HURT_PE),
     QuadroAnim("correr3", 1, dy = 0.515f, escX = 0.88f, escY = 0.989f, rot = 5.913f, ghost = 0.05f, hurt = HURT_PE),
-    QuadroAnim("correr4", 1, escY = 0.985f, dy = 2.276f, rot = 6.843f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("correr4", 1, escY = 0.985f, dy = 2.276f, rot = 6.843f, hurt = HURT_PE)), loop = false)
 // descerAlex: desce rapido pra postura baixa dele
 val CLIP_DESCER_ALEX = ClipAnim("descerAlex", listOf(
     QuadroAnim("idle2", 1, rot = 2.293f, escY = 0.97f, dy = 2.169f, hurt = HURT_AGACHADO),
@@ -11220,7 +11255,7 @@ val CLIP_DESCER_ALEX = ClipAnim("descerAlex", listOf(
     QuadroAnim("agachar2", 1, dy = 4.83f, escX = 1.02f, escY = 0.951f, rot = 4.733f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar", 1, dy = 4.706f, escX = 1.02f, escY = 0.999f, rot = 3.847f, ghost = 0.05f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar", 1, dy = 3.412f, escX = 1.01f, escY = 0.96f, rot = 2.651f, ghost = 0.03f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, rot = 2.293f, escY = 0.97f, dy = 2.169f, hurt = HURT_AGACHADO))), loop = false)
+    QuadroAnim("agachar", 1, rot = 2.293f, escY = 0.97f, dy = 2.169f, hurt = HURT_AGACHADO)), loop = false)
 // subirAlex: sobe so ate a guarda baixa inclinada
 val CLIP_SUBIR_ALEX = ClipAnim("subirAlex", listOf(
     QuadroAnim("agachar", 1, rot = 2.288f, escY = 0.985f, dy = 0.859f, hurt = HURT_PE),
@@ -11230,7 +11265,7 @@ val CLIP_SUBIR_ALEX = ClipAnim("subirAlex", listOf(
     QuadroAnim("agachar2", 1, dy = 2.974f, escX = 1.015f, escY = 1.005f, rot = 4.635f, ghost = 0.07f, hurt = HURT_PE),
     QuadroAnim("idle3", 1, dy = 2.201f, escX = 1.01f, escY = 0.916f, rot = 3.877f, ghost = 0.05f, hurt = HURT_PE),
     QuadroAnim("idle3", 1, dy = 1.427f, escX = 1.005f, escY = 0.955f, rot = 2.945f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("idle2", 1, rot = 2.288f, escY = 0.985f, dy = 0.859f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("idle2", 1, rot = 2.288f, escY = 0.985f, dy = 0.859f, hurt = HURT_PE)), loop = false)
 // descerDefesaAlex: desce defendendo fundo, bloquear limpa
 val CLIP_DESCER_DEFESA_ALEX = ClipAnim("descerDefesaAlex", listOf(
     QuadroAnim("bloquear", 1, rot = 2.292f, escY = 0.97f, dy = 2.458f, hurt = HURT_GUARDA),
@@ -11240,7 +11275,7 @@ val CLIP_DESCER_DEFESA_ALEX = ClipAnim("descerDefesaAlex", listOf(
     QuadroAnim("agachar2", 1, dy = 4.74f, escX = 1.02f, escY = 0.951f, rot = 1.619f, ghost = 0.07f, hurt = HURT_GUARDA),
     QuadroAnim("agachar", 1, dy = 4.445f, escX = 1.02f, escY = 0.999f, rot = 2.11f, ghost = 0.05f, hurt = HURT_GUARDA),
     QuadroAnim("agachar3", 1, dy = 3.32f, escX = 1.01f, escY = 0.96f, rot = 2.41f, ghost = 0.03f, hurt = HURT_GUARDA),
-    QuadroAnim("agachar3", 1, rot = 2.292f, escY = 0.97f, dy = 2.458f, hurt = HURT_GUARDA))), loop = false)
+    QuadroAnim("agachar3", 1, rot = 2.292f, escY = 0.97f, dy = 2.458f, hurt = HURT_GUARDA)), loop = false)
 // subirDefesaAlex: sobe defendendo sem abrir a guarda
 val CLIP_SUBIR_DEFESA_ALEX = ClipAnim("subirDefesaAlex", listOf(
     QuadroAnim("agachar3", 1, rot = 2.369f, escY = 0.98f, dy = 1.758f, hurt = HURT_GUARDA),
@@ -11250,7 +11285,7 @@ val CLIP_SUBIR_DEFESA_ALEX = ClipAnim("subirDefesaAlex", listOf(
     QuadroAnim("agachar2", 1, dy = 3.072f, escX = 1.015f, escY = 1.0f, rot = 0.492f, ghost = 0.07f, hurt = HURT_GUARDA),
     QuadroAnim("bloquear2", 1, dy = 2.395f, escX = 1.01f, escY = 0.902f, rot = 0.236f, ghost = 0.05f, hurt = HURT_GUARDA),
     QuadroAnim("bloquear2", 1, dy = 1.978f, escX = 1.005f, escY = 0.941f, rot = 1.127f, ghost = 0.03f, hurt = HURT_GUARDA),
-    QuadroAnim("bloquear", 1, rot = 2.369f, escY = 0.98f, dy = 1.758f, hurt = HURT_GUARDA))), loop = false)
+    QuadroAnim("bloquear", 1, rot = 2.369f, escY = 0.98f, dy = 1.758f, hurt = HURT_GUARDA)), loop = false)
 // dashFrenteAlex: dispara baixo e inclinado pra frente
 val CLIP_DASH_FRENTE_ALEX = ClipAnim("dashFrenteAlex", listOf(
     QuadroAnim("idle2", 1, rot = 3.869f, escY = 0.98f, dy = 3.249f, ghost = 0.04f, hurt = HURT_PE),
@@ -11263,7 +11298,7 @@ val CLIP_DASH_FRENTE_ALEX = ClipAnim("dashFrenteAlex", listOf(
     QuadroAnim("correr", 1, escY = 0.98f, dy = -0.307f, rot = 10.544f, smear = 0.16f, ghost = 0.12f, hurt = HURT_PE),
     QuadroAnim("correr2", 1, escY = 0.98f, dy = -1.16f, rot = 9.791f, smear = 0.12f, ghost = 0.10f, hurt = HURT_PE),
     QuadroAnim("correr3", 1, escY = 0.98f, dy = -1.947f, rot = 8.915f, smear = 0.08f, ghost = 0.08f, hurt = HURT_PE),
-    QuadroAnim("correr4", 1, escY = 0.98f, dy = 0.249f, rot = 8.369f, smear = 0.05f, ghost = 0.06f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("correr4", 1, escY = 0.98f, dy = 0.249f, rot = 8.369f, smear = 0.05f, ghost = 0.06f, hurt = HURT_PE)), loop = false)
 // fredaAlex: freia jogando o tronco pra tras, dramatico
 val CLIP_FREDA_ALEX = ClipAnim("fredaAlex", listOf(
     QuadroAnim("correr3", 1, escY = 0.985f, dy = 0.027f, rot = 1.652f, smear = 0.08f, ghost = 0.08f, hurt = HURT_PE),
@@ -11275,14 +11310,14 @@ val CLIP_FREDA_ALEX = ClipAnim("fredaAlex", listOf(
     QuadroAnim("dash4", 1, dy = 1.47f, escY = 0.97f, rot = -5.746f, ghost = 0.03f, hurt = HURT_PE),
     QuadroAnim("idle3", 1, escY = 0.985f, dy = 1.199f, rot = -4.081f, ghost = 0.02f, hurt = HURT_PE),
     QuadroAnim("idle2", 1, escY = 0.985f, dy = 1.919f, rot = -3.121f, hurt = HURT_PE),
-    QuadroAnim("idle2", 1, rot = -2.848f, escY = 0.985f, dy = 2.027f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("idle2", 1, rot = -2.848f, escY = 0.985f, dy = 2.027f, hurt = HURT_PE)), loop = false)
 // prePuloAlex: comprime fundo antes de pular, mola baixa
 val CLIP_PRE_PULO_ALEX = ClipAnim("prePuloAlex", listOf(
     QuadroAnim("idle3", 1, dy = 2.893f, escY = 0.883f, rot = 3.153f, ghost = 0.03f, hurt = HURT_AGACHADO),
     QuadroAnim("pular3", 1, dy = 2.408f, escY = 0.978f, rot = 3.861f, ghost = 0.05f, hurt = HURT_AGACHADO),
     QuadroAnim("pular3", 1, dy = 2.307f, escY = 0.941f, rot = 4.927f, ghost = 0.04f, hurt = HURT_AGACHADO),
     QuadroAnim("pular3", 1, dy = 2.792f, escY = 0.978f, rot = 5.719f, ghost = 0.03f, hurt = HURT_AGACHADO),
-    QuadroAnim("pular3", 1, escY = 0.95f, dy = 2.893f, rot = 5.653f, hurt = HURT_AGACHADO))), loop = false)
+    QuadroAnim("pular3", 1, escY = 0.95f, dy = 2.893f, rot = 5.653f, hurt = HURT_AGACHADO)), loop = false)
 // pousoAlex: pousa comprimindo baixo e assenta na guarda
 val CLIP_POUSO_ALEX = ClipAnim("pousoAlex", listOf(
     QuadroAnim("pular4", 1, dy = 2.37f, escY = 0.941f, rot = 6.619f, ghost = 0.06f, hurt = HURT_PE),
@@ -11295,7 +11330,7 @@ val CLIP_POUSO_ALEX = ClipAnim("pousoAlex", listOf(
     QuadroAnim("idle3", 1, dy = 2.558f, escY = 0.893f, rot = 1.846f, ghost = 0.02f, hurt = HURT_PE),
     QuadroAnim("idle3", 1, rot = 2.11f, dy = 2.62f, escY = 0.931f, hurt = HURT_PE),
     QuadroAnim("idle2", 1, rot = 1.833f, dy = 2.548f, escY = 0.95f, hurt = HURT_PE),
-    QuadroAnim("idle2", 1, rot = 1.619f, escY = 0.96f, dy = 2.37f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("idle2", 1, rot = 1.619f, escY = 0.96f, dy = 2.37f, hurt = HURT_PE)), loop = false)
 // pousoCorridaAlex: pousa ja correndo baixo inclinado
 val CLIP_POUSO_CORRIDA_ALEX = ClipAnim("pousoCorridaAlex", listOf(
     QuadroAnim("pular4", 1, dy = 2.401f, escY = 0.946f, rot = 7.664f, ghost = 0.06f, hurt = HURT_PE),
@@ -11308,7 +11343,7 @@ val CLIP_POUSO_CORRIDA_ALEX = ClipAnim("pousoCorridaAlex", listOf(
     QuadroAnim("correr2", 1, dy = 2.888f, escY = 0.955f, rot = 7.189f, ghost = 0.05f, hurt = HURT_PE),
     QuadroAnim("correr3", 1, escY = 0.965f, dy = 2.802f, rot = 7.913f, smear = 0.06f, ghost = 0.06f, hurt = HURT_PE),
     QuadroAnim("correr4", 1, escY = 0.965f, dy = 2.616f, rot = 7.213f, smear = 0.05f, ghost = 0.06f, hurt = HURT_PE),
-    QuadroAnim("correr5", 1, escY = 0.965f, dy = 2.401f, rot = 7.664f, smear = 0.06f, ghost = 0.06f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("correr5", 1, escY = 0.965f, dy = 2.401f, rot = 7.664f, smear = 0.06f, ghost = 0.06f, hurt = HURT_PE)), loop = false)
 // pousoAndarAlex: pousa andando baixo, sem subir o tronco
 val CLIP_POUSO_ANDAR_ALEX = ClipAnim("pousoAndarAlex", listOf(
     QuadroAnim("pular4", 1, dy = 1.897f, escY = 0.941f, rot = 7.319f, ghost = 0.06f, hurt = HURT_PE),
@@ -11321,7 +11356,7 @@ val CLIP_POUSO_ANDAR_ALEX = ClipAnim("pousoAndarAlex", listOf(
     QuadroAnim("andar", 1, dy = 2.455f, escY = 0.902f, rot = 3.395f, ghost = 0.03f, hurt = HURT_PE),
     QuadroAnim("andar2", 1, dy = 2.262f, escY = 0.931f, rot = 3.209f, hurt = HURT_PE),
     QuadroAnim("andar3", 1, rot = 2.18f, dy = 2.048f, escY = 0.95f, hurt = HURT_PE),
-    QuadroAnim("andar4", 1, escY = 0.96f, dy = 1.897f, rot = 3.319f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("andar4", 1, escY = 0.96f, dy = 1.897f, rot = 3.319f, hurt = HURT_PE)), loop = false)
 // pousoAgachadoAlex: pousa fundo agachado, pronto pro baixo
 val CLIP_POUSO_AGACHADO_ALEX = ClipAnim("pousoAgachadoAlex", listOf(
     QuadroAnim("pular4", 1, dy = 2.54f, escY = 0.931f, rot = 7.515f, ghost = 0.06f, hurt = HURT_PE),
@@ -11334,7 +11369,7 @@ val CLIP_POUSO_AGACHADO_ALEX = ClipAnim("pousoAgachadoAlex", listOf(
     QuadroAnim("agachar", 1, rot = 2.107f, dy = 2.907f, escY = 0.978f, ghost = 0.02f, hurt = HURT_PE),
     QuadroAnim("agachar", 1, rot = 2.098f, escY = 0.95f, dy = 2.696f, hurt = HURT_PE),
     QuadroAnim("agachar", 1, rot = 2.254f, dy = 1.556f, escY = 0.941f, hurt = HURT_PE),
-    QuadroAnim("agachar", 1, rot = 2.515f, escY = 0.95f, dy = 2.54f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("agachar", 1, rot = 2.515f, escY = 0.95f, dy = 2.54f, hurt = HURT_PE)), loop = false)
 // andarInicioAlex: arranca o passo baixo e inclinado
 val CLIP_ANDAR_INICIO_ALEX = ClipAnim("andarInicioAlex", listOf(
     QuadroAnim("idle2", 1, rot = 2.948f, escY = 0.99f, dy = 1.593f, hurt = HURT_PE),
@@ -11344,7 +11379,7 @@ val CLIP_ANDAR_INICIO_ALEX = ClipAnim("andarInicioAlex", listOf(
     QuadroAnim("andar2", 1, dy = -1.136f, escY = 0.98f, rot = 4.766f, ghost = 0.04f, hurt = HURT_PE),
     QuadroAnim("andar3", 1, dy = -2.429f, escY = 0.98f, rot = 4.263f, ghost = 0.03f, hurt = HURT_PE),
     QuadroAnim("andar4", 1, dy = -1.05f, escY = 0.98f, rot = 4.567f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("andar5", 1, escY = 0.99f, dy = 0.593f, rot = 4.948f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("andar5", 1, escY = 0.99f, dy = 0.593f, rot = 4.948f, hurt = HURT_PE)), loop = false)
 // andarFimAlex: para ainda baixo, guarda de poser
 val CLIP_ANDAR_FIM_ALEX = ClipAnim("andarFimAlex", listOf(
     QuadroAnim("andar4", 1, dy = -2.506f, escY = 0.98f, rot = 3.921f, ghost = 0.03f, hurt = HURT_PE),
@@ -11354,7 +11389,7 @@ val CLIP_ANDAR_FIM_ALEX = ClipAnim("andarFimAlex", listOf(
     QuadroAnim("idle3", 1, dy = 1.297f, escY = 0.975f, rot = 0.543f, ghost = 0.02f, hurt = HURT_PE),
     QuadroAnim("idle3", 1, dy = 0.624f, escY = 0.98f, rot = 1.293f, hurt = HURT_PE),
     QuadroAnim("idle2", 1, rot = 2.184f, dy = 0.712f, escY = 0.985f, hurt = HURT_PE),
-    QuadroAnim("idle2", 1, rot = 2.421f, escY = 0.99f, dy = 1.494f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("idle2", 1, rot = 2.421f, escY = 0.99f, dy = 1.494f, hurt = HURT_PE)), loop = false)
 // entrarGuardaAlex: fecha a guarda baixa, bloquear limpa
 val CLIP_ENTRAR_GUARDA_ALEX = ClipAnim("entrarGuardaAlex", listOf(
     QuadroAnim("idle2", 1, rot = 2.086f, escY = 0.98f, dy = 2.983f, hurt = HURT_GUARDA),
@@ -11364,7 +11399,7 @@ val CLIP_ENTRAR_GUARDA_ALEX = ClipAnim("entrarGuardaAlex", listOf(
     QuadroAnim("bloquear", 1, dy = 2.412f, escY = 0.96f, rot = -1.073f, ghost = 0.04f, hurt = HURT_GUARDA),
     QuadroAnim("bloquear", 1, dy = 2.44f, escY = 0.965f, rot = -0.189f, ghost = 0.03f, hurt = HURT_GUARDA),
     QuadroAnim("bloquear3", 1, dy = 2.695f, escY = 0.97f, rot = 1.104f, ghost = 0.02f, hurt = HURT_GUARDA),
-    QuadroAnim("bloquear", 1, dy = 2.983f, escY = 0.975f, rot = 1.586f, hurt = HURT_GUARDA))), loop = false)
+    QuadroAnim("bloquear", 1, dy = 2.983f, escY = 0.975f, rot = 1.586f, hurt = HURT_GUARDA)), loop = false)
 // sairGuardaAlex: abre a guarda so ate a postura baixa
 val CLIP_SAIR_GUARDA_ALEX = ClipAnim("sairGuardaAlex", listOf(
     QuadroAnim("bloquear3", 1, dy = 2.158f, escY = 0.98f, rot = 2.065f, ghost = 0.02f, hurt = HURT_GUARDA),
@@ -11374,7 +11409,7 @@ val CLIP_SAIR_GUARDA_ALEX = ClipAnim("sairGuardaAlex", listOf(
     QuadroAnim("idle3", 1, dy = 0.981f, escY = 0.975f, rot = 1.933f, ghost = 0.02f, hurt = HURT_GUARDA),
     QuadroAnim("idle3", 1, dy = 0.697f, escY = 0.98f, rot = 3.272f, hurt = HURT_GUARDA),
     QuadroAnim("idle2", 1, rot = 2.83f, escY = 0.985f, dy = 1.499f, hurt = HURT_GUARDA),
-    QuadroAnim("idle2", 1, rot = 2.565f, escY = 0.985f, dy = 2.158f, hurt = HURT_GUARDA))), loop = false)
+    QuadroAnim("idle2", 1, rot = 2.565f, escY = 0.985f, dy = 2.158f, hurt = HURT_GUARDA)), loop = false)
 // sairGuardaPassoAlex: sai da guarda ja dando o passo baixo
 val CLIP_SAIR_GUARDA_PASSO_ALEX = ClipAnim("sairGuardaPassoAlex", listOf(
     QuadroAnim("bloquear3", 1, dy = 2.37f, escY = 0.985f, rot = 2.466f, ghost = 0.02f, hurt = HURT_PE),
@@ -11384,7 +11419,7 @@ val CLIP_SAIR_GUARDA_PASSO_ALEX = ClipAnim("sairGuardaPassoAlex", listOf(
     QuadroAnim("andar3", 1, dy = -0.096f, escY = 0.98f, rot = 5.425f, ghost = 0.04f, hurt = HURT_PE),
     QuadroAnim("andar", 1, dy = -0.793f, escY = 0.98f, rot = 6.058f, ghost = 0.04f, hurt = HURT_PE),
     QuadroAnim("andar2", 1, dy = -1.586f, escY = 0.98f, rot = 5.354f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("andar", 1, escY = 0.99f, dy = 1.37f, rot = 4.966f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("andar", 1, escY = 0.99f, dy = 1.37f, rot = 4.966f, hurt = HURT_PE)), loop = false)
 // entrarGuardaAgachadoAlex: fecha a guarda agachado fundo
 val CLIP_ENTRAR_GUARDA_AGACHADO_ALEX = ClipAnim("entrarGuardaAgachadoAlex", listOf(
     QuadroAnim("agachar2", 1, rot = 2.235f, escY = 0.97f, dy = 2.295f, hurt = HURT_AGACHADO),
@@ -11394,7 +11429,7 @@ val CLIP_ENTRAR_GUARDA_AGACHADO_ALEX = ClipAnim("entrarGuardaAgachadoAlex", list
     QuadroAnim("agachar3", 1, dy = 2.761f, escY = 0.941f, rot = 1.068f, ghost = 0.03f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar3", 1, dy = 2.507f, escY = 0.951f, rot = 1.433f, ghost = 0.03f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar3", 1, dy = 2.523f, escY = 0.96f, rot = 1.563f, ghost = 0.02f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar3", 1, escY = 0.97f, dy = 2.295f, rot = 1.735f, hurt = HURT_AGACHADO))), loop = false)
+    QuadroAnim("agachar3", 1, escY = 0.97f, dy = 2.295f, rot = 1.735f, hurt = HURT_AGACHADO)), loop = false)
 // sairGuardaAgachadoAlex: abre agachado sem subir o tronco
 val CLIP_SAIR_GUARDA_AGACHADO_ALEX = ClipAnim("sairGuardaAgachadoAlex", listOf(
     QuadroAnim("agachar3", 1, escY = 0.97f, dy = 1.325f, rot = 1.985f, ghost = 0.02f, hurt = HURT_AGACHADO),
@@ -11404,7 +11439,7 @@ val CLIP_SAIR_GUARDA_AGACHADO_ALEX = ClipAnim("sairGuardaAgachadoAlex", listOf(
     QuadroAnim("agachar2", 1, dy = 2.739f, escY = 0.98f, rot = 2.8f, ghost = 0.02f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar2", 1, rot = 2.961f, dy = 2.313f, escY = 0.97f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar2", 1, rot = 2.599f, dy = 1.129f, escY = 0.965f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar2", 1, rot = 2.485f, escY = 0.97f, dy = 1.325f, hurt = HURT_AGACHADO))), loop = false)
+    QuadroAnim("agachar2", 1, rot = 2.485f, escY = 0.97f, dy = 1.325f, hurt = HURT_AGACHADO)), loop = false)
 // corridaInicioAlex: entra na corrida inclinado e baixo
 val CLIP_CORRIDA_INICIO_ALEX = ClipAnim("corridaInicioAlex", listOf(
     QuadroAnim("correr", 1, dy = 1.224f, escY = 0.98f, rot = 4.975f, ghost = 0.02f, hurt = HURT_PE),
@@ -11416,7 +11451,7 @@ val CLIP_CORRIDA_INICIO_ALEX = ClipAnim("corridaInicioAlex", listOf(
     QuadroAnim("correr", 1, escY = 0.985f, dy = -2.672f, rot = 7.924f, smear = 0.16f, ghost = 0.13f, hurt = HURT_PE),
     QuadroAnim("correr2", 1, escY = 0.985f, dy = -5.366f, rot = 7.384f, smear = 0.14f, ghost = 0.16f, hurt = HURT_PE),
     QuadroAnim("correr3", 1, escY = 0.985f, dy = -6.205f, rot = 7.026f, smear = 0.05f, ghost = 0.13f, hurt = HURT_PE),
-    QuadroAnim("correr4", 1, escY = 0.985f, dy = -2.276f, rot = 7.975f, smear = 0.16f, ghost = 0.08f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("correr4", 1, escY = 0.985f, dy = -2.276f, rot = 7.975f, smear = 0.16f, ghost = 0.08f, hurt = HURT_PE)), loop = false)
 // corridaInicioParadoAlex: arranca do parado baixo, disparo de poser
 val CLIP_CORRIDA_INICIO_PARADO_ALEX = ClipAnim("corridaInicioParadoAlex", listOf(
     QuadroAnim("idle2", 1, rot = 2.973f, escY = 0.97f, dy = 2.671f, hurt = HURT_PE),
@@ -11428,7 +11463,7 @@ val CLIP_CORRIDA_INICIO_PARADO_ALEX = ClipAnim("corridaInicioParadoAlex", listOf
     QuadroAnim("correr4", 1, escY = 0.97f, dy = 0.103f, rot = 6.794f, smear = 0.10f, ghost = 0.09f, hurt = HURT_PE),
     QuadroAnim("correr5", 1, escY = 0.97f, dy = -2.636f, rot = 7.336f, smear = 0.16f, ghost = 0.13f, hurt = HURT_PE),
     QuadroAnim("correr6", 1, escY = 0.97f, dy = -5.906f, rot = 6.885f, smear = 0.05f, ghost = 0.13f, hurt = HURT_PE),
-    QuadroAnim("correr", 1, escY = 0.97f, dy = -1.829f, rot = 7.973f, smear = 0.16f, ghost = 0.08f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("correr", 1, escY = 0.97f, dy = -1.829f, rot = 7.973f, smear = 0.16f, ghost = 0.08f, hurt = HURT_PE)), loop = false)
 
 // 0.116.0 PIU (5/6) GOLPES DELE, so ele:
 // auditoria achou todos os golpes dele no clip
@@ -11820,7 +11855,7 @@ val CLIP_ENTRADA_PIU = ClipAnim("entradaPiu", listOf(
     QuadroAnim("p_aponta", 1, dy = 0.302f, escY = 0.9960f, rot = 3.269f),
     QuadroAnim("p_aponta", 1, dy = 0.719f, escY = 0.9950f, rot = 1.779f),
     QuadroAnim("idle", 1, dy = -0.614f, escY = 0.9960f, rot = -0.088f),
-    QuadroAnim("idle", 1, dy = -2.032f, escY = 0.9980f, rot = -0.623f))), loop = false)
+    QuadroAnim("idle", 1, dy = -2.032f, escY = 0.9980f, rot = -0.623f)), loop = false)
 // tauntPiu (0.147.0 C): guarda, aponta a rima (frase/quack) e assenta na guarda
 val CLIP_TAUNT_PIU = ClipAnim("tauntPiu", listOf(
     QuadroAnim("idle", 1, dy = -0.034f, escY = 0.9849f, rot = 5.128f),
@@ -11844,7 +11879,7 @@ val CLIP_TAUNT_PIU = ClipAnim("tauntPiu", listOf(
     QuadroAnim("idle3", 1, dy = -2.178f, escY = 0.9771f, rot = 2.236f),
     QuadroAnim("idle3", 1, dy = 0.154f, escY = 0.9751f, rot = 3.938f),
     QuadroAnim("idle", 1, dy = 1.316f, escY = 0.9940f, rot = 2.815f),
-    QuadroAnim("idle", 1, dy = 0.433f, escY = 0.9950f, rot = -0.467f))), loop = false)
+    QuadroAnim("idle", 1, dy = 0.433f, escY = 0.9950f, rot = -0.467f)), loop = false)
 // vitoriaPiu (0.147.0 C): prepara agachado, comemora apontando e fecha na rima
 val CLIP_VITORIA_PIU = ClipAnim("vitoriaPiu", listOf(
     QuadroAnim("idle2", 1, dy = 0.393f, escY = 1.0060f, rot = 2.56f),
@@ -11896,7 +11931,7 @@ val CLIP_MAX_PIU = ClipAnim("maxPiu", listOf(
     QuadroAnim("idle", 1, dy = -2.162f, escX = 0.989f, escY = 1.0110f, rot = 3.327f, ghost = 0.033f),
     QuadroAnim("idle", 1, dy = -2.145f, escX = 0.994f, escY = 1.0060f, rot = 0.105f, ghost = 0.017f),
     QuadroAnim("idle", 1, dy = -2.423f, escX = 0.998f, escY = 1.0030f, rot = -0.454f),
-    QuadroAnim("idle", 1, dy = -1.755f, escY = 1.0040f, rot = 1.638f))), loop = false)
+    QuadroAnim("idle", 1, dy = -1.755f, escY = 1.0040f, rot = 1.638f)), loop = false)
 // idlePiu: guarda saltitante no beat, bounce elastico e balanco bobo
 val CLIP_IDLE_PIU = ClipAnim("idlePiu", listOf(
     QuadroAnim("idle", 1, dy = 1.256f, escY = 1f, rot = 1.614f, hurt = HURT_PE),
@@ -12008,7 +12043,7 @@ val CLIP_PULAR_PIU = ClipAnim("pularPiu", listOf(
     QuadroAnim("pular4", 1, dy = -0.015f, escX = 1.016f, escY = 0.988f, rot = 4.352f, hurt = HURT_AR.copy(y = 14f)),
     QuadroAnim("pular4", 1, dy = -1.219f, escX = 1.02f, escY = 0.98f, rot = 2.435f, smear = 0.016f, hurt = HURT_AR.copy(y = 14f)),
     QuadroAnim("pular4", 1, dy = -2.589f, escX = 1.024f, escY = 0.972f, rot = 2.932f, smear = 0.062f, hurt = HURT_AR.copy(y = 14f)),
-    QuadroAnim("pular4", 2, dy = -2.867f, escX = 1.03f, escY = 0.964f, rot = 6.12f, smear = 0.15f, hurt = HURT_AR.copy(y = 10f)))), loop = false)
+    QuadroAnim("pular4", 2, dy = -2.867f, escX = 1.03f, escY = 0.964f, rot = 6.12f, smear = 0.15f, hurt = HURT_AR.copy(y = 10f))), loop = false)
 // apanharPiu: recoil tropecando pra tras, esforco atrapalhado
 val CLIP_APANHAR_PIU = ClipAnim("apanharPiu", listOf(
     QuadroAnim("hit2", 1, dx = -7f, dy = 1.028f, escX = 1.02f, escY = 0.968f, rot = -7.189f, ghost = 0.16f, hurt = HURT_PE.copy(x = -52f, w = 92f, h = 302f)),
@@ -12027,7 +12062,7 @@ val CLIP_APANHAR_PIU = ClipAnim("apanharPiu", listOf(
     QuadroAnim("hit6", 1, dx = -4.1f, dy = 1.893f, escY = 0.987f, rot = -4.417f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("hit6", 1, dx = -2.9f, dy = 0.986f, escY = 0.988f, rot = -5.351f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("hit6", 1, dx = -1.8f, dy = -0.062f, escY = 0.991f, rot = -5.017f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
-    QuadroAnim("idle2", 1, dx = -1f, dy = -0.458f, escY = 0.996f, rot = -3.307f, hurt = HURT_PE.copy(x = -47f)))), loop = false)
+    QuadroAnim("idle2", 1, dx = -1f, dy = -0.458f, escY = 0.996f, rot = -3.307f, hurt = HURT_PE.copy(x = -47f))), loop = false)
 // apanharAereoPiu: voa girando bobo e tropecando no ar
 val CLIP_APANHAR_AEREO_PIU = ClipAnim("apanharAereoPiu", listOf(
     QuadroAnim("hit4", 1, dx = -7f, dy = -1.707f, escX = 1.02f, escY = 0.966f, rot = -6.093f, ghost = 0.16f, hurt = HURT_PE.copy(x = -52f, w = 92f, h = 302f)),
@@ -12046,7 +12081,7 @@ val CLIP_APANHAR_AEREO_PIU = ClipAnim("apanharAereoPiu", listOf(
     QuadroAnim("pular5", 1, dx = -4.1f, dy = -8.979f, escY = 0.982f, rot = -14.294f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("pular5", 1, dx = -2.9f, dy = -8.23f, escY = 0.984f, rot = -10.334f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("pular6", 1, dx = -1.8f, dy = -5.844f, escY = 0.988f, rot = -5.053f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
-    QuadroAnim("pular6", 1, dx = -1f, dy = -2.643f, escY = 0.996f, rot = -1.576f, hurt = HURT_PE.copy(x = -47f)))), loop = false)
+    QuadroAnim("pular6", 1, dx = -1f, dy = -2.643f, escY = 0.996f, rot = -1.576f, hurt = HURT_PE.copy(x = -47f))), loop = false)
 // tontoPiu: cambaleio bobo maior, quase caindo de mordomia
 val CLIP_TONTO_PIU = ClipAnim("tontoPiu", listOf(
     QuadroAnim("tonto", 1, dx = -6f, dy = -0.299f, escX = 1.02f, escY = 0.966f, rot = -8.412f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
@@ -12159,7 +12194,7 @@ val CLIP_CAIR_PIU = ClipAnim("cairPiu", listOf(
     QuadroAnim("cair", 2, dx = -32f, dy = 0.762f, escY = 1.003f, rot = -3.105f, hurt = HURT_CAIDO),
     QuadroAnim("cair", 2, dx = -32f, dy = -0.134f, escY = 1.002f, rot = -2.239f, hurt = HURT_CAIDO),
     QuadroAnim("cair", 2, dx = -32f, dy = -0.044f, escY = 1.001f, rot = -0.447f, hurt = HURT_CAIDO),
-    QuadroAnim("cair", 2, dx = -32f, dy = 0.644f, escY = 1f, rot = 0.884f, hurt = HURT_CAIDO))), loop = false)
+    QuadroAnim("cair", 2, dx = -32f, dy = 0.644f, escY = 1f, rot = 0.884f, hurt = HURT_CAIDO)), loop = false)
 // levantarPiu: levanta preguicoso, com esforco e tropeco no fim
 val CLIP_LEVANTAR_PIU = ClipAnim("levantarPiu", listOf(
     QuadroAnim("cair5", 1, dy = -0.525f, escY = 0.919f, rot = -2.823f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
@@ -12181,7 +12216,7 @@ val CLIP_LEVANTAR_PIU = ClipAnim("levantarPiu", listOf(
     QuadroAnim("pular6", 1, dy = -0.584f, escY = 0.977f, rot = 1.308f, hurt = CaixaAnim(-50f, 4f, 100f, 172f)),
     QuadroAnim("pular6", 1, dy = 0.253f, escY = 0.989f, rot = -0.423f, hurt = CaixaAnim(-50f, 4f, 100f, 172f)),
     QuadroAnim("pular6", 1, dy = 0.046f, escY = 0.998f, rot = -2.566f, hurt = HURT_AGACHADO),
-    QuadroAnim("idle2", 1, dy = -0.438f, escY = 1.005f, rot = -3.476f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("idle2", 1, dy = -0.438f, escY = 1.005f, rot = -3.476f, hurt = HURT_PE)), loop = false)
 // rolamentoPiu: rola tropecando e sai quicando
 val CLIP_ROLAMENTO_PIU = ClipAnim("rolamentoPiu", listOf(
     QuadroAnim("esquiva", 1, dy = -1.211f, escY = 1.001f, rot = 2.871f, ghost = 0.05f, hurt = HURT_CAIDO),
@@ -12207,7 +12242,7 @@ val CLIP_ROLAMENTO_PIU = ClipAnim("rolamentoPiu", listOf(
     QuadroAnim("levantar", 1, dy = -7.575f, escX = 1.016f, escY = 0.972f, rot = -347.279f, ghost = 0.086f, hurt = HURT_CAIDO),
     QuadroAnim("levantar", 1, dy = -6.091f, escX = 1.011f, escY = 0.983f, rot = -351.489f, ghost = 0.074f, hurt = HURT_CAIDO),
     QuadroAnim("levantar", 1, dy = -2.358f, escX = 1.005f, escY = 0.994f, rot = -353.824f, ghost = 0.062f, hurt = HURT_CAIDO),
-    QuadroAnim("levantar", 1, dy = 1.353f, escY = 1.005f, rot = -356.882f, ghost = 0.05f, hurt = HURT_CAIDO))), loop = false)
+    QuadroAnim("levantar", 1, dy = 1.353f, escY = 1.005f, rot = -356.882f, ghost = 0.05f, hurt = HURT_CAIDO)), loop = false)
 // esquivaPiu: esquiva encolhendo bobo e volta no bounce
 val CLIP_ESQUIVA_PIU = ClipAnim("esquivaPiu", listOf(
     QuadroAnim("idle2", 1, dy = -0.488f, escY = 1.003f, rot = 3.423f, ghost = 0.040f, hurt = HURT_CAIDO),
@@ -12236,7 +12271,7 @@ val CLIP_ESQUIVA_PIU = ClipAnim("esquivaPiu", listOf(
     QuadroAnim("levantar", 1, dy = -2.702f, escX = 1.0142f, escY = 0.984f, rot = -327f, ghost = 0.075f, hurt = HURT_CAIDO),
     QuadroAnim("idle2", 1, dy = -2.257f, escX = 1.0096f, escY = 0.991f, rot = -340.723f, ghost = 0.064f, hurt = HURT_CAIDO),
     QuadroAnim("idle2", 1, dy = -2.831f, escX = 1.0048f, escY = 0.996f, rot = -351.875f, ghost = 0.052f, hurt = HURT_CAIDO),
-    QuadroAnim("idle2", 1, dy = -2.239f, escY = 1f, rot = -359.519f, ghost = 0.040f, hurt = HURT_CAIDO))), loop = false)
+    QuadroAnim("idle2", 1, dy = -2.239f, escY = 1f, rot = -359.519f, ghost = 0.040f, hurt = HURT_CAIDO)), loop = false)
 // recAereaPiu: recupera no ar girando bobo
 val CLIP_REC_AEREA_PIU = ClipAnim("recAereaPiu", listOf(
     QuadroAnim("hit4", 1, dy = -0.837f, escY = 1.005f, rot = 3.755f, ghost = 0.16f, hurt = HURT_AR.copy(y = 19f)),
@@ -12256,7 +12291,7 @@ val CLIP_REC_AEREA_PIU = ClipAnim("recAereaPiu", listOf(
     QuadroAnim("pular6", 1, dy = 0.086f, escX = 1.016f, escY = 0.98f, rot = -342.814f, ghost = 0.061f, hurt = HURT_AR.copy(y = 19f)),
     QuadroAnim("pular6", 1, dy = -0.903f, escX = 1.011f, escY = 0.987f, rot = -353.959f, ghost = 0.054f, hurt = HURT_AR.copy(y = 19f)),
     QuadroAnim("pular6", 1, dy = -2.349f, escX = 1.006f, escY = 0.994f, rot = -360.312f, ghost = 0.047f, hurt = HURT_AR.copy(y = 19f)),
-    QuadroAnim("pular6", 1, dy = -2.923f, escY = 1f, rot = -360.554f, ghost = 0.04f, hurt = HURT_AR.copy(y = 19f)))), loop = false)
+    QuadroAnim("pular6", 1, dy = -2.923f, escY = 1f, rot = -360.554f, ghost = 0.04f, hurt = HURT_AR.copy(y = 19f))), loop = false)
 // dashTrasPiu: recua saltitante tropecando pra tras
 val CLIP_DASH_TRAS_PIU = ClipAnim("dashTrasPiu", listOf(
     QuadroAnim("idle2", 1, dy = 0.851f, escY = 1.005f, rot = 3.944f, ghost = 0.04f, hurt = HURT_PE),
@@ -12270,7 +12305,7 @@ val CLIP_DASH_TRAS_PIU = ClipAnim("dashTrasPiu", listOf(
     QuadroAnim("dash4", 1, dy = -10.626f, escY = 1.003f, rot = -5.876f, ghost = 0.09f, hurt = HURT_PE),
     QuadroAnim("dash4", 1, dy = -5.452f, escX = 1.01f, escY = 0.982f, rot = -2f, ghost = 0.07f, hurt = HURT_PE),
     QuadroAnim("agachar2", 1, dy = 0.067f, escX = 1.005f, escY = 0.994f, rot = 2.846f, ghost = 0.05f, hurt = HURT_PE),
-    QuadroAnim("idle2", 1, dy = 1.106f, escY = 1.006f, rot = 3.721f, ghost = 0.04f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("idle2", 1, dy = 1.106f, escY = 1.006f, rot = 3.721f, ghost = 0.04f, hurt = HURT_PE)), loop = false)
 // virarPiu: vira com pulinho bobo no meio
 val CLIP_VIRAR_PIU = ClipAnim("virarPiu", listOf(
     QuadroAnim("idle2", 1, dy = 0.069f, escY = 1.006f, rot = 2.888f, hurt = HURT_PE),
@@ -12280,7 +12315,7 @@ val CLIP_VIRAR_PIU = ClipAnim("virarPiu", listOf(
     QuadroAnim("virar2", 1, dy = -3.82f, escX = 0.55f, escY = 1.006f, rot = 4.514f, ghost = 0.09f, hurt = HURT_PE),
     QuadroAnim("virar2", 1, dy = -1.807f, escX = 0.68f, escY = 1.005f, rot = 3.043f, ghost = 0.07f, hurt = HURT_PE),
     QuadroAnim("virar2", 1, dy = -2.771f, escX = 0.86f, escY = 1.003f, rot = -1.496f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("idle2", 1, dy = -3.451f, escY = 1.002f, rot = -1.228f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("idle2", 1, dy = -3.451f, escY = 1.002f, rot = -1.228f, hurt = HURT_PE)), loop = false)
 // virarAgachadoPiu: vira agachado quicando
 val CLIP_VIRAR_AGACHADO_PIU = ClipAnim("virarAgachadoPiu", listOf(
     QuadroAnim("agachar", 1, dy = 0.096f, escY = 1.005f, rot = 1.927f, hurt = HURT_AGACHADO),
@@ -12290,7 +12325,7 @@ val CLIP_VIRAR_AGACHADO_PIU = ClipAnim("virarAgachadoPiu", listOf(
     QuadroAnim("agachar2", 1, dy = -3.375f, escX = 0.52f, escY = 1.004f, rot = 4.14f, ghost = 0.09f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar3", 1, dy = -2.228f, escX = 0.66f, escY = 1.004f, rot = 1.932f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar3", 1, dy = -3.359f, escX = 0.84f, escY = 1.004f, rot = -0.499f, ghost = 0.04f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, dy = -3.23f, escY = 1.004f, rot = -0.118f, hurt = HURT_AGACHADO))), loop = false)
+    QuadroAnim("agachar", 1, dy = -3.23f, escY = 1.004f, rot = -0.118f, hurt = HURT_AGACHADO)), loop = false)
 // virarDefesaPiu: vira na guarda quicando no beat
 val CLIP_VIRAR_DEFESA_PIU = ClipAnim("virarDefesaPiu", listOf(
     QuadroAnim("bloquear", 1, dy = 0.096f, escY = 1.004f, rot = 0.92f, hurt = HURT_GUARDA),
@@ -12300,7 +12335,7 @@ val CLIP_VIRAR_DEFESA_PIU = ClipAnim("virarDefesaPiu", listOf(
     QuadroAnim("bloquear3", 1, dy = -1.969f, escX = 0.54f, escY = 1.005f, rot = 3.559f, ghost = 0.09f, hurt = HURT_GUARDA),
     QuadroAnim("bloquear2", 1, dy = -2.649f, escX = 0.67f, escY = 1.006f, rot = 0.965f, ghost = 0.07f, hurt = HURT_GUARDA),
     QuadroAnim("bloquear3", 1, dy = -3.907f, escX = 0.85f, escY = 1.006f, rot = 0.753f, ghost = 0.04f, hurt = HURT_GUARDA),
-    QuadroAnim("bloquear", 1, dy = -2.995f, escY = 1.005f, rot = 0.936f, hurt = HURT_GUARDA))), loop = false)
+    QuadroAnim("bloquear", 1, dy = -2.995f, escY = 1.005f, rot = 0.936f, hurt = HURT_GUARDA)), loop = false)
 // virarCorridaPiu: vira correndo e tropeca na troca
 val CLIP_VIRAR_CORRIDA_PIU = ClipAnim("virarCorridaPiu", listOf(
     QuadroAnim("correr", 1, dy = -0.089f, escY = 1.002f, rot = 3.846f, hurt = HURT_PE),
@@ -12312,7 +12347,7 @@ val CLIP_VIRAR_CORRIDA_PIU = ClipAnim("virarCorridaPiu", listOf(
     QuadroAnim("correr", 1, dy = -8.378f, escX = 0.60f, escY = 1.014f, rot = -2.84f, ghost = 0.10f, hurt = HURT_PE),
     QuadroAnim("correr2", 1, dy = -6.579f, escX = 0.72f, escY = 1.014f, rot = 3f, ghost = 0.08f, hurt = HURT_PE),
     QuadroAnim("correr3", 1, dy = -2.155f, escX = 0.88f, escY = 1.009f, rot = 6.184f, ghost = 0.05f, hurt = HURT_PE),
-    QuadroAnim("correr4", 1, dy = -0.129f, escY = 1.002f, rot = 3.747f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("correr4", 1, dy = -0.129f, escY = 1.002f, rot = 3.747f, hurt = HURT_PE)), loop = false)
 // descerPiu: desce elastico pro agachado
 val CLIP_DESCER_PIU = ClipAnim("descerPiu", listOf(
     QuadroAnim("idle2", 1, dy = 0.927f, escY = 1.012f, rot = -0.204f, hurt = HURT_AGACHADO),
@@ -12322,7 +12357,7 @@ val CLIP_DESCER_PIU = ClipAnim("descerPiu", listOf(
     QuadroAnim("agachar2", 1, dy = 2.633f, escX = 1.02f, escY = 0.986f, rot = 4.682f, ghost = 0.07f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar", 1, dy = 3.557f, escX = 1.02f, escY = 1.038f, rot = 3.568f, ghost = 0.05f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar", 1, dy = 2.234f, escX = 1.01f, escY = 1.001f, rot = 0.788f, ghost = 0.03f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar", 1, dy = -0.04f, escY = 1.015f, rot = -1.021f, hurt = HURT_AGACHADO))), loop = false)
+    QuadroAnim("agachar", 1, dy = -0.04f, escY = 1.015f, rot = -1.021f, hurt = HURT_AGACHADO)), loop = false)
 // subirPiu: sobe quicando do agachado
 val CLIP_SUBIR_PIU = ClipAnim("subirPiu", listOf(
     QuadroAnim("agachar", 1, dy = 0.429f, escY = 1.009f, rot = -0.678f, hurt = HURT_PE),
@@ -12332,7 +12367,7 @@ val CLIP_SUBIR_PIU = ClipAnim("subirPiu", listOf(
     QuadroAnim("agachar2", 1, dy = 2.531f, escX = 1.015f, escY = 1.028f, rot = 5.109f, ghost = 0.07f, hurt = HURT_PE),
     QuadroAnim("idle3", 1, dy = 2.508f, escX = 1.01f, escY = 0.94f, rot = 3.448f, ghost = 0.05f, hurt = HURT_PE),
     QuadroAnim("idle3", 1, dy = 1.282f, escX = 1.005f, escY = 0.984f, rot = 0.692f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("idle2", 1, dy = -0.479f, escY = 1.017f, rot = -1.046f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("idle2", 1, dy = -0.479f, escY = 1.017f, rot = -1.046f, hurt = HURT_PE)), loop = false)
 // descerDefesaPiu: desce na guarda quicando
 val CLIP_DESCER_DEFESA_PIU = ClipAnim("descerDefesaPiu", listOf(
     QuadroAnim("bloquear", 1, dy = 0.105f, escY = 0.997f, rot = -3.041f, hurt = HURT_GUARDA),
@@ -12342,7 +12377,7 @@ val CLIP_DESCER_DEFESA_PIU = ClipAnim("descerDefesaPiu", listOf(
     QuadroAnim("agachar2", 1, dy = 3.909f, escX = 1.02f, escY = 0.979f, rot = -0.139f, ghost = 0.07f, hurt = HURT_GUARDA),
     QuadroAnim("agachar", 1, dy = 3.243f, escX = 1.02f, escY = 1.032f, rot = -1.637f, ghost = 0.05f, hurt = HURT_GUARDA),
     QuadroAnim("agachar3", 1, dy = 0.656f, escX = 1.01f, escY = 0.994f, rot = -2.611f, ghost = 0.03f, hurt = HURT_GUARDA),
-    QuadroAnim("agachar3", 1, dy = -1.118f, escY = 1.005f, rot = -1.997f, hurt = HURT_GUARDA))), loop = false)
+    QuadroAnim("agachar3", 1, dy = -1.118f, escY = 1.005f, rot = -1.997f, hurt = HURT_GUARDA)), loop = false)
 // subirDefesaPiu: sobe na guarda no bounce
 val CLIP_SUBIR_DEFESA_PIU = ClipAnim("subirDefesaPiu", listOf(
     QuadroAnim("agachar3", 1, dy = -0.449f, escY = 0.996f, rot = -3.089f, hurt = HURT_GUARDA),
@@ -12352,7 +12387,7 @@ val CLIP_SUBIR_DEFESA_PIU = ClipAnim("subirDefesaPiu", listOf(
     QuadroAnim("agachar2", 1, dy = 3.434f, escX = 1.015f, escY = 1.021f, rot = -1.79f, ghost = 0.07f, hurt = HURT_GUARDA),
     QuadroAnim("bloquear2", 1, dy = 1.743f, escX = 1.01f, escY = 0.923f, rot = -4.165f, ghost = 0.05f, hurt = HURT_GUARDA),
     QuadroAnim("bloquear2", 1, dy = -0.323f, escX = 1.005f, escY = 0.964f, rot = -3.939f, ghost = 0.03f, hurt = HURT_GUARDA),
-    QuadroAnim("bloquear", 1, dy = -1.053f, escY = 1.004f, rot = -1.313f, hurt = HURT_GUARDA))), loop = false)
+    QuadroAnim("bloquear", 1, dy = -1.053f, escY = 1.004f, rot = -1.313f, hurt = HURT_GUARDA)), loop = false)
 // dashFrentePiu: dispara saltitante pra frente
 val CLIP_DASH_FRENTE_PIU = ClipAnim("dashFrentePiu", listOf(
     QuadroAnim("idle2", 1, dy = -2.665f, escY = 0.995f, rot = -0.599f, ghost = 0.04f, hurt = HURT_PE),
@@ -12365,7 +12400,7 @@ val CLIP_DASH_FRENTE_PIU = ClipAnim("dashFrentePiu", listOf(
     QuadroAnim("correr", 1, dy = -3.732f, escY = 1.002f, rot = 10.548f, smear = 0.16f, ghost = 0.12f, hurt = HURT_PE),
     QuadroAnim("correr2", 1, dy = -3.174f, escY = 0.999f, rot = 8.683f, smear = 0.12f, ghost = 0.10f, hurt = HURT_PE),
     QuadroAnim("correr3", 1, dy = -5.217f, escY = 0.996f, rot = 5.085f, smear = 0.08f, ghost = 0.08f, hurt = HURT_PE),
-    QuadroAnim("correr4", 1, dy = -5.452f, escY = 0.995f, rot = 3.763f, smear = 0.05f, ghost = 0.06f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("correr4", 1, dy = -5.452f, escY = 0.995f, rot = 3.763f, smear = 0.05f, ghost = 0.06f, hurt = HURT_PE)), loop = false)
 // freadaPiu: freia tropecando e quica assentando
 val CLIP_FREDA_PIU = ClipAnim("freadaPiu", listOf(
     QuadroAnim("correr3", 1, dy = -4.243f, escY = 0.995f, rot = 3.264f, smear = 0.08f, ghost = 0.08f, hurt = HURT_PE),
@@ -12377,14 +12412,14 @@ val CLIP_FREDA_PIU = ClipAnim("freadaPiu", listOf(
     QuadroAnim("dash4", 1, dy = -2.156f, escY = 0.989f, rot = -0.73f, ghost = 0.03f, hurt = HURT_PE),
     QuadroAnim("idle3", 1, dy = -0.999f, escY = 1.002f, rot = 3.392f, ghost = 0.02f, hurt = HURT_PE),
     QuadroAnim("idle2", 1, dy = 1.156f, escY = 0.999f, rot = 3.469f, hurt = HURT_PE),
-    QuadroAnim("idle2", 1, dy = 0.822f, escY = 0.996f, rot = 0.025f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("idle2", 1, dy = 0.822f, escY = 0.996f, rot = 0.025f, hurt = HURT_PE)), loop = false)
 // prePuloPiu: comprime elastico antes do pulo
 val CLIP_PRE_PULO_PIU = ClipAnim("prePuloPiu", listOf(
     QuadroAnim("idle3", 1, dy = -1.248f, escY = 0.936f, rot = 1.145f, ghost = 0.03f, hurt = HURT_AGACHADO),
     QuadroAnim("pular3", 1, dy = -0.455f, escY = 1.04f, rot = 3.883f, ghost = 0.05f, hurt = HURT_AGACHADO),
     QuadroAnim("pular3", 1, dy = 0.941f, escY = 1.003f, rot = 5.125f, ghost = 0.04f, hurt = HURT_AGACHADO),
     QuadroAnim("pular3", 1, dy = 1.655f, escY = 1.047f, rot = 4.69f, ghost = 0.03f, hurt = HURT_AGACHADO),
-    QuadroAnim("pular3", 1, dy = 1.032f, escY = 1.018f, rot = 3.436f, hurt = HURT_AGACHADO))), loop = false)
+    QuadroAnim("pular3", 1, dy = 1.032f, escY = 1.018f, rot = 3.436f, hurt = HURT_AGACHADO)), loop = false)
 // pousoPiu: pousa elastico e quica de volta
 val CLIP_POUSO_PIU = ClipAnim("pousoPiu", listOf(
     QuadroAnim("pular4", 1, dy = -1.571f, escY = 0.996f, rot = 5.708f, ghost = 0.06f, hurt = HURT_PE),
@@ -12397,7 +12432,7 @@ val CLIP_POUSO_PIU = ClipAnim("pousoPiu", listOf(
     QuadroAnim("idle3", 1, dy = 1.505f, escY = 0.945f, rot = 2.141f, ghost = 0.02f, hurt = HURT_PE),
     QuadroAnim("idle3", 1, dy = 1.406f, escY = 0.983f, rot = 0.295f, hurt = HURT_PE),
     QuadroAnim("idle2", 1, dy = -0.486f, escY = 1.002f, rot = -1.535f, hurt = HURT_PE),
-    QuadroAnim("idle2", 1, dy = -1.759f, escY = 1.015f, rot = -0.515f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("idle2", 1, dy = -1.759f, escY = 1.015f, rot = -0.515f, hurt = HURT_PE)), loop = false)
 // pousoCorridaPiu: pousa correndo e tropeca quicando
 val CLIP_POUSO_CORRIDA_PIU = ClipAnim("pousoCorridaPiu", listOf(
     QuadroAnim("pular4", 1, dy = -1.072f, escY = 0.999f, rot = 6.538f, ghost = 0.06f, hurt = HURT_PE),
@@ -12410,7 +12445,7 @@ val CLIP_POUSO_CORRIDA_PIU = ClipAnim("pousoCorridaPiu", listOf(
     QuadroAnim("correr2", 1, dy = 1.588f, escY = 1.004f, rot = 6.091f, ghost = 0.05f, hurt = HURT_PE),
     QuadroAnim("correr3", 1, dy = 0.845f, escY = 1.012f, rot = 4.502f, smear = 0.06f, ghost = 0.06f, hurt = HURT_PE),
     QuadroAnim("correr4", 1, dy = -0.976f, escY = 1.013f, rot = 2.941f, smear = 0.05f, ghost = 0.06f, hurt = HURT_PE),
-    QuadroAnim("correr5", 1, dy = -1.553f, escY = 1.017f, rot = 5.26f, smear = 0.06f, ghost = 0.06f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("correr5", 1, dy = -1.553f, escY = 1.017f, rot = 5.26f, smear = 0.06f, ghost = 0.06f, hurt = HURT_PE)), loop = false)
 // pousoAndarPiu: pousa andando no bounce
 val CLIP_POUSO_ANDAR_PIU = ClipAnim("pousoAndarPiu", listOf(
     QuadroAnim("pular4", 1, dy = -0.578f, escY = 1.001f, rot = 7.37f, ghost = 0.06f, hurt = HURT_PE),
@@ -12423,7 +12458,7 @@ val CLIP_POUSO_ANDAR_PIU = ClipAnim("pousoAndarPiu", listOf(
     QuadroAnim("andar", 1, dy = 1.626f, escY = 0.952f, rot = 2.385f, ghost = 0.03f, hurt = HURT_PE),
     QuadroAnim("andar2", 1, dy = 0.298f, escY = 0.982f, rot = -0.261f, hurt = HURT_PE),
     QuadroAnim("andar3", 1, dy = -1.41f, escY = 1.005f, rot = -1.406f, hurt = HURT_PE),
-    QuadroAnim("andar4", 1, dy = -1.32f, escY = 1.02f, rot = 2.135f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("andar4", 1, dy = -1.32f, escY = 1.02f, rot = 2.135f, hurt = HURT_PE)), loop = false)
 // pousoAgachadoPiu: pousa agachado elastico
 val CLIP_POUSO_AGACHADO_PIU = ClipAnim("pousoAgachadoPiu", listOf(
     QuadroAnim("pular4", 1, dy = 0.024f, escY = 1.004f, rot = 7.98f, ghost = 0.06f, hurt = HURT_PE),
@@ -12436,7 +12471,7 @@ val CLIP_POUSO_AGACHADO_PIU = ClipAnim("pousoAgachadoPiu", listOf(
     QuadroAnim("agachar", 1, dy = 1.523f, escY = 1.043f, rot = 0.475f, ghost = 0.02f, hurt = HURT_PE),
     QuadroAnim("agachar", 1, dy = -0.337f, escY = 1.014f, rot = -1.74f, hurt = HURT_PE),
     QuadroAnim("agachar", 1, dy = -2.767f, escY = 1.008f, rot = -0.843f, hurt = HURT_PE),
-    QuadroAnim("agachar", 1, dy = -0.943f, escY = 1.022f, rot = 2.022f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("agachar", 1, dy = -0.943f, escY = 1.022f, rot = 2.022f, hurt = HURT_PE)), loop = false)
 // andarInicioPiu: arranca andando com pulinho
 val CLIP_ANDAR_INICIO_PIU = ClipAnim("andarInicioPiu", listOf(
     QuadroAnim("idle2", 1, dy = -0.343f, escY = 1.004f, rot = 3.599f, hurt = HURT_PE),
@@ -12446,7 +12481,7 @@ val CLIP_ANDAR_INICIO_PIU = ClipAnim("andarInicioPiu", listOf(
     QuadroAnim("andar2", 1, dy = -5.733f, escY = 0.988f, rot = 4.253f, ghost = 0.04f, hurt = HURT_PE),
     QuadroAnim("andar3", 1, dy = -4.501f, escY = 0.986f, rot = 5.575f, ghost = 0.03f, hurt = HURT_PE),
     QuadroAnim("andar4", 1, dy = -1.578f, escY = 0.985f, rot = 4.46f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("andar5", 1, dy = -1.385f, escY = 0.996f, rot = 1.914f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("andar5", 1, dy = -1.385f, escY = 0.996f, rot = 1.914f, hurt = HURT_PE)), loop = false)
 // andarFimPiu: para andando e assenta quicando
 val CLIP_ANDAR_FIM_PIU = ClipAnim("andarFimPiu", listOf(
     QuadroAnim("andar4", 1, dy = -3.813f, escY = 0.995f, rot = 4.892f, ghost = 0.03f, hurt = HURT_PE),
@@ -12456,7 +12491,7 @@ val CLIP_ANDAR_FIM_PIU = ClipAnim("andarFimPiu", listOf(
     QuadroAnim("idle3", 1, dy = -2.114f, escY = 0.982f, rot = 1.45f, ghost = 0.02f, hurt = HURT_PE),
     QuadroAnim("idle3", 1, dy = -0.432f, escY = 0.985f, rot = 2.934f, hurt = HURT_PE),
     QuadroAnim("idle2", 1, dy = 0.173f, escY = 0.99f, rot = 1.671f, hurt = HURT_PE),
-    QuadroAnim("idle2", 1, dy = -1.117f, escY = 0.997f, rot = -0.457f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("idle2", 1, dy = -1.117f, escY = 0.997f, rot = -0.457f, hurt = HURT_PE)), loop = false)
 // entrarGuardaPiu: entra na guarda quicando
 val CLIP_ENTRAR_GUARDA_PIU = ClipAnim("entrarGuardaPiu", listOf(
     QuadroAnim("idle2", 1, dy = 1.758f, escY = 1.004f, rot = 0.335f, hurt = HURT_GUARDA),
@@ -12466,7 +12501,7 @@ val CLIP_ENTRAR_GUARDA_PIU = ClipAnim("entrarGuardaPiu", listOf(
     QuadroAnim("bloquear", 1, dy = -0.637f, escY = 0.977f, rot = -3.055f, ghost = 0.04f, hurt = HURT_GUARDA),
     QuadroAnim("bloquear", 1, dy = 0.903f, escY = 0.981f, rot = -1.284f, ghost = 0.03f, hurt = HURT_GUARDA),
     QuadroAnim("bloquear3", 1, dy = 1.893f, escY = 0.986f, rot = -1.107f, ghost = 0.02f, hurt = HURT_GUARDA),
-    QuadroAnim("bloquear", 1, dy = 1.252f, escY = 0.992f, rot = -2.625f, hurt = HURT_GUARDA))), loop = false)
+    QuadroAnim("bloquear", 1, dy = 1.252f, escY = 0.992f, rot = -2.625f, hurt = HURT_GUARDA)), loop = false)
 // sairGuardaPiu: sai da guarda no bounce bobo
 val CLIP_SAIR_GUARDA_PIU = ClipAnim("sairGuardaPiu", listOf(
     QuadroAnim("bloquear3", 1, dy = 1.984f, escY = 0.999f, rot = -0.618f, ghost = 0.02f, hurt = HURT_GUARDA),
@@ -12476,7 +12511,7 @@ val CLIP_SAIR_GUARDA_PIU = ClipAnim("sairGuardaPiu", listOf(
     QuadroAnim("idle3", 1, dy = -0.703f, escY = 0.986f, rot = -0.345f, ghost = 0.02f, hurt = HURT_GUARDA),
     QuadroAnim("idle3", 1, dy = 0.436f, escY = 0.991f, rot = 1.318f, hurt = HURT_GUARDA),
     QuadroAnim("idle2", 1, dy = 1.443f, escY = 0.996f, rot = -0.724f, hurt = HURT_GUARDA),
-    QuadroAnim("idle2", 1, dy = 0.764f, escY = 0.998f, rot = -2.787f, hurt = HURT_GUARDA))), loop = false)
+    QuadroAnim("idle2", 1, dy = 0.764f, escY = 0.998f, rot = -2.787f, hurt = HURT_GUARDA)), loop = false)
 // sairGuardaPassoPiu: sai da guarda andando saltitante
 val CLIP_SAIR_GUARDA_PASSO_PIU = ClipAnim("sairGuardaPassoPiu", listOf(
     QuadroAnim("bloquear3", 1, dy = 1.809f, escY = 0.998f, rot = -1.327f, ghost = 0.02f, hurt = HURT_PE),
@@ -12486,7 +12521,7 @@ val CLIP_SAIR_GUARDA_PASSO_PIU = ClipAnim("sairGuardaPassoPiu", listOf(
     QuadroAnim("andar3", 1, dy = -1.629f, escY = 0.986f, rot = 2.66f, ghost = 0.04f, hurt = HURT_PE),
     QuadroAnim("andar", 1, dy = -1.302f, escY = 0.986f, rot = 3.029f, ghost = 0.04f, hurt = HURT_PE),
     QuadroAnim("andar2", 1, dy = -2.394f, escY = 0.988f, rot = 0.508f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("andar", 1, dy = -0.804f, escY = 1f, rot = -1.194f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("andar", 1, dy = -0.804f, escY = 1f, rot = -1.194f, hurt = HURT_PE)), loop = false)
 // entrarGuardaAgachadoPiu: entra na guarda baixa encolhendo
 val CLIP_ENTRAR_GUARDA_AGACHADO_PIU = ClipAnim("entrarGuardaAgachadoPiu", listOf(
     QuadroAnim("agachar2", 1, dy = 1.519f, escY = 1.001f, rot = -1.578f, hurt = HURT_AGACHADO),
@@ -12496,7 +12531,7 @@ val CLIP_ENTRAR_GUARDA_AGACHADO_PIU = ClipAnim("entrarGuardaAgachadoPiu", listOf
     QuadroAnim("agachar3", 1, dy = 1.387f, escY = 0.966f, rot = -1.234f, ghost = 0.03f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar3", 1, dy = 1.809f, escY = 0.977f, rot = -1.596f, ghost = 0.03f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar3", 1, dy = 1.191f, escY = 0.989f, rot = -3.165f, ghost = 0.02f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar3", 1, dy = -0.291f, escY = 1.002f, rot = -3.679f, hurt = HURT_AGACHADO))), loop = false)
+    QuadroAnim("agachar3", 1, dy = -0.291f, escY = 1.002f, rot = -3.679f, hurt = HURT_AGACHADO)), loop = false)
 // sairGuardaAgachadoPiu: sai da guarda baixa quicando
 val CLIP_SAIR_GUARDA_AGACHADO_PIU = ClipAnim("sairGuardaAgachadoPiu", listOf(
     QuadroAnim("agachar3", 1, dy = 1.194f, escY = 1f, rot = -2.702f, ghost = 0.02f, hurt = HURT_AGACHADO),
@@ -12506,7 +12541,7 @@ val CLIP_SAIR_GUARDA_AGACHADO_PIU = ClipAnim("sairGuardaAgachadoPiu", listOf(
     QuadroAnim("agachar2", 1, dy = 2.422f, escY = 1.006f, rot = 0.122f, ghost = 0.02f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar2", 1, dy = 2.402f, escY = 0.999f, rot = -0.787f, hurt = HURT_AGACHADO),
     QuadroAnim("agachar2", 1, dy = 0.24f, escY = 0.996f, rot = -2.648f, hurt = HURT_AGACHADO),
-    QuadroAnim("agachar2", 1, dy = -0.793f, escY = 1.003f, rot = -2.926f, hurt = HURT_AGACHADO))), loop = false)
+    QuadroAnim("agachar2", 1, dy = -0.793f, escY = 1.003f, rot = -2.926f, hurt = HURT_AGACHADO)), loop = false)
 // corridaInicioPiu: arranca pra corrida saltitante
 val CLIP_CORRIDA_INICIO_PIU = ClipAnim("corridaInicioPiu", listOf(
     QuadroAnim("correr", 1, dy = -1.75f, escY = 0.993f, rot = 1.673f, ghost = 0.02f, hurt = HURT_PE),
@@ -12518,7 +12553,7 @@ val CLIP_CORRIDA_INICIO_PIU = ClipAnim("corridaInicioPiu", listOf(
     QuadroAnim("correr", 1, dy = -8.347f, escY = 1.004f, rot = 4.331f, smear = 0.16f, ghost = 0.13f, hurt = HURT_PE),
     QuadroAnim("correr2", 1, dy = -10.754f, escY = 1.005f, rot = 6.3f, smear = 0.14f, ghost = 0.16f, hurt = HURT_PE),
     QuadroAnim("correr3", 1, dy = -9.028f, escY = 1.004f, rot = 7.729f, smear = 0.05f, ghost = 0.13f, hurt = HURT_PE),
-    QuadroAnim("correr4", 1, dy = -3.509f, escY = 1.001f, rot = 7.383f, smear = 0.16f, ghost = 0.08f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("correr4", 1, dy = -3.509f, escY = 1.001f, rot = 7.383f, smear = 0.16f, ghost = 0.08f, hurt = HURT_PE)), loop = false)
 // corridaInicioParadoPiu: sai do parado quicando pra corrida
 val CLIP_CORRIDA_INICIO_PARADO_PIU = ClipAnim("corridaInicioParadoPiu", listOf(
     QuadroAnim("idle2", 1, dy = -1.483f, escY = 0.996f, rot = -0.822f, hurt = HURT_PE),
@@ -12530,7 +12565,7 @@ val CLIP_CORRIDA_INICIO_PARADO_PIU = ClipAnim("corridaInicioParadoPiu", listOf(
     QuadroAnim("correr4", 1, dy = -5.968f, escY = 1.005f, rot = 4.146f, smear = 0.10f, ghost = 0.09f, hurt = HURT_PE),
     QuadroAnim("correr5", 1, dy = -7.587f, escY = 1.005f, rot = 7.419f, smear = 0.16f, ghost = 0.13f, hurt = HURT_PE),
     QuadroAnim("correr6", 1, dy = -8.473f, escY = 1.003f, rot = 7.846f, smear = 0.05f, ghost = 0.13f, hurt = HURT_PE),
-    QuadroAnim("correr", 1, dy = -3.816f, escY = 0.999f, rot = 6.64f, smear = 0.16f, ghost = 0.08f, hurt = HURT_PE))), loop = false)
+    QuadroAnim("correr", 1, dy = -3.816f, escY = 0.999f, rot = 6.64f, smear = 0.16f, ghost = 0.08f, hurt = HURT_PE)), loop = false)
 
 // 0.121.0 MUSHI (6/6) GOLPES DELE, so ele:
 // auditoria achou todos os golpes dele no clip
@@ -14448,7 +14483,7 @@ class EstadoEntrada {
 class JogoView(context: Context) : View(context) {
 
     // Resolucao virtual: tudo e desenhado em 960x540 e escalado pra tela.
-    private val VERSAO_JOGO = "0.152.0" // fonte unica da versao exibida
+    private val VERSAO_JOGO = "0.153.0" // fonte unica da versao exibida
     private val VW = 960f
     private val VH = 540f
     // 0.9.33: lutador GRANDE tipo video de luta 2D - 330px de base
@@ -15213,6 +15248,19 @@ class JogoView(context: Context) : View(context) {
     private var zeradaContadaNestaCampanha = false
     private var sombraDesbloqueadoAgora = false
     private var selecaoBloqueioAvisoT = 0f
+    // 0.153.0 JOGO SALVO: zeradas guardadas no save
+    // automatico (chave jogo_salvo_zeradas). Pode
+    // divergir do arcadeZeradas: save da 0.152.0 so
+    // tem o contador (migracao no carregarOpcoes) e
+    // save sozinho so libera o Sombra ao carregar
+    // em OPCOES > Carregar jogo salvo. A bandeira
+    // acende ao ver o final e o autosave roda toda
+    // vez que voltar ao menu principal com ela acesa
+    private var jogoSalvoZeradas = 0
+    private var salvarAoVoltarMenuPendente = false
+    private var avisoJogoSalvo = ""
+    private var avisoJogoSalvoT = 0f
+    private var avisoJogoSalvoOk = true
     // ---- fluxo arcade 0.12.0 (splash/intro/attract/pontos/final) ----
     private var tempoTela = 0f      // tempo na tela atual do fluxo
     private var tempoSemToque = 0f  // ocioso no titulo/menu
@@ -16073,6 +16121,18 @@ class JogoView(context: Context) : View(context) {
             // de desbloqueio inventado na migracao
             arcadeZeradas = lerInt("arcade_zeradas", 0)
                 .coerceIn(0, 999999)
+            // 0.153.0 jogo salvo: le sem aplicar por
+            // cima do contador -- quem aplica e o
+            // item Carregar jogo salvo das OPCOES.
+            // Migracao da 0.152.0: arcade_zeradas > 0
+            // ja prova que zerou uma vez, entao o
+            // save existe pra carregar mesmo sem as
+            // chaves novas (o carregar as grava)
+            jogoSalvoZeradas =
+                lerInt("jogo_salvo_zeradas", 0)
+                    .coerceIn(0, 999999)
+            if (jogoSalvoZeradas < arcadeZeradas)
+                jogoSalvoZeradas = arcadeZeradas
         } catch (e: Exception) { }
         // 0.59.0/0.83.0 item REPLAYS do menu so aparece
         // se houver replay guardado (biblioteca nova ou
@@ -16194,7 +16254,9 @@ class JogoView(context: Context) : View(context) {
         Tela.SPLASH -> "Abertura do Aquela Galera The Fighting Game"
         Tela.INTRO -> "Introdução"
         Tela.TITULO -> "Tela de título. Toque para o menu"
-        Tela.MENU -> "Menu principal"
+        Tela.MENU -> "Menu principal" +
+            (if (avisoJogoSalvoT > 0f)
+                ". $avisoJogoSalvo" else "")
         Tela.FORMATO -> "Escolha do formato: " +
             "$formatoN contra $formatoN"
         Tela.SELECAO -> "Escolha de lutador: " +
@@ -16209,7 +16271,9 @@ class JogoView(context: Context) : View(context) {
             "${paginaOpcoes + 1} de 5: " + when (paginaOpcoes) {
                 1 -> "controles"; 2 -> "toque"
                 3 -> "treino"; 4 -> "acessibilidade"
-                else -> "geral" }
+                else -> "geral" } +
+            (if (avisoJogoSalvoT > 0f)
+                ". $avisoJogoSalvo" else "")
         Tela.CREDITOS -> "Créditos"
         Tela.PVP -> "VS Jogador: " + pvpStatus
         Tela.LUTA, Tela.ATTRACT ->
@@ -16267,6 +16331,11 @@ class JogoView(context: Context) : View(context) {
                  else ", assistir")
         }
         return when {
+            foco == "carregarJogoSalvo" ->
+                ". Foco em Carregar jogo salvo, " +
+                if (jogoSalvoDisponivel())
+                    "Sombra liberado"
+                else "sem save ainda"
             foco.startsWith("acess") ->
                 ". Foco em acessibilidade"
             foco.startsWith("opcao") ||
@@ -18729,6 +18798,89 @@ class JogoView(context: Context) : View(context) {
         } catch (e: Exception) { }
     }
 
+    /** 0.153.0 ha jogo salvo pra carregar? Vale o
+     *  save automatico e vale a zerada antiga da
+     *  0.152.0 (contador > 0, migracao). Sem zerada
+     *  nenhuma, nao ha save e nada e inventado. */
+    private fun jogoSalvoDisponivel(): Boolean =
+        max(arcadeZeradas, jogoSalvoZeradas) > 0
+
+    /** Grava o jogo salvo NA HORA (commit sincrono):
+     *  contador, zeradas do save e o instante, numa
+     *  escrita so -- fechar o app em seguida nao
+     *  perde. Nunca grava save de quem nao zerou. */
+    private fun gravarJogoSalvo(): Boolean {
+        val zeradas = max(arcadeZeradas,
+            jogoSalvoZeradas).coerceIn(0, 999999)
+        if (zeradas <= 0) return false
+        return try {
+            context.getSharedPreferences(
+                "real_fighters", Context.MODE_PRIVATE)
+                .edit()
+                .putInt("arcade_zeradas", zeradas)
+                .putInt("jogo_salvo_zeradas", zeradas)
+                .putLong("jogo_salvo_em",
+                    System.currentTimeMillis())
+                .commit()
+        } catch (e: Exception) { false }
+    }
+
+    /** 0.153.0 AUTOSAVE: toda vez que voltar ao
+     *  menu principal depois de zerar e ver o final
+     *  (bandeira acesa no iniciarEnding), salva
+     *  automaticamente e avisa no menu. Nao soma
+     *  zerada nenhuma -- quem soma e a queda do
+     *  chefao (0.152.0), exatamente 1 por campanha. */
+    private fun salvarJogoAutomaticamente() {
+        if (!salvarAoVoltarMenuPendente) return
+        salvarAoVoltarMenuPendente = false
+        if (arcadeZeradas <= 0) return
+        val gravou = gravarJogoSalvo()
+        if (gravou) jogoSalvoZeradas =
+            max(jogoSalvoZeradas, arcadeZeradas)
+        avisoJogoSalvo = if (gravou)
+            "💾 Jogo salvo automaticamente · " +
+                "Sombra liberado"
+        else "Não consegui salvar o jogo agora · " +
+            "o Sombra segue liberado"
+        avisoJogoSalvoOk = gravou
+        avisoJogoSalvoT = 4.5f
+    }
+
+    /** 0.153.0 OPCOES > Carregar jogo salvo: se ja
+     *  zerou uma vez, aplica o save (contador e
+     *  Sombra liberado), regrava as chaves e volta
+     *  ao menu principal pra comecar de novo com o
+     *  Sombra jogavel. Sem zerada, avisa e fica nas
+     *  OPCOES. Aberto da pausa da luta, nao arranca
+     *  o jogador da luta: libera, avisa e o voltar
+     *  segue pra luta de onde veio. */
+    private fun carregarJogoSalvo() {
+        val zeradas = max(arcadeZeradas,
+            jogoSalvoZeradas).coerceIn(0, 999999)
+        if (zeradas <= 0) {
+            avisoJogoSalvo = "Nenhum jogo salvo ainda" +
+                " · zere o Arcade pra liberar o Sombra"
+            avisoJogoSalvoOk = false
+            avisoJogoSalvoT = 4.5f
+            return
+        }
+        arcadeZeradas = zeradas
+        jogoSalvoZeradas = zeradas
+        val gravou = gravarJogoSalvo()
+        avisoJogoSalvo = if (gravou)
+            "💾 Jogo salvo carregado · Sombra " +
+                "liberado · comece de novo!"
+        else "Jogo salvo carregado nesta sessão · " +
+            "Sombra liberado"
+        avisoJogoSalvoOk = true
+        avisoJogoSalvoT = 4.5f
+        if (!opcoesDeLuta) {
+            paginaOpcoes = 0
+            irPara(Tela.MENU)
+        }
+    }
+
     /** Nome na tela: o Sombra mantem a identidade
      *  mesmo copiando o estilo de outro lutador. */
     private fun nomeExibido(l: Lutador): String =
@@ -20865,7 +21017,7 @@ class JogoView(context: Context) : View(context) {
      *  ao 0-0 do R36S), Treino/Desafios/
      *  Sobrevivencia (onda nao e placar) e
      *  morto. Derivado do estado que ja existe
-     *  (idxEquipe*/equipe*), sem campo novo no
+     *  (idxEquipe/equipe), sem campo novo no
      *  lutador nem no protocolo. So decisao:
      *  eliminacao/vida que carrega intactas. */
     private fun cpuPlacar(cpu: Lutador,
@@ -34212,6 +34364,10 @@ class JogoView(context: Context) : View(context) {
 
     /** Troca de tela do fluxo arcade, zerando os relogios. */
     private fun irPara(nova: Tela) {
+        // 0.153.0 voltou ao menu principal depois do
+        // final: salva automaticamente (toda vez)
+        if (nova == Tela.MENU)
+            salvarJogoAutomaticamente()
         tela = nova
         tempoTela = 0f
         tempoSemToque = 0f
@@ -34224,6 +34380,8 @@ class JogoView(context: Context) : View(context) {
         tempoTela += dt
         if (selecaoBloqueioAvisoT > 0f)
             selecaoBloqueioAvisoT -= dt
+        if (avisoJogoSalvoT > 0f)
+            avisoJogoSalvoT -= dt
         when (tela) {
             Tela.SPLASH -> if (tempoTela >= 2.4f) irPara(Tela.INTRO)
             Tela.INTRO -> if (tempoTela >= 10.6f) irPara(Tela.TITULO)
@@ -35238,6 +35396,9 @@ class JogoView(context: Context) : View(context) {
      *  Vencedor = lider do seu time (1o escolhido), igual ao
      *  ending em qualquer formato 1v1/2v2/3v3. */
     private fun iniciarEnding() {
+        // 0.153.0 zerou e vai ver o final: ao voltar
+        // ao menu principal, o jogo salva sozinho
+        salvarAoVoltarMenuPendente = true
         endingIdx = equipeJogador.firstOrNull() ?: selJogador
         selJogador = endingIdx
         cutsceneCena = 0
@@ -35325,6 +35486,9 @@ class JogoView(context: Context) : View(context) {
      *  pontuacoes/recorde. Idempotente e sem somar pontos. */
     private fun terminarCutscene() {
         if (tela != Tela.CUTSCENE_FINAL) return
+        // 0.153.0 viu o final: autosave na volta ao
+        // menu principal (reafirma a bandeira)
+        salvarAoVoltarMenuPendente = true
         irPara(Tela.ENDING)
     }
 
@@ -36745,9 +36909,18 @@ class JogoView(context: Context) : View(context) {
                 else Color.rgb(200, 180, 230), Paint.Align.RIGHT,
                 negrito = false)
         }
-        texto(c, "versão " + VERSAO_JOGO + " · toque numa opção", 52f, 532f,
-            14f, Color.rgb(200, 180, 230), Paint.Align.LEFT,
-            negrito = false)
+        // 0.153.0 aviso do jogo salvo (autosave ao
+        // voltar do final / save carregado) no rodape
+        if (avisoJogoSalvoT > 0f)
+            texto(c, avisoJogoSalvo, 52f, 532f, 15f,
+                if (avisoJogoSalvoOk)
+                    Color.rgb(134, 239, 172)
+                else Color.rgb(252, 165, 165),
+                Paint.Align.LEFT)
+        else texto(c, "versão " + VERSAO_JOGO +
+            " · toque numa opção", 52f, 532f,
+            14f, Color.rgb(200, 180, 230),
+            Paint.Align.LEFT, negrito = false)
     }
 
     /** Biblioteca de replays (0.83.0): lista da luta
@@ -38054,7 +38227,8 @@ class JogoView(context: Context) : View(context) {
                 linhas.add(Triple("toque5",
                     "Restaurar toque", "padrão"))
             }
-            else -> for (i in 0..7) {
+            else -> {
+                for (i in 0..7) {
                 val valor = when (i) {
                     0 -> if (opcoesDeLuta &&
                             modo == Modo.TREINO) "Infinito"
@@ -38080,16 +38254,33 @@ class JogoView(context: Context) : View(context) {
                 }
                 linhas.add(Triple("opcao$i",
                     nomesOpcoes[i], valor))
+                }
+                // 0.153.0 item exato pedido: carrega o
+                // save do autosave e comeca de novo
+                // com o Sombra liberado (se ja zerou)
+                linhas.add(Triple("carregarJogoSalvo",
+                    "Carregar jogo salvo",
+                    if (jogoSalvoDisponivel())
+                        "Sombra liberado"
+                    else "sem save ainda"))
             }
         }
+        // 0.153.0 pagina GERAL ganhou a 9a linha
+        // (Carregar jogo salvo): passo/altura encolhem
+        // so nela pra ultima linha nao cobrir a
+        // navegacao de pagina; as outras paginas ficam
+        // no passo de sempre
+        val passoOpcoes = if (linhas.size > 8) 36f else 40f
+        val alturaOpcoes = if (linhas.size > 8) 32f else 36f
+        val yOpcoes0 = if (linhas.size > 8) 102f else 108f
         for ((i, linhaOpcao) in linhas.withIndex()) {
-            val y = 108f + i * 40f
+            val y = yOpcoes0 + i * passoOpcoes
             val deslize = (1f - entradaMenu(i * 0.06f)) * -40f
             botoes[linhaOpcao.first] =
-                RectF(170f, y, 790f, y + 36f)
+                RectF(170f, y, 790f, y + alturaOpcoes)
             // 0.51.0 sem destaque permanente na 1a linha
             painelInclinado(c, 170f + deslize, y,
-                790f + deslize, y + 36f, false, 16f)
+                790f + deslize, y + alturaOpcoes, false, 16f)
             texto(c, linhaOpcao.second, 214f + deslize,
                 y + 25f, 23f, Color.WHITE,
                 Paint.Align.LEFT)
@@ -38121,7 +38312,9 @@ class JogoView(context: Context) : View(context) {
         textoInclinado(c, "PRÓXIMA  ▶", 695f, 455f, 20f,
             if (paginaOpcoes == 4)
                 Color.rgb(150, 140, 170) else Color.WHITE)
-        texto(c, when (paginaOpcoes) {
+        texto(c, if (avisoJogoSalvoT > 0f)
+                avisoJogoSalvo
+            else when (paginaOpcoes) {
                 1 -> "menus seguem A confirma · B volta, mesmo remapeando tudo"
                 2 -> "Empurrão CD e Modo MAX no toque: SOCO+CHUTE · BAIXO+TAUNT"
                 3 -> "grava sequência: você controla o boneco até 15s · reproduz em loop pra defender/punir"
@@ -38131,7 +38324,12 @@ class JogoView(context: Context) : View(context) {
                     "no TREINO o tempo é infinito automático · controle: A confirma, B volta"
                 else "hitbox/boneco no TREINO · replays guardam suas lutas · controle: A confirma, B volta"
             }, 480f, 486f, 15f,
-            Color.rgb(200, 180, 230), negrito = false)
+            if (avisoJogoSalvoT > 0f)
+                if (avisoJogoSalvoOk)
+                    Color.rgb(134, 239, 172)
+                else Color.rgb(252, 165, 165)
+            else Color.rgb(200, 180, 230),
+            negrito = avisoJogoSalvoT > 0f)
         botaoVoltarMenu(c, "voltar", 480f, 512f)
     }
 
@@ -39401,7 +39599,7 @@ class JogoView(context: Context) : View(context) {
             "FORMATOS 1v1 SOLO · 2v2 DUPLA · 3v3 TEAM (Arcade e VS):",
             "eliminação KOF, vencedor fica com a vida restante +15%",
             "SOMBRA (7º): chefão final do Arcade, depois do Darkness penúltimo; silhueta de pessoa em guarda, o ESPECIAL alterna a silhueta pro próximo lutador e usa o estilo dele; também troca a cada ~8s ou ao perder 1/3 da vida",
-            "SOMBRA JOGÁVEL: só depois de zerar o Arcade a primeira vez — antes disso ele fica bloqueado em toda seleção (solo, time, VS, treino, desafios, sobrevivência e VS Jogador) e continua só chefão da CPU. Cada zerada soma no contador salvo no aparelho (zeradas: $arcadeZeradas)",
+            "SOMBRA JOGÁVEL: só depois de zerar o Arcade a primeira vez — antes disso ele fica bloqueado em toda seleção (solo, time, VS, treino, desafios, sobrevivência e VS Jogador) e continua só chefão da CPU. Cada zerada soma no contador salvo no aparelho (zeradas: $arcadeZeradas). Ao voltar ao menu principal depois do final, o jogo salva automaticamente; em OPÇÕES > Carregar jogo salvo você começa de novo já com o Sombra liberado, se já zerou uma vez",
             "CONTROLE FÍSICO (gamepad/teclado): direcional ou analógico anda/defende/pula igual ao toque — remapeie em OPÇÕES > CONTROLES (e os botões de toque em OPÇÕES > TOQUE)",
             "Na luta: " + nomesBotoesFisicos[mapaFisico[0]] +
                 " = SOCO/GARRA · " +
@@ -44530,6 +44728,10 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                         if (paginaOpcoes > 0) paginaOpcoes--
                     nome == "opcoesProxima" ->
                         if (paginaOpcoes < 4) paginaOpcoes++
+                    // 0.153.0 carrega o jogo salvo (e
+                    // volta ao menu pra comecar de novo)
+                    nome == "carregarJogoSalvo" ->
+                        carregarJogoSalvo()
                     nome.startsWith("controle") -> {
                         val i = nome.removePrefix("controle")
                             .toIntOrNull() ?: -1
@@ -44658,7 +44860,14 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                     }
                 }
                 salvarOpcoes() // 0.30.8: fica salvo no aparelho
-                somMenu(if (nome == "voltar") "voltar" else "mover")
+                somMenu(when {
+                    nome == "voltar" -> "voltar"
+                    // 0.153.0 carregou = confirmar;
+                    // sem save ainda = voltar
+                    nome == "carregarJogoSalvo" ->
+                        if (avisoJogoSalvoOk) "confirmar"
+                        else "voltar"
+                    else -> "mover" })
             }
             Tela.LUTA -> {
                 // 0.59.0 reproducao: so os botoes do replay
