@@ -89,7 +89,27 @@ import java.util.zip.GZIPOutputStream
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
- *  Mobile 0.161.0 (QUADRO A QUADRO: INTERMEDIARIOS
+ *  Mobile 0.161.1 (AUDITORIA LOCAL): o HUD do combo
+ *  mostrava "N ACERTOS!" grande E a frase do narrador
+ *  pequena embaixo, duplicando a contagem -- o 3DS
+ *  (0.154.0) e o R36S (2.36.0) ja mostravam so
+ *  "Combinacao de N golpes!". Agora o Mobile mostra
+ *  so a frase do narrador, no lugar/tamanho do
+ *  contador (pop mantido). Nome oficial com hifen
+ *  ("Aquela Galera - The Fighting Game") no
+ *  app_name, nos creditos e no TalkBack, igual as
+ *  irmas. Sem tocar frame data/dano/caixas/PvP/
+ *  replay/save (3 slots/autosave, Sombra apos
+ *  zerar), folhas aprovadas Darkness D, Batuta D,
+ *  Nuscas D, Alex D, Piu C cordao reto, Mushi E,
+ *  Sombra D, uma skin, proporcao do Darkness, sem
+ *  raposa, Praca da Roldao. Teste novo
+ *  tools/testar_auditoria_v1611.py. Sem Java/Kotlin
+ *  local: APK nao compilado aqui, sem teste em
+ *  aparelho; sem upload (ainda nao e a vez do
+ *  Guigo testar, sem declarar 100%/igual ao video).
+ *
+ *  Antes: 0.161.0 (QUADRO A QUADRO: INTERMEDIARIOS
  *  DISTINTOS RELIGADOS): inventario completo dos
  *  433 clips/6630 subquadros por personagem/estado
  *  (tools/INVENTARIO-QUADRO-A-QUADRO-V161.md) --
@@ -15607,7 +15627,7 @@ class EstadoEntrada {
 class JogoView(context: Context) : View(context) {
 
     // Resolucao virtual: tudo e desenhado em 960x540 e escalado pra tela.
-    private val VERSAO_JOGO = "0.161.0" // fonte unica da versao exibida
+    private val VERSAO_JOGO = "0.161.1" // fonte unica da versao exibida
     private val VW = 960f
     private val VH = 540f
     // 0.9.33: lutador GRANDE tipo video de luta 2D - 330px de base
@@ -17121,7 +17141,7 @@ class JogoView(context: Context) : View(context) {
         // (descricao dinamica em atualizarAcessibilidade)
         importantForAccessibility =
             IMPORTANT_FOR_ACCESSIBILITY_YES
-        contentDescription = "Aquela Galera The Fighting Game. Carregando."
+        contentDescription = "Aquela Galera - The Fighting Game. Carregando."
         carregarOpcoes()
         carregarRecordes()
         try {
@@ -17434,7 +17454,7 @@ class JogoView(context: Context) : View(context) {
     }
 
     private fun nomeTelaAcess(): String = when (tela) {
-        Tela.SPLASH -> "Abertura do Aquela Galera The Fighting Game"
+        Tela.SPLASH -> "Abertura do Aquela Galera - The Fighting Game"
         Tela.INTRO -> "Introdução"
         Tela.TITULO -> "Tela de título. Toque para o menu"
         Tela.MENU -> "Menu principal" +
@@ -17548,7 +17568,7 @@ class JogoView(context: Context) : View(context) {
             if (ultimaDescricaoAcess.isNotEmpty()) {
                 ultimaDescricaoAcess = ""
                 contentDescription =
-                    "Aquela Galera The Fighting Game"
+                    "Aquela Galera - The Fighting Game"
             }
             ultimaTelaAcess = tela
             ultimoAnuncioAcess = anuncio
@@ -38132,7 +38152,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         painelInclinado(c, 196f, 140f + deslize, 764f, 452f + deslize,
             false, 22f)
         desenharLogo(c, 208f + deslize, 150f)
-        textoInclinado(c, "Aquela Galera The Fighting Game", 480f,
+        textoInclinado(c, "Aquela Galera - The Fighting Game", 480f,
             310f + deslize, 27f, Color.WHITE)
         texto(c, "By DarknessMetal7", 480f, 344f + deslize, 26f,
             Color.rgb(216, 180, 254))
@@ -41409,22 +41429,18 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         if (ehPvp()) texto(c, if (pvpHost) "VS JOGADOR · JOGADOR 1"
             else "VS JOGADOR · JOGADOR 2", 114f, 124f, 18f,
             Color.rgb(250,204,21), Paint.Align.LEFT)
+        // 0.161.1 narrador e o contador (paridade
+        // 3DS 0.154.0/R36S 2.36.0): sem o "N ACERTOS!"
+        // grande duplicando a frase embaixo
         if (comboHits >= 2 && comboT > 0f) textoContornoSelecao(c,
-            "${comboHits} ACERTOS!",
+            textoNarradorCombo(),
             // 0.73.0 nos Desafios o painel ocupa a
             // esquerda: contador vai pra direita
             if (comboLado == 0 && !desafiosAtivo)
                 200f else 760f,
             if (ehEliminacao()) 216f else 172f,
-            36f + 14f * (comboPopT / 0.18f).coerceIn(0f, 1f),
+            28f + 8f * (comboPopT / 0.18f).coerceIn(0f, 1f),
             Color.rgb(250, 204, 21), Color.rgb(120, 40, 0))
-        // 0.160.0 narrador em portugues sob o contador
-        if (comboHits >= 2 && comboT > 0f) textoContornoSelecao(c,
-            textoNarradorCombo(),
-            if (comboLado == 0 && !desafiosAtivo)
-                200f else 760f,
-            (if (ehEliminacao()) 216f else 172f) + 34f,
-            22f, Color.WHITE, Color.rgb(120, 40, 0))
         if (comboTextoT > 0f) texto(c, "COMBO SOCO-SOCO-CHUTE +4!", 480f, 166f, 28f, Color.rgb(216,180,254))
         // 0.74.0 HUD do TREINO PROFISSIONAL: boneco
         // atual no centro, dano do combo + recorde
