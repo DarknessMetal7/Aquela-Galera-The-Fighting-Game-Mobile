@@ -48,7 +48,10 @@
     <uses-feature
         android:name="android.hardware.gamepad"
         android:required="false" />
+    <!-- AppJogo: log persistente + capturador de crash
+         antes da MainActivity (abertura no Redmi) -->
     <application
+        android:name=".AppJogo"
         android:allowBackup="true"
         android:largeHeap="true"
         android:icon="@mipmap/ic_launcher"
