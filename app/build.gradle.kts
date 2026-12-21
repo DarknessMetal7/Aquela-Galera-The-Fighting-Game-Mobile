@@ -11,8 +11,8 @@ android {
         applicationId = "br.com.darknessmetal7.guigofighters"
         minSdk = 26
         targetSdk = 35
-        versionCode = 223
-        versionName = "0.161.3"
+        versionCode = 225
+        versionName = "0.161.5"
     }
 
     buildTypes {
