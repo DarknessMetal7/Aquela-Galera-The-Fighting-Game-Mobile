@@ -7,6 +7,7 @@ import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothServerSocket
 import android.bluetooth.BluetoothSocket
 import android.app.Activity
+import android.app.Application
 import android.app.AlertDialog
 import android.content.BroadcastReceiver
 import android.content.ComponentCallbacks2
@@ -46,7 +47,9 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.ToneGenerator
+import android.speech.tts.TextToSpeech
 import android.os.Bundle
+import android.util.Log
 import android.view.Choreographer
 import android.view.InputDevice
 import android.view.KeyEvent
@@ -56,6 +59,7 @@ import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
 import kotlin.math.abs
+import java.util.Locale
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.cos
@@ -83,12 +87,72 @@ import java.io.BufferedWriter
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.io.PrintWriter
+import java.io.StringWriter
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import java.io.OutputStreamWriter
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
 import java.util.concurrent.ConcurrentLinkedQueue
 
 /**
+ *  Mobile 0.161.5 (VISUAL/FLUIDEZ + ABERTURA/LOG NO
+ *  REDMI, SO PERSONAGENS PRONTOS, 2026-12-21): junta a
+ *  0.161.4 limpa (0.161.3 + abertura blindada/LogJogo,
+ *  so Darkness, Batuta, Nuscas, Alex, Piu, Mushi e o
+ *  chefao Sombra; lutadores novos provisorios FORA,
+ *  sem codigo/sprite/selecao deles) com o passe
+ *  visual/fluidez de 2026-12-21: palco roxo/neon
+ *  procedural nos cenarios aprovados (Usina do Metal,
+ *  Praca da Roldao, Sala de Pratica, Corredor do
+ *  Terror so do chefao; nenhum ID novo, plateia da
+ *  Usina intacta), loop em nanossegundos com passo
+ *  60Hz exato e teto anti-espiral, interpolacao visual
+ *  so em tela >60Hz, camera/parallax subpixel, sprite
+ *  com filtro suave + mipmap, caches sem alocacao por
+ *  quadro no caminho da luta, combo grande pt-BR
+ *  "COMBINACAO DE / N GOLPES!" e narrador com TTS
+ *  pt-BR nativo preguicoso so nos marcos 5/10/15...
+ *  respeitando som/acessibilidade (sem voz pt-BR no
+ *  aparelho desliga sozinho e o TalkBack continua;
+ *  NAO e voz gravada). Na parte 2 do passe, 3 trocas
+ *  de retTemp em projeteis dos novos foram puladas
+ *  (ancoras inexistentes sem eles). Frame data/dano/
+ *  caixas/balanceamento/super 70, Terror so chefao,
+ *  SOCD ultima apertada, 3 slots + autosave +
+ *  Carregar jogo salvo, Sombra apos zerar sem relock,
+ *  uma skin, Darkness so garra sem projetil e PvP/
+ *  replay/LogJogo intocados. HONESTIDADE: causa do
+ *  nao-abrir no Redmi ainda NAO confirmada, sem
+ *  Java/Kotlin local nada foi compilado aqui e nada
+ *  foi testado em aparelho -- ou abre, ou mostra/
+ *  grava o erro no aquela-galera.log pra analisar.
+ *  Nao declarar igual ao video nem 100%.
+ *  Mobile 0.161.4 (ABERTURA + LOG NO REDMI, 2026-12-20):
+ *  o Guigo relatou que a 0.161.3 nao abria no Redmi 13C
+ *  dele. Esta versao e a 0.161.3 (so os personagens ja
+ *  prontos: Darkness, Batuta, Nuscas, Alex, Piu, Mushi
+ *  e o chefao Sombra; lutadores novos provisorios ficam
+ *  FORA) com abertura blindada e log persistente:
+ *  AppJogo instala LogJogo + capturador de crash antes
+ *  da MainActivity; tela cheia/JogoView/setContentView
+ *  em try/catch por etapa -- se falhar, abre na
+ *  TelaErroView mostrando o erro e o caminho do log
+ *  (Android/data/<pacote>/files/logs/aquela-galera.log,
+ *  espelho interno, rotacao 512 KiB, sem dado pessoal)
+ *  em vez de fechar sozinho. Init do JogoView por
+ *  etapas isoladas, ToneGenerator so no primeiro bip,
+ *  musica/quadro/sprite com erro logado, eventos de
+ *  abertura e funcionalidade no log. HONESTIDADE:
+ *  causa raiz no aparelho ainda NAO confirmada (sem
+ *  log do Redmi e sem compilar aqui) -- blindagem +
+ *  diagnostico: ou abre, ou mostra/grava o erro pra
+ *  Darkness analisar. Terror do chefao, SOCD ultima
+ *  apertada, Praca da Roldao, narrador pt-BR, 3 slots
+ *  + autosave + Carregar jogo salvo e Sombra apos
+ *  zerar intocados da 0.161.3.
  *  Mobile 0.161.3 (DECISOES DO GUIGO 2026-12-20:
  *  TERROR DO CHEFAO + SOCD ULTIMA APERTADA +
  *  PLATEIA FICA): (1) Corredor do Terror sai dos
@@ -5445,14 +5509,231 @@ import java.util.concurrent.ConcurrentLinkedQueue
  * (quem cria a sala e o PLAYER 1 e simula a luta; o convidado,
  * PLAYER 2, manda os comandos e recebe o estado da luta).
  */
+
+/**
+ * LOG DO JOGO (2026-12-20, pedido do Guigo depois de o jogo
+ * nao abrir no Redmi dele): registro persistente pra Darkness
+ * analisar erros e funcionalidades depois. Grava em
+ * Android/data/<pacote>/files/logs/aquela-galera.log (visivel
+ * no gerenciador de arquivos, da pra mandar o arquivo) e um
+ * espelho interno em files/logs/ (sobrevive se o externo
+ * falhar). Teto de 512 KiB com rotacao pra .log.1, escrita
+ * sincronizada e NUNCA lanca: log quebrado nao pode fechar
+ * o jogo. Sem dado pessoal: nada de IP, nome de aparelho
+ * Bluetooth nem texto digitado -- so eventos do jogo,
+ * modelo/Android/memoria e pilha de erro.
+ */
+object LogJogo {
+    private const val TETO_BYTES = 512L * 1024L
+    private val trava = Any()
+    @Volatile private var arquivoExterno: File? = null
+    @Volatile private var arquivoInterno: File? = null
+    @Volatile private var sessao = "sem-sessao"
+    @Volatile private var iniciado = false
+
+    fun iniciar(context: Context, versao: String) {
+        synchronized(trava) {
+            if (iniciado) return
+            iniciado = true
+            sessao = SimpleDateFormat("yyyyMMdd-HHmmss",
+                Locale.US).format(Date())
+            arquivoExterno = try {
+                context.getExternalFilesDir(null)?.let {
+                    File(File(it, "logs"),
+                        "aquela-galera.log") }
+            } catch (t: Throwable) { null }
+            arquivoInterno = try {
+                File(File(context.filesDir, "logs"),
+                    "aquela-galera.log")
+            } catch (t: Throwable) { null }
+            val rt = Runtime.getRuntime()
+            registrar("INFO", "app_iniciou",
+                "versao=$versao aparelho=" +
+                "${Build.MANUFACTURER} ${Build.MODEL} " +
+                "android=${Build.VERSION.RELEASE} " +
+                "sdk=${Build.VERSION.SDK_INT} " +
+                "heapMaxMiB=${rt.maxMemory() / 1048576} " +
+                "log=${caminho()}")
+        }
+    }
+
+    fun caminho(): String =
+        (arquivoExterno ?: arquivoInterno)?.absolutePath
+            ?: "logs/aquela-galera.log"
+
+    fun registrar(nivel: String, evento: String,
+            detalhe: String = "") {
+        try {
+            val agora = SimpleDateFormat(
+                "yyyy-MM-dd HH:mm:ss.SSS",
+                Locale.US).format(Date())
+            val limpo = detalhe.replace('\n', ' ')
+                .replace('\r', ' ').take(600)
+            val linha = "$agora | $sessao | $nivel | " +
+                "$evento | $limpo | " +
+                Thread.currentThread().name + "\n"
+            synchronized(trava) {
+                gravar(arquivoExterno, linha)
+                gravar(arquivoInterno, linha)
+            }
+            Log.i("AquelaGalera", "$evento $limpo")
+        } catch (t: Throwable) { /* log nunca fecha o jogo */ }
+    }
+
+    fun erro(evento: String, e: Throwable,
+            detalhe: String = "") {
+        try {
+            val sw = StringWriter()
+            e.printStackTrace(PrintWriter(sw))
+            registrar("ERRO", evento,
+                (if (detalhe.isEmpty()) "" else "$detalhe ") +
+                e.javaClass.name + ": " +
+                (e.message ?: ""))
+            // Pilha em linhas proprias, teto pra nao
+            // estourar o arquivo com um erro so
+            val pilha = sw.toString().take(12000)
+            synchronized(trava) {
+                val bloco = pilha.lines().joinToString("") {
+                    "    | $it\n" }
+                gravar(arquivoExterno, bloco)
+                gravar(arquivoInterno, bloco)
+            }
+        } catch (t: Throwable) { }
+    }
+
+    private fun gravar(arquivo: File?, texto: String) {
+        if (arquivo == null) return
+        try {
+            arquivo.parentFile?.mkdirs()
+            if (arquivo.exists() &&
+                    arquivo.length() > TETO_BYTES) {
+                val velho = File(arquivo.parentFile,
+                    arquivo.name + ".1")
+                try { velho.delete() } catch (t: Throwable) { }
+                try { arquivo.renameTo(velho) }
+                catch (t: Throwable) { }
+            }
+            FileOutputStream(arquivo, true).use {
+                it.write(texto.toByteArray(Charsets.UTF_8))
+                it.flush()
+            }
+        } catch (t: Throwable) { }
+    }
+}
+
+/** Application minima: instala o log e o capturador de
+ *  crash ANTES da MainActivity, entao ate erro na abertura
+ *  (o caso do Redmi) fica gravado com a pilha inteira.
+ *  Depois de gravar, devolve pro tratador do Android. */
+class AppJogo : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        try {
+            LogJogo.iniciar(this, "mobile")
+            val anterior = Thread
+                .getDefaultUncaughtExceptionHandler()
+            Thread.setDefaultUncaughtExceptionHandler {
+                    thread, erro ->
+                LogJogo.erro("crash_nao_tratado", erro,
+                    "thread=${thread.name}")
+                if (anterior != null)
+                    anterior.uncaughtException(thread, erro)
+                else {
+                    android.os.Process.killProcess(
+                        android.os.Process.myPid())
+                    kotlin.system.exitProcess(10)
+                }
+            }
+        } catch (t: Throwable) { /* abrir > logar */ }
+    }
+}
+
+/** Tela de reserva: se a construcao do jogo falhar, o app
+ *  ABRE mostrando o erro e onde esta o log, em vez de
+ *  fechar sozinho sem dizer nada (Redmi, 2026-12-20). */
+class TelaErroView(context: Context,
+        private val erro: Throwable) : View(context) {
+    private val tinta = Paint(Paint.ANTI_ALIAS_FLAG)
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        try {
+            canvas.drawColor(Color.rgb(11, 6, 20))
+            tinta.color = Color.rgb(216, 180, 254)
+            tinta.textAlign = Paint.Align.CENTER
+            tinta.typeface = Typeface.DEFAULT_BOLD
+            val cx = width / 2f
+            var y = height * 0.22f
+            tinta.textSize = 44f
+            canvas.drawText("AQUELA GALERA", cx, y, tinta)
+            y += 64f; tinta.textSize = 30f
+            tinta.color = Color.WHITE
+            canvas.drawText(
+                "O jogo nao abriu desta vez.", cx, y, tinta)
+            y += 44f; tinta.textSize = 22f
+            tinta.color = Color.rgb(250, 204, 21)
+            val msg = (erro.javaClass.simpleName + ": " +
+                (erro.message ?: "")).take(90)
+            canvas.drawText(msg, cx, y, tinta)
+            y += 56f; tinta.textSize = 22f
+            tinta.color = Color.WHITE
+            canvas.drawText(
+                "O erro ficou gravado no log:", cx, y, tinta)
+            y += 36f; tinta.textSize = 18f
+            tinta.color = Color.rgb(180, 160, 210)
+            val caminho = LogJogo.caminho()
+            var resto = caminho
+            while (resto.isNotEmpty()) {
+                canvas.drawText(resto.take(58), cx, y, tinta)
+                resto = resto.drop(58); y += 28f
+            }
+            y += 28f; tinta.textSize = 22f
+            tinta.color = Color.WHITE
+            canvas.drawText(
+                "Manda esse arquivo pro Darkness analisar.",
+                cx, y, tinta)
+            y += 40f
+            canvas.drawText(
+                "Fecha e abre de novo; se repetir,",
+                cx, y, tinta)
+            y += 34f
+            canvas.drawText(
+                "desinstala o antigo e instala o novo.",
+                cx, y, tinta)
+        } catch (t: Throwable) { }
+    }
+}
+
 class MainActivity : Activity() {
-    private lateinit var jogo: JogoView
+    // Anulavel (2026-12-20): se a construcao do JogoView
+    // falhar, a Activity abre a TelaErroView e nenhum
+    // callback do ciclo de vida quebra por cima do erro
+    // original (antes lateinit + onDestroy mascarava).
+    private var jogo: JogoView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        aplicarTelaCheia()
-        jogo = JogoView(this)
-        setContentView(jogo)
+        val inicioMs = SystemClock.uptimeMillis()
+        LogJogo.registrar("INFO", "activity_criando",
+            "salvo=${savedInstanceState != null}")
+        try { aplicarTelaCheia() }
+        catch (t: Throwable) {
+            LogJogo.erro("tela_cheia_falhou", t) }
+        try {
+            jogo = JogoView(this)
+            LogJogo.registrar("INFO", "jogo_view_criada",
+                "ms=${SystemClock.uptimeMillis() - inicioMs}")
+            setContentView(jogo)
+            LogJogo.registrar("INFO", "activity_abriu",
+                "ms=${SystemClock.uptimeMillis() - inicioMs}")
+        } catch (t: Throwable) {
+            // O caso do Redmi: em vez de fechar sozinho,
+            // abre mostrando o erro + caminho do log
+            LogJogo.erro("abertura_falhou", t)
+            jogo = null
+            try { setContentView(TelaErroView(this, t)) }
+            catch (t2: Throwable) {
+                LogJogo.erro("tela_erro_falhou", t2) }
+        }
         // Botao voltar do Android (0.30.8): no Android 13+ o
         // gesto/botao passa pelo OnBackInvokedDispatcher; nos
         // antigos, pelo onBackPressed abaixo. Os dois chamam o
@@ -5461,23 +5742,23 @@ class MainActivity : Activity() {
             onBackInvokedDispatcher.registerOnBackInvokedCallback(
                 OnBackInvokedDispatcher.PRIORITY_DEFAULT,
                 OnBackInvokedCallback {
-                    if (!jogo.voltarAndroid()) finish()
+                    if (jogo?.voltarAndroid() != true) finish()
                 })
         }
     }
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (!jogo.voltarAndroid()) super.onBackPressed()
+        if (jogo?.voltarAndroid() != true) super.onBackPressed()
     }
 
     // 0.58.0 controle fisico (gamepad/teclado): tecla que o
     // jogo conhece ele consome; o resto (volume, voltar do
     // Android) segue o caminho normal do sistema.
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (jogo.teclaFisica(event.keyCode,
+        if (jogo?.teclaFisica(event.keyCode,
                 event.action == KeyEvent.ACTION_DOWN,
-                event.repeatCount)) return true
+                event.repeatCount) == true) return true
         return super.dispatchKeyEvent(event)
     }
 
@@ -5494,7 +5775,7 @@ class MainActivity : Activity() {
             val y = event.getAxisValue(MotionEvent.AXIS_Y)
             val z = event.getAxisValue(MotionEvent.AXIS_Z)
             val rz = event.getAxisValue(MotionEvent.AXIS_RZ)
-            jogo.eixoAnalogico(
+            jogo?.eixoAnalogico(
                 if (abs(x) >= abs(z)) x else z,
                 if (abs(y) >= abs(rz)) y else rz,
                 event.getAxisValue(MotionEvent.AXIS_HAT_X),
@@ -5513,6 +5794,7 @@ class MainActivity : Activity() {
      *  e centrada (ver onDraw), entao HUD/controles nunca
      *  sao cortados, seja 16:9, 20:9 ou tablet. */
     private fun aplicarTelaCheia() {
+      try {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         if (Build.VERSION.SDK_INT >= 28) {
             window.attributes = window.attributes.apply {
@@ -5539,6 +5821,8 @@ class MainActivity : Activity() {
                     View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
                     View.SYSTEM_UI_FLAG_LAYOUT_STABLE
         }
+      } catch (t: Throwable) {
+        LogJogo.erro("tela_cheia_falhou", t) }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -5548,20 +5832,29 @@ class MainActivity : Activity() {
 
     override fun onPause() {
         super.onPause()
-        jogo.pausarLoop()
+        LogJogo.registrar("INFO", "activity_pausou")
+        try { jogo?.pausarLoop() }
+        catch (t: Throwable) {
+            LogJogo.erro("pausar_falhou", t) }
     }
 
     override fun onResume() {
         super.onResume()
+        LogJogo.registrar("INFO", "activity_retomou")
         aplicarTelaCheia()
-        jogo.retomarLoop()
+        try { jogo?.retomarLoop() }
+        catch (t: Throwable) {
+            LogJogo.erro("retomar_falhou", t) }
     }
 
     override fun onDestroy() {
         // 0.56.0: encerra loop/musica/efeitos/caches e rede
         // (antes so a rede: musica e trilhas podiam ficar
         // vivas apos fechar/recriar a Activity)
-        jogo.encerrarRecursos()
+        LogJogo.registrar("INFO", "activity_destruindo")
+        try { jogo?.encerrarRecursos() }
+        catch (t: Throwable) {
+            LogJogo.erro("encerrar_falhou", t) }
         super.onDestroy()
     }
 
@@ -5569,7 +5862,11 @@ class MainActivity : Activity() {
         super.onTrimMemory(level)
         // 0.56.0: pressao de memoria do Android apara os
         // caches em vez de o sistema matar o app no meio
-        jogo.liberarMemoria(level)
+        LogJogo.registrar("AVISO", "memoria_apertada",
+            "nivel=$level")
+        try { jogo?.liberarMemoria(level) }
+        catch (t: Throwable) {
+            LogJogo.erro("liberar_memoria_falhou", t) }
     }
 
     /** Permissao do Wi-Fi Direct (PvP local): Android 13+ usa
@@ -5580,7 +5877,7 @@ class MainActivity : Activity() {
         else Manifest.permission.ACCESS_FINE_LOCATION
         if (checkSelfPermission(permissao) ==
                 PackageManager.PERMISSION_GRANTED) {
-            jogo.pvpPermissaoResultado(true)
+            jogo?.pvpPermissaoResultado(true)
         } else {
             requestPermissions(arrayOf(permissao), 777)
         }
@@ -5596,7 +5893,7 @@ class MainActivity : Activity() {
         else arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
         if (permissoes.all { checkSelfPermission(it) ==
                 PackageManager.PERMISSION_GRANTED }) {
-            jogo.pvpPermissaoBluetoothResultado(true)
+            jogo?.pvpPermissaoBluetoothResultado(true)
         } else requestPermissions(permissoes, 778)
     }
 
@@ -5607,7 +5904,7 @@ class MainActivity : Activity() {
             startActivityForResult(
                 Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE), 779)
         } catch (e: Exception) {
-            jogo.pvpBluetoothLigadoResultado(false)
+            jogo?.pvpBluetoothLigadoResultado(false)
         }
     }
 
@@ -5621,7 +5918,7 @@ class MainActivity : Activity() {
             @Suppress("DEPRECATION")
             startActivityForResult(intent, 780)
         } catch (e: Exception) {
-            jogo.pvpBluetoothVisivelResultado(false)
+            jogo?.pvpBluetoothVisivelResultado(false)
         }
     }
 
@@ -5644,10 +5941,10 @@ class MainActivity : Activity() {
             resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         when (requestCode) {
-            779 -> jogo.pvpBluetoothLigadoResultado(
+            779 -> jogo?.pvpBluetoothLigadoResultado(
                 resultCode == RESULT_OK)
             // Visivel: resultado e a duracao (>0) ou cancelado
-            780 -> jogo.pvpBluetoothVisivelResultado(resultCode > 0)
+            780 -> jogo?.pvpBluetoothVisivelResultado(resultCode > 0)
         }
     }
 
@@ -5656,10 +5953,10 @@ class MainActivity : Activity() {
         super.onRequestPermissionsResult(requestCode, permissions,
             grantResults)
         if (requestCode == 777) {
-            jogo.pvpPermissaoResultado(grantResults.isNotEmpty() &&
+            jogo?.pvpPermissaoResultado(grantResults.isNotEmpty() &&
                 grantResults[0] == PackageManager.PERMISSION_GRANTED)
         } else if (requestCode == 778) {
-            jogo.pvpPermissaoBluetoothResultado(
+            jogo?.pvpPermissaoBluetoothResultado(
                 grantResults.isNotEmpty() &&
                     grantResults.all {
                         it == PackageManager.PERMISSION_GRANTED
@@ -15707,7 +16004,7 @@ class EstadoEntrada {
 class JogoView(context: Context) : View(context) {
 
     // Resolucao virtual: tudo e desenhado em 960x540 e escalado pra tela.
-    private val VERSAO_JOGO = "0.161.3" // fonte unica da versao exibida
+    private val VERSAO_JOGO = "0.161.5" // fonte unica da versao exibida
     private val VW = 960f
     private val VH = 540f
     // 0.9.33: lutador GRANDE tipo video de luta 2D - 330px de base
@@ -15737,6 +16034,39 @@ class JogoView(context: Context) : View(context) {
     private var gradFeixeChave = Int.MIN_VALUE
     private var gradVidaCache: android.graphics.LinearGradient? = null
     private var gradVidaChave = 0
+    // Passe visual/fluidez 2026-12-21 (sem bump): gradientes
+    // unitarios em cache (sombra de contato e vinheta de vida
+    // baixa eram recriados a cada quadro), retangulo-fonte e
+    // destino reutilizados e deslocamentos de contorno fixos
+    // (antes listOf/Pair novos a cada texto com contorno).
+    private var gradSombraContato: android.graphics.RadialGradient? = null
+    private var gradVinhetaVida: android.graphics.RadialGradient? = null
+    private val retTemp2 = RectF()
+    private val retDestinoSprite = RectF()
+    private val srcTemp = Rect()
+    private val deslocContornoX = floatArrayOf(
+        -2f, 2f, 0f, 0f, -2f, -2f, 2f, 2f)
+    private val deslocContornoY = floatArrayOf(
+        0f, 0f, -2f, 2f, -2f, 2f, -2f, 2f)
+    private var filtroRastroCache: ColorMatrixColorFilter? = null
+    private var filtroRastroChave = Long.MIN_VALUE
+    // Interpolacao VISUAL entre passos de 60Hz, so em tela
+    // mais rapida que 60Hz (90/120): em 60Hz ela so somaria
+    // 1 quadro de atraso, entao fica desligada (alpha=1).
+    private var alphaVisual = 1f
+    private var interpolacaoAtiva = false
+    private var quadrosRapidosSeguidos = 0
+    private var quadrosLentosSeguidos = 0
+    private var posAntValida = false
+    private var posAntX1 = 0f; private var posAntY1 = 0f
+    private var posAntX2 = 0f; private var posAntY2 = 0f
+    private var camAnt = 480f
+    // Narrador TTS pt-BR (preguicoso, so no 1o marco de combo;
+    // nunca na abertura). Sem voz pt-BR no aparelho, desliga
+    // sozinho e o anuncio de acessibilidade continua valendo.
+    private var ttsNarrador: TextToSpeech? = null
+    private var ttsPronto = false
+    private var ttsTentou = false
     private var gradEnergiaCache: android.graphics.LinearGradient? = null
     private var gradEnergiaChave = -1
     // Usina viva 0.50.0: feixes verde/amarelo radiacao e posicao
@@ -16604,9 +16934,86 @@ class JogoView(context: Context) : View(context) {
     private fun narrarCombo() {
         if (comboHits < 5 || comboHits % 5 != 0) return
         if (!acessLeitura || attractAtivo) return
+        // Voz do narrador (TTS pt-BR do proprio Android) so
+        // nos marcos 5/10/15..., respeitando som e leitura de
+        // acessibilidade; sem TTS pronto, o anuncio do
+        // TalkBack continua (nunca os dois juntos). Nao e voz
+        // gravada: e a voz do aparelho, se ele tiver pt-BR.
+        if (somLigado && falarComboTts()) return
         try {
             announceForAccessibility(textoNarradorCombo())
         } catch (e: Throwable) { }
+    }
+    private fun falarComboTts(): Boolean {
+        try {
+            if (!ttsTentou) {
+                ttsTentou = true
+                ttsNarrador = TextToSpeech(context) { status ->
+                    try {
+                        if (status == TextToSpeech.SUCCESS) {
+                            val r = ttsNarrador?.setLanguage(
+                                Locale("pt", "BR"))
+                            ttsPronto = r != null &&
+                                r != TextToSpeech.LANG_MISSING_DATA &&
+                                r != TextToSpeech.LANG_NOT_SUPPORTED
+                            if (ttsPronto) {
+                                ttsNarrador?.setPitch(0.82f)
+                                ttsNarrador?.setSpeechRate(1.04f)
+                            } else LogJogo.registrar("AVISO",
+                                "tts_sem_ptbr", "r=$r")
+                        } else LogJogo.registrar("AVISO",
+                            "tts_falhou", "status=$status")
+                    } catch (e: Throwable) {
+                        ttsPronto = false
+                        LogJogo.erro("tts_iniciar_falhou", e)
+                    }
+                }
+                return false // 1o marco so arma o motor
+            }
+            if (!ttsPronto) return false
+            val r = ttsNarrador?.speak(textoNarradorCombo(),
+                TextToSpeech.QUEUE_FLUSH, null,
+                "combo" + comboHits)
+            return r == TextToSpeech.SUCCESS
+        } catch (e: Throwable) {
+            ttsPronto = false
+            LogJogo.erro("tts_falar_falhou", e)
+            return false
+        }
+    }
+    // Posicao VISUAL interpolada (so desenho): delta grande
+    // (teleporte, round novo, snapshot do PvP) nao interpola.
+    private fun xVisual(l: Lutador): Float {
+        if (!interpolacaoAtiva || !posAntValida) return l.x
+        val ant = when {
+            this::j1.isInitialized && l === j1 -> posAntX1
+            this::j2.isInitialized && l === j2 -> posAntX2
+            else -> return l.x
+        }
+        if (abs(l.x - ant) > 48f) return l.x
+        return ant + (l.x - ant) * alphaVisual
+    }
+    private fun yVisual(l: Lutador): Float {
+        if (!interpolacaoAtiva || !posAntValida) return l.y
+        val ant = when {
+            this::j1.isInitialized && l === j1 -> posAntY1
+            this::j2.isInitialized && l === j2 -> posAntY2
+            else -> return l.y
+        }
+        if (abs(l.y - ant) > 64f) return l.y
+        return ant + (l.y - ant) * alphaVisual
+    }
+    private fun cameraVisual(): Float =
+        if (!interpolacaoAtiva || !posAntValida ||
+            abs(cameraMeio - camAnt) > 48f) cameraMeio
+        else camAnt + (cameraMeio - camAnt) * alphaVisual
+    private fun capturarPosicoesVisuais() {
+        if (this::j1.isInitialized && this::j2.isInitialized) {
+            posAntX1 = j1.x; posAntY1 = j1.y
+            posAntX2 = j2.x; posAntY2 = j2.y
+            camAnt = cameraMeio
+            posAntValida = true
+        }
     }
     private var comboHits = 0
     private var comboLado = 0 // 0 = j1 batendo, 1 = j2 (0.27.0)
@@ -17225,19 +17632,27 @@ class JogoView(context: Context) : View(context) {
         "d_guarda2", "d_garra", "d_cruzado2")
 
     init {
+        LogJogo.registrar("INFO", "jogo_view_iniciando",
+            "versao=$VERSAO_JOGO lutadores=${LUTADORES.size}")
         isFocusable = true
         // 0.79.0: o Canvas inteiro e um no acessivel
         // (descricao dinamica em atualizarAcessibilidade)
         importantForAccessibility =
             IMPORTANT_FOR_ACCESSIBILITY_YES
         contentDescription = "Aquela Galera - The Fighting Game. Carregando."
-        carregarOpcoes()
-        carregarRecordes()
-        try {
-            tom = ToneGenerator(AudioManager.STREAM_MUSIC, 55)
-        } catch (e: Throwable) { // 0.28.1
-            tom = null
-        }
+        // Cada etapa isolada (2026-12-20): save/opcao/recordes
+        // com problema nao derruba a abertura inteira, e o
+        // ToneGenerator so nasce no primeiro bip (audio nao
+        // pode travar/fechar a abertura no Redmi).
+        try { carregarOpcoes() }
+        catch (t: Throwable) {
+            LogJogo.erro("carregar_opcoes_falhou", t) }
+        try { carregarRecordes() }
+        catch (t: Throwable) {
+            LogJogo.erro("carregar_recordes_falhou", t) }
+        LogJogo.registrar("INFO", "jogo_view_pronta",
+            "zeradas=$arcadeZeradas slot=${slotAtivo + 1} " +
+            "sombraLiberado=${arcadeZeradas > 0}")
     }
 
     /** Opcoes salvas no aparelho (0.30.8): tempo, dificuldade,
@@ -17428,7 +17843,8 @@ class JogoView(context: Context) : View(context) {
             }
             jogoSalvoZeradas = max(jogoSalvoZeradas,
                 slotsZeradas.maxOrNull() ?: 0)
-        } catch (e: Exception) { }
+        } catch (e: Throwable) {
+            LogJogo.erro("opcoes_falhou", e) }
         // 0.59.0/0.83.0 item REPLAYS do menu so aparece
         // se houver replay guardado (biblioteca nova ou
         // o ultimo-replay.gz antigo, que migra ao abrir)
@@ -17437,7 +17853,7 @@ class JogoView(context: Context) : View(context) {
                 (pastaReplays().listFiles()?.any {
                     it.name.startsWith("replay-") &&
                         it.name.endsWith(".gz") } == true)
-        } catch (e: Exception) { false }
+        } catch (e: Throwable) { false }
     }
 
     private fun salvarOpcoes() {
@@ -17747,17 +18163,27 @@ class JogoView(context: Context) : View(context) {
         // fisico -- e buffer/dash/super velhos nao
         // executam na volta (ver limparEntradaAoSair)
         limparEntradaAoSair()
+        try { ttsNarrador?.stop() } catch (e: Throwable) { }
         rodando = false
         Choreographer.getInstance().removeFrameCallback(loop)
         pararMusica()
     }
+    private var primeiroQuadroLogado = false
     fun retomarLoop() {
         if (!rodando) {
             rodando = true
             ultimoMs = 0L
+            ultimoNs = 0L
             acumulador = 0f
+            acumuladorNs = 0L
+            alphaVisual = 1f
+            posAntValida = false
             Choreographer.getInstance().postFrameCallback(loop)
-            iniciarMusica()
+            LogJogo.registrar("INFO", "loop_retomou",
+                "tela=$tela")
+            try { iniciarMusica() }
+            catch (t: Throwable) {
+                LogJogo.erro("musica_iniciar_falhou", t) }
         }
     }
 
@@ -17766,10 +18192,22 @@ class JogoView(context: Context) : View(context) {
     // em tela de 60/90/120Hz, sem acelerar nem engasgar, e o
     // host do PvP simula sempre no mesmo ritmo. No maximo 4
     // passos por frame; atraso maior e descartado (sem espiral).
+    // 2026-12-21: acumulador em NANOSSEGUNDOS (antes o tempo
+    // era truncado pra ms e o passo de 16,666ms virava 16/17ms
+    // alternando = judder); interpolacao visual so em tela
+    // >60Hz; quadro sem passo e sem interpolacao nao redesenha
+    // a mesma imagem (economia real no Redmi fraco).
     private var acumulador = 0f
+    private var acumuladorNs = 0L
+    private var ultimoNs = 0L
     private val loop = object : Choreographer.FrameCallback {
         override fun doFrame(frameTimeNanos: Long) {
             if (!rodando) return
+            if (!primeiroQuadroLogado) {
+                primeiroQuadroLogado = true
+                LogJogo.registrar("INFO", "primeiro_quadro",
+                    "tela=$tela tamanho=${width}x$height")
+            }
             Choreographer.getInstance().postFrameCallback(this)
             // 0.81.0: a volta de emergencia ao titulo (erro
             // repetido) acontece aqui, fora do desenho --
@@ -17781,14 +18219,30 @@ class JogoView(context: Context) : View(context) {
                 irPara(Tela.TITULO)
             }
             val agoraMs = frameTimeNanos / 1_000_000L
-            if (ultimoMs == 0L) ultimoMs = agoraMs
-            var dt = (agoraMs - ultimoMs) / 1000f
             ultimoMs = agoraMs
-            if (dt > 0.10f) dt = 0.10f
-            acumulador += dt
+            if (ultimoNs == 0L) ultimoNs = frameTimeNanos
+            var dtNs = frameTimeNanos - ultimoNs
+            ultimoNs = frameTimeNanos
+            if (dtNs < 0L) dtNs = 0L
+            // Tela >60Hz? Histerese de 10 quadros pra nao
+            // ligar/desligar a interpolacao num engasgo solto.
+            if (dtNs in 1L..15_000_000L) {
+                quadrosLentosSeguidos = 0
+                if (++quadrosRapidosSeguidos >= 10)
+                    interpolacaoAtiva = true
+            } else if (dtNs > 15_000_000L) {
+                quadrosRapidosSeguidos = 0
+                if (++quadrosLentosSeguidos >= 10)
+                    interpolacaoAtiva = false
+            }
+            if (dtNs > 100_000_000L)
+                dtNs = 100_000_000L // teto anti-espiral
+            acumuladorNs += dtNs
+            val passoNs = 16_666_667L // 60Hz exato
             val passo = 1f / 60f
             var passos = 0
-            while (acumulador >= passo && passos < 4) {
+            while (acumuladorNs >= passoNs && passos < 4) {
+                capturarPosicoesVisuais()
                 // 0.28.1: um quadro com erro nao fecha o jogo;
                 // registra e segue (rede de seguranca pos-crash).
                 try {
@@ -17797,11 +18251,20 @@ class JogoView(context: Context) : View(context) {
                 } catch (e: Throwable) {
                     registrarErroQuadro(e, 0)
                 }
-                acumulador -= passo
+                acumuladorNs -= passoNs
                 passos++
             }
-            if (passos == 4) acumulador = 0f
-            invalidate()
+            if (passos == 4) acumuladorNs = 0L
+            acumulador = acumuladorNs / 1_000_000_000f
+            alphaVisual = if (interpolacaoAtiva)
+                (acumuladorNs.toFloat() / passoNs.toFloat())
+                    .coerceIn(0f, 1f) else 1f
+            // Sem passo novo a imagem e a MESMA (o relogio do
+            // jogo so anda no atualizar): nao redesenha, salvo
+            // interpolando a luta numa tela rapida.
+            if (passos > 0 || (interpolacaoAtiva &&
+                    (tela == Tela.LUTA ||
+                        tela == Tela.ATTRACT))) invalidate()
         }
     }
 
@@ -17825,6 +18288,10 @@ class JogoView(context: Context) : View(context) {
             1 -> ++errosDesenharSeguidos
             else -> ++errosEntradaSeguidos
         }
+        if (seguidos == 1 || seguidos == 10 ||
+                seguidos == 30)
+            LogJogo.erro("erro_quadro_fonte$fonte", e,
+                "seguidos=$seguidos tela=$tela")
         if (!erroJaRegistrado) {
             erroJaRegistrado = true
             try {
@@ -17850,7 +18317,13 @@ class JogoView(context: Context) : View(context) {
      *  falhar no aparelho. Respeita o som ligado/desligado. */
     private fun bip(tipo: Int, ms: Int) {
         if (!somLigado) return
-        try { tom?.startTone(tipo, ms) } catch (e: Exception) { }
+        try {
+            if (tom == null)
+                tom = ToneGenerator(
+                    AudioManager.STREAM_MUSIC, 55)
+            tom?.startTone(tipo, ms)
+        } catch (t: Throwable) {
+            LogJogo.erro("bip_falhou", t); tom = null }
     }
 
     // ---------------- sons sintetizados (0.9.29) ----------------
@@ -19721,7 +20194,9 @@ class JogoView(context: Context) : View(context) {
             track.play()
             musicaTrack = track
             musicaTema = tema
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
+            LogJogo.erro("tocar_musica_falhou", e,
+                "tema=$tema")
             musicaTrack = null; musicaTema = tema
         }
     }
@@ -19745,7 +20220,9 @@ class JogoView(context: Context) : View(context) {
         val geracao = ++musicaGeracao
         Thread {
             val dados = try { gerarMusica(tema) }
-                catch (e: Exception) { null }
+                catch (e: Throwable) {
+                    LogJogo.erro("gerar_musica_falhou", e,
+                        "tema=$tema"); null }
             post {
                 if (dados != null) {
                     cacheMusicas[tema] = dados
@@ -19801,7 +20278,9 @@ class JogoView(context: Context) : View(context) {
         }
         synchronized(travaSprites) {
             if (novo == null) {
-                spritesFaltando.add(chave)
+                if (spritesFaltando.add(chave))
+                    LogJogo.registrar("AVISO",
+                        "sprite_nao_carregou", chave)
                 return null
             }
             // Outra thread carregou a mesma pose enquanto isso:
@@ -19928,6 +20407,10 @@ class JogoView(context: Context) : View(context) {
         try { tom?.release() } catch (e: Exception) { }
         tom = null
         encerrarRede()
+        try {
+            ttsNarrador?.stop(); ttsNarrador?.shutdown()
+        } catch (e: Throwable) { }
+        ttsNarrador = null; ttsPronto = false; ttsTentou = false
         limparCacheSprites()
         synchronized(cenariosBmp) { cenariosBmp.clear() }
         logoBmp = null
@@ -20008,6 +20491,9 @@ class JogoView(context: Context) : View(context) {
         }
         val tratado = Bitmap.createBitmap(larguraAlvo, alturaAlvo, Bitmap.Config.ARGB_8888)
         tratado.setPixels(pixels, 0, larguraAlvo, 0, 0, larguraAlvo, alturaAlvo)
+        // Mipmap: sprite 440px desenhado a ~355px sem serrilha
+        // nem tremida em movimento (2026-12-21)
+        tratado.setHasMipMap(true)
         return tratado
     }
 
@@ -20037,16 +20523,21 @@ class JogoView(context: Context) : View(context) {
             val saida = Bitmap.createBitmap(original.width,
                 original.height, Bitmap.Config.ARGB_8888)
             val pincel = Paint()
-            pincel.isFilterBitmap = false // nearest, sem borrar
+            pincel.isFilterBitmap = true // suave, sem serrilha
             val matriz = android.graphics.ColorMatrix()
-            matriz.setSaturation(0.85f)
+            // 2026-12-21 direcao do video de referencia: bar de
+            // metal vivo com luz roxa/neon (antes dessaturado e
+            // escurecido, o palco ficava murcho atras da luta).
+            // So cor assada 1x no carregamento; arte intacta.
+            matriz.setSaturation(1.14f)
             val escurece = android.graphics.ColorMatrix(floatArrayOf(
-                0.84f, 0f, 0f, 0f, 0f, 0f, 0.84f, 0f, 0f, 0f,
-                0f, 0f, 0.92f, 0f, 6f, 0f, 0f, 0f, 1f, 0f))
+                0.97f, 0f, 0f, 0f, 7f, 0f, 0.93f, 0f, 0f, 0f,
+                0f, 0f, 1.10f, 0f, 15f, 0f, 0f, 0f, 1f, 0f))
             matriz.postConcat(escurece)
             pincel.colorFilter = ColorMatrixColorFilter(matriz)
             Canvas(saida).drawBitmap(original, 0f, 0f, pincel)
             original.recycle() // 0.28.1
+            saida.setHasMipMap(true) // reducao limpa no piso
             saida
         }
         cenariosBmp[cenario] = bmp
@@ -20196,6 +20687,9 @@ class JogoView(context: Context) : View(context) {
         salvarAoVoltarMenuPendente = false
         if (arcadeZeradas <= 0) return
         val gravou = gravarJogoSalvo()
+        LogJogo.registrar("INFO", "autosave_menu",
+            "gravou=$gravou slot=${slotAtivo + 1} " +
+            "zeradas=$arcadeZeradas")
         avisoJogoSalvo = if (gravou)
             "💾 Jogo salvo automaticamente · " +
                 "Slot ${slotAtivo + 1} · " +
@@ -20221,6 +20715,8 @@ class JogoView(context: Context) : View(context) {
      *  jogador da luta: libera, avisa e o voltar
      *  segue pra luta de onde veio. */
     private fun carregarJogoSalvo(slot: Int) {
+        LogJogo.registrar("INFO", "carregar_jogo_salvo",
+            "slot=${slot.coerceIn(0, 2) + 1}")
         slotAtivo = slot.coerceIn(0, 2)
         val zeradasSlot = slotsZeradas[slotAtivo]
         if (zeradasSlot > arcadeZeradas)
@@ -20457,6 +20953,13 @@ class JogoView(context: Context) : View(context) {
     }
 
     private fun comecarPartida(comVs: Boolean = false) {
+        LogJogo.registrar("INFO", "partida_comecou",
+            "modo=$modo formato=${formatoN}v$formatoN " +
+            "j1=${LUTADORES.getOrNull(selJogador)?.nome} " +
+            "j2=${LUTADORES.getOrNull(selCpu)?.nome} " +
+            "cenarioOpcao=$cenarioOpcao chefe=$chefeAtivo " +
+            "desafios=$desafiosAtivo " +
+            "sobrevivencia=$sobrevivenciaAtivo")
         vsPendente = comVs
         if (modo == Modo.TREINO) {
             chefeAtivo = false
@@ -34180,10 +34683,11 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     tela == Tela.ENDING) {
                     val bmpFundo = obterCenario()
                     if (bmpFundo != null) {
-                        p.isFilterBitmap = false // cenario pixel: nearest
+                        p.isFilterBitmap = true // cenario suave
                         p.colorFilter = null
+                        retTemp.set(0f, 0f, VW, VH)
                         canvas.drawBitmap(bmpFundo, null,
-                            RectF(0f, 0f, VW, VH), p)
+                            retTemp, p)
                     } else desenharGrade(canvas)
                     p.color = Color.argb(125, 5, 3, 10)
                     canvas.drawRect(0f, 0f, VW, VH, p)
@@ -34913,6 +35417,141 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     // onde a luta acontece, brilho/reflexo no chao, grade de
     // perspectiva, vinheta e faixa escura atras do HUD. O fundo
     // maior + lutador de 330px dao a sensacao de camera perto,
+    /**
+     * Luz de palco da referencia (2026-12-21), so codigo sobre
+     * os cenarios aprovados (nenhum ID novo, plateia da Usina
+     * intacta): tubos de neon roxo/magenta nas laterais com
+     * halo em camadas, luminarias quentes penduradas, reflexo
+     * vertical das luzes no piso molhado e moldura escura de
+     * primeiro plano nas bordas (profundidade de bar). Terror
+     * vai pro frio azul, Pratica pro roxo de treino, Praca pro
+     * quente de lampada com filete roxo. Sem alocacao por
+     * quadro (retTemp/caminhoTemp) e respeita flash reduzido.
+     */
+    private fun desenharLuzNeonPalco(c: Canvas) {
+        val t = tempoGlobal
+        val pulso = if (acessFlash == 0)
+            0.82f + 0.18f * sin(t * 2.6f) else 0.9f
+        var nr = 168; var ng = 85; var nb = 247 // roxo neon
+        var mr = 236; var mg = 72; var mb = 180 // magenta
+        when (cenario) {
+            3 -> { nr = 96; ng = 165; nb = 250
+                   mr = 150; mg = 120; mb = 255 }
+            4 -> { nr = 255; ng = 176; nb = 92
+                   mr = 190; mg = 110; mb = 255 }
+        }
+        p.style = Paint.Style.FILL
+        // Veu roxo/magenta da cena (a referencia e roxa; o
+        // verde do letreiro da Usina vira acento, nao a cor
+        // do palco inteiro). Terror fica frio e leve.
+        p.color = when (cenario) {
+            3 -> Color.argb(16, 70, 110, 200)
+            4 -> Color.argb(14, 150, 70, 220)
+            else -> Color.argb(30, 124, 42, 205)
+        }
+        c.drawRect(0f, 0f, VW, VH, p)
+        // Brilho magenta/roxo vindo das laterais do bar
+        for (lado in 0..1) {
+            val x = if (lado == 0) 0f else VW
+            for (k in 0..4) {
+                p.color = Color.argb(16 - k * 3,
+                    if (lado == 0) nr else mr,
+                    if (lado == 0) ng else mg,
+                    if (lado == 0) nb else mb)
+                val larg = 150f - k * 26f
+                c.drawRect(if (lado == 0) x else x - larg, 0f,
+                    if (lado == 0) x + larg else x, VH, p)
+            }
+        }
+        // Tubos verticais de neon nas duas laterais + halo
+        for (lado in 0..1) {
+            val x = if (lado == 0) 46f else VW - 46f
+            for (camada in 0..2) {
+                val larg = 26f - camada * 8f
+                p.color = Color.argb(
+                    ((34 - camada * 8) * pulso).toInt()
+                        .coerceIn(0, 255),
+                    if (lado == 0) nr else mr,
+                    if (lado == 0) ng else mg,
+                    if (lado == 0) nb else mb)
+                retTemp.set(x - larg / 2f, 96f,
+                    x + larg / 2f, CHAO - 18f)
+                c.drawRoundRect(retTemp, larg / 2f,
+                    larg / 2f, p)
+            }
+            p.color = Color.argb((210 * pulso).toInt()
+                .coerceIn(0, 255), 245, 240, 255)
+            retTemp.set(x - 2.5f, 104f, x + 2.5f, CHAO - 26f)
+            c.drawRoundRect(retTemp, 2.5f, 2.5f, p)
+            // Reflexo do tubo no piso (faixa vertical apagando)
+            for (k in 0..3) {
+                p.color = Color.argb(
+                    ((52 - k * 12) * pulso).toInt()
+                        .coerceIn(0, 255),
+                    if (lado == 0) nr else mr,
+                    if (lado == 0) ng else mg,
+                    if (lado == 0) nb else mb)
+                retTemp.set(x - 13f + k * 2f,
+                    CHAO + 8f + k * 13f,
+                    x + 13f - k * 2f, CHAO + 20f + k * 13f)
+                c.drawOval(retTemp, p)
+            }
+        }
+        // Luminarias quentes penduradas (cone de luz do bar)
+        for (i in 0..2) {
+            val x = 240f + i * 240f
+            val balanco = sin(t * 0.9f + i * 2.1f) * 5f
+            p.style = Paint.Style.STROKE; p.strokeWidth = 2.5f
+            p.color = Color.argb(150, 20, 14, 30)
+            c.drawLine(x, 0f, x + balanco, 66f, p)
+            p.style = Paint.Style.FILL
+            caminhoTemp.reset()
+            caminhoTemp.moveTo(x + balanco - 30f, 92f)
+            caminhoTemp.lineTo(x + balanco + 30f, 92f)
+            caminhoTemp.lineTo(x + balanco + 92f, CHAO - 60f)
+            caminhoTemp.lineTo(x + balanco - 92f, CHAO - 60f)
+            caminhoTemp.close()
+            p.color = Color.argb((20 * pulso).toInt()
+                .coerceIn(0, 255), 255, 205, 130)
+            c.drawPath(caminhoTemp, p)
+            p.color = Color.rgb(38, 28, 52)
+            caminhoTemp.reset()
+            caminhoTemp.moveTo(x + balanco - 24f, 92f)
+            caminhoTemp.lineTo(x + balanco + 24f, 92f)
+            caminhoTemp.lineTo(x + balanco + 12f, 64f)
+            caminhoTemp.lineTo(x + balanco - 12f, 64f)
+            caminhoTemp.close()
+            c.drawPath(caminhoTemp, p)
+            p.color = Color.argb((225 * pulso).toInt()
+                .coerceIn(0, 255), 255, 224, 160)
+            c.drawCircle(x + balanco, 94f, 7f, p)
+            p.color = Color.argb((60 * pulso).toInt()
+                .coerceIn(0, 255), 255, 205, 130)
+            c.drawCircle(x + balanco, 94f, 17f, p)
+        }
+        // Filete de neon roxo rente ao piso (linha do palco)
+        p.color = Color.argb((120 * pulso).toInt()
+            .coerceIn(0, 255), nr, ng, nb)
+        c.drawRect(0f, CHAO + 13f, VW, CHAO + 16f, p)
+        p.color = Color.argb((46 * pulso).toInt()
+            .coerceIn(0, 255), mr, mg, mb)
+        c.drawRect(0f, CHAO + 16f, VW, CHAO + 24f, p)
+        // Moldura de primeiro plano: pilares escuros nas
+        // bordas (quem assiste de dentro do bar)
+        for (lado in 0..1) {
+            val x0 = if (lado == 0) 0f else VW - 26f
+            p.color = Color.argb(168, 6, 3, 14)
+            c.drawRect(x0, 0f, x0 + 26f, VH, p)
+            p.color = Color.argb((90 * pulso).toInt()
+                .coerceIn(0, 255),
+                if (lado == 0) nr else mr,
+                if (lado == 0) ng else mg,
+                if (lado == 0) nb else mb)
+            c.drawRect(if (lado == 0) 26f else VW - 29f, 0f,
+                if (lado == 0) 29f else VW - 26f, VH, p)
+        }
+    }
+
     // tipo video de luta 2D. (0.9.32: parallax leve, zoom 3%.)
     private fun desenharCenario(c: Canvas) {
         val bmp = obterCenario()
@@ -34921,10 +35560,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             p.colorFilter = null
             val meio = if (this::j1.isInitialized &&
                 this::j2.isInitialized) (j1.x + j2.x) / 2f else 480f
-            // Parallax base quantizado em 3px (pixel firme);
-            // cada camada da Usina multiplica este dx (0.23.0)
-            val dx = (((480f - meio) * 0.10f).coerceIn(-34f, 34f)
-                / 3f).roundToInt() * 3f
+            // Parallax base suave subpixel (2026-12-21: o
+            // degrau de 3px fazia o fundo andar aos trancos
+            // atras dos lutadores); camadas multiplicam o dx
+            val dx = ((480f - meio) * 0.10f).coerceIn(-34f, 34f)
             // Zoom 1,12x: 960x540 -> 1075x605, piso da imagem
             // (y=452) ancorado em CHAO=468: topo = 468-452*1,12
             retTemp.set(-58f + dx, -38f, VW + 58f + dx, VH + 27f)
@@ -34993,7 +35632,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 3 -> for (i in 0 until 10) {
                     val x = ((i * 173f + tempoGlobal * 26f) % (VW + 240f)) - 120f
                     p.color = Color.argb(30, 180, 200, 230)
-                    c.drawOval(RectF(x, CHAO - 52f - (i % 3) * 16f, x + 240f, CHAO + 8f), p)
+                    retTemp.set(x, CHAO - 52f - (i % 3) * 16f,
+                        x + 240f, CHAO + 8f)
+                    c.drawOval(retTemp, p)
                 }
                 2 -> desenharUsinaViva(c, dx) // plateia/neon/radiacao (0.15.0)
                 4 -> desenharPracaViva(c, dx) // cordoes/fonte/vagalumes (0.80.0)
@@ -35010,8 +35651,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             val meio = if (this::j1.isInitialized &&
                 this::j2.isInitialized) (j1.x + j2.x) / 2f
                 else 480f
-            val dx = (((480f - meio) * 0.10f)
-                .coerceIn(-34f, 34f) / 3f).roundToInt() * 3f
+            val dx = ((480f - meio) * 0.10f)
+                .coerceIn(-34f, 34f)
             desenharPracaLuta(c, dx)
             if (gradVeuPalco == null) gradVeuPalco =
                 android.graphics.RadialGradient(
@@ -35030,6 +35671,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         } else {
             when (cenario) { 2 -> desenharBar(c); 3 -> desenharTerror(c); else -> desenharGrade(c) }
         }
+        desenharLuzNeonPalco(c)
         // Vinheta: bordas escurecem, centro da luta acende
         if (gradVinheta == null) gradVinheta =
             android.graphics.RadialGradient(480f, 285f, 560f,
@@ -35851,6 +36493,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
 
     /** Troca de tela do fluxo arcade, zerando os relogios. */
     private fun irPara(nova: Tela) {
+        if (nova != tela)
+            LogJogo.registrar("INFO", "tela",
+                "$tela -> $nova modo=$modo")
         // 0.153.0 voltou ao menu principal depois do
         // final: salva automaticamente (toda vez)
         if (nova == Tela.MENU)
@@ -36809,7 +37454,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     }
                 }
             }
-        } catch (e: Exception) { recordes.clear() }
+        } catch (e: Throwable) {
+            LogJogo.erro("recordes_falhou", e)
+            recordes.clear() }
         if (recordes.isEmpty()) recordes.addAll(recordesPadrao())
         recordes.sortByDescending { it.pontos }
         while (recordes.size > 10) recordes.removeAt(recordes.size - 1)
@@ -39146,10 +39793,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     /** Nome grande com contorno colorido, como na referencia. */
     private fun textoContornoSelecao(c: Canvas, s: String, x: Float, y: Float,
                                      tam: Float, cor: Int, contorno: Int) {
-        for ((dx, dy) in listOf(-2f to 0f, 2f to 0f, 0f to -2f, 0f to 2f,
-                -2f to -2f, 2f to -2f, -2f to 2f, 2f to 2f)) {
-            texto(c, s, x + dx, y + dy, tam, contorno)
-        }
+        for (k in deslocContornoX.indices)
+            texto(c, s, x + deslocContornoX[k],
+                y + deslocContornoY[k], tam, contorno)
         texto(c, s, x, y, tam, cor)
     }
 
@@ -40168,18 +40814,32 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             val altura = ALTURA_LUTADOR * r.def.alturaEscala * fatorPose(r.pose)
             val largura = altura * bmp.width / bmp.height *
                 r.def.larguraEscala // proporcao do Darkness
-            p.isFilterBitmap = false
-            p.colorFilter = ColorMatrixColorFilter(ColorMatrix(floatArrayOf(
-                0f, 0f, 0f, 0f, Color.red(r.def.aura).toFloat(),
-                0f, 0f, 0f, 0f, Color.green(r.def.aura).toFloat(),
-                0f, 0f, 0f, 0f, Color.blue(r.def.aura).toFloat(),
-                0f, 0f, 0f, movimentoPers(r.def).rastroAlfa * frac, 0f)))
+            p.isFilterBitmap = true
+            // Filtro do rastro em cache por cor+alfa em degraus
+            // (2026-12-21: ColorMatrix novo por rastro/quadro)
+            val alfaRastro = movimentoPers(r.def).rastroAlfa * frac
+            val chaveRastro = (r.def.aura.toLong() shl 8) +
+                (alfaRastro * 32f).toInt().coerceIn(0, 32)
+            if (filtroRastroCache == null ||
+                    filtroRastroChave != chaveRastro) {
+                filtroRastroChave = chaveRastro
+                filtroRastroCache = ColorMatrixColorFilter(
+                    ColorMatrix(floatArrayOf(
+                        0f, 0f, 0f, 0f,
+                        Color.red(r.def.aura).toFloat(),
+                        0f, 0f, 0f, 0f,
+                        Color.green(r.def.aura).toFloat(),
+                        0f, 0f, 0f, 0f,
+                        Color.blue(r.def.aura).toFloat(),
+                        0f, 0f, 0f, alfaRastro, 0f)))
+            }
+            p.colorFilter = filtroRastroCache
             c.save()
             c.translate(r.x, r.baseY)
             c.scale(r.virado.toFloat(), 1f)
             c.rotate(8f) // tronco inclinado pra frente, igual corrida
-            c.drawBitmap(bmp, null,
-                RectF(-largura / 2f, -altura, largura / 2f, 0f), p)
+            retTemp.set(-largura / 2f, -altura, largura / 2f, 0f)
+            c.drawBitmap(bmp, null, retTemp, p)
             c.restore()
         }
         p.colorFilter = null
@@ -40218,8 +40878,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             for (i in 0 until 6) {
                 val x = ((i * 211f + t * 34f) % (VW + 320f)) - 160f
                 p.color = Color.argb(26, 180, 200, 230)
-                c.drawOval(RectF(x, CHAO - 30f - (i % 3) * 12f,
-                    x + 300f, CHAO + 26f), p)
+                retTemp.set(x, CHAO - 30f - (i % 3) * 12f,
+                    x + 300f, CHAO + 26f)
+                c.drawOval(retTemp, p)
             }
         }
         if (frente && cenario == 2) {
@@ -40230,10 +40891,11 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     else VW - 40f - i * 26f
                 p.color = Color.argb((40 * (1f - ciclo)).toInt(),
                     255, 200, 150)
-                c.drawOval(RectF(x - 34f - ciclo * 30f,
+                retTemp.set(x - 34f - ciclo * 30f,
                     CHAO - 60f - ciclo * 300f,
                     x + 34f + ciclo * 30f,
-                    CHAO - ciclo * 300f), p)
+                    CHAO - ciclo * 300f)
+                c.drawOval(retTemp, p)
             }
         }
     }
@@ -40249,24 +40911,61 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
 
     private fun desenharMarcadorEspelho(c: Canvas) {
         if (!espelhoNaTela()) return
-        for ((i, l) in listOf(j1, j2).withIndex()) {
+        for (i in 0..1) {
+            val l = if (i == 0) j1 else j2
             if (superSumido(l)) continue
-            val cx = l.x.coerceIn(42f, 918f)
+            val cx = xVisual(l).coerceIn(42f, 918f)
             val cor = if (i == 0) Color.rgb(56, 189, 248)
                 else Color.rgb(248, 113, 113)
-            val tri = Path()
-            tri.moveTo(cx - 9f, CHAO + 6f)
-            tri.lineTo(cx + 9f, CHAO + 6f)
-            tri.lineTo(cx, CHAO - 4f)
-            tri.close()
+            caminhoTemp.reset()
+            caminhoTemp.moveTo(cx - 9f, CHAO + 6f)
+            caminhoTemp.lineTo(cx + 9f, CHAO + 6f)
+            caminhoTemp.lineTo(cx, CHAO - 4f)
+            caminhoTemp.close()
             p.style = Paint.Style.FILL; p.color = cor
-            c.drawPath(tri, p)
-            caixa(c, RectF(cx - 26f, CHAO + 6f,
-                cx + 26f, CHAO + 32f),
-                Color.argb(215, 8, 2, 20), cor, 8f)
+            c.drawPath(caminhoTemp, p)
+            retTemp.set(cx - 26f, CHAO + 6f,
+                cx + 26f, CHAO + 32f)
+            caixa(c, retTemp, Color.argb(215, 8, 2, 20), cor, 8f)
             texto(c, if (i == 0) "J1" else "J2", cx,
                 CHAO + 26f, 19f, cor)
         }
+    }
+
+    /** Sombra de contato que encolhe/clareia com a altura do
+     *  pulo, gradiente unitario em cache escalado no desenho
+     *  (2026-12-21: antes RadialGradient+RectF+listOf novos
+     *  por lutador a cada quadro). Posicao visual interpolada. */
+    private fun desenharSombraContato(c: Canvas, l: Lutador) {
+        if (superSumido(l)) return // 0.69.0 sumiu
+        val xv = xVisual(l)
+        val alt = min(1f, yVisual(l) / 260f)
+        val contato = if (l.puloPreT > 0f ||
+            l.pousoT > 0f) 1.12f else 1f
+        val larg = 88f * (1f - alt * 0.52f) * contato *
+            l.def.alturaEscala
+        if (gradSombraContato == null) gradSombraContato =
+            android.graphics.RadialGradient(0f, 0f, 1f,
+                intArrayOf(Color.argb(255, 0, 0, 0),
+                    Color.argb(140, 0, 0, 0),
+                    Color.argb(0, 0, 0, 0)),
+                floatArrayOf(0f, 0.55f, 1f),
+                android.graphics.Shader.TileMode.CLAMP)
+        c.save()
+        c.translate(xv, CHAO + 3f)
+        c.scale(larg, larg * 0.16f)
+        p.shader = gradSombraContato
+        p.alpha = (168 - alt * 118).toInt().coerceIn(0, 255)
+        c.drawCircle(0f, 0f, 1f, p)
+        c.restore()
+        p.shader = null
+        p.alpha = 255
+        p.color = Color.argb((20 - alt * 14).toInt()
+            .coerceAtLeast(0), Color.red(l.def.aura),
+            Color.green(l.def.aura), Color.blue(l.def.aura))
+        retTemp.set(xv - larg * 1.35f, CHAO - 10f,
+            xv + larg * 1.35f, CHAO + 16f)
+        c.drawOval(retTemp, p)
     }
 
     private fun desenharLuta(c: Canvas) {
@@ -40277,8 +40976,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // HUD/controles ficam fora da camera (depois do restore).
         // Suavizacao mora no atualizar() (0.23.0); aqui so o
         // offset horizontal quantizado em 3px (pixel firme)
-        val camOffX = ((cameraMeio - 480f) * 0.62f / 3f)
-            .roundToInt() * 3f
+        // Camera subpixel interpolada (2026-12-21: sem o
+        // degrau de 3px que fazia o palco pular atras da luta)
+        val camOffX = (cameraVisual() - 480f) * 0.62f
         c.save()
         c.translate(-camOffX, 0f)
         desenharCenario(c)
@@ -40287,39 +40987,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // (centro escuro -> borda transparente, sem oval duro),
         // encolhendo e clareando conforme a altura do pulo;
         // pocao de luz da aura bem discreta por baixo.
-        for (l in listOf(j1, j2)) {
-            if (superSumido(l)) continue // 0.69.0 sumiu
-            val alt = min(1f, l.y / 260f)
-            val contato = if (l.puloPreT > 0f || l.pousoT > 0f) 1.12f else 1f
-            val larg = 88f * (1f - alt * 0.52f) * contato *
-                l.def.alturaEscala
-            val alfaCentro = (168 - alt * 118).toInt()
-            c.save()
-            c.translate(l.x, CHAO + 3f)
-            c.scale(1f, 0.16f)
-            p.shader = android.graphics.RadialGradient(
-                0f, 0f, larg,
-                intArrayOf(
-                    Color.argb(alfaCentro, 0, 0, 0),
-                    Color.argb((alfaCentro * 0.55f).toInt(), 0, 0, 0),
-                    Color.argb(0, 0, 0, 0)),
-                floatArrayOf(0f, 0.55f, 1f),
-                android.graphics.Shader.TileMode.CLAMP)
-            c.drawCircle(0f, 0f, larg, p)
-            c.restore()
-            p.shader = null
-            p.color = Color.argb((20 - alt * 14).toInt().coerceAtLeast(0),
-                Color.red(l.def.aura), Color.green(l.def.aura),
-                Color.blue(l.def.aura))
-            c.drawOval(RectF(l.x - larg * 1.35f, CHAO - 10f,
-                l.x + larg * 1.35f, CHAO + 16f), p)
-        }
+        desenharSombraContato(c, j1)
+        desenharSombraContato(c, j2)
         desenharEfeitos(c, 0)
         desenharRastros(c)
-        desenharLutador(c, j2, j2.x, CHAO - j2.y, j2.virado, 1f,
-            reflexo = true)
-        desenharLutador(c, j1, j1.x, CHAO - j1.y, j1.virado, 1f,
-            reflexo = true)
+        desenharLutador(c, j2, xVisual(j2),
+            CHAO - yVisual(j2), j2.virado, 1f, reflexo = true)
+        desenharLutador(c, j1, xVisual(j1),
+            CHAO - yVisual(j1), j1.virado, 1f, reflexo = true)
         desenharMarcadorEspelho(c) // 0.86.0 selo J1/J2
         desenharEfeitos(c, 1)
         // Projeteis: so o Punho Sismico do Batuta (0.30.1);
@@ -40334,17 +41009,19 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 // Nota da rima/beat: cabeca oval, haste e bandeira
                 p.color = Color.rgb(250, 204, 21)
                 c.save(); c.rotate(-18f * dir, pr.x, cy)
-                c.drawOval(RectF(pr.x - 20f, cy - 5f, pr.x + 17f, cy + 18f), p)
+                retTemp.set(pr.x - 20f, cy - 5f,
+                    pr.x + 17f, cy + 18f)
+                c.drawOval(retTemp, p)
                 c.restore()
                 p.style = Paint.Style.STROKE; p.strokeWidth = 5f
                 p.color = Color.rgb(56, 189, 248)
                 c.drawLine(pr.x + dir * 11f, cy + 2f, pr.x + dir * 11f, cy - 34f, p)
-                val bandeira = Path()
-                bandeira.moveTo(pr.x + dir * 11f, cy - 34f)
-                bandeira.quadTo(pr.x + dir * 30f, cy - 28f, pr.x + dir * 26f, cy - 12f)
-                bandeira.quadTo(pr.x + dir * 20f, cy - 20f, pr.x + dir * 11f, cy - 20f)
+                caminhoTemp.reset()
+                caminhoTemp.moveTo(pr.x + dir * 11f, cy - 34f)
+                caminhoTemp.quadTo(pr.x + dir * 30f, cy - 28f, pr.x + dir * 26f, cy - 12f)
+                caminhoTemp.quadTo(pr.x + dir * 20f, cy - 20f, pr.x + dir * 11f, cy - 20f)
                 p.style = Paint.Style.FILL
-                c.drawPath(bandeira, p)
+                c.drawPath(caminhoTemp, p)
             } else if (pr.raioCibernetico) {
                 // Raio cibernetico: descarga eletrica em zigue-zague,
                 // nucleo branco e halo azul/ciano (nada de janela/erro)
@@ -40352,20 +41029,20 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 val tremula = (Random.nextFloat() - 0.5f) * 10f
                 p.color = Color.argb(90, 34, 211, 238)
                 c.drawCircle(pr.x, cy, 44f, p)
-                val raio = Path()
-                raio.moveTo(pr.x - dir * 38f, cy + 14f + tremula)
-                raio.lineTo(pr.x - dir * 12f, cy - 6f - tremula)
-                raio.lineTo(pr.x + dir * 2f, cy + 8f)
-                raio.lineTo(pr.x + dir * 20f, cy - 18f + tremula)
-                raio.lineTo(pr.x + dir * 40f, cy - 2f)
+                caminhoTemp.reset()
+                caminhoTemp.moveTo(pr.x - dir * 38f, cy + 14f + tremula)
+                caminhoTemp.lineTo(pr.x - dir * 12f, cy - 6f - tremula)
+                caminhoTemp.lineTo(pr.x + dir * 2f, cy + 8f)
+                caminhoTemp.lineTo(pr.x + dir * 20f, cy - 18f + tremula)
+                caminhoTemp.lineTo(pr.x + dir * 40f, cy - 2f)
                 p.style = Paint.Style.STROKE
                 p.strokeCap = Paint.Cap.ROUND
                 p.strokeWidth = 11f; p.color = Color.rgb(37, 99, 235)
-                c.drawPath(raio, p)
+                c.drawPath(caminhoTemp, p)
                 p.strokeWidth = 6f; p.color = Color.rgb(34, 211, 238)
-                c.drawPath(raio, p)
+                c.drawPath(caminhoTemp, p)
                 p.strokeWidth = 2.5f; p.color = Color.WHITE
-                c.drawPath(raio, p)
+                c.drawPath(caminhoTemp, p)
                 // Raminhos eletricos pra cima/baixo
                 p.strokeWidth = 3f; p.color = Color.rgb(125, 211, 252)
                 c.drawLine(pr.x - dir * 6f, cy - 2f, pr.x + dir * 6f, cy - 26f, p)
@@ -40393,18 +41070,18 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     c.translate(fx, fy)
                     c.rotate(faseF * 480f * dir + i * 71f)
                     val comp = 17f
-                    val folha = Path()
-                    folha.moveTo(comp, 0f)
-                    folha.quadTo(0f, -comp * 0.42f,
+                    caminhoTemp.reset()
+                    caminhoTemp.moveTo(comp, 0f)
+                    caminhoTemp.quadTo(0f, -comp * 0.42f,
                         -comp, 0f)
-                    folha.quadTo(0f, comp * 0.42f,
+                    caminhoTemp.quadTo(0f, comp * 0.42f,
                         comp, 0f)
-                    folha.close()
+                    caminhoTemp.close()
                     p.style = Paint.Style.FILL
                     p.color = if (i % 2 == 0)
                         Color.rgb(74, 222, 128)
                         else Color.rgb(34, 197, 94)
-                    c.drawPath(folha, p)
+                    c.drawPath(caminhoTemp, p)
                     p.style = Paint.Style.STROKE
                     p.strokeWidth = 2f
                     p.color = Color.rgb(220, 252, 231)
@@ -40434,16 +41111,17 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     p.strokeWidth = (7f - k * 1.6f) * escProj
                     p.color = Color.argb(235 - k * 55,
                         249, 115 - k * 22, 22)
-                    val arco = RectF(pr.x - raio, cy - raio,
+                    retTemp.set(pr.x - raio, cy - raio,
                         pr.x + raio, cy + raio)
-                    c.drawArc(arco, if (dir > 0) -58f else 122f,
+                    c.drawArc(retTemp, if (dir > 0) -58f else 122f,
                         116f, false, p)
                 }
                 p.style = Paint.Style.FILL
                 p.color = Color.rgb(255, 220, 130)
-                c.drawOval(RectF(pr.x - 13f * escProj,
+                retTemp.set(pr.x - 13f * escProj,
                     cy - 7f * escProj, pr.x + 13f * escProj,
-                    cy + 7f * escProj), p)
+                    cy + 7f * escProj)
+                c.drawOval(retTemp, p)
             }
         }
         // Particulas (0.25.0): riscos alongados na direcao da
@@ -40485,15 +41163,18 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             val pulsoVida = if (acessFlash == 0)
                 0.5f + 0.5f * sin(tempoGlobal * 5.2f)
                 else 0.25f
-            val vinhetaVida = android.graphics.RadialGradient(
-                480f, 270f, 540f, Color.argb(0, 180, 0, 0),
-                Color.argb(((52 + pulsoVida * 46) *
-                    if (acessFlash == 2) 0.45f else 1f)
-                    .toInt(), 180, 0, 0),
-                android.graphics.Shader.TileMode.CLAMP)
-            p.shader = vinhetaVida
+            if (gradVinhetaVida == null) gradVinhetaVida =
+                android.graphics.RadialGradient(
+                    480f, 270f, 540f, Color.argb(0, 180, 0, 0),
+                    Color.argb(255, 180, 0, 0),
+                    android.graphics.Shader.TileMode.CLAMP)
+            p.shader = gradVinhetaVida
+            p.alpha = ((52 + pulsoVida * 46) *
+                if (acessFlash == 2) 0.45f else 1f)
+                .toInt().coerceIn(0, 255)
             c.drawRect(0f, 0f, VW, VH, p)
             p.shader = null
+            p.alpha = 255
         }
         // 0.69.0 CONGELADA do super: escurece a cena,
         // faixas diagonais e o nome do golpe em painel
@@ -41507,6 +42188,28 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             Color.rgb(5, 46, 22))
     }
 
+    /** Combo GRANDE em pt-BR (2026-12-21, direcao do video:
+     *  contador enorme inclinado com pop a cada acerto, sem
+     *  cobrir retrato/nome/timer; nos Desafios vai pra direita
+     *  e no formato de times desce abaixo dos chips). A frase
+     *  falada continua "Combinação de N golpes!". */
+    private fun desenharComboGrande(c: Canvas) {
+        val cx = if (comboLado == 0 && !desafiosAtivo)
+            196f else 764f
+        val topo = if (ehEliminacao()) 238f else 196f
+        val pop = (comboPopT / 0.18f).coerceIn(0f, 1f)
+        val escalaPop = 1f + 0.22f * pop * pop
+        c.save()
+        c.translate(cx, topo)
+        c.skew(-0.16f, 0f) // inclinacao de arcade
+        c.scale(escalaPop, escalaPop)
+        textoContornoSelecao(c, "COMBINAÇÃO DE", 0f, 0f, 30f,
+            Color.WHITE, Color.rgb(120, 40, 0))
+        textoContornoSelecao(c, "$comboHits GOLPES!", 0f, 52f,
+            54f, Color.rgb(250, 204, 21), Color.rgb(153, 27, 27))
+        c.restore()
+    }
+
     private fun desenharHud(c: Canvas) {
         // HUD estilo KOF 2002 (0.9.32): barras inclinadas com
         // moldura metalica frente a frente, timer grande no meio,
@@ -41527,16 +42230,16 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         barraTontura(c, j1, esquerda = true)
         barraTontura(c, j2, esquerda = false)
         // Timer central grande, moldura metalica dourada
-        val rTimer = RectF(436f, 8f, 524f, 82f)
         p.color = Color.argb(150, 0, 0, 0)
-        c.drawRoundRect(RectF(rTimer.left + 3f, rTimer.top + 4f,
-            rTimer.right + 3f, rTimer.bottom + 4f), 10f, 10f, p)
-        caixa(c, rTimer, Color.argb(235, 8, 6, 20),
+        retTemp2.set(439f, 12f, 527f, 86f)
+        c.drawRoundRect(retTemp2, 10f, 10f, p)
+        retTemp.set(436f, 8f, 524f, 82f)
+        caixa(c, retTemp, Color.argb(235, 8, 6, 20),
             Color.rgb(250, 204, 21), 10f)
         p.style = Paint.Style.STROKE; p.strokeWidth = 2f
         p.color = Color.rgb(120, 90, 30)
-        c.drawRoundRect(RectF(rTimer.left + 5f, rTimer.top + 5f,
-            rTimer.right - 5f, rTimer.bottom - 5f), 7f, 7f, p)
+        retTemp2.set(441f, 13f, 519f, 77f)
+        c.drawRoundRect(retTemp2, 7f, 7f, p)
         p.style = Paint.Style.FILL
         val tempoTxt = if (tempoInfinito()) "∞"
             else max(0, ceil(timer).toInt()).toString() // 0.27.0: nao mostra 61
@@ -41564,15 +42267,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // 0.161.1 narrador e o contador (paridade
         // 3DS 0.154.0/R36S 2.36.0): sem o "N ACERTOS!"
         // grande duplicando a frase embaixo
-        if (comboHits >= 2 && comboT > 0f) textoContornoSelecao(c,
-            textoNarradorCombo(),
-            // 0.73.0 nos Desafios o painel ocupa a
-            // esquerda: contador vai pra direita
-            if (comboLado == 0 && !desafiosAtivo)
-                200f else 760f,
-            if (ehEliminacao()) 216f else 172f,
-            28f + 8f * (comboPopT / 0.18f).coerceIn(0f, 1f),
-            Color.rgb(250, 204, 21), Color.rgb(120, 40, 0))
+        if (comboHits >= 2 && comboT > 0f) desenharComboGrande(c)
         if (comboTextoT > 0f) texto(c, "COMBO SOCO-SOCO-CHUTE +4!", 480f, 166f, 28f, Color.rgb(216,180,254))
         // 0.74.0 HUD do TREINO PROFISSIONAL: boneco
         // atual no centro, dano do combo + recorde
@@ -41657,11 +42352,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             silhueta = j2.assombrado, chefe = j2.assombrado,
             corMoldura = Color.rgb(248, 113, 113))
         // Nome com contorno preto grosso, leitura de arcade
-        for ((dx, dy) in listOf(-2f to 0f, 2f to 0f, 0f to -2f,
-                0f to 2f, -2f to -2f, 2f to 2f)) {
-            texto(c, nomeExibido(j1), 114f + dx, 100f + dy, 30f,
+        for (k in deslocContornoX.indices) {
+            texto(c, nomeExibido(j1),
+                114f + deslocContornoX[k],
+                100f + deslocContornoY[k], 30f,
                 Color.BLACK, Paint.Align.LEFT)
-            texto(c, nomeExibido(j2), 846f + dx, 100f + dy, 30f,
+            texto(c, nomeExibido(j2),
+                846f + deslocContornoX[k],
+                100f + deslocContornoY[k], 30f,
                 Color.BLACK, Paint.Align.RIGHT)
         }
         texto(c, nomeExibido(j1), 114f, 100f, 30f, Color.WHITE,
@@ -41679,17 +42377,19 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             for ((cx, venceu) in listOf(398f + i * 28f to
                     (j1.vitorias > i),
                     562f - i * 28f to (j2.vitorias > i))) {
-                val losango = Path()
-                losango.moveTo(cx, 76f); losango.lineTo(cx + 11f, 88f)
-                losango.lineTo(cx, 100f); losango.lineTo(cx - 11f, 88f)
-                losango.close()
+                caminhoTemp.reset()
+                caminhoTemp.moveTo(cx, 76f)
+                caminhoTemp.lineTo(cx + 11f, 88f)
+                caminhoTemp.lineTo(cx, 100f)
+                caminhoTemp.lineTo(cx - 11f, 88f)
+                caminhoTemp.close()
                 p.color = if (venceu) Color.rgb(250, 204, 21)
                     else Color.argb(90, 20, 16, 36)
-                c.drawPath(losango, p)
+                c.drawPath(caminhoTemp, p)
                 p.style = Paint.Style.STROKE; p.strokeWidth = 2f
                 p.color = if (venceu) Color.WHITE
                     else Color.argb(160, 255, 255, 255)
-                c.drawPath(losango, p)
+                c.drawPath(caminhoTemp, p)
                 p.style = Paint.Style.FILL
             }
         }
@@ -44424,8 +45124,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val piscando = acessFlash == 0 &&
             (l.flashImpactoT > 0f ||
             (l.piscar > 0f && (tempoGlobal * 28f).toInt() % 2 == 0))
-        p.isFilterBitmap = false // nearest (como na v22 aprovada)
-val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
+        // Filtro suave + mipmap (2026-12-21): o nearest fazia
+        // o lutador serrilhar/tremeluzir andando; a arte e a
+        // mesma, so a reducao fica limpa igual a referencia
+        p.isFilterBitmap = true
+        retDestinoSprite.set(-largura / 2f, -altura,
+            largura / 2f, 0f)
+        val destino = retDestinoSprite
         // 0.67.0 MORPH/FANTASMA dos cortes especiais,
         // desenhado em coordenada do mundo ANTES do
         // corpo atual (que entra opaco por cima):
@@ -44910,18 +45615,21 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                         l.fasePasso * 12.566f * ritmoFaixa
                     else -> t * pers.idleFreq * 2.2f * ritmoFaixa
                 }
-                val faixas = 18
+                // 10 faixas (antes 18 desenhos por lutador a
+                // cada quadro) com retangulos reutilizados:
+                // mesmo balanco de cabelo/roupa, metade do
+                // custo de desenho no aparelho fraco
+                val faixas = 10
                 val altSrc = bmp.height / faixas
                 val altDst = (destino.bottom - destino.top) / faixas
                 for (f in 0 until faixas) {
-                    // f=0..4 topo/rosto TRAVADO (peso 0),
-                    // meio com atraso maximo, ultima faixa
-                    // (pes) ancorada pelo seno chegando a 0
-                    val peso = if (f < 5) 0f else
-                        sin(3.14159f * (f - 4).toFloat() /
-                            (faixas - 5))
+                    // topo/rosto TRAVADO (peso 0), meio com
+                    // atraso maximo, pes ancorados (seno -> 0)
+                    val peso = if (f < 2) 0f else
+                        sin(3.14159f * (f - 1).toFloat() /
+                            (faixas - 2))
                     val dxFaixa = sin(faseFaixa -
-                        f * 0.26f) * ampFaixa * peso * peso
+                        f * 0.42f) * ampFaixa * peso * peso
                     val srcTopo = max(0, f * altSrc - 1)
                     val srcBase = min(bmp.height,
                         (f + 1) * altSrc + 1)
@@ -44929,10 +45637,10 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
                         altDst / altSrc
                     val dstBase = destino.top + (f + 1) * altDst +
                         altDst / altSrc
-                    c.drawBitmap(bmp,
-                        Rect(0, srcTopo, bmp.width, srcBase),
-                        RectF(destino.left + dxFaixa, dstTopo,
-                            destino.right + dxFaixa, dstBase), p)
+                    srcTemp.set(0, srcTopo, bmp.width, srcBase)
+                    retTemp.set(destino.left + dxFaixa, dstTopo,
+                        destino.right + dxFaixa, dstBase)
+                    c.drawBitmap(bmp, srcTemp, retTemp, p)
                 }
             }
         }
@@ -45764,6 +46472,11 @@ val destino = RectF(-largura / 2f, -altura, largura / 2f, 0f)
     }
 
     private fun apertar(nome: String) {
+        // Funcionalidade usada (sem texto digitado/IP):
+        // da pra reconstruir o caminho do jogador no log
+        if (!nome.startsWith("ini"))
+            LogJogo.registrar("INFO", "botao",
+                "tela=$tela botao=$nome")
         when (tela) {
             Tela.SPLASH -> if (tempoTela > 0.25f) {
                 somMenu("confirmar")
