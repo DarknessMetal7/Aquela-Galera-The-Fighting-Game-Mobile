@@ -87,11 +87,9 @@ import java.io.BufferedWriter
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
-import java.io.PrintWriter
 import java.io.StringWriter
 import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 import java.io.OutputStreamWriter
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
