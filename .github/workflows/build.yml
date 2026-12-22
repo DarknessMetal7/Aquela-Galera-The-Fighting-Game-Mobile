@@ -1,4 +1,4 @@
-# Aquela Galera - The Fighting Game — Mobile 0.161.2 (code 222)
+# Aquela Galera - The Fighting Game — Mobile 0.163.0 (code 226)
 name: Build APK debug
 
 on:
@@ -24,19 +24,30 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      # Sprites em 7 zips por personagem (65 PNGs cada, 455 no total,
-      # uma skin so): extrai pra app/src/main/assets/ antes de compilar
-      # e confere a contagem. Cenarios e logo vao soltos no repositorio.
+      # Sprites em zips por personagem PARTIDOS em partes de ate
+      # ~12 MB (tools/sprites-<lutador>-parte<N>.zip): os zips inteiros
+      # dos 7 originais passaram de 25 MB e nao sobem pela web.
+      # Darkness 262 PNGs, variantes 2026-12-22 em todos, 2577 no
+      # total, uma skin so; os 5 novos seguem com arte provisoria nao
+      # aprovada. Extrai pra app/src/main/assets/ antes de compilar e
+      # confere a contagem. Cenarios e logo vao soltos no repositorio.
+      # NAO usar tools/sprites-<lutador>.zip (inteiro, >25 MB, so local).
       - name: Extrair sprites
         run: |
           mkdir -p app/src/main/assets
-          for c in guigo rodolpho nuscas alex piu mushi sombra; do
-            unzip -o "tools/sprites-$c.zip" -d app/src/main/assets
+          partes=$(ls tools/sprites-*-parte*.zip | wc -l)
+          echo "Partes de sprites: $partes (esperado: 28)"
+          if [ "$partes" -ne 28 ]; then
+            echo "::error::Numero de partes errado: $partes, esperado 28"
+            exit 1
+          fi
+          for z in tools/sprites-*-parte*.zip; do
+            unzip -o -q "$z" -d app/src/main/assets
           done
           total=$(find app/src/main/assets/sprites -name '*.png' | wc -l)
-          echo "Sprites extraidos: $total (esperado: 455)"
-          if [ "$total" -ne 455 ]; then
-            echo "::error::Contagem de sprites errada: $total, esperado 455"
+          echo "Sprites extraidos: $total (esperado: 2577)"
+          if [ "$total" -ne 2577 ]; then
+            echo "::error::Contagem de sprites errada: $total, esperado 2577"
             exit 1
           fi
           for f in cenarios/bar.png cenarios/terror.png cenarios/treino.png logo.png; do
