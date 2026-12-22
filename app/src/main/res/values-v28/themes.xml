@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 9+ (API 28): igual ao tema base, mais o
+         recorte da camera (notch/furo) nas bordas curtas,
+         pra janela ocupar a tela inteira em paisagem sem
+         faixa do sistema. A area de jogo 960x540 segue
+         centrada e inteira; o fundo estendido cobre as
+         laterais. aplicarTelaCheia reforca em codigo. -->
+    <style name="Theme.GuigoFighters" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0B0614</item>
+        <item name="android:statusBarColor">#0B0614</item>
+        <item name="android:navigationBarColor">#0B0614</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>
