@@ -5798,6 +5798,11 @@ class MainActivity : Activity() {
         }
         if (Build.VERSION.SDK_INT >= 30) {
             window.setDecorFitsSystemWindows(false)
+            // 2026-12-22 comprovacao: no onCreate o decor
+            // ainda nao existe e getInsetsController da
+            // NPE (ERRO no log toda abertura); tocar o
+            // decorView instala o decor antes.
+            window.decorView
             window.insetsController?.let { controlador ->
                 controlador.hide(WindowInsets.Type.systemBars())
                 controlador.systemBarsBehavior =
@@ -21254,7 +21259,12 @@ class JogoView(context: Context) : View(context) {
         if (!salvarAoVoltarMenuPendente) return
         salvarAoVoltarMenuPendente = false
         if (arcadeZeradas <= 0) return
-        val gravou = gravarJogoSalvo()
+        // 2026-12-22 comprovacao Arcade: commit pode
+        // falhar uma vez de forma transitoria (prefs ja
+        // atualizadas, disco nao) -- tenta a 2a vez antes
+        // de avisar que nao conseguiu salvar.
+        var gravou = gravarJogoSalvo()
+        if (!gravou) gravou = gravarJogoSalvo()
         LogJogo.registrar("INFO", "autosave_menu",
             "gravou=$gravou slot=${slotAtivo + 1} " +
             "zeradas=$arcadeZeradas")
@@ -21326,7 +21336,7 @@ class JogoView(context: Context) : View(context) {
     /** Nome na tela: o Sombra mantem a identidade
      *  mesmo copiando o estilo de outro lutador. */
     private fun nomeExibido(l: Lutador): String =
-        if (l.assombrado) "SOMBRA" else l.def.nome
+        if (l.assombrado) "SOMBRA" else nomeVisivel(l.def)
 
     /**
      * Cria um lutador da luta pelo indice da lista. O Assombrado
@@ -21360,7 +21370,7 @@ class JogoView(context: Context) : View(context) {
     /** Aviso de qual estilo o Assombrado esta copiando. */
     private fun avisarEstiloAssombrado(l: Lutador) {
         if (!l.assombrado) return
-        avisoAssombradoTexto = "SOMBRA COPIA: ${l.def.nome}!"
+        avisoAssombradoTexto = "SOMBRA COPIA: ${nomeVisivel(l.def)}!"
         avisoAssombradoT = 1.6f
     }
 
@@ -38215,10 +38225,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     private fun fraseFinalCutscene(idx: Int): List<String> =
         textosEnding(idx).subList(3, 5)
 
-    /** Legenda de cada cena (2 linhas legiveis embaixo). */
+    /** Legenda de cada cena (2 linhas legiveis embaixo).
+     *  2026-12-22 comprovacao Arcade: a cena 0 devolvia
+     *  1 linha so e o desenho lia linhas[1] -- erro em
+     *  todo quadro da cena (30 seguidos jogavam pro
+     *  titulo no loop real). Agora sempre 2 linhas. */
     private fun legendaCutscene(): List<String> =
         when (cutsceneCena) {
-            0 -> listOf(textosEnding(endingIdx)[0])
+            0 -> listOf(textosEnding(endingIdx)[0], "")
             1 -> textosEnding(endingIdx).subList(1, 3)
             2 -> fraseFinalCutscene(endingIdx)
             else -> listOf("Obrigado por jogar!",
@@ -39177,9 +39191,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             Color.argb(224, 10, 6, 24),
             Color.argb(220, 139, 92, 246), 12f)
         val linhas = legendaCutscene()
-        texto(c, linhas[0], 480f, 501f, 20f, Color.WHITE,
-            negrito = false)
-        texto(c, linhas[1], 480f, 525f, 20f,
+        texto(c, linhas.getOrElse(0) { "" }, 480f, 501f,
+            20f, Color.WHITE, negrito = false)
+        texto(c, linhas.getOrElse(1) { "" }, 480f, 525f,
+            20f,
             Color.rgb(216, 180, 254), negrito = false)
         texto(c, "CENA " + (cutsceneCena + 1) + "/4", 24f, 38f,
             17f, Color.argb(235, 250, 204, 21),
@@ -40699,8 +40714,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                             r.left + 10f, r.top + 13f, 11f,
                             Color.rgb(30, 16, 8))
                     }
-                // nome na celula (legivel na grade nova)
-                texto(c, def.nome, r.centerX(),
+                // nome na celula (legivel na grade nova);
+                // nomeVisivel: chefao e SOMBRA na tela, o
+                // id interno ASSOMBRADO fica so save/PvP
+                texto(c, nomeVisivel(def), r.centerX(),
                     r.bottom - 4f, 12f, Color.WHITE)
             }
         }
@@ -42851,6 +42868,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
      *  e no formato de times desce abaixo dos chips). A frase
      *  falada continua "Combinação de N golpes!". */
     private fun desenharComboGrande(c: Canvas) {
+        if (comboHits < 3) return // sem combinacao de 2
         val cx = if (comboLado == 0 && !desafiosAtivo)
             196f else 764f
         val topo = if (ehEliminacao()) 214f else 188f
@@ -42910,10 +42928,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             92f, 116f, 15f, Color.rgb(250,204,21), Paint.Align.LEFT)
         if (j1.assombrado && modo != Modo.ARCADE &&
             modo != Modo.PVP) texto(c,
-            "estilo ${j1.def.nome}", 92f, 116f, 15f,
+            "estilo ${nomeVisivel(j1.def)}", 92f, 116f, 15f,
             Color.rgb(216, 180, 254), Paint.Align.LEFT, negrito = false)
         if (j1.assombrado && (modo == Modo.ARCADE || ehPvp())) texto(c,
-            "estilo ${j1.def.nome}", 340f, 124f, 16f,
+            "estilo ${nomeVisivel(j1.def)}", 340f, 124f, 16f,
             Color.rgb(216, 180, 254), Paint.Align.LEFT, negrito = false)
         if (ehEliminacao() && !attractAtivo) texto(c,
             rotuloFormato() + " · LUTA $round",
@@ -42923,8 +42941,11 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             Color.rgb(250,204,21), Paint.Align.LEFT)
         // 0.161.1 narrador e o contador (paridade
         // 3DS 0.154.0/R36S 2.36.0): sem o "N ACERTOS!"
-        // grande duplicando a frase embaixo
-        if (comboHits >= 2 && comboT > 0f) desenharComboGrande(c)
+        // grande duplicando a frase embaixo.
+        // 2026-12-22: HUD so a partir do 1o marco do
+        // narrador (3 golpes; depois 5, 7+): nunca
+        // "COMBINACAO DE 2 GOLPES!" na tela
+        if (comboHits >= 3 && comboT > 0f) desenharComboGrande(c)
         if (comboTextoT > 0f) texto(c, "COMBO SOCO-SOCO-CHUTE +4!", 480f, 166f, 28f, Color.rgb(216,180,254))
         // 0.74.0 HUD do TREINO PROFISSIONAL: boneco
         // atual no centro, dano do combo + recorde
@@ -43024,8 +43045,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         texto(c, nomeExibido(j2),
             880f, 84f, 20f, Color.WHITE, Paint.Align.RIGHT)
         if (j2.assombrado) texto(c,
-            if (j2.chefeForte) "O Chefão · estilo ${j2.def.nome}"
-            else "estilo ${j2.def.nome}", 868f, 116f, 15f,
+            if (j2.chefeForte) "O Chefão · estilo ${nomeVisivel(j2.def)}"
+            else "estilo ${nomeVisivel(j2.def)}", 868f, 116f, 15f,
             Color.rgb(248, 113, 113), Paint.Align.RIGHT, negrito = false)
         if (ehEliminacao()) desenharTimesHud(c)
         // Rounds vencidos em losango dourado (so no treino);
