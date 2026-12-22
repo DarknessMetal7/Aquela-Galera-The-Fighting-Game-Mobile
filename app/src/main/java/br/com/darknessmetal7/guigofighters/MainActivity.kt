@@ -6244,10 +6244,9 @@ val ORDEM_SELECAO by lazy {
 /** 0.162.0 proximo estilo que o Sombra copia (ciclo dos
  *  11 jogaveis, incluindo os novos; nunca ele mesmo). */
 fun proximoEstiloSombra(atual: Int): Int {
-    val pos = INDICES_JOGAVEIS.indexOf(atual)
-    return if (pos < 0) INDICES_JOGAVEIS.first()
-    else INDICES_JOGAVEIS[(pos + 1) %
-        INDICES_JOGAVEIS.size]
+    // Foco 2026-12-22: Sombra copia so Darkness/Batuta
+    return if (atual == DARKNESS_IDX) BATUTA_IDX
+        else DARKNESS_IDX
 }
 
 /** 0.162.0 os 5 novos (arte provisoria aguardando
@@ -6260,6 +6259,14 @@ val DARKNESS_IDX by lazy { LUTADORES.indexOfFirst { it.nome == "DARKNESS" } }
 
 /** Indice do Assombrado na lista (7o lutador, selecionavel). */
 val ASSOMBRADO_IDX by lazy { LUTADORES.indexOfFirst { it.nome == "ASSOMBRADO" } }
+
+/** Foco 2026-12-22 (Guigo): so o Darkness jogavel agora;
+ *  Batuta animado e o chefao Sombra sao os oponentes;
+ *  os outros esperam como DLC, sem apagar ninguem. */
+val BATUTA_IDX by lazy { LUTADORES.indexOfFirst { it.nome == "BATUTA" } }
+fun ehFocoDlc(idx: Int): Boolean =
+    idx != DARKNESS_IDX && idx != BATUTA_IDX &&
+        idx != ASSOMBRADO_IDX
 
 /** Olhos/aura do Assombrado: vermelhos fixos (0.30.6, uma
  *  roupa so; o parametro fica so pros chamadores antigos e
@@ -16161,6 +16168,8 @@ class JogoView(context: Context) : View(context) {
 
     // Resolucao virtual: tudo e desenhado em 960x540 e escalado pra tela.
     private val VERSAO_JOGO = "0.163.0" // fonte unica da versao exibida
+    private val FONTE_ARCADE: Typeface =
+        Typeface.create("sans-serif-condensed", Typeface.BOLD)
     private val VW = 960f
     private val VH = 540f
     // 0.9.33: lutador GRANDE tipo video de luta 2D - 330px de base
@@ -16231,7 +16240,7 @@ class JogoView(context: Context) : View(context) {
     // Usina viva: feixes roxo/quente (pegada do video, 2026-12-22) e posicao
     // do gancho do guindaste (origem das faiscas, sem alocacao)
     private val coresFeixeUsina = listOf(
-        Color.argb(15, 190, 110, 255), Color.argb(13, 255, 180, 90))
+        Color.argb(8, 190, 110, 255), Color.argb(7, 255, 180, 90))
     private var ganchoUsinaX = 0f
     private var ganchoUsinaY = 0f
     private val lutadoresMenu = mutableListOf<Lutador>()
@@ -16243,7 +16252,7 @@ class JogoView(context: Context) : View(context) {
         "Hitbox no treino", "Boneco no treino",
         "Gravar replay")
     private val descricoesMenu = arrayOf(
-        "1v1 · 2v2 · 3v3 + chefão", "CPU ou jogador",
+        "Darkness × Batuta → Sombra chefão", "Batuta ou Sombra na Usina",
         "aprenda os golpes", "combos guiados",
         "ondas sem fim · cura ao vencer",
         "suas lutas guardadas", "recordes",
@@ -16304,7 +16313,7 @@ class JogoView(context: Context) : View(context) {
     private var acessFlash = 0
     private var acessTremor = 0
     private var acessVibracao = 1
-    private var acessIndicadores = true
+    private var acessIndicadores = false // 2026-12-22 HUD limpo do video; opcao liga
     private var acessContraste = false
     private var acessLeitura = true
     private var acessPausaFoco = true
@@ -18266,7 +18275,7 @@ class JogoView(context: Context) : View(context) {
             acessVibracao = lerInt(
                 "op_acess_vibracao", 1).coerceIn(0, 2)
             acessIndicadores = lerBool(
-                "op_acess_indicadores", true)
+                "op_acess_indicadores", false) // HUD limpo do video
             acessContraste = lerBool(
                 "op_acess_contraste", false)
             acessLeitura = lerBool(
@@ -21102,10 +21111,18 @@ class JogoView(context: Context) : View(context) {
             // metal vivo com luz roxa/neon (antes dessaturado e
             // escurecido, o palco ficava murcho atras da luta).
             // So cor assada 1x no carregamento; arte intacta.
-            matriz.setSaturation(1.14f)
-            val escurece = android.graphics.ColorMatrix(floatArrayOf(
-                0.97f, 0f, 0f, 0f, 7f, 0f, 0.93f, 0f, 0f, 0f,
-                0f, 0f, 1.10f, 0f, 15f, 0f, 0f, 0f, 1f, 0f))
+            // 2026-12-22 (2a rodada): o video e ESCURO com
+            // profundidade -- nada de veu rosa lavando o
+            // palco. Usina escurece de verdade e o roxo
+            // fica no acento; lutador le opaco por cima.
+            matriz.setSaturation(if (cenario == 2) 1.06f else 1.10f)
+            val escurece = if (cenario == 2)
+                android.graphics.ColorMatrix(floatArrayOf(
+                    0.74f, 0f, 0f, 0f, -6f, 0f, 0.68f, 0f, 0f, -8f,
+                    0f, 0f, 0.92f, 0f, 2f, 0f, 0f, 0f, 1f, 0f))
+            else android.graphics.ColorMatrix(floatArrayOf(
+                0.90f, 0f, 0f, 0f, 0f, 0f, 0.87f, 0f, 0f, -2f,
+                0f, 0f, 1.02f, 0f, 6f, 0f, 0f, 0f, 1f, 0f))
             matriz.postConcat(escurece)
             pincel.colorFilter = ColorMatrixColorFilter(matriz)
             Canvas(saida).drawBitmap(original, 0f, 0f, pincel)
@@ -21143,9 +21160,11 @@ class JogoView(context: Context) : View(context) {
     private fun sombraLiberado(): Boolean =
         arcadeZeradas > 0
 
+    // Foco 2026-12-22: Sombra e o chefao pra testar
+    // contra, liberado como oponente; jogavel so o
+    // Darkness (trava na selecao, nao aqui).
     private fun sombraBloqueadoIdx(idx: Int):
-            Boolean = idx == ASSOMBRADO_IDX &&
-        !sombraLiberado()
+            Boolean = false
 
     /** Proximo lutador livre a partir de i (pula o
      *  Sombra bloqueado; com ele liberado e o
@@ -21355,7 +21374,7 @@ class JogoView(context: Context) : View(context) {
         // 0.45.0 estiloFixo: desenho (tela de vitoria) nao
         // sorteia estilo novo a cada quadro (piscava)
         val estilo = if (estiloFixo in INDICES_JOGAVEIS)
-            estiloFixo else INDICES_JOGAVEIS.random()
+            estiloFixo else listOf(DARKNESS_IDX, BATUTA_IDX).random()
         val l = Lutador(LUTADORES[estilo], x, lado, 1)
         l.assombrado = true
         l.chefeForte = forte
@@ -21425,9 +21444,9 @@ class JogoView(context: Context) : View(context) {
      *  novo ciclo. So avanca ao vencer/comecar. */
     private fun sortearOponenteSobrevivencia(): Int {
         if (sobrevivenciaFila.isEmpty()) {
+            // Foco: Batuta e Sombra alternando
             sobrevivenciaFila.addAll(
-                INDICES_JOGAVEIS.shuffled())
-            sobrevivenciaFila.add(ASSOMBRADO_IDX)
+                listOf(BATUTA_IDX, ASSOMBRADO_IDX))
         }
         return sobrevivenciaFila.removeAt(0)
     }
@@ -21453,35 +21472,11 @@ class JogoView(context: Context) : View(context) {
     }
 
     private fun montarEscadaArcade() {
-        val poolSemDarkness = INDICES_JOGAVEIS
-            .filter { it != DARKNESS_IDX &&
-                it !in equipeJogador }.shuffled()
-        arcadeOponentes = poolSemDarkness + DARKNESS_IDX
-        arcadeTimesCpu = when (formatoN) {
-            1 -> arcadeOponentes.map { listOf(it) }
-            2 -> listOf(
-                listOf(poolSemDarkness[0], poolSemDarkness[1]),
-                listOf(poolSemDarkness[2 % poolSemDarkness.size],
-                    poolSemDarkness[3 % poolSemDarkness.size]),
-                listOf(poolSemDarkness[4 % poolSemDarkness.size],
-                    DARKNESS_IDX))
-            else -> if (poolSemDarkness.size >= 3) listOf(
-                listOf(poolSemDarkness[0], poolSemDarkness[1],
-                    poolSemDarkness[2]),
-                listOf(poolSemDarkness[3 % poolSemDarkness.size],
-                    poolSemDarkness[4 % poolSemDarkness.size],
-                    DARKNESS_IDX))
-            else listOf(
-                // Excecao 3v3 (ver acima): espelho de um amigo
-                // do seu time completa a 1a etapa sem antecipar
-                // o Darkness.
-                listOf(poolSemDarkness[0], poolSemDarkness[1],
-                    equipeJogador.first {
-                        it in INDICES_JOGAVEIS &&
-                            it != DARKNESS_IDX }),
-                listOf(poolSemDarkness[0], poolSemDarkness[1],
-                    DARKNESS_IDX))
-        }
+        // Foco 2026-12-22: Arcade direto igual ao video --
+        // Darkness x Batuta e depois o chefao Sombra
+        // (etapa final existente). Outros = DLC depois.
+        arcadeOponentes = listOf(BATUTA_IDX)
+        arcadeTimesCpu = listOf(listOf(BATUTA_IDX))
         arcadeEtapa = 0
         chefeAtivo = false
     }
@@ -21521,15 +21516,11 @@ class JogoView(context: Context) : View(context) {
      * o palco.
      */
     private fun escolherCenario(): Int {
-        if (modo == Modo.ARCADE && chefeAtivo) return 3
+        if (modo == Modo.ARCADE && chefeAtivo) return 2 // chefao na Usina (foco)
         if (cenarioOpcao in listOf(1, 2, 4))
             return cenarioOpcao
-        if (sobrevivenciaAtivo && modo == Modo.ARCADE)
-            return if (sobrevivenciaVitorias % 2 == 0) 4 else 2
-        if (modo == Modo.ARCADE &&
-            arcadeEtapa == arcadeTimesCpu.size - 1)
-            return 4
-        return listOf(1, 2, 4).random()
+        // Foco 2026-12-22: apresentacao na Usina do Metal
+        return 2
     }
 
     private fun comecarPartida(comVs: Boolean = false) {
@@ -21866,7 +21857,7 @@ class JogoView(context: Context) : View(context) {
             l.trocaEstiloT = 8f
             var novo = l.estiloIdx
             while (novo == l.estiloIdx)
-                novo = INDICES_JOGAVEIS.random()
+                novo = listOf(DARKNESS_IDX, BATUTA_IDX).random()
             l.estiloIdx = novo
             l.def = LUTADORES[novo]
             avisarEstiloAssombrado(l)
@@ -22025,16 +22016,11 @@ class JogoView(context: Context) : View(context) {
     private fun sincronizarSelecao() {
         if (ehPvp()) return // outro lado vem da rede
         if (modo == Modo.ARCADE) {
-            // Silhueta da direita: um amigo fora do seu time
-            selCpu = INDICES_JOGAVEIS.firstOrNull {
-                it != selJogador && it !in equipeJogador
-            } ?: outroLutadorLivre(selJogador)
+            selCpu = if (sobrevivenciaAtivo)
+                sobrevivenciaOponente else BATUTA_IDX
         } else if (modo == Modo.TREINO &&
-            (selCpu == selJogador ||
-                sombraBloqueadoIdx(selCpu))) {
-            // 0.152.0 boneco do treino tambem nao e o
-            // Sombra bloqueado
-            selCpu = outroLutadorLivre(selJogador)
+            selCpu !in listOf(BATUTA_IDX, ASSOMBRADO_IDX)) {
+            selCpu = BATUTA_IDX
         }
         // VS CPU: selCpu e o cursor do time da CPU, livre
         // (pode repetir lutador do seu time: espelho vale)
@@ -22131,10 +22117,9 @@ class JogoView(context: Context) : View(context) {
                 roletaAtiva = false
                 // Sorteia fora do time sendo montado (meu ou
                 // o da CPU no VS); no treino, qualquer um
-                val sorteado = LUTADORES.indices
-                    .filter { it !in timeEmMontagem() &&
-                        !sombraBloqueadoIdx(it) }
-                    .random()
+                val sorteado = (if (escolhendoCpu())
+                    listOf(BATUTA_IDX, ASSOMBRADO_IDX)
+                    else listOf(DARKNESS_IDX)).random()
                 if (escolhendoCpu()) selCpu = sorteado
                 else selJogador = sorteado
                 sincronizarSelecao()
@@ -22149,9 +22134,9 @@ class JogoView(context: Context) : View(context) {
                 // escolhendo (antes sempre o do jogador)
                 // 0.152.0 o giro tambem pula o bloqueado
                 if (escolhendoCpu())
-                    selCpu = outroLutadorLivre(selCpu)
-                else selJogador =
-                    outroLutadorLivre(selJogador)
+                    selCpu = if (selCpu == BATUTA_IDX)
+                        ASSOMBRADO_IDX else BATUTA_IDX
+                else selJogador = DARKNESS_IDX
                 somMenu("roleta")
             }
         }
@@ -35740,8 +35725,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         p.color = cor
         p.textSize = tam
         p.textAlign = alinhamento
-        p.typeface = if (negrito) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
-        p.setShadowLayer(4f, 2f, 2f, Color.BLACK)
+        // 2026-12-22 fonte condensada de arcade (video/menus):
+        // letras altas e estreitas, sombra curta e firme
+        p.typeface = if (negrito) FONTE_ARCADE else Typeface.DEFAULT
+        p.setShadowLayer(3f, 1.5f, 1.5f, Color.BLACK)
         c.drawText(s, x, y, p)
         p.clearShadowLayer()
     }
@@ -36393,14 +36380,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         p.color = when (cenario) {
             3 -> Color.argb(16, 70, 110, 200)
             4 -> Color.argb(14, 150, 70, 220)
-            else -> Color.argb(30, 124, 42, 205)
+            else -> Color.argb(10, 124, 42, 205)
         }
         c.drawRect(0f, 0f, VW, VH, p)
         // Brilho magenta/roxo vindo das laterais do bar
         for (lado in 0..1) {
             val x = if (lado == 0) 0f else VW
             for (k in 0..4) {
-                p.color = Color.argb(16 - k * 3,
+                p.color = Color.argb(8 - k * 2,
                     if (lado == 0) nr else mr,
                     if (lado == 0) ng else mg,
                     if (lado == 0) nb else mb)
@@ -36415,7 +36402,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             for (camada in 0..2) {
                 val larg = 26f - camada * 8f
                 p.color = Color.argb(
-                    ((34 - camada * 8) * pulso).toInt()
+                    ((18 - camada * 5) * pulso).toInt()
                         .coerceIn(0, 255),
                     if (lado == 0) nr else mr,
                     if (lado == 0) ng else mg,
@@ -36425,9 +36412,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 c.drawRoundRect(retTemp, larg / 2f,
                     larg / 2f, p)
             }
-            p.color = Color.argb((210 * pulso).toInt()
+            p.color = Color.argb((150 * pulso).toInt()
                 .coerceIn(0, 255), 245, 240, 255)
-            retTemp.set(x - 2.5f, 104f, x + 2.5f, CHAO - 26f)
+            retTemp.set(x - 1.6f, 104f, x + 1.6f, CHAO - 26f)
             c.drawRoundRect(retTemp, 2.5f, 2.5f, p)
             // Reflexo do tubo no piso (faixa vertical apagando)
             for (k in 0..3) {
@@ -36457,7 +36444,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             caminhoTemp.lineTo(x + balanco + 92f, CHAO - 60f)
             caminhoTemp.lineTo(x + balanco - 92f, CHAO - 60f)
             caminhoTemp.close()
-            p.color = Color.argb((20 * pulso).toInt()
+            p.color = Color.argb((9 * pulso).toInt()
                 .coerceIn(0, 255), 255, 205, 130)
             c.drawPath(caminhoTemp, p)
             p.color = Color.rgb(38, 28, 52)
@@ -36476,25 +36463,25 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             c.drawCircle(x + balanco, 94f, 17f, p)
         }
         // Filete de neon roxo rente ao piso (linha do palco)
-        p.color = Color.argb((120 * pulso).toInt()
+        p.color = Color.argb((70 * pulso).toInt()
             .coerceIn(0, 255), nr, ng, nb)
-        c.drawRect(0f, CHAO + 13f, VW, CHAO + 16f, p)
-        p.color = Color.argb((46 * pulso).toInt()
+        c.drawRect(0f, CHAO + 13f, VW, CHAO + 15f, p)
+        p.color = Color.argb((26 * pulso).toInt()
             .coerceIn(0, 255), mr, mg, mb)
         c.drawRect(0f, CHAO + 16f, VW, CHAO + 24f, p)
         // Moldura de primeiro plano: pilares escuros nas
         // bordas (quem assiste de dentro do bar)
         for (lado in 0..1) {
-            val x0 = if (lado == 0) 0f else VW - 26f
-            p.color = Color.argb(168, 6, 3, 14)
-            c.drawRect(x0, 0f, x0 + 26f, VH, p)
+            val x0 = if (lado == 0) 0f else VW - 34f
+            p.color = Color.argb(205, 5, 2, 12)
+            c.drawRect(x0, 0f, x0 + 34f, VH, p)
             p.color = Color.argb((90 * pulso).toInt()
                 .coerceIn(0, 255),
                 if (lado == 0) nr else mr,
                 if (lado == 0) ng else mg,
                 if (lado == 0) nb else mb)
-            c.drawRect(if (lado == 0) 26f else VW - 29f, 0f,
-                if (lado == 0) 29f else VW - 26f, VH, p)
+            c.drawRect(if (lado == 0) 34f else VW - 36f, 0f,
+                if (lado == 0) 36f else VW - 34f, VH, p)
         }
     }
 
@@ -36538,7 +36525,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             if (gradVeuUsina == null) gradVeuUsina =
                 android.graphics.RadialGradient(
                     480f, 308f, 500f,
-                    Color.argb(46, 6, 3, 16), Color.argb(6, 6, 3, 16),
+                    Color.argb(88, 4, 2, 12), Color.argb(18, 4, 2, 12),
                     android.graphics.Shader.TileMode.CLAMP)
             p.shader = if (cenario == 2) gradVeuUsina
                 else gradVeuPalco
@@ -36558,14 +36545,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 gradFeixeChave = chaveFeixe
                 gradFeixeCenario = android.graphics.RadialGradient(
                     480f + dx * 0.5f, CHAO - 190f, 520f,
-                    Color.argb(34, corLuz[0], corLuz[1], corLuz[2]),
+                    Color.argb(15, corLuz[0], corLuz[1], corLuz[2]),
                     Color.argb(0, corLuz[0], corLuz[1], corLuz[2]),
                     android.graphics.Shader.TileMode.CLAMP)
             }
             p.shader = gradFeixeCenario
             c.drawRect(0f, 0f, VW, VH, p)
             p.shader = null
-            p.color = Color.argb(22, corLuz[0], corLuz[1], corLuz[2])
+            p.color = Color.argb(10, corLuz[0], corLuz[1], corLuz[2])
             retTemp.set(90f + dx, CHAO - 26f,
                 VW - 90f + dx, CHAO + 58f)
             c.drawOval(retTemp, p)
@@ -36574,7 +36561,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             if (gradBrilhoPiso == null) gradBrilhoPiso =
                 android.graphics.LinearGradient(
                     0f, CHAO, 0f, VH,
-                    Color.argb(46, 255, 255, 255),
+                    Color.argb(16, 255, 255, 255),
                     Color.argb(120, 0, 0, 0),
                     android.graphics.Shader.TileMode.CLAMP)
             p.shader = gradBrilhoPiso
@@ -36644,10 +36631,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // Faixa escura atras do HUD (barras/nomes/timer legiveis)
         if (gradFaixaHud == null) gradFaixaHud =
             android.graphics.LinearGradient(0f, 0f, 0f, 150f,
-                Color.argb(150, 4, 2, 12), Color.argb(0, 4, 2, 12),
+                Color.argb(96, 4, 2, 12), Color.argb(0, 4, 2, 12),
                 android.graphics.Shader.TileMode.CLAMP)
         p.shader = gradFaixaHud
-        c.drawRect(0f, 0f, VW, 104f, p)
+        c.drawRect(0f, 0f, VW, 84f, p)
         p.shader = null
         // Nome do cenario discreto no canto (sem poluir a luta)
         val nome = nomeCenario()
@@ -36705,41 +36692,31 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // (cartoon competindo com os lutadores). Ficam
         // guindaste, barris laterais, faiscas, reflexo
         // do piso e a plateia generica em silhueta baixa.
+        // Barris so nas bordas, menores e escuros: detalhe
+        // de usina sem competir com quem luta no miolo
         for (lado in 0..1) {
-            val bx = (if (lado == 0) 152f else VW - 152f) + dx * 1.8f
-            desenharBarrilUsina(c, bx, CHAO, 56f, 78f, t, lado * 2.9f)
-            desenharBarrilUsina(c, bx + if (lado == 0) 44f else -44f,
-                CHAO, 42f, 58f, t, lado * 1.7f + 1f)
+            val bx = (if (lado == 0) 84f else VW - 84f) + dx * 1.8f
+            desenharBarrilUsina(c, bx, CHAO, 44f, 62f, t, lado * 2.9f)
         }
         // Faiscas do gancho do guindaste e do tubo neon esquerdo
         desenharFaiscasUsina(c, ganchoUsinaX, ganchoUsinaY + 8f,
-            t, 0.31f, 16)
+            t, 0.31f, 9)
         // Reflexos segmentados das luzes no piso
         for (lado in 0..1) {
-            val bx = (if (lado == 0) 152f else VW - 152f) + dx * 1.8f
-            desenharReflexoUsina(c, bx, 46f, 250, 204, 21, t,
+            val bx = (if (lado == 0) 84f else VW - 84f) + dx * 1.8f
+            desenharReflexoUsina(c, bx, 34f, 250, 204, 21, t,
                 lado * 3.1f + 1f)
         }
-        desenharReflexoUsina(c, 600f + dx * 1.3f, 300f, 190, 110, 255,
+        desenharReflexoUsina(c, 600f + dx * 1.3f, 220f, 190, 110, 255,
             t, 0.6f)
-        // Faixa neon do piso (camada mais da frente)
-        var fx = -60f + (dx * 4.2f % 72f)
-        while (fx < VW + 60f) {
-            val aceso = ((fx / 72f).toInt() + (t * 2f).toInt()) % 3
-            p.color = when (aceso) {
-                0 -> Color.argb(64, 190, 110, 255)
-                1 -> Color.argb(56, 250, 204, 21)
-                else -> Color.argb(48, 245, 158, 11)
-            }
-            c.drawRect(q3(fx), CHAO + 30f, q3(fx) + 42f, CHAO + 36f, p)
-            fx += 72f
-        }
+        // 2026-12-22 sem faixa listrada no piso:
+        // o video tem piso limpo e reflexivo.
         // Plateia da frente em silhueta (2 fileiras de cabecas e
         // ombros com contorno de luz, bracos com chifrinho pro alto)
         for (fileira in 0..1) {
             val n = if (fileira == 0) 11 else 9
-            val r = if (fileira == 0) 15f else 20f
-            val base = if (fileira == 0) VH + 38f else VH + 62f
+            val r = if (fileira == 0) 12f else 16f
+            val base = if (fileira == 0) VH + 52f else VH + 78f
             val par = if (fileira == 0) 2.6f else 3.4f
             val corSil = if (fileira == 0) Color.rgb(12, 22, 18)
                 else Color.rgb(6, 12, 10)
@@ -36786,7 +36763,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                             px + r * 1.8f, cy - r * 0.25f, p)
                     }
                 }
-                if ((i + fileira) % 4 == 1) { // chifrinho pro alto
+                if (false) { // 2026-12-22 sem bracinhos soltos na plateia
                     val bal = sin(t * 6.8f + i * 1.37f) * 5f * vibra
                     val maoX = px + r * 1.5f + bal
                     val maoY = cy - r * 1.7f - pulo * 0.4f
@@ -36802,8 +36779,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 // Contorno de luz verde/amarelo no topo da cabeca
                 p.style = Paint.Style.STROKE; p.strokeWidth = 3f
                 p.color = if (i % 2 == 0)
-                    Color.argb(150, 190, 110, 255)
-                else Color.argb(150, 250, 204, 21)
+                    Color.argb(90, 190, 110, 255)
+                else Color.argb(90, 250, 204, 21)
                 retTemp.set(px - r, cy - r, px + r, cy + r)
                 c.drawArc(retTemp, 195f, 150f, false, p)
                 p.style = Paint.Style.FILL
@@ -36855,10 +36832,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val y0 = base - alt
         val pulso = 0.5f + 0.5f * sin(t * 2.6f + fase)
         p.style = Paint.Style.FILL
-        p.color = Color.rgb(26, 52, 38)
+        p.color = Color.rgb(18, 34, 28)
         retTemp.set(x0, y0, x1, base)
         c.drawRoundRect(retTemp, 8f, 8f, p)
-        p.color = Color.rgb(44, 84, 56)
+        p.color = Color.rgb(30, 56, 42)
         c.drawRect(x0 + 5f, y0 + 4f, x0 + larg * 0.3f, base - 4f, p)
         p.color = Color.rgb(16, 36, 26)
         c.drawRect(x1 - larg * 0.22f, y0 + 4f, x1 - 5f, base - 4f, p)
@@ -36872,8 +36849,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         c.drawOval(retTemp, p)
         p.color = Color.argb((90 + pulso * 130).toInt(), 190, 110, 255)
         c.drawRect(cx - 2f, y0 + 8f, cx + 2f, base - 6f, p)
-        desenharTrevoRadiacao(c, cx, y0 + alt * 0.52f, larg * 0.22f,
-            Color.argb(205, 250, 204, 21), Color.rgb(18, 18, 14))
+        desenharTrevoRadiacao(c, cx, y0 + alt * 0.52f, larg * 0.17f,
+            Color.argb(150, 214, 172, 40), Color.rgb(18, 18, 14))
         for (k in 0 until 3) { // vapor verde
             val cyc = (t * 0.35f + fase + k / 3f) % 1f
             val vx = cx + sin((t + k) * 2.1f + fase) * 9f
@@ -36911,7 +36888,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         p.style = Paint.Style.FILL
         p.color = Color.rgb(24, 38, 34)
         c.drawRect(pontaX, lancaY - 7f, mx + 16f, lancaY + 7f, p)
-        p.color = Color.argb(230, 250, 204, 21) // zebrado
+        p.color = Color.argb(88, 196, 158, 44) // zebrado gasto
         var x = pontaX
         while (x < mx) {
             val caminho = caminhoTemp; caminho.reset()
@@ -36936,7 +36913,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val carroX = 724f + dx * 0.6f + sin(t * 0.45f) * 44f
         val bal = sin(t * 1.15f) * 13f
         val ganchoX = carroX + bal
-        val ganchoY = 158f + abs(bal) * 0.25f
+        val ganchoY = 110f + abs(bal) * 0.25f
         p.color = Color.rgb(40, 56, 48)
         c.drawRect(carroX - 15f, lancaY + 6f, carroX + 15f,
             lancaY + 20f, p)
@@ -36958,7 +36935,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             ganchoY + 16f)
         c.drawArc(retTemp, 300f, 220f, false, p) // gancho
         p.style = Paint.Style.FILL
-        desenharBarrilUsina(c, ganchoX, ganchoY + 66f, 46f, 52f, t, 2.2f)
+        desenharBarrilUsina(c, ganchoX, ganchoY + 46f, 32f, 38f, t, 2.2f)
         ganchoUsinaX = ganchoX; ganchoUsinaY = ganchoY
     }
 
@@ -36995,7 +36972,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             val y = CHAO + 6f + k * 8.5f
             val w = larg * (1f - k * 0.09f)
             val trem = sin(t * 3.1f + fase + k * 1.3f) * (2f + k * 1.6f)
-            p.color = Color.argb((150f * (1f - k / 8f)).toInt(), r, g, b)
+            p.color = Color.argb((72f * (1f - k / 8f)).toInt(), r, g, b)
             c.drawRect(cx - w / 2f + trem, y, cx + w / 2f + trem,
                 y + 4.5f, p)
         }
@@ -37158,9 +37135,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // 0.52.0 2a demo mais viva; dupla nova sem repetir
         // nenhum lutador da demo anterior (6 amigos: da)
         dificuldade = if (attractDemos == 0) 1 else 2
-        val candidatos = INDICES_JOGAVEIS.filter {
-            it !in attractUltimaDupla }
-        val dupla = candidatos.shuffled().take(2)
+        // Foco: demo e Darkness x Batuta (video)
+        val dupla = listOf(DARKNESS_IDX, BATUTA_IDX)
         selJogador = dupla[0]; selCpu = dupla[1]
         attractUltimaDupla = dupla.toSet()
         equipeJogador.clear(); equipeJogador.add(selJogador)
@@ -37175,8 +37151,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val opcaoCenarioSalva = cenarioOpcao
         // 0.52.0 cenario da demo nao repete o anterior
         // 0.161.3 demo so palco comum (sem Terror)
-        cenarioOpcao = listOf(1, 2, 4).filter {
-            it != attractUltimoCenario }.random()
+        cenarioOpcao = 2 // Usina do Metal
         attractUltimoCenario = cenarioOpcao
         comecarPartida(comVs = true)
         cenarioOpcao = opcaoCenarioSalva
@@ -40466,8 +40441,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // um edita o seu lado (selJogador = minha escolha,
         // selCpu = escolha do amigo vinda da rede).
         val euEsquerda = !ehPvp() || pvpHost
-        val silhuetaDir = modo == Modo.ARCADE ||
-            (modo == Modo.VERSUS && selFase == 0)
+        val silhuetaDir = modo == Modo.VERSUS && selFase == 0
         val timeOutro = when {
             ehPvp() -> pvpTimeAmigo
             modo == Modo.VERSUS -> equipeCpu
@@ -40540,11 +40514,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         }, 480f, 102f, 15f, Color.rgb(216, 180, 254), negrito = false)
         // 0.152.0 contador de zeradas + estado do
         // Sombra, sempre visivel na selecao
-        texto(c, "Arcade zerado: $arcadeZeradas " +
-            (if (arcadeZeradas == 1) "vez" else "vezes") +
-            if (sombraLiberado())
-                " · SOMBRA jogável liberado"
-            else " · SOMBRA bloqueado: zere o Arcade",
+        texto(c, "DARKNESS jogável · BATUTA e SOMBRA " +
+            "oponentes · outros em breve (DLC)",
             480f, 124f, 14f, Color.rgb(200, 180, 230),
             negrito = false)
         // Lado bloqueado = o meu (ou o da CPU que eu
@@ -40591,7 +40562,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             Color.rgb(216, 180, 254), negrito = false)
         texto(c, if (silhuetaDir)
             if (modo == Modo.ARCADE)
-                "times da escada + chefão no final"
+                "Batuta e depois o chefão Sombra"
             else "você monta o time da CPU depois"
             else "${defDir.apelido} · ${defDir.titulo}", 822f, 466f,
             if ("${defDir.apelido} · ${defDir.titulo}".length > 34) 11.5f else 14f,
@@ -40625,7 +40596,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         texto(c, if (dirBloqueado)
             "🔒 bloqueado até zerar o Arcade"
             else if (silhuetaDir)
-            "Darkness penúltimo · Sombra chefão"
+            "Batuta primeiro · Sombra chefão"
             else if (mostraSuperSel)
                 if (defDir.nome == "ASSOMBRADO")
                     "SUPER: copia o do estilo"
@@ -40654,13 +40625,27 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     val def = LUTADORES[indice]
                     botoes["lutador$indice"] = r
                     desenharCelulaSelecao(c, def, skinEscolhida[indice], r)
-                    if (sombraBloqueadoIdx(indice)) {
-                        // 0.152.0 celula do Sombra travada
-                        p.color = Color.argb(150, 0, 0, 0)
+                    if (ehFocoDlc(indice)) {
+                        // Foco: visivel, em breve (DLC)
+                        p.color = Color.argb(168, 4, 2, 12)
                         c.drawRect(r, p)
-                        texto(c, "🔒", r.centerX(),
-                            r.centerY() + 9f, 22f,
-                            Color.rgb(250, 204, 21))
+                        texto(c, "EM BREVE", r.centerX(),
+                            r.centerY() + 2f, 13f,
+                            Color.rgb(216, 180, 254))
+                        texto(c, "DLC", r.centerX(),
+                            r.centerY() + 18f, 11f,
+                            Color.rgb(150, 130, 185),
+                            negrito = false)
+                    }
+                    if (indice == BATUTA_IDX ||
+                            indice == ASSOMBRADO_IDX) {
+                        p.color = Color.rgb(220, 38, 38)
+                        c.drawRect(r.left, r.top,
+                            r.left + 52f, r.top + 15f, p)
+                        texto(c, if (indice == BATUTA_IDX)
+                            "OPONENTE" else "CHEFÃO",
+                            r.left + 26f, r.top + 12f, 10f,
+                            Color.WHITE)
                     }
                     if (ehEliminacao() && indice in equipeJogador) {
                         // Ja esta no seu time: apagado, com o selo
@@ -40759,8 +40744,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             Color.rgb(250, 204, 21), Color.rgb(109, 40, 217))
         texto(c, when {
             selecaoBloqueioAvisoT > 0f || cursorBloqueado ->
-                "🔒 SOMBRA bloqueado: zere o Arcade " +
-                    "pra liberar ele!"
+                "EM BREVE (DLC): agora só DARKNESS " +
+                    "jogável, BATUTA e SOMBRA oponentes"
             roletaAtiva -> "ROLETA GIRANDO..."
             ehPvp() && pvpProntoEu && pvpProntoAmigo ->
                 "os dois prontos, começando..."
@@ -41110,7 +41095,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     val r = e.tamanho + prog * 62f
                     p.style = Paint.Style.STROKE
                     p.strokeWidth = (2.6f * frac + 0.5f)
-                    p.color = Color.argb((130 * frac).toInt(),
+                    p.color = Color.argb((86 * frac).toInt(),
                         Color.red(e.cor), Color.green(e.cor),
                         Color.blue(e.cor))
                     c.save()
@@ -41126,7 +41111,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     // cunha fina que nasce atras do contato,
                     // risca pra frente e some -- sem retangulo
                     val dir = if (e.vx >= 0f) 1f else -1f
-                    val comp = (abs(e.vx) * 0.11f).coerceIn(34f, 118f)
+                    val comp = (abs(e.vx) * 0.08f).coerceIn(26f, 84f)
                     val grossura = e.tamanho * frac + 0.7f
                     val cunha = caminhoTemp; cunha.reset()
                     cunha.moveTo(e.x, e.y)
@@ -41135,7 +41120,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     cunha.lineTo(e.x - dir * comp, e.y + grossura)
                     cunha.close()
                     p.style = Paint.Style.FILL
-                    p.color = Color.argb((150 * frac).toInt(),
+                    p.color = Color.argb((92 * frac).toInt(),
                         Color.red(e.cor), Color.green(e.cor),
                         Color.blue(e.cor))
                     c.drawPath(cunha, p)
@@ -41149,14 +41134,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     val esc = e.tamanho * (1.15f - prog * 0.75f)
                     val semente = (e.x * 0.37f + e.y * 0.91f)
                     p.style = Paint.Style.FILL
-                    for (i in 0 until 7) {
-                        val ang = -0.95f + i * 0.30f +
+                    for (i in 0 until 5) {
+                        val ang = -0.72f + i * 0.34f +
                             sin(semente + i * 2.39f) * 0.16f
-                        val comp = esc * (1.5f +
-                            0.9f * abs(sin(semente * 1.7f + i * 1.31f))) *
-                            (0.55f + prog * 0.85f)
-                        val larg = esc * 0.16f *
-                            (1f - abs(i - 3) * 0.13f)
+                        val comp = esc * (1.05f +
+                            0.55f * abs(sin(semente * 1.7f + i * 1.31f))) *
+                            (0.55f + prog * 0.70f)
+                        val larg = esc * 0.11f *
+                            (1f - abs(i - 2) * 0.13f)
                         val px = cos(ang); val py = sin(ang)
                         val lasca = caminhoTemp; lasca.reset()
                         lasca.moveTo(e.x + dir * px * comp,
@@ -41166,7 +41151,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                         lasca.lineTo(e.x + dir * py * larg,
                             e.y - px * larg)
                         lasca.close()
-                        p.color = Color.argb((225 * frac).toInt(),
+                        p.color = Color.argb((190 * frac).toInt(),
                             Color.red(e.cor), Color.green(e.cor),
                             Color.blue(e.cor))
                         c.drawPath(lasca, p)
@@ -41461,7 +41446,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             val y = yBase + sin(t * (0.7f + (i % 4) * 0.23f) +
                 semente) * 14f -
                 if (cenario == 2) (t * 9f + semente) % 60f else 0f
-            val alfa = (if (frente) 26 else 70) +
+            val alfa = (if (frente) 14 else 44) +
                 (34 * (0.5f + 0.5f * sin(t * 2.1f + i * 1.7f))).toInt()
             p.color = when (cenario) {
                 2 -> Color.argb(alfa, 255, 190, 110) // brasa quente
@@ -41488,7 +41473,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 val ciclo = (t * 0.10f + i * 0.27f + lado * 0.5f) % 1f
                 val x = if (lado == 0) 40f + i * 26f
                     else VW - 40f - i * 26f
-                p.color = Color.argb((40 * (1f - ciclo)).toInt(),
+                p.color = Color.argb((20 * (1f - ciclo)).toInt(),
                     255, 200, 150)
                 retTemp.set(x - 34f - ciclo * 30f,
                     CHAO - 60f - ciclo * 300f,
@@ -41593,10 +41578,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // silhueta escura le contra o janelao, sem
             // tocar no sprite aprovado
             val hx = xVisual(l); val hy = CHAO - yVisual(l)
-            p.color = Color.argb(20, 255, 196, 120)
+            p.color = Color.argb(11, 255, 196, 120)
             retTemp.set(hx - 92f, hy - 288f, hx + 92f, hy + 10f)
             c.drawOval(retTemp, p)
-            p.color = Color.argb(14, 216, 140, 255)
+            p.color = Color.argb(8, 216, 140, 255)
             retTemp.set(hx - 66f, hy - 256f, hx + 66f, hy + 6f)
             c.drawOval(retTemp, p)
         }
@@ -41797,7 +41782,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             val alfaP = (fracP * fracP * 255f).toInt()
             p.color = (alfaP shl 24) or
                 (pt[5].toInt() and 0x00FFFFFF)
-            p.strokeWidth = 3.4f * (0.45f + 0.55f * fracP)
+            p.strokeWidth = 2.4f * (0.45f + 0.55f * fracP)
             c.drawLine(pt[0] - pt[2] * 0.028f, pt[1] - pt[3] * 0.028f,
                 pt[0], pt[1], p)
             p.strokeWidth = 1.6f * (0.45f + 0.55f * fracP)
@@ -41877,7 +41862,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             textoContornoSelecao(c,
                 (if (sf.superSDM) "SDM: " else "") +
                     nomeSuper(sf.def) + "!", 480f, 232f,
-                34f + 8f * (superAvisoT / 1.5f)
+                26f + 6f * (superAvisoT / 1.5f)
                     .coerceIn(0f, 1f),
                 if (sf.superSDM) Color.rgb(255, 90, 70)
                     else Color.rgb(250, 204, 21),
@@ -41920,30 +41905,30 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         }
         if (defesaPerfeitaT > 0f) {
             textoContornoSelecao(c, "DEFESA PERFEITA!", 480f, 196f,
-                34f + 8f * (defesaPerfeitaT / 0.9f).coerceIn(0f, 1f),
+                26f + 6f * (defesaPerfeitaT / 0.9f).coerceIn(0f, 1f),
                 Color.rgb(125, 211, 252), Color.rgb(8, 47, 73))
         }
         if (cruzadoT > 0f) {
             textoContornoSelecao(c, "ATAQUE CRUZADO!", 480f, 160f,
-                34f + 8f * (cruzadoT / 0.9f).coerceIn(0f, 1f),
+                26f + 6f * (cruzadoT / 0.9f).coerceIn(0f, 1f),
                 Color.rgb(250, 204, 21), Color.rgb(59, 7, 100))
         }
         if (escapeAgarraoAvisoT > 0f) {
             textoContornoSelecao(c, "ESCAPOU DO AGARRÃO!", 480f, 124f,
-                34f + 8f * (escapeAgarraoAvisoT / 0.9f)
+                26f + 6f * (escapeAgarraoAvisoT / 0.9f)
                     .coerceIn(0f, 1f),
                 Color.rgb(74, 222, 128), Color.rgb(5, 46, 22))
         }
         if (rolamentoAvisoT > 0f) {
             textoContornoSelecao(c, "ROLAMENTO!", 480f, 88f,
-                34f + 8f * (rolamentoAvisoT / 0.9f)
+                26f + 6f * (rolamentoAvisoT / 0.9f)
                     .coerceIn(0f, 1f),
                 Color.rgb(251, 191, 36), Color.rgb(69, 26, 3))
         }
         if (reversalAvisoT > 0f) {
             textoContornoSelecao(c, "REVERSAL!", 480f,
                 if (rolamentoAvisoT > 0f) 52f else 88f,
-                34f + 8f * (reversalAvisoT / 0.9f)
+                26f + 6f * (reversalAvisoT / 0.9f)
                     .coerceIn(0f, 1f),
                 Color.rgb(255, 120, 60), Color.rgb(80, 20, 0))
         }
@@ -41951,7 +41936,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             textoContornoSelecao(c, "CANCELA DEFESA!", 480f,
                 if (rolamentoAvisoT > 0f ||
                     reversalAvisoT > 0f) 52f else 88f,
-                34f + 8f * (cancelaDefesaAvisoT / 0.9f)
+                26f + 6f * (cancelaDefesaAvisoT / 0.9f)
                     .coerceIn(0f, 1f),
                 Color.rgb(96, 200, 250), Color.rgb(8, 47, 73))
         }
@@ -41960,7 +41945,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 if (rolamentoAvisoT > 0f ||
                     reversalAvisoT > 0f ||
                     cancelaDefesaAvisoT > 0f) 52f else 88f,
-                34f + 8f * (recAereaAvisoT / 0.9f)
+                26f + 6f * (recAereaAvisoT / 0.9f)
                     .coerceIn(0f, 1f),
                 Color.rgb(125, 211, 252), Color.rgb(8, 47, 73))
         }
@@ -41970,7 +41955,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     reversalAvisoT > 0f ||
                     cancelaDefesaAvisoT > 0f ||
                     recAereaAvisoT > 0f) 52f else 88f,
-                34f + 8f * (guardaQuebradaAvisoT / 0.9f)
+                26f + 6f * (guardaQuebradaAvisoT / 0.9f)
                     .coerceIn(0f, 1f),
                 Color.rgb(251, 146, 60), Color.rgb(80, 20, 0))
         }
@@ -41981,7 +41966,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     cancelaDefesaAvisoT > 0f ||
                     recAereaAvisoT > 0f ||
                     guardaQuebradaAvisoT > 0f) 52f else 88f,
-                34f + 8f * (modoMaxAvisoT / 0.9f)
+                26f + 6f * (modoMaxAvisoT / 0.9f)
                     .coerceIn(0f, 1f),
                 Color.rgb(250, 204, 21), Color.rgb(127, 29, 29))
         }
@@ -41993,7 +41978,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     recAereaAvisoT > 0f ||
                     guardaQuebradaAvisoT > 0f ||
                     modoMaxAvisoT > 0f) 52f else 88f,
-                34f + 8f * (empurraoAvisoT / 0.9f)
+                26f + 6f * (empurraoAvisoT / 0.9f)
                     .coerceIn(0f, 1f),
                 Color.rgb(251, 191, 36), Color.rgb(69, 26, 3))
         }
@@ -42006,7 +41991,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     guardaQuebradaAvisoT > 0f ||
                     modoMaxAvisoT > 0f ||
                     empurraoAvisoT > 0f) 52f else 88f,
-                34f + 8f * (evasaoAvisoT / 0.9f)
+                26f + 6f * (evasaoAvisoT / 0.9f)
                     .coerceIn(0f, 1f),
                 Color.rgb(125, 211, 252), Color.rgb(8, 47, 73))
         }
@@ -42020,13 +42005,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     modoMaxAvisoT > 0f ||
                     evasaoAvisoT > 0f ||
                     empurraoAvisoT > 0f) 52f else 88f,
-                34f + 8f * (tonturaAvisoT / 0.9f)
+                26f + 6f * (tonturaAvisoT / 0.9f)
                     .coerceIn(0f, 1f),
                 Color.rgb(250, 204, 21), Color.rgb(120, 70, 0))
         }
         if (puniuT > 0f) {
             textoContornoSelecao(c, "PUNIU!", 480f, 196f,
-                34f + 8f * (puniuT / 0.9f).coerceIn(0f, 1f),
+                26f + 6f * (puniuT / 0.9f).coerceIn(0f, 1f),
                 Color.rgb(251, 146, 60), Color.rgb(67, 20, 7))
         }
         if (primeiroGolpeT > 0f) {
@@ -42034,13 +42019,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // de contra/puniu (podem sair juntos no mesmo hit)
             textoContornoSelecao(c, "PRIMEIRO GOLPE!", 480f,
                 if (contraT > 0f || puniuT > 0f) 150f else 196f,
-                34f + 8f * (primeiroGolpeT / 1.1f)
+                26f + 6f * (primeiroGolpeT / 1.1f)
                     .coerceIn(0f, 1f),
                 Color.rgb(250, 204, 21), Color.rgb(120, 70, 0))
         }
         if (contraT > 0f) {
             textoContornoSelecao(c, "CONTRA-ATAQUE!", 480f, 196f,
-                34f + 8f * (contraT / 0.9f).coerceIn(0f, 1f),
+                26f + 6f * (contraT / 0.9f).coerceIn(0f, 1f),
                 Color.rgb(248, 113, 113), Color.rgb(80, 0, 0))
         }
         if (avisoAssombradoT > 0f) {
@@ -42870,18 +42855,30 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     private fun desenharComboGrande(c: Canvas) {
         if (comboHits < 3) return // sem combinacao de 2
         val cx = if (comboLado == 0 && !desafiosAtivo)
-            196f else 764f
-        val topo = if (ehEliminacao()) 214f else 188f
+            168f else 792f
+        val topo = if (ehEliminacao()) 196f else 176f
         val pop = (comboPopT / 0.18f).coerceIn(0f, 1f)
         val escalaPop = 1f + 0.22f * pop * pop
         c.save()
         c.translate(cx, topo)
         c.skew(-0.16f, 0f) // inclinacao de arcade
         c.scale(escalaPop, escalaPop)
-        textoContornoSelecao(c, "COMBINAÇÃO DE", 0f, 0f, 30f,
+        // Corte vermelho atras, igual ao "5 HITS!" do video
+        caminhoTemp.reset()
+        caminhoTemp.moveTo(-118f, 18f)
+        caminhoTemp.lineTo(96f, 10f)
+        caminhoTemp.lineTo(132f, 26f)
+        caminhoTemp.lineTo(88f, 34f)
+        caminhoTemp.lineTo(-96f, 44f)
+        caminhoTemp.lineTo(-132f, 32f)
+        caminhoTemp.close()
+        p.style = Paint.Style.FILL
+        p.color = Color.argb(215, 185, 18, 18)
+        c.drawPath(caminhoTemp, p)
+        textoContornoSelecao(c, "COMBINAÇÃO DE", 0f, 0f, 24f,
             Color.WHITE, Color.rgb(120, 40, 0))
-        textoContornoSelecao(c, "$comboHits GOLPES!", 0f, 52f,
-            54f, Color.rgb(250, 204, 21), Color.rgb(153, 27, 27))
+        textoContornoSelecao(c, "$comboHits GOLPES!", 0f, 46f,
+            52f, Color.rgb(250, 204, 21), Color.rgb(153, 27, 27))
         c.restore()
     }
 
@@ -42925,7 +42922,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         if (modo == Modo.ARCADE) texto(c, "ARCADE ${arcadeEtapa+1}/${arcadeTimesCpu.size + 1}" +
             (if (chefeAtivo) " · CHEFÃO" else "") +
             " · " + String.format("%06d", pontuacaoArcade) + " PTS",
-            92f, 116f, 15f, Color.rgb(250,204,21), Paint.Align.LEFT)
+            76f, 94f, 14f, Color.rgb(250,204,21), Paint.Align.LEFT)
         if (j1.assombrado && modo != Modo.ARCADE &&
             modo != Modo.PVP) texto(c,
             "estilo ${nomeVisivel(j1.def)}", 92f, 116f, 15f,
@@ -42933,9 +42930,11 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         if (j1.assombrado && (modo == Modo.ARCADE || ehPvp())) texto(c,
             "estilo ${nomeVisivel(j1.def)}", 340f, 124f, 16f,
             Color.rgb(216, 180, 254), Paint.Align.LEFT, negrito = false)
-        if (ehEliminacao() && !attractAtivo) texto(c,
+        // Formato/luta discreto sob o timer (video nao
+        // polui o centro da luta com texto grande)
+        if (ehEliminacao() && !attractAtivo && fase != 1) texto(c,
             rotuloFormato() + " · LUTA $round",
-            480f, 122f, 15f, Color.rgb(250, 204, 21))
+            480f, 104f, 13f, Color.argb(200, 250, 204, 21))
         if (ehPvp()) texto(c, if (pvpHost) "VS JOGADOR · JOGADOR 1"
             else "VS JOGADOR · JOGADOR 2", 92f, 116f, 15f,
             Color.rgb(250,204,21), Paint.Align.LEFT)
@@ -43023,27 +43022,27 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // externa da barra, moldura amarela a esquerda e
         // vermelha a direita, nome ao lado do rosto
         desenharRetrato(c, j1.def, j1.skin,
-            RectF(24f, 56f, 72f, 104f), chefe = j1.assombrado,
-            corMoldura = Color.rgb(250, 204, 21))
+            RectF(24f, 50f, 68f, 94f), chefe = j1.assombrado,
+            corMoldura = Color.rgb(168, 85, 247))
         desenharRetrato(c, j2.def, j2.skin,
-            RectF(888f, 56f, 936f, 104f),
+            RectF(892f, 50f, 936f, 94f),
             silhueta = j2.assombrado, chefe = j2.assombrado,
             corMoldura = Color.rgb(248, 113, 113))
         // Nome com contorno preto grosso, leitura de arcade
         for (k in deslocContornoX.indices) {
             texto(c, nomeExibido(j1),
-                80f + deslocContornoX[k],
-                84f + deslocContornoY[k], 20f,
+                76f + deslocContornoX[k],
+                74f + deslocContornoY[k], 21f,
                 Color.BLACK, Paint.Align.LEFT)
             texto(c, nomeExibido(j2),
-                880f + deslocContornoX[k],
-                84f + deslocContornoY[k], 20f,
+                884f + deslocContornoX[k],
+                74f + deslocContornoY[k], 21f,
                 Color.BLACK, Paint.Align.RIGHT)
         }
-        texto(c, nomeExibido(j1), 80f, 84f, 20f, Color.WHITE,
+        texto(c, nomeExibido(j1), 76f, 74f, 21f, Color.WHITE,
             Paint.Align.LEFT)
         texto(c, nomeExibido(j2),
-            880f, 84f, 20f, Color.WHITE, Paint.Align.RIGHT)
+            884f, 74f, 21f, Color.WHITE, Paint.Align.RIGHT)
         if (j2.assombrado) texto(c,
             if (j2.chefeForte) "O Chefão · estilo ${nomeVisivel(j2.def)}"
             else "estilo ${nomeVisivel(j2.def)}", 868f, 116f, 15f,
@@ -43082,11 +43081,12 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // demonstracao nao tem pausa: tocar em qualquer lugar
         // sai da demo.
         if (!attractAtivo) {
-            val r = RectF(464f, 60f, 496f, 90f)
+            // Pausa sob o retrato direito, igual ao video
+            val r = RectF(896f, 100f, 932f, 130f)
             botoes["pausa"] = r
             caixa(c, r, Color.argb(150, 20, 10, 38),
-                Color.rgb(139, 92, 246), 9f)
-            texto(c, "II", 480f, 82f, 16f, Color.WHITE)
+                Color.rgb(139, 92, 246), 8f)
+            texto(c, "II", 914f, 122f, 16f, Color.WHITE)
         }
     }
 
@@ -43162,7 +43162,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     private fun barraVida(c: Canvas, l: Lutador, esquerda: Boolean) {
         val x0 = if (esquerda) 28f else 532f
         val larg = 400f
-        val y0 = 10f; val y1 = 32f; val incl = 18f
+        val y0 = 10f; val y1 = 29f; val incl = 18f
         fun caminhoBarra(margem: Float): Path {
             val caminho = caminhoTemp; caminho.reset()
             if (esquerda) {
@@ -43238,10 +43238,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         else c.drawRect(x0 + larg * (1f - frac), y0, x0 + larg, y1, p)
         p.shader = null
         // Brilho superior + sombra inferior + segmentos
-        p.color = Color.argb(80, 255, 255, 255)
-        if (esquerda) c.drawRect(x0, y0, x0 + larg * fracAtraso, y0 + 7f, p)
-        else c.drawRect(x0 + larg * (1f - fracAtraso), y0, x0 + larg, y0 + 7f, p)
-        p.color = Color.argb(60, 0, 0, 0)
+        p.color = Color.argb(46, 255, 255, 255)
+        if (esquerda) c.drawRect(x0, y0, x0 + larg * fracAtraso, y0 + 5f, p)
+        else c.drawRect(x0 + larg * (1f - fracAtraso), y0, x0 + larg, y0 + 5f, p)
+        p.color = Color.argb(42, 0, 0, 0)
         c.drawRect(x0, y1 - 6f, x0 + larg, y1, p)
         var sx = x0 + 40f
         while (sx < x0 + larg) {
@@ -43279,7 +43279,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val larg = 290f
         // 2026-12-22 guarda 47-53 e tontura 55-61 sob a
         // barra de vida fina, sem cobrir retrato/nome
-        val y0 = 38f; val y1 = 43f
+        val y0 = 35f; val y1 = 39f
         val frac = (l.guarda / 100f).coerceIn(0f, 1f)
         // 0.79.0 sem piscada com flash reduzido
         val piscando = acessFlash == 0 &&
@@ -43300,7 +43300,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             l.guarda < 55f -> Color.rgb(250, 204, 21)
             else -> Color.rgb(56, 189, 248)
         }
-        p.color = corGuarda
+        p.color = (170 shl 24) or (corGuarda and 0x00FFFFFF)
         if (esquerda) c.drawRect(x0, y0, x0 + larg * frac, y1, p)
         else c.drawRect(x0 + larg * (1f - frac), y0,
             x0 + larg, y1, p)
@@ -43312,14 +43312,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             else Color.argb(200, 160, 200, 235)
         c.drawRect(x0, y0, x0 + larg, y1, p)
         p.style = Paint.Style.FILL
-        // Rotulo discreto na ponta externa, com sombra
-        val rx = if (esquerda) x0 + 5f else x0 + larg - 5f
-        val alinh = if (esquerda) Paint.Align.LEFT
-            else Paint.Align.RIGHT
-        texto(c, "GUARDA", rx + 1f, y1 - 1.5f, 9.5f,
-            Color.BLACK, alinh)
-        texto(c, "GUARDA", rx, y1 - 2.5f, 9.5f,
-            Color.WHITE, alinh)
+        // 2026-12-22 sem rotulo GUARDA na tela (video nao
+        // tem); o filete azul sob a vida e o medidor
     }
 
     /** Barrinha de TONTURA (0.57.0, dizzy KOF): amarela
@@ -43333,7 +43327,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             esquerda: Boolean) {
         val x0 = if (esquerda) 92f else 578f
         val larg = 290f
-        val y0 = 45f; val y1 = 50f
+        val y0 = 41f; val y1 = 45f
         val frac = (l.tontura / limiarTontura(l))
             .coerceIn(0f, 1f)
         val perto = frac >= 0.75f
@@ -43360,15 +43354,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             else Color.argb(200, 235, 220, 160)
         c.drawRect(x0, y0, x0 + larg, y1, p)
         p.style = Paint.Style.FILL
-        // rotulo na ponta INTERNA (GUARDA fica na externa:
-        // os dois nao se sobrepoem mais)
-        val rx = if (esquerda) x0 + larg - 5f else x0 + 5f
-        val alinh = if (esquerda) Paint.Align.RIGHT
-            else Paint.Align.LEFT
-        texto(c, "TONTURA", rx + 1f, y1 - 0.5f, 8f,
-            Color.BLACK, alinh)
-        texto(c, "TONTURA", rx, y1 - 1.5f, 8f,
-            Color.WHITE, alinh)
+        // 2026-12-22 sem rotulo TONTURA na tela (video);
+        // filete amarelo sob a guarda e o medidor
     }
 
     /** Barra de energia KOF (0.9.32): inclinada igual a de vida,
@@ -43378,7 +43365,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     private fun barraEnergia(c: Canvas, l: Lutador, esquerda: Boolean) {
         val x0 = if (esquerda) 28f else 692f
         val larg = 240f
-        val y0 = 504f; val y1 = 528f; val incl = 12f
+        val y0 = 510f; val y1 = 528f; val incl = 12f
         fun caminhoEnergia(margem: Float): Path {
             val caminho = caminhoTemp; caminho.reset()
             if (esquerda) {
@@ -43423,8 +43410,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         if (esquerda) c.drawRect(x0, y0, x0 + larg * frac, y1, p)
         else c.drawRect(x0 + larg * (1f - frac), y0, x0 + larg, y1, p)
         p.shader = null
-        p.color = Color.argb(110, 255, 255, 255)
-        c.drawRect(x0, y0, x0 + larg, y0 + 7f, p)
+        p.color = Color.argb(64, 255, 255, 255)
+        c.drawRect(x0, y0, x0 + larg, y0 + 5f, p)
         // Divisorias dos stocks (30/60/90)
         p.color = Color.argb(200, 4, 10, 24)
         for (stock in listOf(0.3f, 0.6f, 0.9f)) {
@@ -43458,11 +43445,12 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         }
         // Rotulo + stocks cheios (ex.: ENERGIA x2)
         val stocks = (l.energia / 30f).toInt().coerceIn(0, 3)
-        val rotulo = "ENERGIA" + if (stocks > 0) "  x$stocks" else ""
-        val rx = if (esquerda) x0 + 8f else x0 + larg - 8f
+        val rotulo = "ENERGIA" + if (stocks > 0) " x$stocks" else ""
+        // Rotulo fora/acima da barra fina, igual ao video
+        val rx = if (esquerda) x0 else x0 + larg
         val alinh = if (esquerda) Paint.Align.LEFT else Paint.Align.RIGHT
-        texto(c, rotulo, rx + 1.5f, 521.5f, 15f, Color.BLACK, alinh)
-        texto(c, rotulo, rx, 520f, 15f,
+        texto(c, rotulo, rx + 1.5f, 506.5f, 13f, Color.BLACK, alinh)
+        texto(c, rotulo, rx, 505f, 13f,
             Color.rgb(210, 240, 255), alinh)
     }
 
@@ -43561,37 +43549,41 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         c.translate(120f, 404f)
         c.scale(0.82f, 0.82f)
         c.translate(-120f, -404f)
-        val cruz = Path().apply {
-            moveTo(91f, 319f); lineTo(149f, 319f); lineTo(149f, 375f)
-            lineTo(205f, 375f); lineTo(205f, 433f); lineTo(149f, 433f)
-            lineTo(149f, 489f); lineTo(91f, 489f); lineTo(91f, 433f)
-            lineTo(35f, 433f); lineTo(35f, 375f); lineTo(91f, 375f); close()
+        // 2026-12-22 quatro quadrados separados + miolo
+        // redondo, igual ao video (area de toque intacta)
+        val casas = arrayOf(
+            floatArrayOf(91f, 319f), floatArrayOf(91f, 431f),
+            floatArrayOf(35f, 375f), floatArrayOf(147f, 375f))
+        val dirsCasa = arrayOf("cima", "baixo", "esq", "dir")
+        for (i in 0..3) {
+            val hx = casas[i][0]; val hy = casas[i][1]
+            retTemp.set(hx, hy + 4f, hx + 58f, hy + 62f)
+            p.style = Paint.Style.FILL
+            p.color = Color.argb(90, 0, 0, 0)
+            c.drawRoundRect(retTemp, 9f, 9f, p)
+            retTemp.set(hx, hy, hx + 58f, hy + 58f)
+            p.color = if (apertados.contains(dirsCasa[i]))
+                Color.argb(190, 109, 40, 217)
+            else Color.argb(52, 16, 8, 34)
+            c.drawRoundRect(retTemp, 9f, 9f, p)
+            p.style = Paint.Style.STROKE; p.strokeWidth = 3f
+            p.color = Color.argb(200, 168, 85, 247)
+            c.drawRoundRect(retTemp, 9f, 9f, p)
+            p.style = Paint.Style.FILL
         }
-        // Sombra + corpo da cruz
-        c.save(); c.translate(0f, 4f)
-        p.style = Paint.Style.FILL; p.color = Color.argb(100, 0, 0, 0)
-        c.drawPath(cruz, p); c.restore()
-        p.color = Color.argb(62, 20, 10, 38); c.drawPath(cruz, p)
-        // Braco aceso conforme a direcao segurada (diagonal acende dois)
-        p.color = Color.argb(170, 109, 40, 217)
-        if (apertados.contains("cima")) c.drawRect(91f, 319f, 149f, 404f, p)
-        if (apertados.contains("baixo")) c.drawRect(91f, 404f, 149f, 489f, p)
-        if (apertados.contains("esq")) c.drawRect(35f, 375f, 120f, 433f, p)
-        if (apertados.contains("dir")) c.drawRect(120f, 375f, 205f, 433f, p)
+        p.color = Color.argb(120, 46, 16, 101)
+        c.drawCircle(120f, 404f, 23f, p)
         p.style = Paint.Style.STROKE; p.strokeWidth = 3f
-        p.color = Color.argb(155, 168, 85, 247); c.drawPath(cruz, p)
+        p.color = Color.argb(210, 190, 130, 255)
+        c.drawCircle(120f, 404f, 23f, p)
         p.style = Paint.Style.FILL
-        // Miolo da manete
-        p.color = Color.argb(150, 46, 16, 101); c.drawCircle(120f, 404f, 24f, p)
-        p.style = Paint.Style.STROKE; p.strokeWidth = 3f
-        p.color = Color.argb(175, 216, 180, 254); c.drawCircle(120f, 404f, 24f, p)
-        p.style = Paint.Style.FILL
-        p.color = Color.argb(120, 255, 255, 255); c.drawCircle(112f, 396f, 7f, p)
-        val seta = Color.argb(200, 255, 255, 255)
-        texto(c, "▲", 120f, 356f, 30f, seta)
-        texto(c, "▼", 120f, 472f, 30f, seta)
-        texto(c, "◀", 63f, 416f, 30f, seta)
-        texto(c, "▶", 177f, 416f, 30f, seta)
+        p.color = Color.argb(90, 255, 255, 255)
+        c.drawCircle(112f, 396f, 6f, p)
+        val seta = Color.argb(225, 255, 255, 255)
+        texto(c, "▲", 120f, 360f, 26f, seta)
+        texto(c, "▼", 120f, 472f, 26f, seta)
+        texto(c, "◀", 64f, 416f, 26f, seta)
+        texto(c, "▶", 176f, 416f, 26f, seta)
         c.restore()
     }
 
@@ -43607,16 +43599,18 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // Sombra, aro colorido e miolo translucido (apertado acende)
         p.style = Paint.Style.FILL; p.color = Color.argb(100, 0, 0, 0)
         c.drawCircle(cx, cy + 4f, raio, p)
-        p.color = if (ativo) cor else Color.argb(62, 20, 10, 38)
+        p.color = if (ativo) cor else Color.argb(46, 10, 6, 24)
         c.drawCircle(cx, cy, raio, p)
-        p.style = Paint.Style.STROKE; p.strokeWidth = 3f
-        p.color = Color.argb(165, Color.red(cor), Color.green(cor),
+        p.style = Paint.Style.STROKE; p.strokeWidth = 3.5f
+        p.color = Color.argb(215, Color.red(cor), Color.green(cor),
             Color.blue(cor))
         c.drawCircle(cx, cy, raio - 2f, p)
         p.style = Paint.Style.FILL
-        p.color = Color.argb(if (ativo) 80 else 38, 255, 255, 255)
-        c.drawCircle(cx - raio * 0.32f, cy - raio * 0.36f, raio * 0.34f, p)
-        texto(c, rotulo, cx, cy + 5f, if (rotulo.length > 5) 12.5f else 14f, Color.WHITE)
+        p.color = Color.argb(if (ativo) 60 else 22, 255, 255, 255)
+        c.drawCircle(cx - raio * 0.32f, cy - raio * 0.36f, raio * 0.30f, p)
+        // Rotulo EMBAIXO do circulo, igual ao video
+        texto(c, rotulo, cx, cy + raio + 16f,
+            if (rotulo.length > 5) 12.5f else 14f, Color.WHITE)
         // 0.79.0 forma por acao (sem depender da
         // cor): soco/garra circulo, chute triangulo,
         // especial quadrado, taunt losango
@@ -46727,7 +46721,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // so na luta e perto do chao - ancora o lutador no palco
         if (reflexo && l.y < 130f && !emSilhuetaRef(l) &&
                 !giroCentro) {
-            val forcaRef = 0.15f * (1f - l.y / 130f) // sutil (0.25.0)
+            val forcaRef = 0.30f * (1f - l.y / 130f) // 2026-12-22 piso reflexivo do video
             val camadaRef = RectF(destino.left - 8f, -6f,
                 destino.right + 8f, altura * 0.46f)
             c.saveLayer(camadaRef, null)
@@ -46790,7 +46784,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 0f, 0f, 0f, 0f, Color.red(corFantasma).toFloat(),
                 0f, 0f, 0f, 0f, Color.green(corFantasma).toFloat(),
                 0f, 0f, 0f, 0f, Color.blue(corFantasma).toFloat(),
-                0f, 0f, 0f, 0.35f * min(1f, reacaoInt), 0f)))
+                0f, 0f, 0f, 0.17f * min(1f, reacaoInt), 0f)))
             val recuoFantasma = -22f * reacaoInt * s
             c.drawBitmap(bmp, null, RectF(destino.left + recuoFantasma,
                 destino.top - 4f * s, destino.right + recuoFantasma,
@@ -47943,11 +47937,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             sombraDesbloqueadoAgora = false
         }
         selFase = 0
+        formatoN = 1 // foco: 1 VS 1 Darkness x oponente
         equipeJogador.clear(); equipeSkinsJogador.clear()
         equipeCpu.clear(); equipeSkinsCpu.clear()
         idxEquipeJogador = 0; idxEquipeCpu = 0
         equipeVencedora = -1
-        selCpu = outroLutador(selJogador)
+        selJogador = DARKNESS_IDX
+        selCpu = BATUTA_IDX
         if (modo == Modo.ARCADE) {
             pontuacaoArcade = 0
             pontuacaoRegistrada = false
@@ -48312,10 +48308,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                         }
                     }
                     nome == "trocarCpu" -> {
-                        // 0.152.0 boneco pula o bloqueado
-                        do { selCpu =
-                            outroLutadorLivre(selCpu)
-                        } while (selCpu == selJogador)
+                        // Foco: boneco Batuta <-> Sombra
+                        selCpu = if (selCpu == BATUTA_IDX)
+                            ASSOMBRADO_IDX else BATUTA_IDX
                         somMenu("mover")
                     }
                     nome == "aleatorio" -> {
@@ -48327,6 +48322,28 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     }
                     nome.startsWith("lutador") -> {
                         val indice = nome.removePrefix("lutador").toInt()
+                        // Foco 2026-12-22: outros em breve
+                        // (DLC); jogavel so Darkness e
+                        // oponente so Batuta/Sombra.
+                        val permitidoFoco =
+                            if (escolhendoCpu() ||
+                                modo == Modo.TREINO)
+                                indice == BATUTA_IDX ||
+                                    indice == ASSOMBRADO_IDX ||
+                                    indice == DARKNESS_IDX
+                            else indice == DARKNESS_IDX
+                        if (!permitidoFoco) {
+                            selecaoBloqueioAvisoT = 2.6f
+                            somMenu("erro")
+                            return
+                        }
+                        if (modo == Modo.TREINO &&
+                            indice != DARKNESS_IDX) {
+                            selCpu = indice
+                            sincronizarSelecao()
+                            somSelecionar(indice, true)
+                            return
+                        }
                         if (ehEliminacao() &&
                             indice in timeEmMontagem()) {
                             // Ja esta nesse time: nao repete
@@ -48510,7 +48527,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                                 acessFlash = 0
                                 acessTremor = 0
                                 acessVibracao = 1
-                                acessIndicadores = true
+                                acessIndicadores = false
                                 acessContraste = false
                                 acessLeitura = true
                                 acessPausaFoco = true
