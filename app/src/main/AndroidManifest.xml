@@ -48,22 +48,45 @@
     <uses-feature
         android:name="android.hardware.gamepad"
         android:required="false" />
+    <!-- Compatibilidade ampla (2026-12-22): toque e tela
+         paisagem sao o caminho normal no smartphone, mas
+         nao requisito de instalacao: aparelho sem toque
+         ou so retrato com controle fisico tambem instala
+         (a Activity pede paisagem e o jogo letterboxa
+         960x540 em qualquer janela). Sem declarar, a loja
+         pode inferir os dois como obrigatorios. -->
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.screen.landscape"
+        android:required="false" />
     <!-- AppJogo: log persistente + capturador de crash
          antes da MainActivity (abertura no Redmi) -->
     <application
         android:name=".AppJogo"
         android:allowBackup="true"
+        android:appCategory="game"
         android:largeHeap="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.GuigoFighters">
+        <!-- configChanges amplo (2026-12-22): abrir/fechar
+             dobravel, multi-janela, mudar densidade/fonte
+             ou tema nao recria a Activity no meio da luta;
+             o Canvas le width/height a cada quadro e o
+             toque converte a cada evento, entao nao ha
+             layout pra recarregar. Sem maxAspectRatio:
+             com resizeableActivity=true ele e ignorado
+             (so vale pra activity nao redimensionavel) e
+             o letterbox 960x540 ja cobre 22:9, 4:3 e
+             janela quadrada sem esticar. -->
         <activity
             android:name=".MainActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|fontScale|uiMode|keyboardHidden"
             android:exported="true"
-            android:maxAspectRatio="2.4"
             android:resizeableActivity="true"
             android:screenOrientation="landscape">
             <intent-filter>
