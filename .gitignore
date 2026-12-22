@@ -3,3 +3,23 @@ build/
 app/build/
 local.properties
 *.apk
+
+# Registro local, NAO sobe (subida 2026-12-22): renders, capturas
+# reais, caches da captura-real, backups, folhas-fonte e fotos.
+renders/
+capturas-reais/
+tools/captura-real/.cache/
+tools/captura-real/.gradle/
+tools/captura-real/.kotlin/
+tools/captura-real/local.properties
+tools/__pycache__/
+*.pyc
+tools/*.bak
+tools/backup*/
+tools/backups/
+tools/folhas*/
+# Sprites soltos nao sobem (CI extrai das partes) e o zip inteiro
+# de cada lutador passa de 25 MB: so as partes sobem.
+app/src/main/assets/sprites/
+tools/sprites-*.zip
+!tools/sprites-*-parte*.zip

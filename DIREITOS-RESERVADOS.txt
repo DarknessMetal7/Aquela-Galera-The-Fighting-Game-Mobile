@@ -1,0 +1,9 @@
+Aquela Galera - The Fighting Game
+Copyright (c) 2026 Guilherme Ferreira (Guigo / DarknessMetal7)
+Todos os direitos reservados.
+
+O jogo, o projeto, o código-fonte, os personagens, cenários, artes,
+músicas, sons, textos e materiais relacionados são de Guilherme Ferreira.
+Nenhuma licença de uso, cópia, modificação ou redistribuição é concedida
+por este repositório estar público. Ver, baixar ou fazer fork no GitHub
+não transfere titularidade nem autoriza uso comercial ou republicação.
