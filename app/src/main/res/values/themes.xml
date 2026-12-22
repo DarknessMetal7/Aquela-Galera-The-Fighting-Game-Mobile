@@ -5,6 +5,9 @@
         <item name="android:statusBarColor">#0B0614</item>
         <item name="android:navigationBarColor">#0B0614</item>
         <item name="android:windowFullscreen">true</item>
-        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <!-- windowLayoutInDisplayCutoutMode mora no
+             values-v28: o atributo e do Android 9
+             (API 28) e o minSdk e 26; no tema base ele
+             nao faz nada nos Android 8/8.1. -->
     </style>
 </resources>
