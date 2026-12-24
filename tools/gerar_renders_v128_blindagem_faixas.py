@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Renders-espelho 497-499 (0.128.0): blindagem
+das faixas. Espelho conferido, nao e captura
+do aparelho. Sprites aprovados, sem redesenho."""
+import math
+import pathlib
+from PIL import Image, ImageDraw, ImageFont
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+SPR = RAIZ / 'app/src/main/assets/sprites'
+FB = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+FR = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+
+
+def fonte(tam, bold=True):
+    return ImageFont.truetype(FB if bold else FR, tam)
+
+
+def fundo():
+    im = Image.new('RGB', (960, 540), (13, 6, 28))
+    d = ImageDraw.Draw(im, 'RGBA')
+    for y in range(540):
+        c = (13 + y // 28, 6, 28 + y // 18)
+        d.line([(0, y), (960, y)], fill=c)
+    # lua crescente + estrelas
+    d.ellipse([790, 36, 884, 130], fill=(226, 232, 240))
+    d.ellipse([762, 24, 856, 118], fill=(16, 7, 32))
+    for i in range(70):
+        x = (i * 137) % 950 + 5
+        y = (i * 89) % 300 + 8
+        d.ellipse([x, y, x + 2, y + 2],
+                  fill=(216, 180, 254, 150))
+    # predios + chao
+    for i, (x, h) in enumerate([(0, 190), (110, 250),
+                                (640, 220), (790, 280),
+                                (900, 180)]):
+        d.rectangle([x, 470 - h, x + 105, 470],
+                    fill=(24, 14, 44))
+        for j in range(14):
+            wx = x + 12 + (j % 3) * 30
+            wy = 470 - h + 18 + (j // 3) * 38
+            d.rectangle([wx, wy, wx + 13, wy + 17],
+                        fill=(250, 204, 21, 90))
+    d.rectangle([0, 468, 960, 540], fill=(18, 9, 36))
+    d.line([(0, 468), (960, 468)],
+           fill=(139, 92, 246), width=3)
+    return im, d
+
+
+def sprite(im, pasta, pose, cx, base, altura=300,
+           espelhar=False):
+    p = SPR / pasta / 'skin1' / f'{pose}.png'
+    s = Image.open(p).convert('RGBA')
+    bbox = s.getbbox()
+    if bbox:
+        s = s.crop(bbox)
+    larg = int(s.width * altura / s.height)
+    s = s.resize((larg, altura), Image.LANCZOS)
+    if espelhar:
+        s = s.transpose(Image.FLIP_LEFT_RIGHT)
+    d = ImageDraw.Draw(im, 'RGBA')
+    d.ellipse([cx - larg // 3, base - 10,
+               cx + larg // 3, base + 8],
+              fill=(0, 0, 0, 130))
+    im.paste(s, (cx - larg // 2, base - altura), s)
+
+
+def texto(d, s, x, y, tam, cor, ancora='mm'):
+    d.text((x + 2, y + 2), s, font=fonte(tam),
+           fill=(0, 0, 0), anchor=ancora)
+    d.text((x, y), s, font=fonte(tam), fill=cor,
+           anchor=ancora)
+
+
+def onda(d, x0, x1, cy, cor, amp=26):
+    pts = []
+    for x in range(x0, x1):
+        u = (x - x0) / max(1, x1 - x0)
+        y = cy + math.sin(u * 22) * amp * math.sin(
+            math.pi * u)
+        pts.append((x, y))
+    d.line(pts, fill=cor, width=4)
+
+
+def hud(d, nome1, pct1, nome2, pct2):
+    for x0, pct, cor in [(70, pct1, (250, 204, 21)),
+                         (570, pct2, (248, 113, 113))]:
+        d.rounded_rectangle([x0, 28, x0 + 320, 52], 6,
+                            outline=(255, 255, 255),
+                            width=3)
+        d.rounded_rectangle(
+            [x0 + 3, 31, x0 + 3 + int(314 * pct), 49],
+            5, fill=cor)
+    texto(d, nome1, 70, 72, 20, (255, 255, 255), 'lm')
+    texto(d, nome2, 890, 72, 20, (255, 255, 255), 'rm')
+    texto(d, '60', 480, 46, 38, (250, 204, 21))
+
+
+def rodape(d, s):
+    d.rounded_rectangle([36, 488, 924, 528], 10,
+                        outline=(250, 204, 21), width=2)
+    texto(d, s, 480, 508, 19, (250, 204, 21))
+
+
+
+
+# 497: sequencia do boneco com esquiva sobrevive ao save
+im, d = fundo()
+hud(d, '■ PIU 100%', 1.0, '▲ NUSCAS 100%', 1.0)
+texto(d, 'TREINO: SEQUÊNCIA COM ESQUIVA (0.128.0)',
+      480, 112, 27, (250, 204, 21))
+sprite(im, 'piu', 'idle', 300, 470, 300)
+sprite(im, 'nuscas', 'correr', 680, 470, 300, True)
+d = ImageDraw.Draw(im, 'RGBA')
+texto(d, 'boneco repete: giro · ESQUIVA · giro',
+      480, 150, 19, (216, 180, 254))
+texto(d, 'antes: sumia ao reabrir o app',
+      480, 360, 19, (248, 113, 113))
+rodape(d, 'quadro da esquiva (1024) agora cabe no save')
+im.save(RAIZ / 'renders/497-treino-sequencia-esquiva.png')
+
+# 498: matriz da blindagem
+im, d = fundo()
+texto(d, 'BLINDAGEM DAS FAIXAS (0.128.0)',
+      480, 44, 27, (250, 204, 21))
+turma = [('guigo', 'DARKNESS'), ('rodolpho', 'BATUTA'),
+         ('nuscas', 'NUSCAS'), ('piu', 'PIU'),
+         ('mushi', 'MUSHI'), ('alex', 'ALEX')]
+for i, (pasta, nome) in enumerate(turma):
+    cx = 95 + i * 155
+    sprite(im, pasta, 'bloquear', cx, 430, 250)
+    d = ImageDraw.Draw(im, 'RGBA')
+    texto(d, nome, cx, 452, 17, (255, 255, 255))
+texto(d, 'save da sequência · snapshot 33/34/35',
+      480, 92, 20, (216, 180, 254))
+texto(d, 'cabeçalho do replay · cache dos comandos',
+      480, 122, 20, (216, 180, 254))
+rodape(d, 'validação acompanha campo e bit novos')
+im.save(RAIZ / 'renders/498-blindagem-faixas-matriz.png')
+
+# 499: antes/agora comandos
+im, d = fundo()
+texto(d, 'COMANDOS: SEÇÃO E BOTÃO CERTOS (0.128.0)',
+      480, 40, 27, (250, 204, 21))
+for x0, titulo, cor in [(36, 'ANTES', (216, 180, 254)),
+                        (500, 'AGORA', (250, 204, 21))]:
+    d.rounded_rectangle([x0, 76, x0 + 424, 462], 14,
+                        fill=(20, 10, 40, 220),
+                        outline=cor, width=2)
+    texto(d, titulo, x0 + 212, 100, 24, cor)
+sprite(im, 'alex', 'idle', 170, 400, 240)
+sprite(im, 'mushi', 'idle', 640, 400, 240)
+d = ImageDraw.Draw(im, 'RGBA')
+texto(d, 'amarelo no MODO MAX e no PIU', 248, 416, 18,
+      (255, 255, 255))
+texto(d, 'botão velho após remapear', 248, 440, 16,
+      (248, 113, 113))
+texto(d, 'seção FRENTE/CIMA + ESPECIAL', 712, 416, 18,
+      (255, 255, 255))
+texto(d, 'página remonta com o botão novo', 712, 440,
+      16, (250, 204, 21))
+texto(d, 'espelho conferido — não é captura do aparelho',
+      480, 508, 17, (216, 180, 254))
+im.save(RAIZ / 'renders/499-comandos-antes-agora.png')
+print('497-499 ok')
