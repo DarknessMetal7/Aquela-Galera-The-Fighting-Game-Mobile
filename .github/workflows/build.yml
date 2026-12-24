@@ -1,4 +1,4 @@
-# Aquela Galera - The Fighting Game — Mobile 0.163.0 (code 226)
+# Aquela Galera - The Fighting Game — Mobile 0.214.0 (code 277)
 name: Build APK debug
 
 on:
@@ -27,7 +27,7 @@ jobs:
       # Sprites em zips por personagem PARTIDOS em partes de ate
       # ~12 MB (tools/sprites-<lutador>-parte<N>.zip): os zips inteiros
       # dos 7 originais passaram de 25 MB e nao sobem pela web.
-      # Darkness 262 PNGs, variantes 2026-12-22 em todos, 2577 no
+      # Darkness 451 PNGs, variantes/morphs em todos, 4440 no
       # total, uma skin so; os 5 novos seguem com arte provisoria nao
       # aprovada. Extrai pra app/src/main/assets/ antes de compilar e
       # confere a contagem. Cenarios e logo vao soltos no repositorio.
@@ -36,18 +36,18 @@ jobs:
         run: |
           mkdir -p app/src/main/assets
           partes=$(ls tools/sprites-*-parte*.zip | wc -l)
-          echo "Partes de sprites: $partes (esperado: 28)"
-          if [ "$partes" -ne 28 ]; then
-            echo "::error::Numero de partes errado: $partes, esperado 28"
+          echo "Partes de sprites: $partes (esperado: 36)"
+          if [ "$partes" -ne 36 ]; then
+            echo "::error::Numero de partes errado: $partes, esperado 36"
             exit 1
           fi
           for z in tools/sprites-*-parte*.zip; do
             unzip -o -q "$z" -d app/src/main/assets
           done
           total=$(find app/src/main/assets/sprites -name '*.png' | wc -l)
-          echo "Sprites extraidos: $total (esperado: 2577)"
-          if [ "$total" -ne 2577 ]; then
-            echo "::error::Contagem de sprites errada: $total, esperado 2577"
+          echo "Sprites extraidos: $total (esperado: 4440)"
+          if [ "$total" -ne 4440 ]; then
+            echo "::error::Contagem de sprites errada: $total, esperado 4440"
             exit 1
           fi
           for f in cenarios/bar.png cenarios/terror.png cenarios/treino.png logo.png; do
