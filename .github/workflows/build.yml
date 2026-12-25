@@ -37,8 +37,8 @@ jobs:
           mkdir -p app/src/main/assets
           partes=$(ls tools/sprites-*-parte*.zip | wc -l)
           echo "Partes de sprites: $partes (esperado: 36)"
-          if [ "$partes" -ne 36 ]; then
-            echo "::error::Numero de partes errado: $partes, esperado 36"
+          if [ "$partes" -ne 39 ]; then
+            echo "::error::Numero de partes errado: $partes, esperado 39"
             exit 1
           fi
           for z in tools/sprites-*-parte*.zip; do
