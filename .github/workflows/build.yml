@@ -1,4 +1,4 @@
-# Aquela Galera - The Fighting Game — Mobile 0.214.0 (code 277)
+# Aquela Galera - The Fighting Game — Mobile 0.221.0 (code 284)
 name: Build APK debug
 
 on:
@@ -27,7 +27,8 @@ jobs:
       # Sprites em zips por personagem PARTIDOS em partes de ate
       # ~12 MB (tools/sprites-<lutador>-parte<N>.zip): os zips inteiros
       # dos 7 originais passaram de 25 MB e nao sobem pela web.
-      # Darkness 451 PNGs, variantes/morphs em todos, 5187 no
+      # 0.221 proporcao novos: joao/rafael/gil/pv parte1 novos;
+      # parte2 joao/rafael/pv removidas. 36 partes, 4440 sprites no
       # total, uma skin so; os 5 novos seguem com arte provisoria nao
       # aprovada. Extrai pra app/src/main/assets/ antes de compilar e
       # confere a contagem. Cenarios e logo vao soltos no repositorio.
@@ -36,18 +37,18 @@ jobs:
         run: |
           mkdir -p app/src/main/assets
           partes=$(ls tools/sprites-*-parte*.zip | wc -l)
-          echo "Partes de sprites: $partes (esperado: 39)"
-          if [ "$partes" -ne 39 ]; then
-            echo "::error::Numero de partes errado: $partes, esperado 39"
+          echo "Partes de sprites: $partes (esperado: 36)"
+          if [ "$partes" -ne 36 ]; then
+            echo "::error::Numero de partes errado: $partes, esperado 36"
             exit 1
           fi
           for z in tools/sprites-*-parte*.zip; do
             unzip -o -q "$z" -d app/src/main/assets
           done
           total=$(find app/src/main/assets/sprites -name '*.png' | wc -l)
-          echo "Sprites extraidos: $total (esperado: 5187)"
-          if [ "$total" -ne 5187 ]; then
-            echo "::error::Contagem de sprites errada: $total, esperado 5187"
+          echo "Sprites extraidos: $total (esperado: 4440)"
+          if [ "$total" -ne 4440 ]; then
+            echo "::error::Contagem de sprites errada: $total, esperado 4440"
             exit 1
           fi
           for f in cenarios/bar.png cenarios/terror.png cenarios/treino.png logo.png; do
@@ -61,12 +62,9 @@ jobs:
       - name: APK debug
         run: gradle assembleDebug --stacktrace
 
-      - name: Renomear APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk Aquela-Galera-Mobile-debug.apk
-
-      - name: Enviar APK como artefato
+      - name: Publicar APK
         uses: actions/upload-artifact@v4
         with:
-          name: Aquela-Galera-Mobile-debug
-          path: Aquela-Galera-Mobile-debug.apk
+          name: AquelaGaleraMobile-debug
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
