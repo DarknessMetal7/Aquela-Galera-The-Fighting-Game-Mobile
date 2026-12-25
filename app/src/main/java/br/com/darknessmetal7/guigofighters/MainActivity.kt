@@ -5722,43 +5722,76 @@ class MainActivity : Activity() {
     // toque/START/Enter/A/B/voltar; fim ou erro cai na
     // tela de titulo. Sem biblioteca nova (VideoView).
     private var introVideo: VideoView? = null
-    private var introDica: TextView? = null
     private var introRaiz: FrameLayout? = null
     private var introVideoAtiva = false
     private var introVideoPausada = false
+    // 0.217.0 INTRO_VIDEO_APARECE_2026_12_25: o Guigo
+    // relatou (2026-12-25) que a intro nao esta no jogo.
+    // O MP4 ja existia em res/raw (480p, show lotado com
+    // os 11 + titulo na lua) e iniciarIntroVideo ja era
+    // chamado no onCreate, mas nada garantia a imagem:
+    // (1) VideoView e SurfaceView -- a superficie nasce
+    // ATRAS da janela e o JogoView irmao pinta opaco em
+    // tela cheia a cada quadro (drawColor no onDraw),
+    // podendo cobrir o video; (2) start() so no
+    // onPrepared; (3) erro/excecao caia direto no
+    // TITULO e a intro desenhada (show lotado + lua +
+    // logo) nunca era alcancada, porque o fim/pulo do
+    // video tambem vai pro titulo. Correcao sem midia
+    // nova: zOrderMediaOverlay + JogoView invisivel
+    // enquanto o video manda, listeners antes do URI,
+    // start() enfileirado, vigia de 4s e, se o video
+    // falhar/nao preparar, cai na intro DESENHADA --
+    // a abertura sempre aparece de um jeito ou de outro.
+    private var introVideoPreparada = false
+    private var introVideoInicioMs = 0L
+    private val introVigia = Handler(Looper.getMainLooper())
 
     private fun iniciarIntroVideo(raiz: FrameLayout) {
         try {
             val vv = VideoView(this)
             vv.setBackgroundColor(Color.BLACK)
-            vv.setVideoURI(Uri.parse(
-                "android.resource://" + packageName +
-                    "/" + R.raw.intro_aquela_galera))
+            // Superficie por cima da janela (nunca atras
+            // do Canvas opaco do jogo)
+            vv.setZOrderMediaOverlay(true)
             vv.setOnPreparedListener { mp ->
+                introVideoPreparada = true
                 mp.isLooping = false
                 val volume = if (jogo?.somEstaLigado()
                         == false) 0f else 1f
                 try { mp.setVolume(volume, volume) }
                 catch (t: Throwable) { }
+                LogJogo.registrar("INFO",
+                    "intro_video_preparada",
+                    "duracaoMs=${mp.duration}")
                 if (introVideoAtiva) vv.start()
             }
             vv.setOnCompletionListener {
+                LogJogo.registrar("INFO",
+                    "intro_video_fim", "caiu pro titulo")
                 encerrarIntroVideo() }
-            vv.setOnErrorListener { _, _, _ ->
+            vv.setOnErrorListener { _, what, extra ->
                 LogJogo.registrar("AVISO",
-                    "intro_video_erro", "caiu pro titulo")
-                encerrarIntroVideo()
+                    "intro_video_erro",
+                    "what=$what extra=$extra " +
+                        "caiu pra intro desenhada")
+                encerrarIntroVideo(
+                    paraIntroDesenhada = true)
                 true
             }
-            val dica = TextView(this)
-            dica.text = "Toque na tela ou aperte START " +
-                "para pular"
-            dica.setTextColor(Color.WHITE)
-            dica.textSize = 14f
-            dica.setShadowLayer(4f, 0f, 2f, Color.BLACK)
-            dica.gravity = Gravity.CENTER
+            vv.setVideoURI(Uri.parse(
+                "android.resource://" + packageName +
+                    "/" + R.raw.intro_aquela_galera))
+            // Sem legenda sobre o video (pedido do Guigo,
+            // intro sem escrito no canto): o proprio
+            // video fecha com TOQUE NA TELA OU APERTE
+            // START sobre a lua. Toque pula, com carencia
+            // de 350ms pra toque fantasma da abertura nao
+            // pular a intro antes de ela aparecer.
             val pular = View.OnTouchListener { _, ev ->
-                if (ev.action == MotionEvent.ACTION_DOWN)
+                if (ev.action == MotionEvent.ACTION_DOWN &&
+                    SystemClock.uptimeMillis() -
+                        introVideoInicioMs >= 350L)
                     encerrarIntroVideo()
                 true
             }
@@ -5768,37 +5801,66 @@ class MainActivity : Activity() {
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 Gravity.CENTER))
-            raiz.addView(dica, FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.WRAP_CONTENT,
-                Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL))
+            vv.bringToFront()
             introVideo = vv
-            introDica = dica
             introRaiz = raiz
             introVideoAtiva = true
+            introVideoPreparada = false
+            introVideoInicioMs =
+                SystemClock.uptimeMillis()
             jogo?.introVideoAtiva = true
+            // Nada opaco por baixo disputando a tela
+            jogo?.visibility = View.INVISIBLE
+            vv.requestFocus()
+            // VideoView enfileira o start ate preparar;
+            // nao depende so do onPrepared
+            vv.start()
+            // Vigia: se em 4s nao preparou (codec/
+            // superficie travada no aparelho), mostra a
+            // intro desenhada em vez de tela preta/titulo
+            introVigia.postDelayed({
+                if (introVideoAtiva &&
+                    !introVideoPreparada) {
+                    LogJogo.registrar("AVISO",
+                        "intro_video_sem_preparar",
+                        "4s sem preparar, caiu pra " +
+                            "intro desenhada")
+                    encerrarIntroVideo(
+                        paraIntroDesenhada = true)
+                }
+            }, 4000L)
             LogJogo.registrar("INFO", "intro_video", "comecou")
         } catch (t: Throwable) {
             LogJogo.erro("intro_video_falhou", t)
-            encerrarIntroVideo()
+            encerrarIntroVideo(paraIntroDesenhada = true)
         }
     }
 
-    private fun encerrarIntroVideo() {
-        if (!introVideoAtiva && introVideo == null) return
+    private fun encerrarIntroVideo(
+            paraIntroDesenhada: Boolean = false) {
+        if (!introVideoAtiva && introVideo == null) {
+            // Falha antes de ativar (catch do iniciar):
+            // ainda assim garante a intro desenhada
+            if (paraIntroDesenhada)
+                jogo?.encerrarIntroVideo(
+                    paraIntroDesenhada = true)
+            return
+        }
         introVideoAtiva = false
         introVideoPausada = false
+        introVideoPreparada = false
+        introVigia.removeCallbacksAndMessages(null)
         try { introVideo?.stopPlayback() }
         catch (t: Throwable) { }
         try {
             introRaiz?.setOnTouchListener(null)
             introRaiz?.removeView(introVideo)
-            introRaiz?.removeView(introDica)
         } catch (t: Throwable) { }
         introVideo = null
-        introDica = null
         introRaiz = null
-        jogo?.encerrarIntroVideo()
+        jogo?.visibility = View.VISIBLE
+        jogo?.encerrarIntroVideo(
+            paraIntroDesenhada = paraIntroDesenhada)
     }
 
     // Anulavel (2026-12-20): se a construcao do JogoView
@@ -5986,6 +6048,7 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        introVigia.removeCallbacksAndMessages(null)
         try { introVideo?.stopPlayback() }
         catch (t: Throwable) { }
         // 0.56.0: encerra loop/musica/efeitos/caches e rede
@@ -6994,7 +7057,7 @@ val CLIP_CAIR by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("cair", 2, dx = -31.875f, dy = 0.247f, rot = -1.248f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("cairv15", 2, dx = -32f, dy = 0.33f, rot = -0.83f,
+    QuadroAnim("cairv25", 2, dx = -32f, dy = 0.33f, rot = -0.83f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("cair", 2, dx = -32f, dy = 0.705f, rot = 0.108f,
         hurt = HURT_CAIDO.copy(h = 58f)),
@@ -7002,7 +7065,7 @@ val CLIP_CAIR by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO),
     QuadroAnim("cair", 2, dx = -32f, dy = 0.208f, rot = 0.105f,
         hurt = HURT_CAIDO),
-    QuadroAnim("cairv15", 2, dx = -32f, hurt = HURT_CAIDO),
+    QuadroAnim("cairv25", 2, dx = -32f, hurt = HURT_CAIDO),
     QuadroAnim("cair", 2, dx = -32f, hurt = HURT_CAIDO)), loop = false) }
 // Levantar (0.64.0): 20 subquadros = teto dos 20
 // ticks (era 12), do chao de volta pra guarda em
@@ -7098,7 +7161,7 @@ val CLIP_VITORIA by lazy { ClipAnim("vitoria", listOf(
     QuadroAnim("vitoria2", 1, dy = -1.287f, escY = 1.005f, rot = -0.516f),
     QuadroAnim("vitoria2v15", 1, dy = -1.783f, escY = 1.007f, rot = -0.714f),
     QuadroAnim("vitoria2", 1, dy = -2.05f, escY = 1.008f, rot = -0.82f),
-    QuadroAnim("vitoria2v15", 1, dy = -2.615f, escY = 1.01f, rot = -1.025f),
+    QuadroAnim("vitoria2v25", 1, dy = -2.615f, escY = 1.01f, rot = -1.025f),
     QuadroAnim("vitoria2", 1, dy = -3.18f, escY = 1.012f, rot = -1.23f),
     QuadroAnim("vitoria2v15", 1, dy = -3.463f, escY = 1.013f, rot = -1.336f),
     QuadroAnim("m_vitoria2_vitoria", 1, dy = -3.987f, escY = 1.015f, rot = -1.534f),
@@ -7112,7 +7175,7 @@ val CLIP_VITORIA by lazy { ClipAnim("vitoria", listOf(
     QuadroAnim("vitoria2v15", 1, dy = -3.057f, escY = 1.009f, rot = -0.534f),
     QuadroAnim("vitoria2", 1, dy = -2.663f, escY = 1.007f, rot = -0.336f),
     QuadroAnim("vitoria2v15", 1, dy = -2.45f, escY = 1.006f, rot = -0.23f),
-    QuadroAnim("vitoria2", 1, dy = -2.405f, escY = 1.006f, rot = -0.295f),
+    QuadroAnim("vitoria2v25", 1, dy = -2.405f, escY = 1.006f, rot = -0.295f),
     QuadroAnim("vitoria2v15", 1, dy = -2.36f, escY = 1.007f, rot = -0.36f),
     QuadroAnim("m_vitoria2_idle3", 1, dy = -2.405f, escY = 1.007f, rot = -0.59f),
     QuadroAnim("idle3", 1, dy = -2.45f, escY = 1.008f, rot = -0.82f),
@@ -24019,14 +24082,20 @@ class EstadoEntrada {
 class JogoView(context: Context) : View(context) {
 
     // Resolucao virtual: tudo e desenhado em 960x540 e escalado pra tela.
-    private val VERSAO_JOGO = "0.214.0" // DIFICULDADE_SOMBRA_2026_12_24: 4a dificuldade SOMBRA (paridade R36S: base interna 0/1/3/5, pontos 80/100/125/150%, tela/opcoes/save 0..3, attract intacto; sprites/frame/caixas/HUD intactos) // PV_TRIPLO_2026_12_24: andar/correr/andar-tras do PV Pvoi estilo Joe 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, quique rapido, 24 PNG derivados, visual provisorio sem aprovacao // JAO_TRIPLO_2026_12_24: andar/correr/andar-tras do Jao Sequela 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, seco escY 0.995, 24 PNG derivados, direcao aprovada sem veredito final // GIL_TRIPLO_2026_12_24: andar/correr/andar-tras do Gil Kurtinho 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, groove contra-tempo, 24 PNG derivados, visual provisorio sem aprovacao // JHONATAN_TRIPLO_2026_12_24: andar/correr/andar-tras do Jhonatan Beat Box 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, pulso de beat, 24 PNG derivados, visual provisorio sem foto boa // RAFAEL_TRIPLO_2026_12_24: andar/correr/andar-tras do Rafael Magrao 12->18 slots triplo igual aos sete fechados, ticks/hurt por tick intactos, cambaleio bebedo, 24 PNG derivados, visual provisorio sem aprovacao // SOMBRA_TRIPLO_2026_12_24: andar/correr/andar-tras do Sombra 12->18 slots triplo igual aos seis fechados, ticks/hurt por tick intactos, 30 PNG derivados, transforma qualquer um nas trevas sem texto do que copiou // MUSHI_TRIPLO_2026_12_24: andar/correr/andar-tras do Mushi 12->18 slots triplo igual Darkness/Batuta/Nuscas/Alex/Piu, ticks/hurt por tick intactos, 30 PNG derivados // PIU_TRIPLO_2026_12_24: andar/correr/andar-tras do Piu 12->18 slots triplo igual Darkness/Batuta/Nuscas/Alex, ticks/hurt por tick intactos, 30 PNG derivados // ALEX_TRIPLO_2026_12_24: andar/correr/andar-tras do Alex 12->18 slots triplo igual Darkness/Batuta/Nuscas, ticks/hurt por tick intactos, 30 PNG derivados // NUSCAS_TRIPLO_2026_12_24: andar/correr/andar-tras do Nuscas 12->18 slots triplo igual Darkness/Batuta, ticks/hurt por tick intactos, 30 PNG derivados // DARKNESS_BATUTA_TRIPLO_MOBILE_2026_12_24: andar/correr/andar-tras do Batuta 12->18 slots triplo igual Darkness, ticks/hurt por tick intactos, 30 PNG derivados // FRENTEA_MIOLO_LIMPO_2026_12_24: overlay Usina recua, bar/letreiros leem como o topo, so desenho // NUSCAS_GIRO_RECUPERACAO_2026_12_24: recuperacao dos 7 giros do Nuscas com m_n_giro_alto_idle3 existente, ticks/caixas intactos // FRENTEA_USINA_LETREIROS_2026_12_24: letreiros Usina fora do HUD + luz quente, so asset // DARKNESS_BATUTA_SALTOS_2026_12_24: Darkness+Batuta sem morph deformado/salto de guarda, ticks/caixas intactos // 0.167.0 escala uniforme sem deformar + levantar v25 + intro sem legenda (Guigo 2026-12-22) // fonte unica da versao exibida
+    private val VERSAO_JOGO = "0.219.0" // SPRITES_APROVADOS_2026_12_25 Rafael Gil Jao PV folhas aprovadas aplicadas 249 PNG cada, intro video frente // ANIMACOES_TODOS_PINGPONG_2026_12_25: pingue-pongue A-B zerado em todos os clips (cair/vitoria genericos em A-B-C-B com v25 residente nas 12 pastas); so token, ticks/caixas intactos, derivado nao e desenho a mao // INTRO_VIDEO_APARECE_2026_12_25: intro em video garantida na abertura (zOrderMediaOverlay, JogoView invisivel, start enfileirado, vigia 4s, falha cai na intro desenhada show lotado/lua/logo em vez do titulo); MP4 existente 480p intacto, sem midia nova // REPLAY_025_PARIDADE_2026_12_24: replay ganha 0,25x igual R36S (0,25/0,5/1/2, nasce 1x); so velocidade do replay, luta/save/log intactos // CENARIO_PADRAO_USINA_2026_12_24: sem opcao salva o cenario padrao e a Usina do Metal (id 2), igual 3DS/R36S; escolha salva (inclusive Aleatorio) respeitada // DIFICULDADE_SOMBRA_2026_12_24: 4a dificuldade SOMBRA (paridade R36S: base interna 0/1/3/5, pontos 80/100/125/150%, tela/opcoes/save 0..3, attract intacto; sprites/frame/caixas/HUD intactos) // PV_TRIPLO_2026_12_24: andar/correr/andar-tras do PV Pvoi estilo Joe 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, quique rapido, 24 PNG derivados, visual provisorio sem aprovacao // JAO_TRIPLO_2026_12_24: andar/correr/andar-tras do Jao Sequela 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, seco escY 0.995, 24 PNG derivados, direcao aprovada sem veredito final // GIL_TRIPLO_2026_12_24: andar/correr/andar-tras do Gil Kurtinho 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, groove contra-tempo, 24 PNG derivados, visual provisorio sem aprovacao // JHONATAN_TRIPLO_2026_12_24: andar/correr/andar-tras do Jhonatan Beat Box 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, pulso de beat, 24 PNG derivados, visual provisorio sem foto boa // RAFAEL_TRIPLO_2026_12_24: andar/correr/andar-tras do Rafael Magrao 12->18 slots triplo igual aos sete fechados, ticks/hurt por tick intactos, cambaleio bebedo, 24 PNG derivados, visual provisorio sem aprovacao // SOMBRA_TRIPLO_2026_12_24: andar/correr/andar-tras do Sombra 12->18 slots triplo igual aos seis fechados, ticks/hurt por tick intactos, 30 PNG derivados, transforma qualquer um nas trevas sem texto do que copiou // MUSHI_TRIPLO_2026_12_24: andar/correr/andar-tras do Mushi 12->18 slots triplo igual Darkness/Batuta/Nuscas/Alex/Piu, ticks/hurt por tick intactos, 30 PNG derivados // PIU_TRIPLO_2026_12_24: andar/correr/andar-tras do Piu 12->18 slots triplo igual Darkness/Batuta/Nuscas/Alex, ticks/hurt por tick intactos, 30 PNG derivados // ALEX_TRIPLO_2026_12_24: andar/correr/andar-tras do Alex 12->18 slots triplo igual Darkness/Batuta/Nuscas, ticks/hurt por tick intactos, 30 PNG derivados // NUSCAS_TRIPLO_2026_12_24: andar/correr/andar-tras do Nuscas 12->18 slots triplo igual Darkness/Batuta, ticks/hurt por tick intactos, 30 PNG derivados // DARKNESS_BATUTA_TRIPLO_MOBILE_2026_12_24: andar/correr/andar-tras do Batuta 12->18 slots triplo igual Darkness, ticks/hurt por tick intactos, 30 PNG derivados // FRENTEA_MIOLO_LIMPO_2026_12_24: overlay Usina recua, bar/letreiros leem como o topo, so desenho // NUSCAS_GIRO_RECUPERACAO_2026_12_24: recuperacao dos 7 giros do Nuscas com m_n_giro_alto_idle3 existente, ticks/caixas intactos // FRENTEA_USINA_LETREIROS_2026_12_24: letreiros Usina fora do HUD + luz quente, so asset // DARKNESS_BATUTA_SALTOS_2026_12_24: Darkness+Batuta sem morph deformado/salto de guarda, ticks/caixas intactos // 0.167.0 escala uniforme sem deformar + levantar v25 + intro sem legenda (Guigo 2026-12-22) // fonte unica da versao exibida
     // 0.165.0 intro em video tocando por cima (MainActivity):
     // splash/intro desenhada nao avancam nem tocam musica
     // por baixo; ao pular/terminar, cai direto no titulo
     var introVideoAtiva = false
-    fun encerrarIntroVideo() {
+    // 0.217.0: fim/pulo do video -> TITULO (o video ja
+    // mostrou show lotado + titulo na lua); falha do
+    // video -> INTRO desenhada (mesmo show/lua/logo),
+    // que anda sozinha e cai no titulo em 10,6s
+    fun encerrarIntroVideo(
+            paraIntroDesenhada: Boolean = false) {
         introVideoAtiva = false
-        irPara(Tela.TITULO)
+        irPara(if (paraIntroDesenhada) Tela.INTRO
+            else Tela.TITULO)
     }
     fun somEstaLigado(): Boolean = somLigado
     private val FONTE_ARCADE: Typeface =
@@ -24155,8 +24224,11 @@ class JogoView(context: Context) : View(context) {
     private var musicaLigada = true
     // 0 aleatorio 1 pratica 2 usina 4 praca da Roldao;
     // 3 = Corredor do Terror, so do chefao (0.161.3,
-    // fora das opcoes; ID preservado pro save antigo)
-    private var cenarioOpcao = 0
+    // fora das opcoes; ID preservado pro save antigo).
+    // 0.215.0 padrao Usina igual as irmas (3DS optCenario=1
+    // e R36S cenarioOpcao=1, ids deles); era Aleatorio so
+    // aqui numa instalacao sem opcao salva.
+    private var cenarioOpcao = 2
     private var hitboxTreino = false // quadros de hitbox so no TREINO (0.9.23)
     private var bonecoTreino = 0 // 0.74.0: 0 parado
     // 1 defende tudo 2 CPU 3 defende baixo
@@ -25335,7 +25407,7 @@ class JogoView(context: Context) : View(context) {
     private var replayIndiceAplicado = -1
     private var replayPausado = false
     private var replayTerminado = false
-    private var replayVelocidadeIdx = 1 // 0=0,5x 1=1x 2=2x
+    private var replayVelocidadeIdx = 2 // 0=0,25x 1=0,5x 2=1x 3=2x
     private var replayEstadoFinal: String? = null
     private var replaySalvoModo = Modo.ARCADE
     private var replaySalvoFormato = 1
@@ -26335,7 +26407,7 @@ class JogoView(context: Context) : View(context) {
             musicaLigada = lerBool("op_musica", true)
             // 0.161.3 save antigo com Terror (3) na
             // opcao abre como Aleatorio, sem crash
-            cenarioOpcao = lerInt("op_cenario", 0)
+            cenarioOpcao = lerInt("op_cenario", 2) // 0.215.0
                 .coerceIn(0, 4).let {
                     if (it == 3) 0 else it }
             hitboxTreino = lerBool("op_hitbox", false)
@@ -34357,10 +34429,10 @@ class JogoView(context: Context) : View(context) {
             "MUSHI" -> "JUDÔ QUE JOGA LONGE"
             "ALEX" -> "CORTE PELAS COSTAS"
             "JÃO" -> "FORMATAÇÃO GERAL"
-            "JHONATAN" -> "TURNO NO BEAT"
+            "JHONATAN" -> "TURNO COMPLETO"
             "RAFAEL" -> "NÃO PARA DE FALAR"
             "GIL" -> "GIL KURTINHO TOTAL"
-            "PV" -> "PVOI NO TALO"
+            "PV" -> "PV NO TALO"
             else -> "GOLPE DE DESESPERO"
         }
 
@@ -44065,7 +44137,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         replayAtivo = true
         replayPausado = false
         replayTerminado = false
-        replayVelocidadeIdx = 1
+        replayVelocidadeIdx = 2
         replayIndiceFloat = 0f
         replayIndiceAplicado = -1
         tela = Tela.LUTA
@@ -44119,7 +44191,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
 
     private fun velocidadeReplay(): Float =
         when (replayVelocidadeIdx) {
-            0 -> 0.5f; 2 -> 2f; else -> 1f
+            0 -> 0.25f; 1 -> 0.5f; 3 -> 2f; else -> 1f
         }
 
     /** Aplica um quadro gravado. faseT nao viaja no
@@ -44218,7 +44290,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             },
             "replayAvancar5" to "5s ▶▶",
             "replayVelocidade" to when (replayVelocidadeIdx) {
-                0 -> "0,5×"; 2 -> "2×"; else -> "1×"
+                0 -> "0,25×"; 1 -> "0,5×"; 3 -> "2×"; else -> "1×"
             },
             "replaySair" to "SAIR")
         for ((i, item) in botoesReplay.withIndex()) {
@@ -49087,10 +49159,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             texto(c, "???", r.centerX(), r.bottom - 26f, 30f,
                 Color.rgb(180, 165, 220))
         } else if (LUTADORES[idx].nome in listOf(
-                "JHONATAN", "GIL", "PV")) {
-            // 0.184.0 selo na frente igual R36S: quem nao tem
-            // folha aprovada nao finge ilustracao final (Jao
-            // teve a direcao aprovada; Jhonatan sem foto)
+                "JHONATAN")) {
+            // 2026-12-24 selo na frente igual irmas: Rafael/Gil/
+            // Jao/PV direcao aprovada pelo Guigo; so Jhonatan
+            // segue provisorio, aguardando foto (sem rosto inventado)
             texto(c, "VISUAL PROVISÓRIO", r.centerX(),
                 r.bottom - 18f, 15f, Color.rgb(252, 211, 77))
         }
@@ -49197,13 +49269,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         for (linha in textosEnding(idx))
             valor(linha, 12.5f, Color.rgb(230, 220, 250),
                 negrito = false, passo = 13f)
-        // 0.184.0 sem declarar aprovacao nao dada: so a
-        // direcao visual do Jao foi aprovada pelo Guigo;
-        // Rafael/Gil mostrados sem veredito, PV idem e
-        // Jhonatan segue sem foto
+        // 2026-12-24 direcao de Rafael/Gil/Jao/PV aprovada
+        // pelo Guigo (ilustracao final pendente, honesto);
+        // Jhonatan nao aprovado, segue sem foto
         if (ehNovoLutador(def.nome))
             valor(when (def.nome) {
-                "JÃO", "RAFAEL" -> "direção visual aprovada · " +
+                "JÃO", "RAFAEL", "GIL", "PV" ->
+                    "direção visual aprovada · " +
                     "ilustração final pendente"
                 "JHONATAN" -> "visual provisório · " +
                     "sem foto ainda"
@@ -49769,13 +49841,11 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             p.isFilterBitmap = false
             c.restore()
         }
-        // 0.190.0 selo PROVISORIO na celula de quem
-        // nao tem folha aprovada (igual ao card): o
-        // visual provisorio le como provisao declarada,
-        // nao como quebra. Jao fora (direcao aprovada);
-        // Jhonatan sem foto, sem rosto inventado.
+        // 2026-12-24 selo PROVISORIO na celula so do
+        // Jhonatan (igual ao card): Rafael/Gil/Jao/PV com
+        // direcao aprovada; Jhonatan sem foto ainda.
         if (def.nome in listOf(
-                "JHONATAN", "GIL", "PV")) {
+                "JHONATAN")) {
             p.color = Color.argb(215, 8, 5, 20)
             c.drawRect(r.left + 1f, r.top + 1f,
                 r.right - 1f, r.top + 14f, p)
@@ -51681,7 +51751,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 nomesBotoesFisicos[mapaFisico[5]] +
                 " = MODO MAX · START = pausa (teclado J/K/L/U espelha X/Y/B/A)",
             "Nos menus: direcional move o foco amarelo · A confirma · B volta (teclado: setas/WASD, Enter, Esc)",
-            "REPLAYS: cada luta fechada fica guardada (até 12) — reveja no fim da luta ou no MENU > REPLAYS, com pausa, voltar/avançar 5s e velocidade 0,5×/1×/2×; ★ fixa pra não sair quando a lista encher e APAGAR pede confirmação (desliga em OPÇÕES > Gravar replay)",
+            "REPLAYS: cada luta fechada fica guardada (até 12) — reveja no fim da luta ou no MENU > REPLAYS, com pausa, voltar/avançar 5s e velocidade 0,25×/0,5×/1×/2×; ★ fixa pra não sair quando a lista encher e APAGAR pede confirmação (desliga em OPÇÕES > Gravar replay)",
             "DEFESA POR ALTURA: golpe BAIXO (BAIXO+SOCO/CHUTE, avanço baixo do ALEX) só defende AGACHADO (baixo+trás) · golpe ALTO (CHUTE em pé, SOCO/CHUTE no ar, EMPURRÃO CD, giro da frente do NUSCAS) só defende EM PÉ · o resto defende dos dois jeitos e agarrão fura tudo — no blockstun, troque a postura com BAIXO pro mixup não entrar!",
             "TREINO PROFISSIONAL (OPÇÕES > TREINO): boneco Parado/Defende tudo/Defende baixo/Defende em pé/Agachado/Pula/CPU · energia Normal/Cheia (SUPER e MAX sempre prontos) · vida dele Regenera/Cheia · histórico de comandos e dano do combo com recorde na tela · RESETAR POSIÇÃO na pausa do treino",
             "BONECO QUE GRAVA (0.75.0): na pausa do treino, GRAVAR SEQUÊNCIA — você controla o boneco (seu lutador fica parado) por até 15s, com dash/pulo/golpes/especial/super; PARAR E REPRODUZIR salva no aparelho e ele repete em loop (respiro de 0,6s entre voltas, sem teleporte) pra você treinar defesa por altura, escape e punição. Frente/trás são relativos: cruzou de lado, a sequência acompanha. GRAVAR NOVA SEQUÊNCIA substitui a anterior; nos Desafios o boneco segue sempre parado",
@@ -58550,7 +58620,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                         "replayVelocidade" -> {
                             somMenu("mover")
                             replayVelocidadeIdx =
-                                (replayVelocidadeIdx + 1) % 3
+                                (replayVelocidadeIdx + 1) % 4
                         }
                         "replaySair" -> sairReplay()
                     }
