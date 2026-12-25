@@ -6440,14 +6440,22 @@ val LUTADORES by lazy { listOf(
         larguraEscala = 1.0f, botaoEspecial = "JOELHO")
 ) }
 
-/** 0.162.0 indices jogaveis (11): os 6 de sempre + os 5
- *  novos no fim; o Sombra (6) fica fora -- ele e chefao/
- *  desbloqueavel e copia o estilo de um destes 11. */
+/** 0.220.0 (Guigo 2026-12-25): Jhonatan Coutinho NAO
+ *  jogavel ate foto melhor (visual nao aprovado) -- fora
+ *  da selecao, da CPU/arcade, da copia do Sombra e dos
+ *  cards. O def/ID dele fica na lista (save/replay/PvP
+ *  antigos nao quebram); volta quando a foto aprovar.
+ *  Indices jogaveis (10): os 6 de sempre + Jao, Rafael,
+ *  Gil e PV; o Sombra (6) fica fora -- chefao/
+ *  desbloqueavel, copia o estilo de um destes 10. */
+val JHONATAN_IDX by lazy {
+    LUTADORES.indexOfFirst { it.nome == "JHONATAN" } }
 val INDICES_JOGAVEIS by lazy {
-    LUTADORES.indices.filter { it != ASSOMBRADO_IDX } }
+    LUTADORES.indices.filter {
+        it != ASSOMBRADO_IDX && it != JHONATAN_IDX } }
 
-/** 0.162.0 ordem da selecao: 11 jogaveis e o Sombra por
- *  ultimo na grade (o ID dele continua 6 no save/PvP). */
+/** 0.220.0 ordem da selecao: 10 jogaveis e o Sombra por
+ *  ultimo na grade (11 quadros; IDs no save/PvP intactos). */
 val ORDEM_SELECAO by lazy {
     INDICES_JOGAVEIS + ASSOMBRADO_IDX }
 
@@ -24082,7 +24090,7 @@ class EstadoEntrada {
 class JogoView(context: Context) : View(context) {
 
     // Resolucao virtual: tudo e desenhado em 960x540 e escalado pra tela.
-    private val VERSAO_JOGO = "0.219.0" // SPRITES_APROVADOS_2026_12_25 Rafael Gil Jao PV folhas aprovadas aplicadas 249 PNG cada, intro video frente // ANIMACOES_TODOS_PINGPONG_2026_12_25: pingue-pongue A-B zerado em todos os clips (cair/vitoria genericos em A-B-C-B com v25 residente nas 12 pastas); so token, ticks/caixas intactos, derivado nao e desenho a mao // INTRO_VIDEO_APARECE_2026_12_25: intro em video garantida na abertura (zOrderMediaOverlay, JogoView invisivel, start enfileirado, vigia 4s, falha cai na intro desenhada show lotado/lua/logo em vez do titulo); MP4 existente 480p intacto, sem midia nova // REPLAY_025_PARIDADE_2026_12_24: replay ganha 0,25x igual R36S (0,25/0,5/1/2, nasce 1x); so velocidade do replay, luta/save/log intactos // CENARIO_PADRAO_USINA_2026_12_24: sem opcao salva o cenario padrao e a Usina do Metal (id 2), igual 3DS/R36S; escolha salva (inclusive Aleatorio) respeitada // DIFICULDADE_SOMBRA_2026_12_24: 4a dificuldade SOMBRA (paridade R36S: base interna 0/1/3/5, pontos 80/100/125/150%, tela/opcoes/save 0..3, attract intacto; sprites/frame/caixas/HUD intactos) // PV_TRIPLO_2026_12_24: andar/correr/andar-tras do PV Pvoi estilo Joe 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, quique rapido, 24 PNG derivados, visual provisorio sem aprovacao // JAO_TRIPLO_2026_12_24: andar/correr/andar-tras do Jao Sequela 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, seco escY 0.995, 24 PNG derivados, direcao aprovada sem veredito final // GIL_TRIPLO_2026_12_24: andar/correr/andar-tras do Gil Kurtinho 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, groove contra-tempo, 24 PNG derivados, visual provisorio sem aprovacao // JHONATAN_TRIPLO_2026_12_24: andar/correr/andar-tras do Jhonatan Beat Box 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, pulso de beat, 24 PNG derivados, visual provisorio sem foto boa // RAFAEL_TRIPLO_2026_12_24: andar/correr/andar-tras do Rafael Magrao 12->18 slots triplo igual aos sete fechados, ticks/hurt por tick intactos, cambaleio bebedo, 24 PNG derivados, visual provisorio sem aprovacao // SOMBRA_TRIPLO_2026_12_24: andar/correr/andar-tras do Sombra 12->18 slots triplo igual aos seis fechados, ticks/hurt por tick intactos, 30 PNG derivados, transforma qualquer um nas trevas sem texto do que copiou // MUSHI_TRIPLO_2026_12_24: andar/correr/andar-tras do Mushi 12->18 slots triplo igual Darkness/Batuta/Nuscas/Alex/Piu, ticks/hurt por tick intactos, 30 PNG derivados // PIU_TRIPLO_2026_12_24: andar/correr/andar-tras do Piu 12->18 slots triplo igual Darkness/Batuta/Nuscas/Alex, ticks/hurt por tick intactos, 30 PNG derivados // ALEX_TRIPLO_2026_12_24: andar/correr/andar-tras do Alex 12->18 slots triplo igual Darkness/Batuta/Nuscas, ticks/hurt por tick intactos, 30 PNG derivados // NUSCAS_TRIPLO_2026_12_24: andar/correr/andar-tras do Nuscas 12->18 slots triplo igual Darkness/Batuta, ticks/hurt por tick intactos, 30 PNG derivados // DARKNESS_BATUTA_TRIPLO_MOBILE_2026_12_24: andar/correr/andar-tras do Batuta 12->18 slots triplo igual Darkness, ticks/hurt por tick intactos, 30 PNG derivados // FRENTEA_MIOLO_LIMPO_2026_12_24: overlay Usina recua, bar/letreiros leem como o topo, so desenho // NUSCAS_GIRO_RECUPERACAO_2026_12_24: recuperacao dos 7 giros do Nuscas com m_n_giro_alto_idle3 existente, ticks/caixas intactos // FRENTEA_USINA_LETREIROS_2026_12_24: letreiros Usina fora do HUD + luz quente, so asset // DARKNESS_BATUTA_SALTOS_2026_12_24: Darkness+Batuta sem morph deformado/salto de guarda, ticks/caixas intactos // 0.167.0 escala uniforme sem deformar + levantar v25 + intro sem legenda (Guigo 2026-12-22) // fonte unica da versao exibida
+    private val VERSAO_JOGO = "0.220.0" // JHONATAN_FORA_2026_12_25 Guigo: nao jogavel ate foto melhor, fora selecao/CPU/copia Sombra/cards, ID preservado // SPRITES_APROVADOS_2026_12_25 Rafael Gil Jao PV folhas aprovadas aplicadas 249 PNG cada, intro video frente // ANIMACOES_TODOS_PINGPONG_2026_12_25: pingue-pongue A-B zerado em todos os clips (cair/vitoria genericos em A-B-C-B com v25 residente nas 12 pastas); so token, ticks/caixas intactos, derivado nao e desenho a mao // INTRO_VIDEO_APARECE_2026_12_25: intro em video garantida na abertura (zOrderMediaOverlay, JogoView invisivel, start enfileirado, vigia 4s, falha cai na intro desenhada show lotado/lua/logo em vez do titulo); MP4 existente 480p intacto, sem midia nova // REPLAY_025_PARIDADE_2026_12_24: replay ganha 0,25x igual R36S (0,25/0,5/1/2, nasce 1x); so velocidade do replay, luta/save/log intactos // CENARIO_PADRAO_USINA_2026_12_24: sem opcao salva o cenario padrao e a Usina do Metal (id 2), igual 3DS/R36S; escolha salva (inclusive Aleatorio) respeitada // DIFICULDADE_SOMBRA_2026_12_24: 4a dificuldade SOMBRA (paridade R36S: base interna 0/1/3/5, pontos 80/100/125/150%, tela/opcoes/save 0..3, attract intacto; sprites/frame/caixas/HUD intactos) // PV_TRIPLO_2026_12_24: andar/correr/andar-tras do PV Pvoi estilo Joe 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, quique rapido, 24 PNG derivados, visual provisorio sem aprovacao // JAO_TRIPLO_2026_12_24: andar/correr/andar-tras do Jao Sequela 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, seco escY 0.995, 24 PNG derivados, direcao aprovada sem veredito final // GIL_TRIPLO_2026_12_24: andar/correr/andar-tras do Gil Kurtinho 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, groove contra-tempo, 24 PNG derivados, visual provisorio sem aprovacao // JHONATAN_TRIPLO_2026_12_24: andar/correr/andar-tras do Jhonatan Beat Box 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, pulso de beat, 24 PNG derivados, visual provisorio sem foto boa // RAFAEL_TRIPLO_2026_12_24: andar/correr/andar-tras do Rafael Magrao 12->18 slots triplo igual aos sete fechados, ticks/hurt por tick intactos, cambaleio bebedo, 24 PNG derivados, visual provisorio sem aprovacao // SOMBRA_TRIPLO_2026_12_24: andar/correr/andar-tras do Sombra 12->18 slots triplo igual aos seis fechados, ticks/hurt por tick intactos, 30 PNG derivados, transforma qualquer um nas trevas sem texto do que copiou // MUSHI_TRIPLO_2026_12_24: andar/correr/andar-tras do Mushi 12->18 slots triplo igual Darkness/Batuta/Nuscas/Alex/Piu, ticks/hurt por tick intactos, 30 PNG derivados // PIU_TRIPLO_2026_12_24: andar/correr/andar-tras do Piu 12->18 slots triplo igual Darkness/Batuta/Nuscas/Alex, ticks/hurt por tick intactos, 30 PNG derivados // ALEX_TRIPLO_2026_12_24: andar/correr/andar-tras do Alex 12->18 slots triplo igual Darkness/Batuta/Nuscas, ticks/hurt por tick intactos, 30 PNG derivados // NUSCAS_TRIPLO_2026_12_24: andar/correr/andar-tras do Nuscas 12->18 slots triplo igual Darkness/Batuta, ticks/hurt por tick intactos, 30 PNG derivados // DARKNESS_BATUTA_TRIPLO_MOBILE_2026_12_24: andar/correr/andar-tras do Batuta 12->18 slots triplo igual Darkness, ticks/hurt por tick intactos, 30 PNG derivados // FRENTEA_MIOLO_LIMPO_2026_12_24: overlay Usina recua, bar/letreiros leem como o topo, so desenho // NUSCAS_GIRO_RECUPERACAO_2026_12_24: recuperacao dos 7 giros do Nuscas com m_n_giro_alto_idle3 existente, ticks/caixas intactos // FRENTEA_USINA_LETREIROS_2026_12_24: letreiros Usina fora do HUD + luz quente, so asset // DARKNESS_BATUTA_SALTOS_2026_12_24: Darkness+Batuta sem morph deformado/salto de guarda, ticks/caixas intactos // 0.167.0 escala uniforme sem deformar + levantar v25 + intro sem legenda (Guigo 2026-12-22) // fonte unica da versao exibida
     // 0.165.0 intro em video tocando por cima (MainActivity):
     // splash/intro desenhada nao avancam nem tocam musica
     // por baixo; ao pular/terminar, cai direto no titulo
@@ -26720,7 +26728,7 @@ class JogoView(context: Context) : View(context) {
         Tela.FICHAS -> if (!fichaDetalhe)
             "Fichas técnicas: " +
             "${Integer.bitCount(cardsDesbloqueados)} de " +
-            "${LUTADORES.size} cards liberados. " +
+            "${ORDEM_SELECAO.size} cards liberados. " +
             "Toque num card pra abrir e virar"
         else {
             val idxFicha = ORDEM_SELECAO[fichaPos.coerceIn(
@@ -49005,7 +49013,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             "toque num card pra abrir e virar · liberado ao " +
             "zerar o Arcade com ele · " +
             "${Integer.bitCount(cardsDesbloqueados)}" +
-            " de ${LUTADORES.size} liberados")
+            " de ${ORDEM_SELECAO.size} liberados")
         for ((pos, idx) in ORDEM_SELECAO.withIndex()) {
             val col = pos % 6; val lin = pos / 6
             val x0 = 40f + col * 148f; val y0 = 132f + lin * 182f
