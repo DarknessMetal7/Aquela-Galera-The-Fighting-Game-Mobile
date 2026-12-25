@@ -1,6 +1,9 @@
 # Aquela Galera - The Fighting Game — Mobile
 
-> **0.220.0 LOCAL (JHONATAN FORA ATÉ FOTO MELHOR, 2026-12-25):** decisão do Guigo — Jonathan Coutinho ainda não é jogável (sem imagem boa pra criar o personagem). Fora da seleção, da CPU/arcade, da cópia do Sombra e dos cards; def/ID preservados pra save/replay/PvP antigos não quebrarem. Restante da folha (11 com o Sombra) segue no jogo com intro em vídeo. Sem declarar 100%/pronto: desenho à mão padrão vídeo e aparelho ainda pendentes.
+ > **0.221.0 (PROPORCAO NOVOS, 2026-12-25):** joao/rafael/gil/pv parte1; parte2 joao/rafael/pv fora; 36 partes, 4440 sprites.
+
+
+  > **0.220.0 LOCAL (JHONATAN FORA ATÉ FOTO MELHOR, 2026-12-25):** decisão do Guigo — Jonathan Coutinho ainda não é jogável (sem imagem boa pra criar o personagem). Fora da seleção, da CPU/arcade, da cópia do Sombra e dos cards; def/ID preservados pra save/replay/PvP antigos não quebrarem. Restante da folha (11 com o Sombra) segue no jogo com intro em vídeo. Sem declarar 100%/pronto: desenho à mão padrão vídeo e aparelho ainda pendentes.
 
 > **0.218.0 LOCAL (ANIMAÇÕES DE TODOS: PINGUE-PONGUE ZERADO, 2026-12-25, sem subir, não declara pronto):** feedback do Guigo — bonecos bugados faltando animações, todos. Auditoria de todos os 768 clips/11.383 slots: repetição seguida 0 e nenhuma pose sem arquivo, mas 3 corridas A-B-A-B ≥6 nos clips genéricos de cair (10 slots) e vitória (7+6), que todos leem. Agora rotação A-B-C-B com a variante v25 já residente nas 12 pastas (4 slots só de token), ticks/transformações/hurtbox/hitbox/dano/save/log/HUD (SOCO vermelho, fotos no topo) intactos, nenhum PNG novo. Derivado declarado, não é desenho à mão nem igual ao vídeo. Aplicar `../tools/aplicar_animacoes_todos_pingpong_2026_12_25.py`, teste `../tools/testar_animacoes_todos_pingpong_2026_12_25.py`, detalhe `../docs/animacoes-todos-pingpong-2026-12-25.md`. Sem CI/aparelho — ainda não é a vez do Guigo testar.
 
