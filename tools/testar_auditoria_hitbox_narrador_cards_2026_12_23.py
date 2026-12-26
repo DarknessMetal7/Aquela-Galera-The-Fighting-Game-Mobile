@@ -13,7 +13,7 @@ c("HURT_PE by lazy { CaixaAnim(-44f, 4f, 88f, 330f) }" in M,"mobile hurt base")
 c("larguraCorpo(l: Lutador): Float = 1.18f" in M,"mobile larguraCorpo 1.18")
 c("16f * FATOR_TAMANHO" in M and "alcanceMembro(l) + 13f" in M,"mobile alcance dx real")
 c("h.x0-=5;h.x1+=5" in D and "hit.x1+=4" in D,"3ds hurt/hit +5/+4")
-c("caixa(f->x,base-204,64,204)" in R and "x0=16; x1=98" in R and "x0=20; x1=110" in R,"r36s hurt/soco/chute")
+c("caixa(f->x,base-248,64,248)" in R and "x0=16; x1=98" in R and "x0=20; x1=110" in R,"r36s hurt/soco/chute")
 # matriz conexao (centro-centro)
 mob_soco=16*1.38+128*1.02+88*1.18*1.02/2
 c(abs(mob_soco-205.6)<0.2,f"mobile soco conecta {mob_soco:.1f}")

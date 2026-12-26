@@ -31,7 +31,8 @@ for nome, alvo in [("HIT_SOCO",131),("HIT_CHUTE",129),("HIT_ESP",141)]:
     confere(f"{nome} frente ~{alvo}", abs(frente-alvo) < 3, f"{frente:.1f}")
 confere("alcanceCorpoACorpo = frente real (sem +22)",
         "126f * l.def.alturaEscala + 22f" not in kt and "138f * l.def.alturaEscala" in kt)
-confere("Assombrado larguraEscala 0.80", "larguraEscala = 0.80f" in kt)
+confere("larguraEscala uniforme 1.0 (0.167.0, Sombra inclusa)",
+        "larguraEscala = 0.80f" not in kt)
 confere("Rafael alturaEscala 1.02", "alturaEscala = 1.06f" not in kt)
 # matriz: janela de conexao do soco maior que zero e maior que a antiga (82)
 janela = 131 + hurt_w/2 - push_min
@@ -58,10 +59,10 @@ sujos = [f for f in sorted(os.listdir(B)) if f.endswith(".png") and frag_topo(os
 confere("cabelo Darkness sem fragmento flutuante no topo", not sujos, str(sujos))
 # paridade irmas
 c3 = open(os.path.expanduser("~/workspace/jogo-luta-3ds/3ds/source/main.c")).read()
-confere("3DS hurt +5/push clamp22/hit +4", "h.x0-=5;h.x1+=5" in c3 and "meia>22" in c3 and "hit.x1+=4" in c3)
+confere("3DS hurt +5/push clamp18/hit +4", "h.x0-=5;h.x1+=5" in c3 and "meia>18" in c3 and "hit.x1+=4" in c3)
 cr = open(os.path.expanduser("~/workspace/r36s-ports/aquela-galera/src/main.c")).read()
-confere("R36S hurt 64x204 push54 agachado160 soco98 chute110",
-        "base-204,64,204" in cr and "base-176,54,176" in cr and "base-160,64,160" in cr
+confere("R36S hurt 64x248 push62 agachado160 soco98 chute110",
+        "base-248,64,248" in cr and "base-176,62,176" in cr and "base-160,64,160" in cr
         and "x1=98; topo=-162" in cr and "x1=110; topo=-188" in cr)
 print("\nRESULTADO:", "PASSOU" if not falhas else f"FALHOU {falhas}")
 sys.exit(1 if falhas else 0)
