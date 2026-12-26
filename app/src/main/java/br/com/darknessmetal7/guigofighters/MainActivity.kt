@@ -24042,7 +24042,7 @@ class EstadoEntrada {
 class JogoView(context: Context) : View(context) {
 
     // Resolucao virtual: tudo e desenhado em 960x540 e escalado pra tela.
-    private val VERSAO_JOGO = "0.251.0" /* CARDS_RESTANTES_2026_12_25: contador da galeria so da folha ativa de 11 (bit antigo do Jhonatan nao infla, igual 3DS/R36S) e verso dos principais/Sombra declara ilustracao nivel folha pendente (frente e sprite ampliado; Darkness ja ilustrada); sem arte nova, local sem subir, nao pronto */ // 0.250.0 /* TRIPLO_2026_12_25_11 poses triplo geradas dos 11 (sem Jhonatan) recortadas chroma, escala proporcao Darkness canvas 520, t_* nos clips substituindo slot blend mantendo ticks/dx/hurt/hit, card Darkness frente ilustrada; local sem subir, nao pronto, falta CI/aparelho/Guigo */ // POSES_BASE_ORFAS_2026_12_25 25 poses-base reais da folha nova estavam nos assets sem aparecer em nenhum clip (w_taunt, v_ombrada/v_super, u_chute_prep/u_especial_prep/u_super, a_aponta/a_corte/a_especial/a_especial_prep/a_sumico/a_super, p_chute_prep/p_especial/p_especial_prep/p_rastro/p_super, m2_especial_prep/m2_soco_prep/m2_super, r2_idle, s2_chute/s2_chute_prep/s2_especial/s2_especial_prep; Gil/Jao/PV sem orfa) e cada uma substitui um slot blend/repetido do clip semantico dela mantendo ticks/transform/dx/hurt, v_super/u_super tambem no pico da onda gigante/giro samambaia total que eram sequencia identica a outros golpes; andar pra tras de Rafael/Gil/Jao/PV e virar-corrida de Batuta/Nuscas/Jao tinham sequencia identica ao andar/inicio de corrida e ganham ordem de poses invertida (recombinado declarado, nao desenho novo nem triplo); pose-base nao e desenho a mao aprovado no padrao do video (0% continua), 3DS 0.224.0/R36S 2.124.0 na folha antiga sem essas poses nao mudam, Jhonatan fora // IMPACTO_GUARDA_PRINCIPAIS_2026_12_25 impacto na guarda dos principais+Sombra tinha transform identico ao de segurar a guarda nos 13 quadros em pe e agachado (score mediano 0,000, Batuta em pe 0,037, so tokens blend trocavam; novos ja corrigidos 13:04/20:04 com 1,239-1,750); envelope de impacto decaindo nos 14 clips (tronco pra tras, dy assenta, squash, ghost leve, amplitude por estilo), tokens/ticks/dx/hurt intactos (dx alimenta a caixa); 3DS 0.224.0/R36S 2.124.0 ja distinguiam e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // ANDAR_TRAS_PRINCIPAIS_2026_12_25 recuo em guarda dos principais quase igual ao avanco (Darkness score mediano 0,000 transform identico nos 18 quadros, Batuta/Nuscas/Alex/Piu/Mushi/Sombra 0,462-0,745; novos ja corrigidos 12:04 com 1,598-3,071); envelope de guarda por ciclo de 9 quadros nos 7 clips (tronco pra tras, dy assenta, squash, ghost leve, amplitude por estilo, loop sem salto), tokens/ticks/dx/hurt intactos (dx alimenta a caixa); 3DS 0.224.0/R36S 2.124.0 ja inclinam pro rumo do passo e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // IMPACTO_GUARDA_JAO_2026_12_25 impacto na guarda do Jao era o unico par tokens-identicos com score mediano 0,779 (<1,2) restante: envelope seco da 0.238.0 zerava no q7 enquanto Rafael/Gil/PV decaem ate o q11 (rot dif med 0,536 contra 0,950-1,470, dy dif med 0,187 contra 0,296-0,444); envelope extra seco decaindo nos 13 quadros (rot pra tras, dy assenta, squash, ghost leve) sem apagar no meio, tokens/ticks/dx/hurt intactos (dx alimenta a caixa); 3DS 0.224.0/R36S 2.124.0 ja distinguiam e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // VIRAR_AGACHADO_PRINCIPAIS_2026_12_25 virar agachado de Batuta/Nuscas/Alex/Piu/Mushi ainda quase igual ao virar em pe (score 0,506-1,093 contra 1,45-1,84 do grupo corrigido as 17:04; dy_min agachado -0,91 a -5,56 longe da base agachada); envelope sen(pi*t) segura o corpo baixo (dy +1,4 a +2,8 no meio, escY comprime), tokens/ticks/dx/hurt intactos (dx alimenta a caixa); 3DS 0.224.0/R36S 2.124.0 ja baixos e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // VIRAR_DEFESA_2026_12_25 virar em defesa de Darkness/Sombra/Rafael/Gil/Jao/PV tinha dy identico ao virar livre exceto q3/q4 e rot identico exceto q1/q6 (score 0,582-0,590; Batuta 0,698 Mushi 0,950 mesmo template, escY esticava ate 1,016 defendendo; Nuscas/Alex/Piu ja distinguem 1,458-2,127); envelope sen(pi*t) de guarda firme (dy +1,2 a +1,8 segurando baixo, rot pra tras, escY comprime, ghost leve), tokens/ticks/dx/hurt intactos (dx alimenta a caixa); 3DS 0.224.0/R36S 2.124.0 ja distinguem (virar-andar ao recuar defendendo e CLIP_VIRAR_GUARDA proprio) e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // VIRAR_AGACHADO_2026_12_25 virar agachado de Darkness/Sombra/Rafael/Gil/Jao/PV tinha dy identico ao virar em pe (score 0,300-0,313, subia -2,69 a -4,29 igual em pe; Batuta/Nuscas/Alex/Piu/Mushi ja sobem menos); envelope sen(pi*t) segura o corpo baixo (dy +1,9 a +2,6 no meio, escY comprime), tokens/ticks/dx/hurt intactos (dx alimenta a caixa); 3DS 0.224.0/R36S 2.124.0 ja baixos (dy +2 generico e metade da subida) e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // TAUNT_NOVOS_2026_12_25 provocacao de Rafael/Gil/Jao/PV tinha transform identico ao da entrada deles (score 0,000 nos 22 quadros, so o token taunt/entrada trocava; principais 0,57-2,44); taunt ganha envelope de provocacao por estilo (Rafael cambaleia bebedo, Gil groove de beat, Jao desdenha seco pra tras esticando, PV quica estilo Joe), tokens/ticks/dx/hurt intactos (dx alimenta a caixa); 3DS 0.224.0/R36S 2.124.0 ja distinguiam (entrada/taunt clips proprios 75/28 e 60/42) e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // POUSO_VARIANTES_2026_12_25 pousar parado/andando/agachado quase nao se distinguia no desenho (score med andar 0,34 agachado 0,26 em Darkness/Sombra/novos, template identico; corrida ja distinta intocada); andar ganha inclinacao pra frente crescendo + bob de passada + rastro leve, agachado assenta baixo (escY desce, escX alarga base, dy desce, tronco recolhe), amplitudes por estilo, tokens/ticks/dx/hurt intactos (dx alimenta a caixa); irmas nao tinham variante nenhuma e ganham leitura equivalente so de desenho (3DS 0.224.0 overlay no clip de pouso, R36S 2.124.0 absorcao pos-pouso andando/correndo/agachado), derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // DERROTA_ASSENTA_2026_12_25 derrota (K.O.) dos 11 era espelho do cair (knockdown) por indice, transform identico nos principais e 11-19 quadros com token cair_levantar e cauda dy/rot de quem vai levantar; quadros 13-25 alternam pose pura *_cair existente com blend 33 de respiro (nunca 67), dy/rot amortecem pro assentado final, escY respiro lento deitado, ghost apaga; impacto q0-12, ticks/dx/hurt intactos (dx alimenta a caixa), 3DS/R36S ja distinguiam (CAIR_KO/derrota dedicada) e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // IMPACTO_GUARDA_NOVOS_2026_12_25 impacto na guarda de Rafael/Gil/Jao/PV tinha os mesmos tokens do bloquear e transform quase igual (rot dif max 0,05-0,28); ganha envelope de impacto decaindo (inclinacao pra tras, squash, dy, ghost) por estilo: Rafael cambaleia, Gil groove, Jao seco, PV quica; tokens/ticks/dx/hurt intactos (dx alimenta a caixa), 3DS/R36S ja distinguiam e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // RECUO_GUARDA_NOVOS_2026_12_25 andar pra tras de Rafael/Gil/Jao/PV era byte a byte o andar pra frente; ganha transform de guarda dos principais (dx=0 pe plantado, bob/rot de guarda por estilo: Rafael cambaleia, Gil groove, Jao seco, PV quica), tokens/ticks/hurt intactos, fase decrescente de sempre, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // PRINCIPAIS_VARIANTE_2026_12_25 Darkness/Batuta/Nuscas/Alex/Piu/Mushi remapeados com a logica de variante que Sombra/novos ja tinham (v15/v25, morph mesma chave, d_*NN/u_*NN do Darkness): 3043 slots ganham blend *_b_*33/67 derivado declarado, poses distintas nos clips 30-33 -> 53-54 por lutador, adjacente mesma pose ~600 -> 161-225, 29 blends w_b_* do Darkness regenerados; so token de pose, ticks/dx/dy/esc/rot/hurt/hit/caixas/dano/save/log intactos, Jhonatan fora, derivado nao e desenho a mao nem igual ao video // FATOR_POSE_QUEBRADO_2026_12_25 Method too large da 0.234.0 corrigido: fatorPose em subfuncoes por lutador/bloco, linhas/ordem/valores exatos preservados, sem mudanca de gameplay/sprites/caixas/ticks // PV_VIDEO_2026_12_25 PV Pvoi padrao video direcao aprovada 2026-12-24: 24 poses novas pv2_ desenhadas conferidas (degrade curto, rosto magro alongado, bigode fino, cavanhaque curto, tatuagens nos bracos, corrente dourada, camiseta bege lisa sem texto/logo, calca verde escura, botas pretas, magro sem musculoso excessivo mesma proporcao Darkness, fatorProporcaoVisual 1.11 preservado, guarda alta quicando estilo Joe, tornado dourado no especial/super, taunt chamando e entrada ajustando a corrente distintos) + 48 blends pv2_b_ derivados declarados, 61 clips/918 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, sequencia identica especial=forte=unico=frente=recuo=super quebrada com poses distintas por clip, entrada!=taunt, idle canvas 440 // JAO_VIDEO_2026_12_25 Jao Sequela padrao video direcao aprovada 2026-12-24: 24 poses novas j2_ desenhadas conferidas (rosto magro alongado, sorriso de canto seco, barba curta rala + cavanhaque, brinco pequeno, gorro xadrez preto/branco, camiseta branca geek folgada, jeans azul, tenis preto/branco, magro mesma proporcao Darkness, fatorProporcaoVisual 1.04 preservado, arco branco-cinza seco no especial/super, taunt desdenhoso e entrada ajustando o gorro distintos) + 48 blends j2_b_ derivados declarados, 61 clips/918 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, sequencia identica especial=forte=unico=frente=recuo=super quebrada com poses distintas por clip, entrada!=taunt, idle canvas 440 // GIL_VIDEO_2026_12_25 Gil Kurtinho padrao video direcao aprovada 2026-12-24: 24 poses novas g2_ desenhadas conferidas (magro normal mesma proporcao, cabelao castanho ondulado ate ombros, rosto alongado, bigode/cavanhaque/barba curta, camiseta cinza-escuro lisa, corrente prateada, tatuagens discretas nos antebracos, cargo preta, tenis preto-branco, luta ritmada, arco prateado no especial/super) + 48 blends g2_b_ derivados declarados, 61 clips/918 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, sequencia identica especial=forte=unico=frente=recuo=super quebrada com poses distintas por clip, entrada!=taunt, idle canvas 440 // RAFAEL_VIDEO_2026_12_25 Rafael Magrao padrao video direcao aprovada 2026-12-24: 24 poses novas r2_ desenhadas conferidas (magro cabelo curto cacheado topo descolorido acinzentado, bigode fino faixa vertical queixo, piercing nariz, regata preta faixa vermelha cintura cargo preta tenis vermelho-preto, bebado Chin cambaleando, palma sem garrafa/objeto inventado) + 48 blends r2_b_ derivados declarados, 61 clips/918 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, sequencia identica especial=forte=unico=frente=recuo=super quebrada com poses distintas por clip, idle canvas 440 // SOMBRA_VIDEO_2026_12_25 Sombra chefao padrao video: 24 poses novas s2_ desenhadas conferidas (opcao D, versao trevas do Darkness, magrinho mesma proporcao nao maior/largo, capuz pontudo manto roxo rasgado, rosto sombra negra olhos vermelhos, garras) + 48 blends s2_b_ derivados declarados, 48 clips proprios/672 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, copia do copiado e unlock intactos, idle canvas 440 // MUSHI_VIDEO_2026_12_25 Mushi Sales Mushimba padrao video: 24 poses novas m2_ desenhadas conferidas (opcao E, magro sem musculoso exagerado, cabelo cacheado escuro, bigode e cavanhaque pequeno, camiseta vermelha lisa, cargo cinza-escuro, tenis azul-marinho, judo/Daimon agarroes palma projecao, falante birrento inteligente, sem avental sem raio azul) + 48 blends m2_b_ derivados declarados, 61 clips/888 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, idle canvas 440 // PIU_VIDEO_2026_12_25 Piu Poi Pangua padrao video: 24 poses novas p_ desenhadas conferidas (opcao C, magro bone azul-branco pra tras camiseta azul jeans azul, cordao dourado reto simetrico centrado, notas azul-branco so no golpe, bobo preguicoso rap/produtor, nao roqueiro) + 48 blends p_b_ derivados declarados, 61 clips/918 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, idle canvas 440 // ALEX_VIDEO_2026_12_25 Alex Freire padrao video: 24 poses novas a_ desenhadas conferidas (opcao D, magro careca bandana azul camiseta preta cargo azul, corte azul-branco, sem paleto/chapeu/jaqueta/gravata/chama) + 48 blends a_b_ derivados declarados, 61 clips/918 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, idle canvas 440 // NUSCAS_VIDEO_2026_12_25 Nuscas Samambaia padrao video: 24 poses novas u_ desenhadas conferidas (opcao D, magro cabelo cacheado barba cheia verde-oliva cargo, samambaia nos giros) + 48 blends u_b_ derivados declarados, 61 clips/918 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, idle canvas 440 // NOVOS_RESOLUCAO_PROPORCAO_2026_12_25 Rafael/Gil/Jao/PV canvas 440 igual principais (era 256x168-176), despill verde de borda, recorte lateral centrado, Gil sola no chao, fatorProporcaoVisual so desenho (idle 87-96% do canvas contra 99% dos principais; caixas/dano/ticks intactos), intro video conferida no host (IntroHostTest) // NOMES_POSES_NOVOS_2026_12_25 folhas aprovadas Rafael/Gil/PV com nomes trocados corrigidos pelo mapa visual do R36S (soco/chute/agachar/cair/levantar/bloquear/tonto/vitoria na pose certa, mesmo canvas, derivados declarados, Jao intacto, Jhonatan fora) // NOVOS_TAMANHO_2026_12_25 folhas aprovadas Rafael/Gil/Jao/PV sem topo vazio (recorte uniforme + despill verde), mesma proporcao do Darkness na luta/grade/retrato; recorteRosto centrado // JHONATAN_FORA_2026_12_25 Guigo: nao jogavel ate foto melhor, fora selecao/CPU/copia Sombra/cards, ID preservado // SPRITES_APROVADOS_2026_12_25 Rafael Gil Jao PV folhas aprovadas aplicadas 249 PNG cada, intro video frente // ANIMACOES_TODOS_PINGPONG_2026_12_25: pingue-pongue A-B zerado em todos os clips (cair/vitoria genericos em A-B-C-B com v25 residente nas 12 pastas); so token, ticks/caixas intactos, derivado nao e desenho a mao // INTRO_VIDEO_APARECE_2026_12_25: intro em video garantida na abertura (zOrderMediaOverlay, JogoView invisivel, start enfileirado, vigia 4s, falha cai na intro desenhada show lotado/lua/logo em vez do titulo); MP4 existente 480p intacto, sem midia nova // REPLAY_025_PARIDADE_2026_12_24: replay ganha 0,25x igual R36S (0,25/0,5/1/2, nasce 1x); so velocidade do replay, luta/save/log intactos // CENARIO_PADRAO_USINA_2026_12_24: sem opcao salva o cenario padrao e a Usina do Metal (id 2), igual 3DS/R36S; escolha salva (inclusive Aleatorio) respeitada // DIFICULDADE_SOMBRA_2026_12_24: 4a dificuldade SOMBRA (paridade R36S: base interna 0/1/3/5, pontos 80/100/125/150%, tela/opcoes/save 0..3, attract intacto; sprites/frame/caixas/HUD intactos) // PV_TRIPLO_2026_12_24: andar/correr/andar-tras do PV Pvoi estilo Joe 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, quique rapido, 24 PNG derivados, visual provisorio sem aprovacao // JAO_TRIPLO_2026_12_24: andar/correr/andar-tras do Jao Sequela 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, seco escY 0.995, 24 PNG derivados, direcao aprovada sem veredito final // GIL_TRIPLO_2026_12_24: andar/correr/andar-tras do Gil Kurtinho 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, groove contra-tempo, 24 PNG derivados, visual provisorio sem aprovacao // JHONATAN_TRIPLO_2026_12_24: andar/correr/andar-tras do Jhonatan Beat Box 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, pulso de beat, 24 PNG derivados, visual provisorio sem foto boa // RAFAEL_TRIPLO_2026_12_24: andar/correr/andar-tras do Rafael Magrao 12->18 slots triplo igual aos sete fechados, ticks/hurt por tick intactos, cambaleio bebedo, 24 PNG derivados, visual provisorio sem aprovacao // SOMBRA_TRIPLO_2026_12_24: andar/correr/andar-tras do Sombra 12->18 slots triplo igual aos seis fechados, ticks/hurt por tick intactos, 30 PNG derivados, transforma qualquer um nas trevas sem texto do que copiou // MUSHI_TRIPLO_2026_12_24: andar/correr/andar-tras do Mushi 12->18 slots triplo igual Darkness/Batuta/Nuscas/Alex/Piu, ticks/hurt por tick intactos, 30 PNG derivados // PIU_TRIPLO_2026_12_24: andar/correr/andar-tras do Piu 12->18 slots triplo igual Darkness/Batuta/Nuscas/Alex, ticks/hurt por tick intactos, 30 PNG derivados // ALEX_TRIPLO_2026_12_24: andar/correr/andar-tras do Alex 12->18 slots triplo igual Darkness/Batuta/Nuscas, ticks/hurt por tick intactos, 30 PNG derivados // NUSCAS_TRIPLO_2026_12_24: andar/correr/andar-tras do Nuscas 12->18 slots triplo igual Darkness/Batuta, ticks/hurt por tick intactos, 30 PNG derivados // DARKNESS_BATUTA_TRIPLO_MOBILE_2026_12_24: andar/correr/andar-tras do Batuta 12->18 slots triplo igual Darkness, ticks/hurt por tick intactos, 30 PNG derivados // FRENTEA_MIOLO_LIMPO_2026_12_24: overlay Usina recua, bar/letreiros leem como o topo, so desenho // NUSCAS_GIRO_RECUPERACAO_2026_12_24: recuperacao dos 7 giros do Nuscas com m_n_giro_alto_idle3 existente, ticks/caixas intactos // FRENTEA_USINA_LETREIROS_2026_12_24: letreiros Usina fora do HUD + luz quente, so asset // DARKNESS_BATUTA_SALTOS_2026_12_24: Darkness+Batuta sem morph deformado/salto de guarda, ticks/caixas intactos // 0.167.0 escala uniforme sem deformar + levantar v25 + intro sem legenda (Guigo 2026-12-22) // fonte unica da versao exibida
+    private val VERSAO_JOGO = "0.255.0" /* CARDS_JAO_PV_2026_12_26: frente ilustrada de Jao/PV (direcao aprovada 2026-12-24, molde do card do Darkness, gerados e conferidos um por vez) quando liberado; bloqueado segue silhueta; verso deles sem nota de pendente; os 11 ativos ilustrados, Jhonatan fora; local sem subir, nao pronto, falta veredito do Guigo */ // 0.254.0 /* CARDS_MUSHI_SOMBRA_RAFAEL_GIL_2026_12_26: frente ilustrada de Mushi/Sombra/Rafael/Gil (folhas aprovadas E/D e direcao aprovada 2026-12-24, molde do card do Darkness, conferidas uma a uma) quando liberado; bloqueado segue silhueta; verso deles sem nota de pendente; restam Jao/PV; Jhonatan fora; local sem subir, nao pronto, falta veredito do Guigo */ // 0.253.0 /* CARDS_ILUSTRADOS_4_2026_12_26: frente ilustrada de Batuta/Nuscas/Alex/Piu (folhas aprovadas D/D/D/C, molde do card do Darkness, conferidas uma a uma) quando liberado; bloqueado segue silhueta; verso deles sem nota de pendente; restam Mushi/Sombra/Rafael/Gil/Jao/PV; local sem subir, nao pronto, falta veredito do Guigo */ // 0.252.0 /* CENAS_11_2026_12_26: historia inicio/interludio e cutscene do final animadas com os clips reais de cada um dos 11 (entrada depois idle na historia; vitoria do campeao e taunt/idle da turma no final), turma do final com os 10 amigos + campeao (Rafael/Gil/Jao/PV entram, Jhonatan fora), Alex nao congela mais no idle3 (idle atual ja e camiseta preta), intro desenhada com os novos no fundo do show e MP4 da intro regerado sem Jhonatan com sprites atuais e mesma proporcao; so desenho de cena, ticks/caixas/dano/save/log intactos, local sem subir, nao pronto */ // 0.251.0 /* CARDS_RESTANTES_2026_12_25: contador da galeria so da folha ativa de 11 (bit antigo do Jhonatan nao infla, igual 3DS/R36S) e verso dos principais/Sombra declara ilustracao nivel folha pendente (frente e sprite ampliado; Darkness ja ilustrada); sem arte nova, local sem subir, nao pronto */ // 0.250.0 /* TRIPLO_2026_12_25_11 poses triplo geradas dos 11 (sem Jhonatan) recortadas chroma, escala proporcao Darkness canvas 520, t_* nos clips substituindo slot blend mantendo ticks/dx/hurt/hit, card Darkness frente ilustrada; local sem subir, nao pronto, falta CI/aparelho/Guigo */ // POSES_BASE_ORFAS_2026_12_25 25 poses-base reais da folha nova estavam nos assets sem aparecer em nenhum clip (w_taunt, v_ombrada/v_super, u_chute_prep/u_especial_prep/u_super, a_aponta/a_corte/a_especial/a_especial_prep/a_sumico/a_super, p_chute_prep/p_especial/p_especial_prep/p_rastro/p_super, m2_especial_prep/m2_soco_prep/m2_super, r2_idle, s2_chute/s2_chute_prep/s2_especial/s2_especial_prep; Gil/Jao/PV sem orfa) e cada uma substitui um slot blend/repetido do clip semantico dela mantendo ticks/transform/dx/hurt, v_super/u_super tambem no pico da onda gigante/giro samambaia total que eram sequencia identica a outros golpes; andar pra tras de Rafael/Gil/Jao/PV e virar-corrida de Batuta/Nuscas/Jao tinham sequencia identica ao andar/inicio de corrida e ganham ordem de poses invertida (recombinado declarado, nao desenho novo nem triplo); pose-base nao e desenho a mao aprovado no padrao do video (0% continua), 3DS 0.224.0/R36S 2.124.0 na folha antiga sem essas poses nao mudam, Jhonatan fora // IMPACTO_GUARDA_PRINCIPAIS_2026_12_25 impacto na guarda dos principais+Sombra tinha transform identico ao de segurar a guarda nos 13 quadros em pe e agachado (score mediano 0,000, Batuta em pe 0,037, so tokens blend trocavam; novos ja corrigidos 13:04/20:04 com 1,239-1,750); envelope de impacto decaindo nos 14 clips (tronco pra tras, dy assenta, squash, ghost leve, amplitude por estilo), tokens/ticks/dx/hurt intactos (dx alimenta a caixa); 3DS 0.224.0/R36S 2.124.0 ja distinguiam e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // ANDAR_TRAS_PRINCIPAIS_2026_12_25 recuo em guarda dos principais quase igual ao avanco (Darkness score mediano 0,000 transform identico nos 18 quadros, Batuta/Nuscas/Alex/Piu/Mushi/Sombra 0,462-0,745; novos ja corrigidos 12:04 com 1,598-3,071); envelope de guarda por ciclo de 9 quadros nos 7 clips (tronco pra tras, dy assenta, squash, ghost leve, amplitude por estilo, loop sem salto), tokens/ticks/dx/hurt intactos (dx alimenta a caixa); 3DS 0.224.0/R36S 2.124.0 ja inclinam pro rumo do passo e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // IMPACTO_GUARDA_JAO_2026_12_25 impacto na guarda do Jao era o unico par tokens-identicos com score mediano 0,779 (<1,2) restante: envelope seco da 0.238.0 zerava no q7 enquanto Rafael/Gil/PV decaem ate o q11 (rot dif med 0,536 contra 0,950-1,470, dy dif med 0,187 contra 0,296-0,444); envelope extra seco decaindo nos 13 quadros (rot pra tras, dy assenta, squash, ghost leve) sem apagar no meio, tokens/ticks/dx/hurt intactos (dx alimenta a caixa); 3DS 0.224.0/R36S 2.124.0 ja distinguiam e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // VIRAR_AGACHADO_PRINCIPAIS_2026_12_25 virar agachado de Batuta/Nuscas/Alex/Piu/Mushi ainda quase igual ao virar em pe (score 0,506-1,093 contra 1,45-1,84 do grupo corrigido as 17:04; dy_min agachado -0,91 a -5,56 longe da base agachada); envelope sen(pi*t) segura o corpo baixo (dy +1,4 a +2,8 no meio, escY comprime), tokens/ticks/dx/hurt intactos (dx alimenta a caixa); 3DS 0.224.0/R36S 2.124.0 ja baixos e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // VIRAR_DEFESA_2026_12_25 virar em defesa de Darkness/Sombra/Rafael/Gil/Jao/PV tinha dy identico ao virar livre exceto q3/q4 e rot identico exceto q1/q6 (score 0,582-0,590; Batuta 0,698 Mushi 0,950 mesmo template, escY esticava ate 1,016 defendendo; Nuscas/Alex/Piu ja distinguem 1,458-2,127); envelope sen(pi*t) de guarda firme (dy +1,2 a +1,8 segurando baixo, rot pra tras, escY comprime, ghost leve), tokens/ticks/dx/hurt intactos (dx alimenta a caixa); 3DS 0.224.0/R36S 2.124.0 ja distinguem (virar-andar ao recuar defendendo e CLIP_VIRAR_GUARDA proprio) e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // VIRAR_AGACHADO_2026_12_25 virar agachado de Darkness/Sombra/Rafael/Gil/Jao/PV tinha dy identico ao virar em pe (score 0,300-0,313, subia -2,69 a -4,29 igual em pe; Batuta/Nuscas/Alex/Piu/Mushi ja sobem menos); envelope sen(pi*t) segura o corpo baixo (dy +1,9 a +2,6 no meio, escY comprime), tokens/ticks/dx/hurt intactos (dx alimenta a caixa); 3DS 0.224.0/R36S 2.124.0 ja baixos (dy +2 generico e metade da subida) e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // TAUNT_NOVOS_2026_12_25 provocacao de Rafael/Gil/Jao/PV tinha transform identico ao da entrada deles (score 0,000 nos 22 quadros, so o token taunt/entrada trocava; principais 0,57-2,44); taunt ganha envelope de provocacao por estilo (Rafael cambaleia bebedo, Gil groove de beat, Jao desdenha seco pra tras esticando, PV quica estilo Joe), tokens/ticks/dx/hurt intactos (dx alimenta a caixa); 3DS 0.224.0/R36S 2.124.0 ja distinguiam (entrada/taunt clips proprios 75/28 e 60/42) e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // POUSO_VARIANTES_2026_12_25 pousar parado/andando/agachado quase nao se distinguia no desenho (score med andar 0,34 agachado 0,26 em Darkness/Sombra/novos, template identico; corrida ja distinta intocada); andar ganha inclinacao pra frente crescendo + bob de passada + rastro leve, agachado assenta baixo (escY desce, escX alarga base, dy desce, tronco recolhe), amplitudes por estilo, tokens/ticks/dx/hurt intactos (dx alimenta a caixa); irmas nao tinham variante nenhuma e ganham leitura equivalente so de desenho (3DS 0.224.0 overlay no clip de pouso, R36S 2.124.0 absorcao pos-pouso andando/correndo/agachado), derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // DERROTA_ASSENTA_2026_12_25 derrota (K.O.) dos 11 era espelho do cair (knockdown) por indice, transform identico nos principais e 11-19 quadros com token cair_levantar e cauda dy/rot de quem vai levantar; quadros 13-25 alternam pose pura *_cair existente com blend 33 de respiro (nunca 67), dy/rot amortecem pro assentado final, escY respiro lento deitado, ghost apaga; impacto q0-12, ticks/dx/hurt intactos (dx alimenta a caixa), 3DS/R36S ja distinguiam (CAIR_KO/derrota dedicada) e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // IMPACTO_GUARDA_NOVOS_2026_12_25 impacto na guarda de Rafael/Gil/Jao/PV tinha os mesmos tokens do bloquear e transform quase igual (rot dif max 0,05-0,28); ganha envelope de impacto decaindo (inclinacao pra tras, squash, dy, ghost) por estilo: Rafael cambaleia, Gil groove, Jao seco, PV quica; tokens/ticks/dx/hurt intactos (dx alimenta a caixa), 3DS/R36S ja distinguiam e nao mudam, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // RECUO_GUARDA_NOVOS_2026_12_25 andar pra tras de Rafael/Gil/Jao/PV era byte a byte o andar pra frente; ganha transform de guarda dos principais (dx=0 pe plantado, bob/rot de guarda por estilo: Rafael cambaleia, Gil groove, Jao seco, PV quica), tokens/ticks/hurt intactos, fase decrescente de sempre, derivado declarado nao desenho a mao nem igual ao video, Jhonatan fora // PRINCIPAIS_VARIANTE_2026_12_25 Darkness/Batuta/Nuscas/Alex/Piu/Mushi remapeados com a logica de variante que Sombra/novos ja tinham (v15/v25, morph mesma chave, d_*NN/u_*NN do Darkness): 3043 slots ganham blend *_b_*33/67 derivado declarado, poses distintas nos clips 30-33 -> 53-54 por lutador, adjacente mesma pose ~600 -> 161-225, 29 blends w_b_* do Darkness regenerados; so token de pose, ticks/dx/dy/esc/rot/hurt/hit/caixas/dano/save/log intactos, Jhonatan fora, derivado nao e desenho a mao nem igual ao video // FATOR_POSE_QUEBRADO_2026_12_25 Method too large da 0.234.0 corrigido: fatorPose em subfuncoes por lutador/bloco, linhas/ordem/valores exatos preservados, sem mudanca de gameplay/sprites/caixas/ticks // PV_VIDEO_2026_12_25 PV Pvoi padrao video direcao aprovada 2026-12-24: 24 poses novas pv2_ desenhadas conferidas (degrade curto, rosto magro alongado, bigode fino, cavanhaque curto, tatuagens nos bracos, corrente dourada, camiseta bege lisa sem texto/logo, calca verde escura, botas pretas, magro sem musculoso excessivo mesma proporcao Darkness, fatorProporcaoVisual 1.11 preservado, guarda alta quicando estilo Joe, tornado dourado no especial/super, taunt chamando e entrada ajustando a corrente distintos) + 48 blends pv2_b_ derivados declarados, 61 clips/918 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, sequencia identica especial=forte=unico=frente=recuo=super quebrada com poses distintas por clip, entrada!=taunt, idle canvas 440 // JAO_VIDEO_2026_12_25 Jao Sequela padrao video direcao aprovada 2026-12-24: 24 poses novas j2_ desenhadas conferidas (rosto magro alongado, sorriso de canto seco, barba curta rala + cavanhaque, brinco pequeno, gorro xadrez preto/branco, camiseta branca geek folgada, jeans azul, tenis preto/branco, magro mesma proporcao Darkness, fatorProporcaoVisual 1.04 preservado, arco branco-cinza seco no especial/super, taunt desdenhoso e entrada ajustando o gorro distintos) + 48 blends j2_b_ derivados declarados, 61 clips/918 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, sequencia identica especial=forte=unico=frente=recuo=super quebrada com poses distintas por clip, entrada!=taunt, idle canvas 440 // GIL_VIDEO_2026_12_25 Gil Kurtinho padrao video direcao aprovada 2026-12-24: 24 poses novas g2_ desenhadas conferidas (magro normal mesma proporcao, cabelao castanho ondulado ate ombros, rosto alongado, bigode/cavanhaque/barba curta, camiseta cinza-escuro lisa, corrente prateada, tatuagens discretas nos antebracos, cargo preta, tenis preto-branco, luta ritmada, arco prateado no especial/super) + 48 blends g2_b_ derivados declarados, 61 clips/918 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, sequencia identica especial=forte=unico=frente=recuo=super quebrada com poses distintas por clip, entrada!=taunt, idle canvas 440 // RAFAEL_VIDEO_2026_12_25 Rafael Magrao padrao video direcao aprovada 2026-12-24: 24 poses novas r2_ desenhadas conferidas (magro cabelo curto cacheado topo descolorido acinzentado, bigode fino faixa vertical queixo, piercing nariz, regata preta faixa vermelha cintura cargo preta tenis vermelho-preto, bebado Chin cambaleando, palma sem garrafa/objeto inventado) + 48 blends r2_b_ derivados declarados, 61 clips/918 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, sequencia identica especial=forte=unico=frente=recuo=super quebrada com poses distintas por clip, idle canvas 440 // SOMBRA_VIDEO_2026_12_25 Sombra chefao padrao video: 24 poses novas s2_ desenhadas conferidas (opcao D, versao trevas do Darkness, magrinho mesma proporcao nao maior/largo, capuz pontudo manto roxo rasgado, rosto sombra negra olhos vermelhos, garras) + 48 blends s2_b_ derivados declarados, 48 clips proprios/672 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, copia do copiado e unlock intactos, idle canvas 440 // MUSHI_VIDEO_2026_12_25 Mushi Sales Mushimba padrao video: 24 poses novas m2_ desenhadas conferidas (opcao E, magro sem musculoso exagerado, cabelo cacheado escuro, bigode e cavanhaque pequeno, camiseta vermelha lisa, cargo cinza-escuro, tenis azul-marinho, judo/Daimon agarroes palma projecao, falante birrento inteligente, sem avental sem raio azul) + 48 blends m2_b_ derivados declarados, 61 clips/888 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, idle canvas 440 // PIU_VIDEO_2026_12_25 Piu Poi Pangua padrao video: 24 poses novas p_ desenhadas conferidas (opcao C, magro bone azul-branco pra tras camiseta azul jeans azul, cordao dourado reto simetrico centrado, notas azul-branco so no golpe, bobo preguicoso rap/produtor, nao roqueiro) + 48 blends p_b_ derivados declarados, 61 clips/918 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, idle canvas 440 // ALEX_VIDEO_2026_12_25 Alex Freire padrao video: 24 poses novas a_ desenhadas conferidas (opcao D, magro careca bandana azul camiseta preta cargo azul, corte azul-branco, sem paleto/chapeu/jaqueta/gravata/chama) + 48 blends a_b_ derivados declarados, 61 clips/918 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, idle canvas 440 // NUSCAS_VIDEO_2026_12_25 Nuscas Samambaia padrao video: 24 poses novas u_ desenhadas conferidas (opcao D, magro cabelo cacheado barba cheia verde-oliva cargo, samambaia nos giros) + 48 blends u_b_ derivados declarados, 61 clips/918 quadros remapeados ticks/dx/dy/esc/rot/hurt/hit intactos, idle canvas 440 // NOVOS_RESOLUCAO_PROPORCAO_2026_12_25 Rafael/Gil/Jao/PV canvas 440 igual principais (era 256x168-176), despill verde de borda, recorte lateral centrado, Gil sola no chao, fatorProporcaoVisual so desenho (idle 87-96% do canvas contra 99% dos principais; caixas/dano/ticks intactos), intro video conferida no host (IntroHostTest) // NOMES_POSES_NOVOS_2026_12_25 folhas aprovadas Rafael/Gil/PV com nomes trocados corrigidos pelo mapa visual do R36S (soco/chute/agachar/cair/levantar/bloquear/tonto/vitoria na pose certa, mesmo canvas, derivados declarados, Jao intacto, Jhonatan fora) // NOVOS_TAMANHO_2026_12_25 folhas aprovadas Rafael/Gil/Jao/PV sem topo vazio (recorte uniforme + despill verde), mesma proporcao do Darkness na luta/grade/retrato; recorteRosto centrado // JHONATAN_FORA_2026_12_25 Guigo: nao jogavel ate foto melhor, fora selecao/CPU/copia Sombra/cards, ID preservado // SPRITES_APROVADOS_2026_12_25 Rafael Gil Jao PV folhas aprovadas aplicadas 249 PNG cada, intro video frente // ANIMACOES_TODOS_PINGPONG_2026_12_25: pingue-pongue A-B zerado em todos os clips (cair/vitoria genericos em A-B-C-B com v25 residente nas 12 pastas); so token, ticks/caixas intactos, derivado nao e desenho a mao // INTRO_VIDEO_APARECE_2026_12_25: intro em video garantida na abertura (zOrderMediaOverlay, JogoView invisivel, start enfileirado, vigia 4s, falha cai na intro desenhada show lotado/lua/logo em vez do titulo); MP4 existente 480p intacto, sem midia nova // REPLAY_025_PARIDADE_2026_12_24: replay ganha 0,25x igual R36S (0,25/0,5/1/2, nasce 1x); so velocidade do replay, luta/save/log intactos // CENARIO_PADRAO_USINA_2026_12_24: sem opcao salva o cenario padrao e a Usina do Metal (id 2), igual 3DS/R36S; escolha salva (inclusive Aleatorio) respeitada // DIFICULDADE_SOMBRA_2026_12_24: 4a dificuldade SOMBRA (paridade R36S: base interna 0/1/3/5, pontos 80/100/125/150%, tela/opcoes/save 0..3, attract intacto; sprites/frame/caixas/HUD intactos) // PV_TRIPLO_2026_12_24: andar/correr/andar-tras do PV Pvoi estilo Joe 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, quique rapido, 24 PNG derivados, visual provisorio sem aprovacao // JAO_TRIPLO_2026_12_24: andar/correr/andar-tras do Jao Sequela 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, seco escY 0.995, 24 PNG derivados, direcao aprovada sem veredito final // GIL_TRIPLO_2026_12_24: andar/correr/andar-tras do Gil Kurtinho 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, groove contra-tempo, 24 PNG derivados, visual provisorio sem aprovacao // JHONATAN_TRIPLO_2026_12_24: andar/correr/andar-tras do Jhonatan Beat Box 12->18 slots triplo igual aos fechados, ticks/hurt por tick intactos, pulso de beat, 24 PNG derivados, visual provisorio sem foto boa // RAFAEL_TRIPLO_2026_12_24: andar/correr/andar-tras do Rafael Magrao 12->18 slots triplo igual aos sete fechados, ticks/hurt por tick intactos, cambaleio bebedo, 24 PNG derivados, visual provisorio sem aprovacao // SOMBRA_TRIPLO_2026_12_24: andar/correr/andar-tras do Sombra 12->18 slots triplo igual aos seis fechados, ticks/hurt por tick intactos, 30 PNG derivados, transforma qualquer um nas trevas sem texto do que copiou // MUSHI_TRIPLO_2026_12_24: andar/correr/andar-tras do Mushi 12->18 slots triplo igual Darkness/Batuta/Nuscas/Alex/Piu, ticks/hurt por tick intactos, 30 PNG derivados // PIU_TRIPLO_2026_12_24: andar/correr/andar-tras do Piu 12->18 slots triplo igual Darkness/Batuta/Nuscas/Alex, ticks/hurt por tick intactos, 30 PNG derivados // ALEX_TRIPLO_2026_12_24: andar/correr/andar-tras do Alex 12->18 slots triplo igual Darkness/Batuta/Nuscas, ticks/hurt por tick intactos, 30 PNG derivados // NUSCAS_TRIPLO_2026_12_24: andar/correr/andar-tras do Nuscas 12->18 slots triplo igual Darkness/Batuta, ticks/hurt por tick intactos, 30 PNG derivados // DARKNESS_BATUTA_TRIPLO_MOBILE_2026_12_24: andar/correr/andar-tras do Batuta 12->18 slots triplo igual Darkness, ticks/hurt por tick intactos, 30 PNG derivados // FRENTEA_MIOLO_LIMPO_2026_12_24: overlay Usina recua, bar/letreiros leem como o topo, so desenho // NUSCAS_GIRO_RECUPERACAO_2026_12_24: recuperacao dos 7 giros do Nuscas com m_n_giro_alto_idle3 existente, ticks/caixas intactos // FRENTEA_USINA_LETREIROS_2026_12_24: letreiros Usina fora do HUD + luz quente, so asset // DARKNESS_BATUTA_SALTOS_2026_12_24: Darkness+Batuta sem morph deformado/salto de guarda, ticks/caixas intactos // 0.167.0 escala uniforme sem deformar + levantar v25 + intro sem legenda (Guigo 2026-12-22) // fonte unica da versao exibida
     // 0.165.0 intro em video tocando por cima (MainActivity):
     // splash/intro desenhada nao avancam nem tocam musica
     // por baixo; ao pular/terminar, cai direto no titulo
@@ -47673,7 +47673,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     private fun desenharPoseIntro(c: Canvas, idx: Int,
             pose: String, cx: Float, baseY: Float,
             altura: Float, flip: Boolean,
-            alfa: Float = 1f, silhueta: Boolean = false) {
+            alfa: Float = 1f, silhueta: Boolean = false,
+            escXc: Float = 1f, escYc: Float = 1f,
+            rotc: Float = 0f) {
         val bmp = obterSprite(LUTADORES[idx], 1, pose) ?: return
         // 0.223.0 mesma proporcao visual da luta/selecao
         val altVisual = altura *
@@ -47684,6 +47686,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         c.save()
         c.translate(cx, baseY)
         if (flip) c.scale(-1f, 1f)
+        // 0.252.0 transform do quadro do clip de cena
+        // (rotacao/escala em volta dos pes, igual a luta)
+        if (rotc != 0f) c.rotate(rotc)
+        if (escXc != 1f || escYc != 1f) c.scale(escXc, escYc)
         // 0.51.0 reducao suave: sem pontinhos/serrilhado na
         // intro; mesma caixa e proporcao, rosto nao deforma
         p.isFilterBitmap = true
@@ -47811,6 +47817,27 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             c.drawRect(0f, 0f, VW, VH, p)
         }
         if (camY < 330f) {
+            // 0.252.0 novos no fundo do show (Jao/Rafael/
+            // Gil/PV, Jhonatan fora): fileira menor atras
+            // da turma, curtindo na festa e preocupados
+            // depois do soco, igual aos principais
+            val fundo = listOf(7, 9, 10, 11)
+            val posFundo = listOf(56f, 176f, 784f, 904f)
+            for (k in fundo.indices) {
+                val fx = posFundo[k]
+                val pulaF = if (t <= 3.4f)
+                    abs(sin(t * 6.4f + k * 2.1f)) * 9f else 0f
+                val poseF = if (t <= 3.4f) listOf("taunt",
+                        "vitoria2", "taunt2", "idle3")[
+                        (t * 3.2f + k * 1.3f).toInt() % 4]
+                    else listOf("idle2", "idle3")[
+                        (t * 2.4f + k).toInt() % 2]
+                p.color = Color.argb(110, 0, 0, 0)
+                c.drawOval(RectF(fx - 40f, chao - 12f,
+                    fx + 40f, chao - 1f), p)
+                desenharPoseIntro(c, fundo[k], poseF, fx,
+                    chao - 8f - pulaF, 154f, fx > 480f)
+            }
             val amigos = listOf(0, 1, 2, 3)
             val posicoes = listOf(118f, 232f, 730f, 848f)
             val falas = listOf("Alex, calma!", "Mushi!!",
@@ -48123,6 +48150,102 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             pose, cx, baseY, altura, flip, alfa, false)
     }
 
+    /** 0.252.0 clip real de cena de cada um dos 11
+     *  (entrada/taunt/vitoria/idle proprios, os mesmos da
+     *  luta; Jhonatan fora, nunca chamado pra ele). */
+    private fun clipCena(idx: Int, tipo: String): ClipAnim =
+        when (tipo) {
+            "entrada" -> when (LUTADORES[idx].nome) {
+                "DARKNESS" -> CLIP_ENTRADA_DARKNESS
+                "BATUTA" -> CLIP_ENTRADA_BATUTA
+                "NUSCAS" -> CLIP_ENTRADA_NUSCAS
+                "PIU" -> CLIP_ENTRADA_PIU
+                "MUSHI" -> CLIP_ENTRADA_MUSHI
+                "ALEX" -> CLIP_ENTRADA_ALEX
+                "ASSOMBRADO" -> CLIP_ENTRADA_SOMBRA
+                "JÃO" -> CLIP_ENTRADA_JAO
+                "RAFAEL" -> CLIP_ENTRADA_RAFAEL
+                "GIL" -> CLIP_ENTRADA_GIL
+                "PV" -> CLIP_ENTRADA_PV
+                else -> CLIP_TAUNT }
+            "taunt" -> when (LUTADORES[idx].nome) {
+                "DARKNESS" -> CLIP_TAUNT_DARKNESS
+                "BATUTA" -> CLIP_TAUNT_BATUTA
+                "NUSCAS" -> CLIP_TAUNT_NUSCAS
+                "PIU" -> CLIP_TAUNT_PIU
+                "MUSHI" -> CLIP_TAUNT_MUSHI
+                "ALEX" -> CLIP_TAUNT_ALEX
+                "ASSOMBRADO" -> CLIP_TAUNT_SOMBRA
+                "JÃO" -> CLIP_TAUNT_JAO
+                "RAFAEL" -> CLIP_TAUNT_RAFAEL
+                "GIL" -> CLIP_TAUNT_GIL
+                "PV" -> CLIP_TAUNT_PV
+                else -> CLIP_TAUNT }
+            "vitoria" -> when (LUTADORES[idx].nome) {
+                "DARKNESS" -> CLIP_VITORIA_DARKNESS
+                "BATUTA" -> CLIP_VITORIA_BATUTA
+                "NUSCAS" -> CLIP_VITORIA_NUSCAS
+                "PIU" -> CLIP_VITORIA_PIU
+                "MUSHI" -> CLIP_VITORIA_MUSHI
+                "ALEX" -> CLIP_VITORIA_ALEX
+                "ASSOMBRADO" -> CLIP_VITORIA_SOMBRA
+                "JÃO" -> CLIP_VITORIA_JAO
+                "RAFAEL" -> CLIP_VITORIA_RAFAEL
+                "GIL" -> CLIP_VITORIA_GIL
+                "PV" -> CLIP_VITORIA_PV
+                else -> CLIP_VITORIA }
+            else -> when (LUTADORES[idx].nome) {
+                "DARKNESS" -> CLIP_IDLE_DARKNESS
+                "BATUTA" -> CLIP_IDLE_BATUTA
+                "NUSCAS" -> CLIP_IDLE_NUSCAS
+                "PIU" -> CLIP_IDLE_PIU
+                "MUSHI" -> CLIP_IDLE_MUSHI
+                "ALEX" -> CLIP_IDLE_ALEX
+                "ASSOMBRADO" -> CLIP_IDLE_SOMBRA
+                "JÃO" -> CLIP_IDLE_JAO
+                "RAFAEL" -> CLIP_IDLE_RAFAEL
+                "GIL" -> CLIP_IDLE_GIL
+                "PV" -> CLIP_IDLE_PV
+                else -> CLIP_IDLE }
+        }
+
+    // Duracao de leitura na cena: na luta entrada/taunt/
+    // vitoria sao esticados pela fase; aqui entrada leva
+    // 1,1s, taunt 1,4s, vitoria 1,6s e idle respira em
+    // ~0,95s, sem mudar tick nenhum do clip
+    private fun duracaoClipCena(idx: Int, tipo: String): Float =
+        when (tipo) {
+            "entrada" -> 1.1f
+            "taunt" -> 1.4f
+            "vitoria" -> 1.6f
+            else -> clipCena(idx, tipo).ticksTotal / 42f
+        }
+
+    /** Desenha o clip de cena quadro a quadro (ticks de
+     *  60fps, pose + dy/rot/esc do quadro); repetir=false
+     *  segura o ultimo quadro (entrada), true volta do
+     *  inicio (idle/taunt/vitoria comemorando). */
+    private fun desenharClipCena(c: Canvas, idx: Int,
+            tipo: String, tSeg: Float, cx: Float,
+            baseY: Float, altura: Float, flip: Boolean,
+            alfa: Float = 1f, repetir: Boolean = true) {
+        val clip = clipCena(idx, tipo)
+        if (clip.quadros.isEmpty()) return
+        var tick = (max(0f, tSeg) * clip.ticksTotal /
+            duracaoClipCena(idx, tipo)).toInt()
+        tick = if (repetir) tick % clip.ticksTotal
+            else min(tick, clip.ticksTotal - 1)
+        var q = clip.quadros.last()
+        for (quadro in clip.quadros) {
+            if (tick < quadro.ticks) { q = quadro; break }
+            tick -= quadro.ticks
+        }
+        desenharPoseIntro(c, idx, q.pose,
+            cx + (if (flip) -q.dx else q.dx) * altura / 440f,
+            baseY + q.dy * altura / 440f, altura, flip,
+            alfa, false, q.escX, q.escY, q.rot)
+    }
+
     private fun sombraChaoCutscene(c: Canvas, cx: Float,
             baseY: Float, meiaLargura: Float, alfa: Int = 130) {
         p.color = Color.argb(alfa, 0, 0, 0)
@@ -48134,15 +48257,27 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
      *  vencedor perto do centro (jogando de Assombrado, os
      *  6 amigos entram e a sombra fica no meio). */
     private fun elencoCutscene(): List<Int> {
-        val amigos = (0 until ASSOMBRADO_IDX)
+        // 0.252.0 turma inteira: os 10 amigos jogaveis
+        // (Rafael/Gil/Jao/PV incluidos, Jhonatan fora) com
+        // o campeao no centro; Sombra campeao entra no
+        // centro e os 10 amigos comemoram em volta
+        val amigos = INDICES_JOGAVEIS
             .filter { it != endingIdx }
-        return if (endingIdx == ASSOMBRADO_IDX)
-            amigos.take(3) + endingIdx + amigos.drop(3)
-        else amigos.take(2) + endingIdx + amigos.drop(2)
+        val meio = amigos.size / 2
+        return amigos.take(meio) + endingIdx +
+            amigos.drop(meio)
     }
 
     private fun posicoesCutscene(quantos: Int): List<Float> =
-        if (quantos >= 7)
+        if (quantos >= 11)
+            listOf(52f, 138f, 224f, 310f, 396f, 480f,
+                564f, 650f, 736f, 822f, 908f)
+        else if (quantos == 10)
+            // campeao amigo no centro (indice 4), 4 de um
+            // lado e 5 do outro, turma inteira sem Sombra
+            listOf(70f, 165f, 260f, 360f, 480f, 600f,
+                700f, 795f, 875f, 935f)
+        else if (quantos >= 7)
             listOf(80f, 205f, 330f, 480f, 630f, 755f, 880f)
         else listOf(95f, 245f, 395f, 565f, 715f, 865f)
 
@@ -48252,25 +48387,11 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     c.drawOval(RectF(238f, 168f, 442f, 482f), p)
                 }
                 sombraChaoCutscene(c, 340f, 474f, 72f)
-                // 0.107.0 Nuscas campeao: vitoria dele
-                // tem a janela de computador; so a
-                // vitoria2 limpa (punho alto)
-                // 0.122.0 Mushi campeao: vitoria dele
-                // tem o raio azul; so a vitoria2 limpa
-                // 0.112.0 Alex campeao: vitoria/
-                // vitoria2 dele sao de camiseta
-                // branca; comemora de joelho e soco2
-                val poseVenc = if (LUTADORES[endingIdx]
-                        .nome == "NUSCAS" ||
-                        LUTADORES[endingIdx]
-                        .nome == "MUSHI") "vitoria2"
-                    else if (LUTADORES[endingIdx]
-                        .nome == "ALEX")
-                        if (t % 1.8f < 1.15f) "chute2"
-                        else "soco2"
-                    else if (t % 1.8f < 1.15f)
-                    "vitoria" else "vitoria2"
-                desenharPoseCutscene(c, endingIdx, poseVenc,
+                // 0.252.0 campeao comemora com o clip de
+                // vitoria DELE quadro a quadro (os 11 tem
+                // clip proprio limpo, sem janela/raio/
+                // camiseta branca dos sprites antigos)
+                desenharClipCena(c, endingIdx, "vitoria", t,
                     340f, 474f, 302f, false)
             }
             1 -> {
@@ -48288,27 +48409,27 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                             (t - 0.15f - k * 0.16f) / 1.9f)
                     val comeco = if (alvo < 480f) -95f else 1055f
                     val x = comeco + (alvo - comeco) * entra
-                    val altura = if (ehVenc) 262f else 228f
-                    val base = if (ehVenc) 474f else 470f
-                    val pose = when {
-                        // 0.112.0 sem camiseta branca
-                        // do Alex na cutscene
-                        ehVenc -> if (LUTADORES[idx]
-                                .nome == "ALEX") "soco2"
-                            else "vitoria2"
-                        entra < 1f -> listOf("andar", "andar3",
-                            "andar2", "andar3")[
-                            ((t + k) * 7f).toInt() % 4]
-                        (t * 1.4f + k).toInt() % 3 == 0 ->
-                            if (LUTADORES[idx]
-                                    .nome == "ALEX") "idle3"
-                            else "taunt2"
-                        else -> listOf("idle", "idle2", "idle3",
-                            "idle2")[((t * 3f + k).toInt()) % 4]
+                    val altura = if (ehVenc) 248f else 202f
+                    val base = if (ehVenc) 474f
+                        else 472f - (k % 2) * 7f
+                    sombraChaoCutscene(c, x, base, 46f)
+                    when {
+                        // campeao: clip de vitoria dele
+                        ehVenc -> desenharClipCena(c, idx,
+                            "vitoria", t, x, base, altura,
+                            false)
+                        // chegando: ciclo de andar
+                        entra < 1f -> desenharPoseCutscene(
+                            c, idx, listOf("andar", "andar3",
+                                "andar2", "andar3")[
+                                ((t + k) * 7f).toInt() % 4],
+                            x, base, altura, x > xVenc)
+                        // chegou: provoca/comemora no clip
+                        // de taunt dele, fora de fase
+                        else -> desenharClipCena(c, idx,
+                            "taunt", t + k * 0.37f, x, base,
+                            altura, x > xVenc)
                     }
-                    sombraChaoCutscene(c, x, base, 52f)
-                    desenharPoseCutscene(c, idx, pose, x, base,
-                        altura, x > xVenc)
                 }
                 val falas = falasCutscene(endingIdx)
                 val (quem, linhas) = if (t < 4.1f) falas[0]
@@ -48317,9 +48438,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     val kQuem = elenco.indexOf(quem)
                     val xQuem = posicoes[kQuem]
                     val alturaQuem = if (quem == endingIdx)
-                        262f else 228f
+                        248f else 202f
                     val baseQuem = if (quem == endingIdx)
-                        474f else 470f
+                        474f else 472f
                     desenharBalaoCutscene(c, xQuem,
                         baseQuem - alturaQuem - 62f, linhas)
                 }
@@ -48354,22 +48475,18 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     val ehVenc = idx == endingIdx
                     val pula = abs(sin(t * 4.6f + k * 1.1f)) *
                         (if (ehVenc) 10f else 7f)
-                    val altura = if (ehVenc) 278f else 232f
-                    val base = (if (ehVenc) 476f else 472f) -
-                        pula
-                    val pose = if (ehVenc)
-                        if (LUTADORES[idx].nome == "ALEX")
-                            "soco2" else "vitoria2"
-                        else if ((t * 1.8f + k).toInt() % 2 == 0)
-                            if (LUTADORES[idx]
-                                    .nome == "ALEX") "idle3"
-                            else "taunt2"
-                        else "idle2"
+                    val altura = if (ehVenc) 258f else 208f
+                    val base = (if (ehVenc) 476f
+                        else 472f - (k % 2) * 7f) - pula
                     sombraChaoCutscene(c, posicoes[k],
-                        if (ehVenc) 476f else 472f, 52f)
-                    desenharPoseCutscene(c, idx, pose,
-                        posicoes[k], base, altura,
-                        posicoes[k] > xVenc)
+                        if (ehVenc) 476f else 472f, 46f)
+                    // 0.252.0 festa animada: campeao no
+                    // clip de vitoria, turma no taunt de
+                    // cada um fora de fase, pulando junto
+                    desenharClipCena(c, idx,
+                        if (ehVenc) "vitoria" else "taunt",
+                        t + k * 0.37f, posicoes[k], base,
+                        altura, !ehVenc && posicoes[k] > xVenc)
                 }
             }
             else -> {
@@ -48387,15 +48504,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                         posicoes[elenco.indexOf(endingIdx)]
                     for ((k, idx) in elenco.withIndex()) {
                         val ehVenc = idx == endingIdx
-                        desenharPoseCutscene(c, idx,
-                            if (ehVenc)
-                                if (LUTADORES[idx]
-                                        .nome == "ALEX")
-                                    "soco2" else "vitoria2"
-                            else "idle2",
-                            posicoes[k], 472f + camY,
-                            if (ehVenc) 252f else 224f,
-                            posicoes[k] > xVenc, alfaTurma)
+                        desenharClipCena(c, idx,
+                            if (ehVenc) "vitoria" else "idle",
+                            t + k * 0.29f, posicoes[k],
+                            472f + camY,
+                            if (ehVenc) 240f else 200f,
+                            !ehVenc && posicoes[k] > xVenc,
+                            alfaTurma)
                     }
                 }
                 val pl = suavizarCutscene((t - 0.9f) / 1.4f)
@@ -48512,16 +48627,19 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     private fun desenharHistoriaInterludio(c: Canvas) {
         val lider = historiaInicioIdx.coerceIn(LUTADORES.indices)
         val prox = historiaProximoIdx.coerceIn(LUTADORES.indices)
-        val poses = listOf("idle", "idle2", "idle3", "idle2")
-        fun poseDe(idx: Int) =
-            if (LUTADORES[idx].nome == "ALEX") "idle3"
-            else poses[((tempoTela * 3f).toInt()) % 4]
         sombraChaoCutscene(c, 175f, 452f, 66f)
         sombraChaoCutscene(c, 785f, 452f, 66f)
-        desenharPoseCutscene(c, lider, poseDe(lider), 175f,
+        // 0.252.0 lider respira no idle dele; proximo
+        // adversario se apresenta com a entrada dele e
+        // depois fica no idle (Alex nao congela mais)
+        desenharClipCena(c, lider, "idle", tempoTela, 175f,
             452f, 272f, false)
-        desenharPoseCutscene(c, prox, poseDe(prox), 785f,
-            452f, 272f, true)
+        val durEntrada = duracaoClipCena(prox, "entrada")
+        if (tempoTela < durEntrada)
+            desenharClipCena(c, prox, "entrada", tempoTela,
+                785f, 452f, 272f, true, repetir = false)
+        else desenharClipCena(c, prox, "idle",
+            tempoTela - durEntrada, 785f, 452f, 272f, true)
         texto(c, nomeVisivelIdx(lider), 175f, 484f, 20f,
             Color.WHITE)
         texto(c, nomeVisivelIdx(prox), 785f, 484f, 20f,
@@ -48568,11 +48686,15 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val idx = historiaInicioIdx.coerceIn(LUTADORES.indices)
         val def = LUTADORES[idx]
         sombraChaoCutscene(c, 250f, 474f, 72f)
-        val pose = if (def.nome == "ALEX") "idle3"
-            else listOf("idle", "idle2", "idle3", "idle2")[
-                ((tempoTela * 3f).toInt()) % 4]
-        desenharPoseCutscene(c, idx, pose, 250f, 474f, 302f,
-            false)
+        // 0.252.0 cena de inicio animada: entrada do
+        // lutador quadro a quadro, depois o idle dele
+        // (os 11, Jhonatan fora; Alex nao congela mais)
+        val durEntrada = duracaoClipCena(idx, "entrada")
+        if (tempoTela < durEntrada)
+            desenharClipCena(c, idx, "entrada", tempoTela,
+                250f, 474f, 302f, false, repetir = false)
+        else desenharClipCena(c, idx, "idle",
+            tempoTela - durEntrada, 250f, 474f, 302f, false)
         painelInclinado(c, 416f, 44f, 932f, 438f, false, 22f)
         texto(c, "HISTÓRIA", 674f, 112f, 44f,
             Color.rgb(250, 204, 21))
@@ -49142,7 +49264,11 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val def = LUTADORES[idx]
         // 0.250.0 card ilustrado do Darkness (frente composta
         // 2026-12-25) quando liberado; bloqueado segue silhueta
-        val pose = if (liberado && def.pasta == "guigo") "card_frente"
+        val pose = if (liberado && def.pasta in listOf(
+                "guigo", "rodolpho", "nuscas", "alex", "piu",
+                "mushi", "sombra", "rafael", "gil",
+                "joao", "pv"))
+            "card_frente"
             else poseCardIdle(def.nome)
         val bmp = obterSprite(def, 1, pose)
             ?: obterSprite(def, 1, "idle") ?: return
@@ -49380,16 +49506,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // sprite do jogo ampliado; ilustracao nivel folha
         // segue pendente e declarada (Darkness ja tem a
         // card_frente ilustrada, sem nota)
-        if (!ehNovoLutador(def.nome) &&
-                def.nome != "DARKNESS")
-            texto(c, "ilustração nível folha pendente",
-                r.centerX(), r.bottom - 9f, 11f,
-                Color.rgb(252, 211, 77), negrito = false)
-        if (ehNovoLutador(def.nome))
+        // 2026-12-26 os 11 ilustrados: nota so do Jhonatan (fora)
+        if (ehNovoLutador(def.nome) && def.nome == "JHONATAN")
             valor(when (def.nome) {
-                "JÃO", "RAFAEL", "GIL", "PV" ->
-                    "direção visual aprovada · " +
-                    "ilustração final pendente"
                 "JHONATAN" -> "visual provisório · " +
                     "sem foto ainda"
                 else -> "visual provisório · " +
