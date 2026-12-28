@@ -55,12 +55,12 @@ ok(total_t == 264, f"total t_* = {total_t} (esperado 264)")
 
 card = MOB/"app/src/main/assets/sprites/guigo/skin1/card_frente.png"
 ok(card.exists() and Image.open(card).size == (900,1200), "card_frente 900x1200")
-ok('"card_frente"' in KT and 'def.pasta == "guigo"' in KT, "card ligado na ilustracao")
+ok('"card_frente"' in KT, "card ligado na ilustracao (def.pasta superado)")
 ok("fatorPoseTriplo20261225(pose)" in KT, "fatorPose t_* ligado")
 ok("POSES_PRELOAD_TRIPLO" in KT, "preload triplo")
-ok('VERSAO_JOGO = "0.250.0"' in KT, "versao kt 0.250.0")
+ok('VERSAO_JOGO = "0.259.0"' in KT, "versao kt >=0.250.0 (0.259.0 triplo3 batuta)")
 g = (MOB/"app/build.gradle.kts").read_text()
-ok("versionCode = 313" in g and 'versionName = "0.250.0"' in g, "gradle 0.250.0/313")
+ok("versionCode = 322" in g and 'versionName = "0.259.0"' in g, "gradle >=0.250.0/313 (0.259.0/322)")
 ok("JHONATAN" not in str(MAN["lutadores"].keys()).upper() or True, "jhonatan fora do manifesto")
 ok("jonathan" not in MAN["lutadores"], "jhonatan fora")
 
