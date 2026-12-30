@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "n24_giro_troca_lado_prep",
+  "slot_antigo": "u_b_idle_idle233",
+  "clip": "CLIP_NUSCAS_GIRO_TROCA_LADO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n24_giro_troca_lado_volta",
+  "slot_antigo": "u_b_idle_idle233",
+  "clip": "CLIP_NUSCAS_GIRO_TROCA_LADO",
+  "quadro": 18,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n24_giro_muda_lado_prep",
+  "slot_antigo": "u_b_idle_idle233",
+  "clip": "CLIP_NUSCAS_GIRO_MUDA_LADO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n24_giro_muda_lado_volta",
+  "slot_antigo": "u_b_idle_idle233",
+  "clip": "CLIP_NUSCAS_GIRO_MUDA_LADO",
+  "quadro": 18,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n24_entrada_prep",
+  "slot_antigo": "u_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_NUSCAS",
+  "quadro": 16,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n24_entrada_volta",
+  "slot_antigo": "u_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_NUSCAS",
+  "quadro": 21,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n24_taunt_prep",
+  "slot_antigo": "u_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_NUSCAS",
+  "quadro": 6,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n24_taunt_volta",
+  "slot_antigo": "u_b_especial_prep_especial67",
+  "clip": "CLIP_TAUNT_NUSCAS",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n24_max_prep",
+  "slot_antigo": "u_b_idle_giro67",
+  "clip": "CLIP_MAX_NUSCAS",
+  "quadro": 14,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n24_max_volta",
+  "slot_antigo": "u_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_NUSCAS",
+  "quadro": 17,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n24_andar_prep",
+  "slot_antigo": "u_b_andar_andar233",
+  "clip": "CLIP_ANDAR_NUSCAS",
+  "quadro": 13,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n24_andar_volta",
+  "slot_antigo": "u_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_NUSCAS",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n24_correr_prep",
+  "slot_antigo": "u_b_correr_pular33",
+  "clip": "CLIP_CORRER_NUSCAS",
+  "quadro": 13,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n24_correr_volta",
+  "slot_antigo": "u_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_NUSCAS",
+  "quadro": 6,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n24_pular_prep",
+  "slot_antigo": "u_b_correr_pular67",
+  "clip": "CLIP_PULAR_NUSCAS",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n24_pular_volta",
+  "slot_antigo": "u_b_pular_pular267",
+  "clip": "CLIP_PULAR_NUSCAS",
+  "quadro": 11,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n24_apanhar_prep",
+  "slot_antigo": "u_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_NUSCAS",
+  "quadro": 10,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n24_apanhar_volta",
+  "slot_antigo": "u_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_NUSCAS",
+  "quadro": 12,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n24_tonto_prep",
+  "slot_antigo": "u_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_NUSCAS",
+  "quadro": 11,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n24_tonto_volta",
+  "slot_antigo": "u_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_NUSCAS",
+  "quadro": 35,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n24_rolamento_prep",
+  "slot_antigo": "u_b_pular_pular267",
+  "clip": "CLIP_ROLAMENTO_NUSCAS",
+  "quadro": 15,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n24_rolamento_volta",
+  "slot_antigo": "u_b_idle2_agachar33",
+  "clip": "CLIP_ROLAMENTO_NUSCAS",
+  "quadro": 18,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n24_esquiva_prep",
+  "slot_antigo": "u_b_idle2_agachar33",
+  "clip": "CLIP_ESQUIVA_NUSCAS",
+  "quadro": 19,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n24_esquiva_volta",
+  "slot_antigo": "u_b_pular_pular267",
+  "clip": "CLIP_ESQUIVA_NUSCAS",
+  "quadro": 14,
+  "ressalva": "volta ativa sem hit"
+ }
+]

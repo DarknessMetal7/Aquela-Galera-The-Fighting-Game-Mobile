@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "so24_garra_frente_prep",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 9,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_garra_frente_volta",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 35,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_garra_baixa_prep",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_garra_baixa_volta",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 28,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_garra_rasteira_prep",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 10,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_garra_rasteira_volta",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 27,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_avanco_sombra_prep",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_avanco_sombra_volta",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 26,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_entrada_prep",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 11,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_entrada_volta",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 25,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_taunt_prep",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 0,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_taunt_volta",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 24,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_max_prep",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 12,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_max_volta",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 23,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_andar_prep",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 17,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_andar_volta",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 22,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_correr_prep",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 18,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_correr_volta",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 21,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_pular_prep",
+  "slot_antigo": "s2_pular2",
+  "clip": "CLIP_PULAR_SOMBRA",
+  "quadro": 10,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_pular_volta",
+  "slot_antigo": "s2_pular2",
+  "clip": "CLIP_PULAR_SOMBRA",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_apanhar_prep",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_APANHAR_SOMBRA",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_apanhar_volta",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_APANHAR_SOMBRA",
+  "quadro": 11,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_esquiva_prep",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 19,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so24_esquiva_volta",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 20,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ }
+]

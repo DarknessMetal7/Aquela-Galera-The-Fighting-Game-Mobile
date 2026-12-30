@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "gl25_corrida_inicio_meio",
+  "slot_antigo": "g2_b_correr_pular67",
+  "clip": "CLIP_CORRIDA_INICIO_GIL",
+  "quadro": 8,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_corrida_inicio_saida",
+  "slot_antigo": "g2_b_correr_pular33",
+  "clip": "CLIP_CORRIDA_INICIO_GIL",
+  "quadro": 9,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_pouso_agachado_meio",
+  "slot_antigo": "g2_b_idle2_agachar67",
+  "clip": "CLIP_POUSO_AGACHADO_GIL",
+  "quadro": 10,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_freda_meio",
+  "slot_antigo": "g2_b_idle_idle267",
+  "clip": "CLIP_FREDA_GIL",
+  "quadro": 9,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_max_meio",
+  "slot_antigo": "g2_b_super_prep_super67",
+  "clip": "CLIP_MAX_GIL",
+  "quadro": 8,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_impacto_guarda_agachado_meio",
+  "slot_antigo": "g2_b_idle2_agachar67",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_GIL",
+  "quadro": 8,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_subir_meio",
+  "slot_antigo": "g2_b_idle_idle267",
+  "clip": "CLIP_SUBIR_GIL",
+  "quadro": 6,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_subir_saida",
+  "slot_antigo": "g2_b_idle_idle267",
+  "clip": "CLIP_SUBIR_GIL",
+  "quadro": 7,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_subir_defesa_meio",
+  "slot_antigo": "g2_b_idle2_agachar67",
+  "clip": "CLIP_SUBIR_DEFESA_GIL",
+  "quadro": 4,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_andar_fim_meio",
+  "slot_antigo": "g2_b_idle_idle267",
+  "clip": "CLIP_ANDAR_FIM_GIL",
+  "quadro": 5,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_entrar_guarda_agachado_meio",
+  "slot_antigo": "g2_b_idle2_agachar33",
+  "clip": "CLIP_ENTRAR_GUARDA_AGACHADO_GIL",
+  "quadro": 5,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_sair_guarda_agachado_meio",
+  "slot_antigo": "g2_b_idle2_agachar67",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_GIL",
+  "quadro": 7,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_unico_inicio",
+  "slot_antigo": "g2_b_chute_prep_chute33",
+  "clip": "CLIP_UNICO_GIL",
+  "quadro": 1,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_unico_meio",
+  "slot_antigo": "g2_b_chute_prep_chute33",
+  "clip": "CLIP_UNICO_GIL",
+  "quadro": 5,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_unico_giro",
+  "slot_antigo": "g2_b_chute_prep_chute67",
+  "clip": "CLIP_UNICO_GIL",
+  "quadro": 8,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_unico_saida",
+  "slot_antigo": "g2_b_chute_prep_chute67",
+  "clip": "CLIP_UNICO_GIL",
+  "quadro": 7,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_unico_recupera",
+  "slot_antigo": "g2_b_chute_prep_chute33",
+  "clip": "CLIP_UNICO_GIL",
+  "quadro": 15,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "gl25_unico_fim",
+  "slot_antigo": "g2_chute_prep",
+  "clip": "CLIP_UNICO_GIL",
+  "quadro": 18,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "gl25_correr_meio",
+  "slot_antigo": "g2_correr",
+  "clip": "CLIP_CORRER_GIL",
+  "quadro": 9,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "gl25_virar_defesa_meio",
+  "slot_antigo": "g2_defender",
+  "clip": "CLIP_VIRAR_DEFESA_GIL",
+  "quadro": 4,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "gl25_descer_meio",
+  "slot_antigo": "g2_agachar",
+  "clip": "CLIP_DESCER_GIL",
+  "quadro": 3,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "gl25_andar_inicio_meio",
+  "slot_antigo": "g2_idle2",
+  "clip": "CLIP_ANDAR_INICIO_GIL",
+  "quadro": 1,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "gl25_frente_meio",
+  "slot_antigo": "g2_andar",
+  "clip": "CLIP_FRENTE_GIL",
+  "quadro": 6,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "gl25_virar_corrida_meio",
+  "slot_antigo": "g2_entrada",
+  "clip": "CLIP_ENTRADA_GIL",
+  "quadro": 12,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ }
+]

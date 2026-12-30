@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "bt25_chute_pesado_meio",
+  "slot_antigo": "v_b_chute_prep_chute33",
+  "clip": "CLIP_BATUTA_CHUTE_PESADO",
+  "quadro": 11,
+  "ressalva": "preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "bt25_chute_pesado_saida",
+  "slot_antigo": "v_entrada",
+  "clip": "CLIP_ENTRADA_BATUTA",
+  "quadro": 15,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_chute_aereo_subida",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_BATUTA_CHUTE_AEREO",
+  "quadro": 2,
+  "ressalva": "preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "bt25_chute_aereo_descida",
+  "slot_antigo": "v_b_chute_prep_chute33",
+  "clip": "CLIP_BATUTA_CHUTE_AEREO",
+  "quadro": 10,
+  "ressalva": "preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "bt25_entrada_prep",
+  "slot_antigo": "v_entrada",
+  "clip": "CLIP_ENTRADA_BATUTA",
+  "quadro": 6,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_entrada_volta",
+  "slot_antigo": "v_entrada",
+  "clip": "CLIP_ENTRADA_BATUTA",
+  "quadro": 0,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_taunt_prep",
+  "slot_antigo": "v_taunt",
+  "clip": "CLIP_TAUNT_BATUTA",
+  "quadro": 4,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_taunt_volta",
+  "slot_antigo": "v_taunt",
+  "clip": "CLIP_TAUNT_BATUTA",
+  "quadro": 14,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_max_prep",
+  "slot_antigo": "v_super_prep",
+  "clip": "CLIP_MAX_BATUTA",
+  "quadro": 6,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_max_volta",
+  "slot_antigo": "v_super_prep",
+  "clip": "CLIP_MAX_BATUTA",
+  "quadro": 17,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_soco_pesado_prep",
+  "slot_antigo": "v_especial_prep",
+  "clip": "CLIP_BATUTA_SOCO_PESADO",
+  "quadro": 2,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_soco_pesado_volta",
+  "slot_antigo": "v_idle2",
+  "clip": "CLIP_BATUTA_SOCO_PESADO",
+  "quadro": 13,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_sismico_prep",
+  "slot_antigo": "v_especial_prep",
+  "clip": "CLIP_BATUTA_PUNHO_SISMICO",
+  "quadro": 2,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_sismico_volta",
+  "slot_antigo": "v_idle2",
+  "clip": "CLIP_BATUTA_PUNHO_SISMICO",
+  "quadro": 13,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_onda_prep",
+  "slot_antigo": "v_especial_prep",
+  "clip": "CLIP_BATUTA_ONDA_GIGANTE",
+  "quadro": 2,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_onda_volta",
+  "slot_antigo": "v_idle2",
+  "clip": "CLIP_BATUTA_ONDA_GIGANTE",
+  "quadro": 13,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_ombrada_prep",
+  "slot_antigo": "v_correr",
+  "clip": "CLIP_BATUTA_OMBRADA",
+  "quadro": 6,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_ombrada_volta",
+  "slot_antigo": "v_correr",
+  "clip": "CLIP_BATUTA_OMBRADA",
+  "quadro": 11,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_agarrao_prep",
+  "slot_antigo": "v_correr",
+  "clip": "CLIP_BATUTA_AGARRAO_FORTE",
+  "quadro": 6,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_agarrao_volta",
+  "slot_antigo": "v_correr",
+  "clip": "CLIP_BATUTA_AGARRAO_FORTE",
+  "quadro": 10,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_empurrao_cd_prep",
+  "slot_antigo": "v_correr",
+  "clip": "CLIP_BATUTA_EMPURRAO_CD",
+  "quadro": 7,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_empurrao_cd_volta",
+  "slot_antigo": "v_correr",
+  "clip": "CLIP_BATUTA_EMPURRAO_CD",
+  "quadro": 11,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_rasteira_prep",
+  "slot_antigo": "v_agachar",
+  "clip": "CLIP_BATUTA_RASTEIRA",
+  "quadro": 2,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt25_rasteira_volta",
+  "slot_antigo": "v_agachar",
+  "clip": "CLIP_BATUTA_RASTEIRA",
+  "quadro": 10,
+  "ressalva": "preparacao/volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ }
+]

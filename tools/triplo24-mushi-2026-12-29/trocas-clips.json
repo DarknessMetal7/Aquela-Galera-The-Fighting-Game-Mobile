@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu24_palma_judo_prep",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_MUSHI_PALMA_JUDO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_palma_judo_volta",
+  "slot_antigo": "mu5_palma_judo_esticada",
+  "clip": "CLIP_MUSHI_PALMA_JUDO",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_palma_baixa_prep",
+  "slot_antigo": "mu4_palma_baixa_esticada",
+  "clip": "CLIP_MUSHI_PALMA_BAIXA",
+  "quadro": 6,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_palma_baixa_volta",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_MUSHI_PALMA_BAIXA",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_rasteira_judo_prep",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_MUSHI_RASTEIRA_JUDO",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_rasteira_judo_volta",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_MUSHI_RASTEIRA_JUDO",
+  "quadro": 16,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_avanco_agarrao_prep",
+  "slot_antigo": "m2_correr",
+  "clip": "CLIP_MUSHI_AVANCO_AGARRAO",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_avanco_agarrao_volta",
+  "slot_antigo": "t_agarrao_fechando",
+  "clip": "CLIP_MUSHI_AVANCO_AGARRAO",
+  "quadro": 9,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_entrada_prep",
+  "slot_antigo": "m2_taunt",
+  "clip": "CLIP_TAUNT_MUSHI",
+  "quadro": 0,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_entrada_volta",
+  "slot_antigo": "m2_taunt",
+  "clip": "CLIP_TAUNT_MUSHI",
+  "quadro": 16,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_taunt_prep",
+  "slot_antigo": "m2_taunt",
+  "clip": "CLIP_TAUNT_MUSHI",
+  "quadro": 8,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_taunt_volta",
+  "slot_antigo": "m2_taunt",
+  "clip": "CLIP_TAUNT_MUSHI",
+  "quadro": 14,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_max_prep",
+  "slot_antigo": "m2_super_prep",
+  "clip": "CLIP_MAX_MUSHI",
+  "quadro": 10,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_max_volta",
+  "slot_antigo": "m2_super_prep",
+  "clip": "CLIP_MAX_MUSHI",
+  "quadro": 16,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_andar_prep",
+  "slot_antigo": "m2_andar",
+  "clip": "CLIP_ANDAR_MUSHI",
+  "quadro": 0,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_andar_volta",
+  "slot_antigo": "m2_andar",
+  "clip": "CLIP_ANDAR_MUSHI",
+  "quadro": 6,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_correr_prep",
+  "slot_antigo": "m2_correr",
+  "clip": "CLIP_CORRER_MUSHI",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_correr_volta",
+  "slot_antigo": "m2_correr",
+  "clip": "CLIP_CORRER_MUSHI",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_pular_prep",
+  "slot_antigo": "m2_pular",
+  "clip": "CLIP_PULAR_MUSHI",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_pular_volta",
+  "slot_antigo": "m2_pular2",
+  "clip": "CLIP_PULAR_MUSHI",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_apanhar_prep",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_APANHAR_MUSHI",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_apanhar_volta",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_APANHAR_MUSHI",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_esquiva_prep",
+  "slot_antigo": "m2_pular2",
+  "clip": "CLIP_ESQUIVA_MUSHI",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu24_esquiva_volta",
+  "slot_antigo": "m2_levantar",
+  "clip": "CLIP_ESQUIVA_MUSHI",
+  "quadro": 20,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ }
+]

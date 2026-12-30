@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "a25_soco_preciso_saida",
+  "slot_antigo": "a_b_soco_prep_soco33",
+  "clip": "CLIP_ALEX_SOCO_PRECISO",
+  "quadro": 10,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_soco_baixo_prep",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_ALEX_SOCO_BAIXO",
+  "quadro": 0,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_soco_aereo_subida",
+  "slot_antigo": "a_b_correr_pular67",
+  "clip": "CLIP_ALEX_SOCO_AEREO",
+  "quadro": 1,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_chute_baixo_meio",
+  "slot_antigo": "a_b_chute_prep_chute67",
+  "clip": "CLIP_ALEX_CHUTE_BAIXO",
+  "quadro": 8,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_chute_baixo_saida",
+  "slot_antigo": "a_b_chute_prep_chute33",
+  "clip": "CLIP_ALEX_CHUTE_BAIXO",
+  "quadro": 11,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_rasteira_saida",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_ALEX_RASTEIRA",
+  "quadro": 13,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_avanco_baixo_forte_inicio",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ALEX_AVANCO_BAIXO_FORTE",
+  "quadro": 1,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_avanco_baixo_forte_meio",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ALEX_AVANCO_BAIXO_FORTE",
+  "quadro": 5,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_avanco_baixo_forte_saida",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ALEX_AVANCO_BAIXO_FORTE",
+  "quadro": 7,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_corte_costas_inicio",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_ALEX_CORTE_COSTAS",
+  "quadro": 1,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_apanhar_meio",
+  "slot_antigo": "a_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_ALEX",
+  "quadro": 12,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_tonto_inicio",
+  "slot_antigo": "a_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_ALEX",
+  "quadro": 2,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_tonto_balanco",
+  "slot_antigo": "a_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_ALEX",
+  "quadro": 23,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_tonto_recupera",
+  "slot_antigo": "a_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_ALEX",
+  "quadro": 26,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_cair_meio",
+  "slot_antigo": "a_b_cair_levantar33",
+  "clip": "CLIP_CAIR_ALEX",
+  "quadro": 10,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_rec_aerea_saida",
+  "slot_antigo": "a_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_ALEX",
+  "quadro": 14,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_virar_agachado_saida",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_VIRAR_AGACHADO_ALEX",
+  "quadro": 7,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_pouso_andar_meio",
+  "slot_antigo": "a_b_pular_pular233",
+  "clip": "CLIP_POUSO_ANDAR_ALEX",
+  "quadro": 4,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_pouso_agachado_saida",
+  "slot_antigo": "a_b_idle2_agachar33",
+  "clip": "CLIP_POUSO_AGACHADO_ALEX",
+  "quadro": 10,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_entrar_guarda_agachado_meio",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_ENTRAR_GUARDA_AGACHADO_ALEX",
+  "quadro": 5,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_sair_guarda_agachado_meio",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_ALEX",
+  "quadro": 5,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_corrida_inicio_saida",
+  "slot_antigo": "a_b_correr_pular67",
+  "clip": "CLIP_CORRIDA_INICIO_ALEX",
+  "quadro": 7,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_andar_tras_meio",
+  "slot_antigo": "a_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_ALEX",
+  "quadro": 5,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ },
+ {
+  "pose": "a25_impacto_guarda_agachado_meio",
+  "slot_antigo": "a_b_idle2_agachar33",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_ALEX",
+  "quadro": 4,
+  "ressalva": "inicio/meio/saida ativa sem hit"
+ }
+]
