@@ -7256,8 +7256,8 @@ val CLIP_CAIR by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO),
     QuadroAnim("pv21_cair_volta", 2, dx = -32f, dy = 0.208f, rot = 0.105f,
         hurt = HURT_CAIDO),
-    QuadroAnim("rf21_apanhar_aereo_prep", 2, dx = -32f, hurt = HURT_CAIDO),
-    QuadroAnim("rf21_apanhar_aereo_volta", 2, dx = -32f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("cair", 2, dx = -32f, hurt = HURT_CAIDO),
+    QuadroAnim("cair", 2, dx = -32f, hurt = HURT_CAIDO)), loop = false) }
 // Levantar (0.64.0): 20 subquadros = teto dos 20
 // ticks (era 12), do chao de volta pra guarda em
 // smoothstep (esforco, subida, assentamento sem
@@ -9219,8 +9219,8 @@ val CLIP_CAIR_DARKNESS by lazy { ClipAnim("cairDarkness", listOf(
         hurt = HURT_CAIDO),
     QuadroAnim("dk28_cair_volta_garras", 2, dx = -32f, dy = 0.208f, rot = -1.895f,
         hurt = HURT_CAIDO),
-    QuadroAnim("dk18_cair_volta_garras", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO),
-    QuadroAnim("dk14_baixa_prep_garras", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("x_ko_deitado", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO),
+    QuadroAnim("x_ko_deitado", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO)), loop = false) }
 // Levantar dele: sobe inclinado e fecha nos
 // bracos cruzados (idle aprovado) no fim.
 val CLIP_LEVANTAR_DARKNESS by lazy { ClipAnim("levantarDarkness", listOf(
@@ -9760,8 +9760,8 @@ val CLIP_DERROTA_DARKNESS by lazy { ClipAnim("derrotaDarkness", listOf(
         escY = 0.994f, hurt = HURT_CAIDO),
     QuadroAnim("w_cair", 2, dx = -32f, dy = 0.013f, rot = -1.966f,
         escY = 0.995f, hurt = HURT_CAIDO),
-    QuadroAnim("dk9_derrota_joelhos_garras", 2, dx = -32f, rot = -2f, dy = -0.013f, escY = 0.997f, hurt = HURT_CAIDO),
-    QuadroAnim("dk29_rasteira_volta_garras", 2, dx = -32f, rot = -2f, dy = 0f, escY = 1f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("x_ko_deitado", 2, dx = -32f, rot = -2f, dy = -0.013f, escY = 0.997f, hurt = HURT_CAIDO),
+    QuadroAnim("x_ko_deitado", 2, dx = -32f, rot = -2f, dy = 0f, escY = 1f, hurt = HURT_CAIDO)), loop = false) }
 
 // 0.172.0 ESPECIAL dedicado dele: descruza
 // os bracos (idle -> cruzado D -> guarda) e
@@ -10154,7 +10154,7 @@ val CLIP_CAIR_SOMBRA by lazy { ClipAnim("cairSombra", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("so25_cair_meio", 1, dx = -15.625f, escY = 0.961f, rot = -11.685f, ghost = 0.197f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("so13_cair_prep", 1, dx = -17.5f, escY = 1.0330f, rot = -12.750f, ghost = 0.190f,
+    QuadroAnim("so13_cair_prep", 1, dx = -17.5f, escY = 0.959f, rot = -12.750f, ghost = 0.190f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("so18_cair_prep", 1, dx = -18.125f, escY = 0.957f, rot = -13.062f, ghost = 0.188f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
@@ -10162,7 +10162,7 @@ val CLIP_CAIR_SOMBRA by lazy { ClipAnim("cairSombra", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("so11_cair_meio", 1, dx = -20.707f, escY = 0.953f, rot = -14.082f, ghost = 0.172f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("so27_cair_volta", 1, dx = -22.83f, escY = 1.0933f, rot = -14.330f, ghost = 0.150f,
+    QuadroAnim("so27_cair_volta", 1, dx = -22.83f, escY = 0.954f, rot = -14.330f, ghost = 0.150f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("so21_cair_prep", 1, dx = -23.293f, escY = 0.955f, rot = -13.960f, ghost = 0.139f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
@@ -10206,8 +10206,8 @@ val CLIP_CAIR_SOMBRA by lazy { ClipAnim("cairSombra", listOf(
         hurt = HURT_CAIDO),
     QuadroAnim("so19_cair_volta", 2, dx = -32f, dy = 0.208f, rot = -1.895f,
         hurt = HURT_CAIDO),
-    QuadroAnim("so29_derrota_volta", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO),
-    QuadroAnim("so25_garra_aerea_descida", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("so8_derrota_manto_chao", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO),
+    QuadroAnim("so8_derrota_manto_chao", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO)), loop = false) }
 val CLIP_LEVANTAR_SOMBRA by lazy { ClipAnim("levantarSombra", listOf(
     QuadroAnim("so20_levantar_prep", 1, escY = 0.920f, rot = -1.000f,
         hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
@@ -10657,7 +10657,7 @@ val CLIP_DERROTA_SOMBRA by lazy { ClipAnim("derrotaSombra", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("s2_b_cair_levantar33", 1, dx = -15.625f, escY = 0.961f, rot = -11.685f, ghost = 0.197f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("s2_b_cair_levantar33", 1, dx = -17.5f, escY = 1.0330f, rot = -12.750f, ghost = 0.190f,
+    QuadroAnim("s2_b_cair_levantar33", 1, dx = -17.5f, escY = 0.959f, rot = -12.750f, ghost = 0.190f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("so21_derrota_prep", 1, dx = -18.125f, escY = 0.957f, rot = -13.062f, ghost = 0.188f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
@@ -10665,7 +10665,7 @@ val CLIP_DERROTA_SOMBRA by lazy { ClipAnim("derrotaSombra", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("so6_andar_inicio_passo", 1, dx = -20.707f, escY = 0.953f, rot = -14.082f, ghost = 0.172f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("s2_b_cair_levantar33", 1, dx = -22.83f, escY = 1.0933f, rot = -14.330f, ghost = 0.150f,
+    QuadroAnim("s2_b_cair_levantar33", 1, dx = -22.83f, escY = 0.954f, rot = -14.330f, ghost = 0.150f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("s2_cair", 1, dx = -23.293f, escY = 0.955f, rot = -13.960f, ghost = 0.139f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
@@ -10708,7 +10708,7 @@ val CLIP_DERROTA_SOMBRA by lazy { ClipAnim("derrotaSombra", listOf(
     QuadroAnim("so21_derrota_volta", 2, dx = -32f, dy = 0.013f, rot = -1.966f,
         escY = 0.995f, hurt = HURT_CAIDO),
     QuadroAnim("so8_derrota_manto_chao", 2, dx = -32f, rot = -2f, dy = -0.013f, escY = 0.997f, hurt = HURT_CAIDO),
-    QuadroAnim("s2_cair", 2, dx = -32f, rot = -2f, dy = 0f, escY = 1f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("so8_derrota_manto_chao", 2, dx = -32f, rot = -2f, dy = 0f, escY = 1f, hurt = HURT_CAIDO)), loop = false) }
 
 
 
@@ -11330,15 +11330,15 @@ val CLIP_CAIR_BATUTA by lazy { ClipAnim("cairBatuta", listOf(
     QuadroAnim("bt27_cair_volta", 2, dx = -32f, dy = 1.909f, rot = -0.161f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("bt15_cair_volta", 2, dx = -32f, dy = 1.75f, rot = 0.187f, escY = 0.99f, hurt = HURT_CAIDO),
     QuadroAnim("bt18_cair_volta", 2, dx = -32f, dy = 0.83f, rot = -0.002f, escY = 0.99f, hurt = HURT_CAIDO),
-    QuadroAnim("bt19_cair_volta", 2, dx = -32f, dy = 0.313f, escY = 0.99f, rot = -0.029f, hurt = HURT_CAIDO),
-    QuadroAnim("bt28_cair_volta", 2, dx = -32f, escY = 0.99f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("k_ko_deitado_lado", 2, dx = -32f, dy = 0.313f, escY = 0.99f, rot = -0.029f, hurt = HURT_CAIDO),
+    QuadroAnim("k_ko_deitado_lado", 2, dx = -32f, escY = 0.99f, hurt = HURT_CAIDO)), loop = false) }
 val CLIP_LEVANTAR_BATUTA by lazy { ClipAnim("levantarBatuta", listOf(
     QuadroAnim("v_cair", 1, escY = 0.911f, rot = -2.55f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("bt20_levantar_prep", 1, dy = 0.124f, escY = 0.914f, rot = -1.826f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("bt15_levantar_prep", 1, dy = 0.239f, escY = 0.918f, rot = -1.246f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("bt13_levantar_prep", 1, dy = 0.337f, escY = 0.92f, rot = -0.703f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("bt18_levantar_prep", 1, dy = 0.408f, escY = 0.923f, rot = -0.228f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("bt22_levantar_prep", 1, dy = 0.446f, escY = 0.7788f, rot = 0.14f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("bt22_levantar_prep", 1, dy = 0.446f, escY = 0.926f, rot = 0.14f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("v_cair", 1, dy = 0.444f, escY = 0.929f, rot = 0.381f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("z_levantar_apoiando_mao", 1, dy = 0.397f, escY = 0.932f, rot = 0.492f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("t_levantar_ajoelhado", 1, dy = 0.299f, escY = 0.935f, rot = 0.477f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
@@ -11774,8 +11774,8 @@ val CLIP_DERROTA_BATUTA by lazy { ClipAnim("derrotaBatuta", listOf(
     QuadroAnim("k_derrota_sentado", 1, dx = -32f, dy = 0.693f, rot = -0.072f, escY = 0.984f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("v_cair", 2, dx = -32f, dy = 0.527f, rot = 0.072f, escY = 0.984f, hurt = HURT_CAIDO),
     QuadroAnim("v_cair", 2, dx = -32f, dy = 0.187f, rot = -0.001f, escY = 0.985f, hurt = HURT_CAIDO),
-    QuadroAnim("z_ko_sentado_encostado", 2, dx = -32f, dy = 0.054f, escY = 0.987f, rot = -0.008f, hurt = HURT_CAIDO),
-    QuadroAnim("bt27_derrota_volta", 2, dx = -32f, escY = 0.99f, dy = 0f, rot = 0f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("k_ko_deitado_lado", 2, dx = -32f, dy = 0.054f, escY = 0.987f, rot = -0.008f, hurt = HURT_CAIDO),
+    QuadroAnim("k_ko_deitado_lado", 2, dx = -32f, escY = 0.99f, dy = 0f, rot = 0f, hurt = HURT_CAIDO)), loop = false) }
 
 // 0.173.0 ESPECIAL dedicado dele (ataque 3):
 // startup/recuperacao proprios, espelho do
@@ -12462,7 +12462,7 @@ val CLIP_CAIR_NUSCAS by lazy { ClipAnim("cairNuscas", listOf(
     QuadroAnim("n27_cair_prep", 1, dx = -18.125f, dy = -1.18f, escY = 0.96f, rot = -12.598f, ghost = 0.138f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("n19_cair_prep", 1, dx = -20f, dy = -1.199f, escY = 0.956f, rot = -13.601f, ghost = 0.13f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("n21_cair_prep", 1, dx = -20.707f, dy = -1.193f, escY = 0.956f, rot = -13.701f, ghost = 0.122f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("n22_cair_prep", 1, dx = -22.83f, dy = -1.162f, escY = 1.0967f, rot = -14.02f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
+    QuadroAnim("n22_cair_prep", 1, dx = -22.83f, dy = -1.162f, escY = 0.957f, rot = -14.02f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("u_cair", 1, dx = -23.293f, dy = -1.108f, escY = 0.958f, rot = -13.694f, ghost = 0.089f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("n8_cair_rolando_chao", 1, dx = -24.683f, dy = -1.035f, escY = 0.964f, rot = -12.582f, ghost = 0.056f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("n3_cair_impacto_costas", 1, dx = -27f, dy = -0.947f, escY = 0.973f, rot = -10.679f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
@@ -12484,8 +12484,8 @@ val CLIP_CAIR_NUSCAS by lazy { ClipAnim("cairNuscas", listOf(
     QuadroAnim("n8_cair_rolando_chao", 1, dx = -32f, dy = 0.243f, escY = 1.003f, rot = -1.388f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("n15_cair_volta", 2, dx = -32f, dy = 0.304f, escY = 1.003f, rot = -0.949f, hurt = HURT_CAIDO),
     QuadroAnim("n18_cair_volta", 2, dx = -32f, dy = -0.399f, escY = 1.003f, rot = -1.174f, hurt = HURT_CAIDO),
-    QuadroAnim("n19_cair_volta", 2, dx = -32f, dy = -0.701f, escY = 1.003f, rot = -1.149f, hurt = HURT_CAIDO),
-    QuadroAnim("n28_cair_volta", 2, dx = -32f, dy = -0.8f, escY = 1.003f, rot = -1f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("n8_derrota_caido_lado", 2, dx = -32f, dy = -0.701f, escY = 1.003f, rot = -1.149f, hurt = HURT_CAIDO),
+    QuadroAnim("n8_derrota_caido_lado", 2, dx = -32f, dy = -0.8f, escY = 1.003f, rot = -1f, hurt = HURT_CAIDO)), loop = false) }
 // levantarNuscas: sobe girando e fecha na guarda dele
 val CLIP_LEVANTAR_NUSCAS by lazy { ClipAnim("levantarNuscas", listOf(
     QuadroAnim("n3_entrada_caminhando", 1, dy = -1f, escY = 0.924f, rot = -1.6f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
@@ -12493,7 +12493,7 @@ val CLIP_LEVANTAR_NUSCAS by lazy { ClipAnim("levantarNuscas", listOf(
     QuadroAnim("n15_levantar_prep", 1, dy = -1.779f, escY = 0.931f, rot = -0.869f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("n13_levantar_prep", 1, dy = -2.117f, escY = 0.933f, rot = -0.564f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("n18_levantar_prep", 1, dy = -2.402f, escY = 0.936f, rot = -0.332f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("n22_levantar_prep", 1, dy = -2.623f, escY = 0.7897f, rot = -0.191f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("n22_levantar_prep", 1, dy = -2.623f, escY = 0.939f, rot = -0.191f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("n5_correr_inclinado", 1, dy = -2.779f, escY = 0.942f, rot = -0.135f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("n7_levantar_apoio_mao", 1, dy = -2.876f, escY = 0.945f, rot = -0.153f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("t_levantar_ajoelhado", 1, dy = -2.926f, escY = 0.948f, rot = -0.235f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
@@ -12936,7 +12936,7 @@ val CLIP_DERROTA_NUSCAS by lazy { ClipAnim("derrotaNuscas", listOf(
     QuadroAnim("n27_derrota_prep", 1, dx = -18.125f, dy = -1.18f, escY = 0.96f, rot = -12.598f, ghost = 0.138f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("u_b_cair_levantar33", 1, dx = -20f, dy = -1.199f, escY = 0.956f, rot = -13.601f, ghost = 0.13f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("n5_esquiva_bracos_abertos", 1, dx = -20.707f, dy = -1.193f, escY = 0.956f, rot = -13.701f, ghost = 0.122f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("n25_derrota_saida", 1, dx = -22.83f, dy = -1.162f, escY = 1.0967f, rot = -14.02f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
+    QuadroAnim("n25_derrota_saida", 1, dx = -22.83f, dy = -1.162f, escY = 0.957f, rot = -14.02f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("n29_derrota_prep", 1, dx = -23.293f, dy = -1.108f, escY = 0.958f, rot = -13.694f, ghost = 0.089f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("n21_derrota_volta", 1, dx = -24.683f, dy = -1.035f, escY = 0.964f, rot = -12.582f, ghost = 0.056f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("n15_derrota_volta", 1, dx = -27f, dy = -0.947f, escY = 0.973f, rot = -10.679f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
@@ -12958,7 +12958,7 @@ val CLIP_DERROTA_NUSCAS by lazy { ClipAnim("derrotaNuscas", listOf(
     QuadroAnim("u_cair", 2, dx = -32f, dy = -0.497f, escY = 0.997f, rot = -0.98f, hurt = HURT_CAIDO),
     QuadroAnim("n27_derrota_volta", 2, dx = -32f, dy = -0.733f, escY = 0.998f, rot = -1.056f, hurt = HURT_CAIDO),
     QuadroAnim("n8_derrota_caido_lado", 2, dx = -32f, dy = -0.792f, escY = 1f, rot = -1.039f, hurt = HURT_CAIDO),
-    QuadroAnim("u_cair", 2, dx = -32f, dy = -0.8f, escY = 1.003f, rot = -1f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("n8_derrota_caido_lado", 2, dx = -32f, dy = -0.8f, escY = 1.003f, rot = -1f, hurt = HURT_CAIDO)), loop = false) }
 
 // 0.111.0 ALEX (4/6) GOLPES DELE, so ele:
 // auditoria achou todos os golpes dele no clip
@@ -13694,7 +13694,7 @@ val CLIP_CAIR_ALEX by lazy { ClipAnim("cairAlex", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("a15_cair_prep", 1, dx = -15.625f, dy = 0.764f, escY = 0.951f, rot = -12.109f, ghost = 0.147f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("a13_cair_prep", 1, dx = -17.5f, dy = 0.736f, escY = 1.0223f, rot = -13.08f, ghost = 0.14f,
+    QuadroAnim("a13_cair_prep", 1, dx = -17.5f, dy = 0.736f, escY = 0.949f, rot = -13.08f, ghost = 0.14f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("a27_cair_prep", 1, dx = -18.125f, dy = 0.731f, escY = 0.947f, rot = -13.286f, ghost = 0.138f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
@@ -13702,7 +13702,7 @@ val CLIP_CAIR_ALEX by lazy { ClipAnim("cairAlex", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("a19_cair_prep", 1, dx = -20.707f, dy = 0.784f, escY = 0.943f, rot = -14.082f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("a22_cair_prep", 1, dx = -22.83f, dy = 0.84f, escY = 1.0818f, rot = -14.227f, ghost = 0.1f,
+    QuadroAnim("a22_cair_prep", 1, dx = -22.83f, dy = 0.84f, escY = 0.944f, rot = -14.227f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("a_cair", 1, dx = -23.293f, dy = 0.911f, escY = 0.945f, rot = -13.769f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
@@ -13744,8 +13744,8 @@ val CLIP_CAIR_ALEX by lazy { ClipAnim("cairAlex", listOf(
         hurt = HURT_CAIDO),
     QuadroAnim("a18_cair_volta", 2, dx = -32f, escY = 0.99f, dy = 1.332f, rot = -2.44f,
         hurt = HURT_CAIDO),
-    QuadroAnim("a19_cair_volta", 2, dx = -32f, rot = -2.575f, escY = 0.99f, dy = 1.037f, hurt = HURT_CAIDO),
-    QuadroAnim("a27_cair_volta", 2, dx = -32f, rot = -2.578f, escY = 0.99f, dy = 0.952f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("a8_derrota_caido_lado", 2, dx = -32f, rot = -2.575f, escY = 0.99f, dy = 1.037f, hurt = HURT_CAIDO),
+    QuadroAnim("a8_derrota_caido_lado", 2, dx = -32f, rot = -2.578f, escY = 0.99f, dy = 0.952f, hurt = HURT_CAIDO)), loop = false) }
 // levantarAlex: levanta ja baixo e inclinado, pronto
 val CLIP_LEVANTAR_ALEX by lazy { ClipAnim("levantarAlex", listOf(
     QuadroAnim("a_cair", 1, dy = 1.092f, escY = 0.902f, rot = -0.932f,
@@ -13758,7 +13758,7 @@ val CLIP_LEVANTAR_ALEX by lazy { ClipAnim("levantarAlex", listOf(
         hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("a18_levantar_prep", 1, dy = 0.343f, escY = 0.913f, rot = 0.028f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("a22_levantar_prep", 1, dy = 0.235f, escY = 0.7704f, rot = 0.239f,
+    QuadroAnim("a22_levantar_prep", 1, dy = 0.235f, escY = 0.916f, rot = 0.239f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("a_cair", 1, dy = 0.141f, escY = 0.919f, rot = 0.412f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
@@ -13778,7 +13778,7 @@ val CLIP_LEVANTAR_ALEX by lazy { ClipAnim("levantarAlex", listOf(
         hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("a20_levantar_volta", 1, dy = -1.269f, escY = 0.944f, rot = 0.513f,
         hurt = CaixaAnim(-52f, 5f, 100f, 140f)),
-    QuadroAnim("a22_levantar_volta", 1, dy = -1.169f, escY = 0.8671f, rot = 0.729f,
+    QuadroAnim("a22_levantar_volta", 1, dy = -1.169f, escY = 0.949f, rot = 0.729f,
         hurt = CaixaAnim(-52f, 5f, 100f, 140f)),
     QuadroAnim("a_pular2", 1, dy = -1.079f, escY = 0.954f, rot = 0.988f,
         hurt = CaixaAnim(-50f, 4f, 100f, 172f)),
@@ -14227,7 +14227,7 @@ val CLIP_DERROTA_ALEX by lazy { ClipAnim("derrotaAlex", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("a21_derrota_prep", 1, dx = -15.625f, dy = 0.764f, escY = 0.951f, rot = -12.109f, ghost = 0.147f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("a15_derrota_prep", 1, dx = -17.5f, dy = 0.736f, escY = 1.0223f, rot = -13.08f, ghost = 0.14f,
+    QuadroAnim("a15_derrota_prep", 1, dx = -17.5f, dy = 0.736f, escY = 0.949f, rot = -13.08f, ghost = 0.14f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("a27_derrota_prep", 1, dx = -18.125f, dy = 0.731f, escY = 0.947f, rot = -13.286f, ghost = 0.138f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
@@ -14235,7 +14235,7 @@ val CLIP_DERROTA_ALEX by lazy { ClipAnim("derrotaAlex", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("a24_derrota_volta", 1, dx = -20.707f, dy = 0.784f, escY = 0.943f, rot = -14.082f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("a_b_cair_levantar33", 1, dx = -22.83f, dy = 0.84f, escY = 1.0818f, rot = -14.227f, ghost = 0.1f,
+    QuadroAnim("a_b_cair_levantar33", 1, dx = -22.83f, dy = 0.84f, escY = 0.944f, rot = -14.227f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("a_cair", 1, dx = -23.293f, dy = 0.911f, escY = 0.945f, rot = -13.769f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
@@ -14278,7 +14278,7 @@ val CLIP_DERROTA_ALEX by lazy { ClipAnim("derrotaAlex", listOf(
     QuadroAnim("a27_derrota_volta", 2, dx = -32f, escY = 0.985f, dy = 1.013f, rot = -2.533f,
         hurt = HURT_CAIDO),
     QuadroAnim("a8_derrota_caido_lado", 2, dx = -32f, rot = -2.577f, escY = 0.987f, dy = 0.957f, hurt = HURT_CAIDO),
-    QuadroAnim("a_cair", 2, dx = -32f, rot = -2.578f, escY = 0.99f, dy = 0.952f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("a8_derrota_caido_lado", 2, dx = -32f, rot = -2.578f, escY = 0.99f, dy = 0.952f, hurt = HURT_CAIDO)), loop = false) }
 
 // 0.116.0 PIU (5/6) GOLPES DELE, so ele:
 // auditoria achou todos os golpes dele no clip
@@ -14981,8 +14981,8 @@ val CLIP_CAIR_PIU by lazy { ClipAnim("cairPiu", listOf(
     QuadroAnim("p28_cair_volta", 2, dx = -32f, dy = 1.315f, escY = 1.003f, rot = -3.039f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("p15_cair_volta", 2, dx = -32f, dy = 0.762f, escY = 1.003f, rot = -3.105f, hurt = HURT_CAIDO),
     QuadroAnim("p27_cair_volta", 2, dx = -32f, dy = -0.134f, escY = 1.002f, rot = -2.239f, hurt = HURT_CAIDO),
-    QuadroAnim("p18_cair_volta", 2, dx = -32f, dy = -0.044f, escY = 1.001f, rot = -0.447f, hurt = HURT_CAIDO),
-    QuadroAnim("p30_cair_volta", 2, dx = -32f, dy = 0.644f, escY = 1f, rot = 0.884f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("p3_derrota_deitado_lado", 2, dx = -32f, dy = -0.044f, escY = 1.001f, rot = -0.447f, hurt = HURT_CAIDO),
+    QuadroAnim("p3_derrota_deitado_lado", 2, dx = -32f, dy = 0.644f, escY = 1f, rot = 0.884f, hurt = HURT_CAIDO)), loop = false) }
 // levantarPiu: levanta preguicoso, com esforco e tropeco no fim
 val CLIP_LEVANTAR_PIU by lazy { ClipAnim("levantarPiu", listOf(
     QuadroAnim("p_cair", 1, dy = -0.525f, escY = 0.919f, rot = -2.823f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
@@ -14990,7 +14990,7 @@ val CLIP_LEVANTAR_PIU by lazy { ClipAnim("levantarPiu", listOf(
     QuadroAnim("p15_levantar_prep", 1, dy = 1.432f, escY = 0.931f, rot = -0.761f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("p13_levantar_prep", 1, dy = 1.299f, escY = 0.934f, rot = -2.435f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("p_cair", 1, dy = 0.096f, escY = 0.937f, rot = -4.286f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("p22_levantar_prep", 1, dy = -1.422f, escY = 0.7897f, rot = -4.657f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("p22_levantar_prep", 1, dy = -1.422f, escY = 0.939f, rot = -4.657f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("p_cair", 1, dy = -2.261f, escY = 0.941f, rot = -3.028f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("p20_levantar_prep", 1, dy = -1.941f, escY = 0.942f, rot = -0.417f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("p8_levantar_joelho_guarda", 1, dy = -0.86f, escY = 0.942f, rot = 1.378f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
@@ -15453,8 +15453,8 @@ val CLIP_DERROTA_PIU by lazy { ClipAnim("derrotaPiu", listOf(
     QuadroAnim("p3_derrota_deitado_lado", 2, dx = -32f, dy = 0.828f, escY = 0.997f, rot = -0.866f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("p23_derrota_volta", 2, dx = -32f, dy = 0.606f, escY = 0.997f, rot = -0.65f, hurt = HURT_CAIDO),
     QuadroAnim("p27_derrota_volta", 2, dx = -32f, dy = 0.38f, escY = 0.997f, rot = -0.125f, hurt = HURT_CAIDO),
-    QuadroAnim("p15_derrota_volta", 2, dx = -32f, dy = 0.482f, escY = 0.998f, rot = 0.536f, hurt = HURT_CAIDO),
-    QuadroAnim("p29_derrota_volta", 2, dx = -32f, dy = 0.644f, escY = 1f, rot = 0.884f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("p3_derrota_deitado_lado", 2, dx = -32f, dy = 0.482f, escY = 0.998f, rot = 0.536f, hurt = HURT_CAIDO),
+    QuadroAnim("p3_derrota_deitado_lado", 2, dx = -32f, dy = 0.644f, escY = 1f, rot = 0.884f, hurt = HURT_CAIDO)), loop = false) }
 
 // 0.121.0 MUSHI (6/6) GOLPES DELE, so ele:
 // auditoria achou todos os golpes dele no clip
@@ -16121,7 +16121,7 @@ val CLIP_CAIR_MUSHI by lazy { ClipAnim("cairMushi", listOf(
     QuadroAnim("m2_b_cair_levantar33", 1, dx = -18.125f, dy = 0.914f, escY = 0.952f, rot = -9.34f, ghost = 0.138f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("mu22_cair_prep", 1, dx = -20f, dy = 0.907f, escY = 0.948f, rot = -10.312f, ghost = 0.13f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("mu12_contra_prep", 1, dx = -20.707f, dy = 0.916f, escY = 0.948f, rot = -10.477f, ghost = 0.122f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("m2_cair", 1, dx = -22.83f, dy = 0.94f, escY = 1.0876f, rot = -10.744f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
+    QuadroAnim("m2_cair", 1, dx = -22.83f, dy = 0.94f, escY = 0.948f, rot = -10.744f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("m2_b_cair_levantar67", 1, dx = -23.293f, dy = 0.977f, escY = 0.949f, rot = -10.402f, ghost = 0.089f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("mu27_cair_prep", 1, dx = -24.683f, dy = 1.026f, escY = 0.955f, rot = -9.342f, ghost = 0.056f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("mu7_cair_costas", 1, dx = -27f, dy = 1.081f, escY = 0.963f, rot = -7.572f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
@@ -16142,8 +16142,8 @@ val CLIP_CAIR_MUSHI by lazy { ClipAnim("cairMushi", listOf(
     QuadroAnim("m2_b_cair_levantar33", 2, dx = -32f, dy = 1.756f, escY = 0.991f, rot = 1.047f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("mu12_queda_volta", 2, dx = -32f, dy = 1.793f, escY = 0.992f, rot = 1.175f, hurt = HURT_CAIDO),
     QuadroAnim("mu15_cair_volta", 2, dx = -32f, dy = 1.301f, escY = 0.992f, rot = 0.739f, hurt = HURT_CAIDO),
-    QuadroAnim("m2_b_cair_levantar33", 2, dx = -32f, dy = 1.096f, escY = 0.993f, rot = 0.511f, hurt = HURT_CAIDO),
-    QuadroAnim("mu21_cair_volta", 2, dx = -32f, dy = 1.039f, escY = 0.993f, rot = 0.411f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("mu8_derrota_deitado", 2, dx = -32f, dy = 1.096f, escY = 0.993f, rot = 0.511f, hurt = HURT_CAIDO),
+    QuadroAnim("mu8_derrota_deitado", 2, dx = -32f, dy = 1.039f, escY = 0.993f, rot = 0.411f, hurt = HURT_CAIDO)), loop = false) }
 // levantarMushi: levanta firme falando, mao no chao e guarda de volta sem pressa
 val CLIP_LEVANTAR_MUSHI by lazy { ClipAnim("levantarMushi", listOf(
     QuadroAnim("m2_levantar", 1, dy = 0.711f, escY = 0.916f, rot = -3.591f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
@@ -16151,7 +16151,7 @@ val CLIP_LEVANTAR_MUSHI by lazy { ClipAnim("levantarMushi", listOf(
     QuadroAnim("mu20_levantar_prep", 1, dy = 0.441f, escY = 0.923f, rot = -3.324f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("mu13_levantar_prep", 1, dy = 0.359f, escY = 0.925f, rot = -3.075f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("mu15_levantar_prep", 1, dy = 0.304f, escY = 0.927f, rot = -2.789f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("m2_levantar", 1, dy = 0.268f, escY = 0.7821f, rot = -2.51f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("m2_levantar", 1, dy = 0.268f, escY = 0.929f, rot = -2.51f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("mu22_levantar_prep", 1, dy = 0.239f, escY = 0.932f, rot = -2.272f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("mu3_levantar_mao_chao", 1, dy = 0.204f, escY = 0.934f, rot = -2.101f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("mu22_levantar_volta", 1, dy = 0.152f, escY = 0.937f, rot = -2.017f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
@@ -16593,7 +16593,7 @@ val CLIP_DERROTA_MUSHI by lazy { ClipAnim("derrotaMushi", listOf(
     QuadroAnim("mu27_derrota_prep", 1, dx = -18.125f, dy = 0.914f, escY = 0.952f, rot = -9.34f, ghost = 0.138f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("m2_cair", 1, dx = -20f, dy = 0.907f, escY = 0.948f, rot = -10.312f, ghost = 0.13f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("m2_b_cair_levantar33", 1, dx = -20.707f, dy = 0.916f, escY = 0.948f, rot = -10.477f, ghost = 0.122f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("m2_cair", 1, dx = -22.83f, dy = 0.94f, escY = 1.0876f, rot = -10.744f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
+    QuadroAnim("m2_cair", 1, dx = -22.83f, dy = 0.94f, escY = 0.948f, rot = -10.744f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("mu29_derrota_prep", 1, dx = -23.293f, dy = 0.977f, escY = 0.949f, rot = -10.402f, ghost = 0.089f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("m2_cair", 1, dx = -24.683f, dy = 1.026f, escY = 0.955f, rot = -9.342f, ghost = 0.056f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("mu15_derrota_volta", 1, dx = -27f, dy = 1.081f, escY = 0.963f, rot = -7.572f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
@@ -16615,7 +16615,7 @@ val CLIP_DERROTA_MUSHI by lazy { ClipAnim("derrotaMushi", listOf(
     QuadroAnim("mu27_derrota_volta", 2, dx = -32f, dy = 1.221f, escY = 0.986f, rot = 0.705f, hurt = HURT_CAIDO),
     QuadroAnim("mu21_derrota_volta", 2, dx = -32f, dy = 1.067f, escY = 0.987f, rot = 0.517f, hurt = HURT_CAIDO),
     QuadroAnim("mu8_derrota_deitado", 2, dx = -32f, dy = 1.038f, escY = 0.99f, rot = 0.437f, hurt = HURT_CAIDO),
-    QuadroAnim("mu28_cair_volta", 2, dx = -32f, dy = 1.039f, escY = 0.993f, rot = 0.411f, hurt = HURT_CAIDO)), loop = false) }
+    QuadroAnim("mu8_derrota_deitado", 2, dx = -32f, dy = 1.039f, escY = 0.993f, rot = 0.411f, hurt = HURT_CAIDO)), loop = false) }
 
 // 0.193.0 NOVOS_CLIPS_DEDICADOS_2026_12_23: os 5 novos
 // ganham entrada/taunt/vitoria/tonto/derrota proprios
@@ -16793,8 +16793,8 @@ val CLIP_DERROTA_RAFAEL by lazy { ClipAnim("derrotaRafael", listOf(
         escY = 0.994f, hurt = HURT_CAIDO),
     QuadroAnim("rf26_derrota_volta", 2, dx = -32.458f, dy = 0.292f, rot = 0.015f,
         escY = 0.995f, hurt = HURT_CAIDO),
-    QuadroAnim("r2_b_cair_levantar33", 2, dx = -33.065f, escY = 0.997f, hurt = HURT_CAIDO, dy = 0.196f, rot = -0.25f),
-    QuadroAnim("r2_cair", 2, dx = -33.171f, escY = 1f, hurt = HURT_CAIDO, dy = 0.219f, rot = -0.468f)), loop = false) }
+    QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -33.065f, escY = 0.997f, hurt = HURT_CAIDO, dy = 0.196f, rot = -0.25f),
+    QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -33.171f, escY = 1f, hurt = HURT_CAIDO, dy = 0.219f, rot = -0.468f)), loop = false) }
 val CLIP_ENTRADA_JHONATAN by lazy { ClipAnim("entradaJhonatan", listOf(
     QuadroAnim("taunt2", 1, rot = 2.000f),
     QuadroAnim("taunt2v15", 1, dy = -0.150f, escY = 1.001f, rot = 3.300f),
@@ -16954,7 +16954,7 @@ val CLIP_DERROTA_JHONATAN by lazy { ClipAnim("derrotaJhonatan", listOf(
         hurt = HURT_CAIDO, escY = 1.009f),
     QuadroAnim("cair", 2, dx = -32.000f, dy = -0.392f, rot = -0.255f,
         hurt = HURT_CAIDO, escY = 1.009f),
-    QuadroAnim("cairv15", 2, dx = -32.000f, hurt = HURT_CAIDO, rot = -0.007f),
+    QuadroAnim("cair", 2, dx = -32.000f, hurt = HURT_CAIDO, rot = -0.007f),
     QuadroAnim("cair", 2, dx = -32.000f, hurt = HURT_CAIDO, rot = 0.360f)), loop = false) }
 val CLIP_ENTRADA_GIL by lazy { ClipAnim("entradaGil", listOf(
     QuadroAnim("gl28_entrada_prep", 1, rot = 3.683f),
@@ -17123,8 +17123,8 @@ val CLIP_DERROTA_GIL by lazy { ClipAnim("derrotaGil", listOf(
         escY = 0.994f, hurt = HURT_CAIDO),
     QuadroAnim("gl29_derrota_volta", 2, dx = -31.850f, dy = 0.013f, rot = 0.122f,
         escY = 0.995f, hurt = HURT_CAIDO),
-    QuadroAnim("gl15_derrota_volta", 2, dx = -31.141f, dy = -0.013f, escY = 0.997f, hurt = HURT_CAIDO, rot = 0.021f),
-    QuadroAnim("g2_cair", 2, dx = -31.371f, dy = 0f, escY = 1f, hurt = HURT_CAIDO, rot = -0.134f)), loop = false) }
+    QuadroAnim("gl8_derrota_chao", 2, dx = -31.141f, dy = -0.013f, escY = 0.997f, hurt = HURT_CAIDO, rot = 0.021f),
+    QuadroAnim("gl8_derrota_chao", 2, dx = -31.371f, dy = 0f, escY = 1f, hurt = HURT_CAIDO, rot = -0.134f)), loop = false) }
 val CLIP_ENTRADA_JAO by lazy { ClipAnim("entradaJao", listOf(
     QuadroAnim("j28_entrada_prep", 1, rot = 2.000f, escY = 0.995f),
     QuadroAnim("j30_entrada_volta", 1, dy = -0.150f, escY = 0.996f, rot = 2.388f, dx = 0.384f),
@@ -17292,8 +17292,8 @@ val CLIP_DERROTA_JAO by lazy { ClipAnim("derrotaJao", listOf(
         hurt = HURT_CAIDO, escY = 0.989f),
     QuadroAnim("j29_derrota_volta", 2, dx = -32.210f, dy = 0.013f, rot = -0.025f,
         hurt = HURT_CAIDO, escY = 0.99f),
-    QuadroAnim("j15_derrota_volta", 2, dx = -32.129f, dy = -0.013f, hurt = HURT_CAIDO, rot = -0.034f, escY = 0.992f),
-    QuadroAnim("j2_cair", 2, dx = -32.016f, dy = 0f, hurt = HURT_CAIDO, rot = -0.012f, escY = 0.995f)), loop = false) }
+    QuadroAnim("j8_derrota_chao", 2, dx = -32.129f, dy = -0.013f, hurt = HURT_CAIDO, rot = -0.034f, escY = 0.992f),
+    QuadroAnim("j8_derrota_chao", 2, dx = -32.016f, dy = 0f, hurt = HURT_CAIDO, rot = -0.012f, escY = 0.995f)), loop = false) }
 val CLIP_ENTRADA_PV by lazy { ClipAnim("entradaPv", listOf(
     QuadroAnim("pv28_entrada_prep", 1, rot = 2.000f),
     QuadroAnim("pv18_entrada_prep", 1, dy = -3.041f, escY = 1.001f, rot = 3.028f, dx = 2.409f),
@@ -17461,8 +17461,8 @@ val CLIP_DERROTA_PV by lazy { ClipAnim("derrotaPv", listOf(
         escY = 0.994f, hurt = HURT_CAIDO),
     QuadroAnim("pv29_derrota_volta", 2, dx = -32.749f, dy = -0.812f, rot = 0.317f,
         escY = 0.995f, hurt = HURT_CAIDO),
-    QuadroAnim("pv15_derrota_volta", 2, dx = -32.161f, escY = 0.997f, hurt = HURT_CAIDO, dy = -0.679f, rot = 0.27f),
-    QuadroAnim("pv2_cair", 2, dx = -31.337f, escY = 1f, hurt = HURT_CAIDO, dy = -0.795f, rot = 0.446f)), loop = false) }
+    QuadroAnim("pv9_derrota_chao", 2, dx = -32.161f, escY = 0.997f, hurt = HURT_CAIDO, dy = -0.679f, rot = 0.27f),
+    QuadroAnim("pv9_derrota_chao", 2, dx = -31.337f, escY = 1f, hurt = HURT_CAIDO, dy = -0.795f, rot = 0.446f)), loop = false) }
 
 // 0.195.0 NOVOS_LOCOMOCAO_GOLPES_2026_12_24: locomocao/golpes dedicados dos
 // 5 novos (56 clips x5 = 280; coreografia de estilo
@@ -17798,7 +17798,7 @@ val CLIP_CAIR_RAFAEL by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = 0.409f),
     QuadroAnim("rf15_cair_prep", 1, dx = -14.568f, escY = 0.961f, rot = -9.266f, ghost = 0.147f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = 0.179f),
-    QuadroAnim("rf13_cair_prep", 1, dx = -17.090f, escY = 1.033f, rot = -11.184f, ghost = 0.14f,
+    QuadroAnim("rf13_cair_prep", 1, dx = -17.090f, escY = 0.959f, rot = -11.184f, ghost = 0.14f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = 0.186f),
     QuadroAnim("rf30_cair_prep", 1, dx = -18.555f, escY = 0.957f, rot = -12.020f, ghost = 0.138f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = 0.411f),
@@ -17806,7 +17806,7 @@ val CLIP_CAIR_RAFAEL by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = 0.325f),
     QuadroAnim("rf3_soco_cambaleando", 1, dx = -21.911f, escY = 0.953f, rot = -12.066f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = 0.007f),
-    QuadroAnim("r2_b_cair_levantar33", 1, dx = -23.603f, escY = 1.093f, rot = -11.552f, ghost = 0.1f,
+    QuadroAnim("r2_b_cair_levantar33", 1, dx = -23.603f, escY = 0.954f, rot = -11.552f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = 0.333f),
     QuadroAnim("r2_cair", 1, dx = -23.272f, escY = 0.955f, rot = -11.010f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = 0.407f),
@@ -17846,8 +17846,8 @@ val CLIP_CAIR_RAFAEL by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO),
     QuadroAnim("rf28_cair_volta", 2, dx = -32.468f, dy = 0.612f, rot = 1.047f,
         hurt = HURT_CAIDO),
-    QuadroAnim("rf15_derrota_volta", 2, dx = -33.087f, hurt = HURT_CAIDO, dy = 0.160f, rot = 0.374f),
-    QuadroAnim("r2_cair", 2, dx = -33.195f, hurt = HURT_CAIDO, dy = 0.205f, rot = -0.477f)), loop = false) }
+    QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -33.087f, hurt = HURT_CAIDO, dy = 0.160f, rot = 0.374f),
+    QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -33.195f, hurt = HURT_CAIDO, dy = 0.205f, rot = -0.477f)), loop = false) }
 val CLIP_LEVANTAR_RAFAEL by lazy { ClipAnim("levantar", listOf(
     QuadroAnim("r2_levantar", 1, escY = 0.920f, rot = -3.000f,
         hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
@@ -17859,7 +17859,7 @@ val CLIP_LEVANTAR_RAFAEL by lazy { ClipAnim("levantar", listOf(
         hurt = CaixaAnim(-58f, 2f, 116f, 74f), dx = 1.511f),
     QuadroAnim("r2_levantar", 1, dy = -0.554f, escY = 0.932f, rot = -3.210f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f), dx = 0.586f),
-    QuadroAnim("rf18_levantar_prep", 1, dy = -0.438f, escY = 0.786f, rot = -3.859f,
+    QuadroAnim("rf18_levantar_prep", 1, dy = -0.438f, escY = 0.935f, rot = -3.859f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f), dx = -0.614f),
     QuadroAnim("r2_levantar", 1, dy = -0.766f, escY = 0.938f, rot = -3.472f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f), dx = -1.525f),
@@ -19093,7 +19093,7 @@ val CLIP_CAIR_JHONATAN by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.630f),
     QuadroAnim("cair3v15", 1, dx = -15.625f, escY = 0.961f, rot = -9.686f, ghost = 0.147f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("cair2v15", 1, dx = -17.500f, escY = 1.033f, rot = -10.400f, ghost = 0.14f,
+    QuadroAnim("cair2v15", 1, dx = -17.500f, escY = 0.963f, rot = -10.400f, ghost = 0.14f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("cair2", 1, dx = -18.125f, escY = 0.965f, rot = -11.060f, ghost = 0.138f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.630f),
@@ -19101,7 +19101,7 @@ val CLIP_CAIR_JHONATAN by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.630f),
     QuadroAnim("cair2v25", 1, dx = -20.707f, escY = 0.953f, rot = -12.084f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("cair4v15", 1, dx = -22.830f, escY = 1.093f, rot = -11.980f, ghost = 0.1f,
+    QuadroAnim("cair4v15", 1, dx = -22.830f, escY = 0.958f, rot = -11.980f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("cair4", 1, dx = -23.293f, escY = 0.963f, rot = -11.957f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = -0.630f),
@@ -19133,7 +19133,7 @@ val CLIP_CAIR_JHONATAN by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO, escY = 1.009f),
     QuadroAnim("cair", 2, dx = -32.000f, dy = 0.208f, rot = 0.098f,
         hurt = HURT_CAIDO),
-    QuadroAnim("cairv15", 2, dx = -32.000f, hurt = HURT_CAIDO, rot = 0.350f),
+    QuadroAnim("cair", 2, dx = -32.000f, hurt = HURT_CAIDO, rot = 0.350f),
     QuadroAnim("cair", 2, dx = -32.000f, hurt = HURT_CAIDO, dy = -0.630f, rot = 0.007f, escY = 1.009f)), loop = false) }
 val CLIP_LEVANTAR_JHONATAN by lazy { ClipAnim("levantar", listOf(
     QuadroAnim("cair5", 1, escY = 0.920f, rot = -2.500f,
@@ -19146,7 +19146,7 @@ val CLIP_LEVANTAR_JHONATAN by lazy { ClipAnim("levantar", listOf(
         hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("cair5", 1, dy = -0.820f, escY = 0.932f, rot = -2.090f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("cair6v15", 1, dy = -1.925f, escY = 0.796f, rot = -2.488f,
+    QuadroAnim("cair6v15", 1, dy = -1.925f, escY = 0.941f, rot = -2.488f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("cair6", 1, dy = -2.130f, escY = 0.950f, rot = -2.890f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
@@ -20413,7 +20413,7 @@ val CLIP_CAIR_GIL by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("gl15_cair_prep", 1, dx = -16.267f, escY = 0.961f, rot = -9.549f, ghost = 0.147f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("gl13_cair_prep", 1, dx = -17.216f, escY = 1.033f, rot = -10.140f, ghost = 0.14f,
+    QuadroAnim("gl13_cair_prep", 1, dx = -17.216f, escY = 0.959f, rot = -10.140f, ghost = 0.14f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("gl30_cair_prep", 1, dx = -17.226f, escY = 0.957f, rot = -10.644f, ghost = 0.138f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
@@ -20421,7 +20421,7 @@ val CLIP_CAIR_GIL by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("gl19_cair_prep", 1, dx = -21.123f, escY = 0.953f, rot = -12.709f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("g2_b_cair_levantar33", 1, dx = -23.740f, escY = 1.093f, rot = -12.668f, ghost = 0.1f,
+    QuadroAnim("g2_b_cair_levantar33", 1, dx = -23.740f, escY = 0.954f, rot = -12.668f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("g2_cair", 1, dx = -23.702f, escY = 0.955f, rot = -11.640f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
@@ -20461,8 +20461,8 @@ val CLIP_CAIR_GIL by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO),
     QuadroAnim("gl28_cair_volta", 2, dx = -31.364f, dy = 0.208f, rot = -0.036f,
         hurt = HURT_CAIDO),
-    QuadroAnim("gl3_soco_frente", 2, dx = -32.291f, hurt = HURT_CAIDO, rot = -0.611f),
-    QuadroAnim("g2_cair", 2, dx = -32.900f, hurt = HURT_CAIDO, rot = -0.413f)), loop = false) }
+    QuadroAnim("gl8_derrota_chao", 2, dx = -32.291f, hurt = HURT_CAIDO, rot = -0.611f),
+    QuadroAnim("gl8_derrota_chao", 2, dx = -32.900f, hurt = HURT_CAIDO, rot = -0.413f)), loop = false) }
 val CLIP_LEVANTAR_GIL by lazy { ClipAnim("levantar", listOf(
     QuadroAnim("g2_levantar", 1, escY = 0.920f, rot = -3.053f,
         hurt = CaixaAnim(-58f, 2f, 116f, 74f), dx = 1.051f),
@@ -20474,7 +20474,7 @@ val CLIP_LEVANTAR_GIL by lazy { ClipAnim("levantar", listOf(
         hurt = CaixaAnim(-58f, 2f, 116f, 74f), dx = -0.917f),
     QuadroAnim("g2_levantar", 1, dy = -0.820f, escY = 0.932f, rot = -1.719f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f), dx = 0.405f),
-    QuadroAnim("gl20_levantar_prep", 1, dy = -1.025f, escY = 0.786f, rot = -1.893f,
+    QuadroAnim("gl20_levantar_prep", 1, dy = -1.025f, escY = 0.935f, rot = -1.893f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f), dx = 1.285f),
     QuadroAnim("g2_levantar", 1, dy = -1.230f, escY = 0.938f, rot = -2.720f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f), dx = 0.760f),
@@ -21728,7 +21728,7 @@ val CLIP_CAIR_JAO by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("j15_cair_prep", 1, dx = -15.590f, escY = 0.956f, rot = -9.660f, ghost = 0.147f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("j13_cair_prep", 1, dx = -17.586f, escY = 1.028f, rot = -10.811f, ghost = 0.14f,
+    QuadroAnim("j13_cair_prep", 1, dx = -17.586f, escY = 0.954f, rot = -10.811f, ghost = 0.14f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("j30_cair_prep", 1, dx = -18.310f, escY = 0.952f, rot = -11.194f, ghost = 0.138f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
@@ -21736,7 +21736,7 @@ val CLIP_CAIR_JAO by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("j19_cair_prep", 1, dx = -20.942f, escY = 0.948f, rot = -12.250f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("j2_b_cair_levantar33", 1, dx = -23.003f, escY = 1.088f, rot = -12.453f, ghost = 0.1f,
+    QuadroAnim("j2_b_cair_levantar33", 1, dx = -23.003f, escY = 0.949f, rot = -12.453f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("j2_cair", 1, dx = -23.361f, escY = 0.950f, rot = -12.009f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
@@ -21776,8 +21776,8 @@ val CLIP_CAIR_JAO by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO, escY = 0.995f),
     QuadroAnim("j28_cair_volta", 2, dx = -31.897f, dy = 0.208f, rot = 0.179f,
         hurt = HURT_CAIDO, escY = 0.995f),
-    QuadroAnim("j5_idle_quicando", 2, dx = -31.803f, hurt = HURT_CAIDO, rot = 0.141f, escY = 0.995f),
-    QuadroAnim("j30_cair_volta", 2, dx = -31.757f, hurt = HURT_CAIDO, rot = 0.173f, escY = 0.995f)), loop = false) }
+    QuadroAnim("j8_derrota_chao", 2, dx = -31.803f, hurt = HURT_CAIDO, rot = 0.141f, escY = 0.995f),
+    QuadroAnim("j8_derrota_chao", 2, dx = -31.757f, hurt = HURT_CAIDO, rot = 0.173f, escY = 0.995f)), loop = false) }
 val CLIP_LEVANTAR_JAO by lazy { ClipAnim("levantar", listOf(
     QuadroAnim("j2_levantar", 1, escY = 0.915f, rot = -2.751f,
         hurt = CaixaAnim(-58f, 2f, 116f, 74f), dx = 0.349f),
@@ -21789,7 +21789,7 @@ val CLIP_LEVANTAR_JAO by lazy { ClipAnim("levantar", listOf(
         hurt = CaixaAnim(-58f, 2f, 116f, 74f), dx = 0.049f),
     QuadroAnim("j2_levantar", 1, dy = -0.820f, escY = 0.927f, rot = -2.678f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f), dx = -0.123f),
-    QuadroAnim("j20_levantar_prep", 1, dy = -1.025f, escY = 0.782f, rot = -2.679f,
+    QuadroAnim("j20_levantar_prep", 1, dy = -1.025f, escY = 0.930f, rot = -2.679f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f), dx = -0.265f),
     QuadroAnim("j2_levantar", 1, dy = -1.230f, escY = 0.933f, rot = -2.634f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f), dx = -0.342f),
@@ -23045,7 +23045,7 @@ val CLIP_CAIR_PV by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.909f),
     QuadroAnim("pv15_cair_prep", 1, dx = -15.379f, escY = 0.961f, rot = -10.024f, ghost = 0.147f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.290f),
-    QuadroAnim("pv13_cair_prep", 1, dx = -18.137f, escY = 1.033f, rot = -10.230f, ghost = 0.14f,
+    QuadroAnim("pv13_cair_prep", 1, dx = -18.137f, escY = 0.959f, rot = -10.230f, ghost = 0.14f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.753f),
     QuadroAnim("pv30_cair_prep", 1, dx = -18.712f, escY = 0.957f, rot = -11.615f, ghost = 0.138f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.693f),
@@ -23053,7 +23053,7 @@ val CLIP_CAIR_PV by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.382f),
     QuadroAnim("pv18_cair_prep", 1, dx = -19.947f, escY = 0.953f, rot = -12.261f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.898f),
-    QuadroAnim("pv19_cair_prep", 1, dx = -22.747f, escY = 1.093f, rot = -12.450f, ghost = 0.1f,
+    QuadroAnim("pv19_cair_prep", 1, dx = -22.747f, escY = 0.954f, rot = -12.450f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = -0.098f),
     QuadroAnim("pv2_cair", 1, dx = -24.008f, escY = 0.955f, rot = -11.575f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = -0.846f),
@@ -23093,8 +23093,8 @@ val CLIP_CAIR_PV by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO),
     QuadroAnim("pv28_cair_volta", 2, dx = -32.398f, dy = -0.262f, rot = 0.600f,
         hurt = HURT_CAIDO),
-    QuadroAnim("pv15_cair_volta", 2, dx = -32.742f, hurt = HURT_CAIDO, dy = -0.877f, rot = -0.290f),
-    QuadroAnim("pv2_cair", 2, dx = -31.999f, hurt = HURT_CAIDO, dy = -0.001f, rot = 0.001f)), loop = false) }
+    QuadroAnim("pv9_derrota_chao", 2, dx = -32.742f, hurt = HURT_CAIDO, dy = -0.877f, rot = -0.290f),
+    QuadroAnim("pv9_derrota_chao", 2, dx = -31.999f, hurt = HURT_CAIDO, dy = -0.001f, rot = 0.001f)), loop = false) }
 val CLIP_LEVANTAR_PV by lazy { ClipAnim("levantar", listOf(
     QuadroAnim("pv2_levantar", 1, escY = 0.920f, rot = -3.662f,
         hurt = CaixaAnim(-58f, 2f, 116f, 74f), dx = -0.972f, dy = -1.148f),
@@ -23106,7 +23106,7 @@ val CLIP_LEVANTAR_PV by lazy { ClipAnim("levantar", listOf(
         hurt = CaixaAnim(-58f, 2f, 116f, 74f), dx = 0.351f),
     QuadroAnim("pv2_levantar", 1, dy = -1.896f, escY = 0.932f, rot = -1.847f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f), dx = -0.911f),
-    QuadroAnim("pv20_levantar_prep", 1, dy = -2.016f, escY = 0.786f, rot = -3.280f,
+    QuadroAnim("pv20_levantar_prep", 1, dy = -2.016f, escY = 0.935f, rot = -3.280f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f), dx = -0.838f),
     QuadroAnim("pv2_levantar", 1, dy = -1.776f, escY = 0.938f, rot = -1.780f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f), dx = 0.462f),
@@ -24611,7 +24611,28 @@ class Lutador(var def: LutadorDef, var x: Float, val lado: Int, var skin: Int = 
     var ataqueStartup = 0f
     var ataqueAtivoT = 0f
     var ataqueRecuperacao = 0f
-    var ataqueConectou = false // acertou ou foi defendido: abre cancel
+    var ataqueConectou = false // SO acerto limpo abre cancel (whiff nao)
+    // FRAME_DATA_2026_12_30 (pesquisa aplicada 60fps): cadeia
+    // soco->soco de cancel ja usada (teto 1: leve,leve,command
+    // normal/especial fecha; mash de soco nao vira infinito) e
+    // contato DEFENDIDO do golpe atual (so o command normal
+    // baixo+soco cancela no block, ver podeCancelar). Host
+    // decide no PvP/replay re-simula: sem campo novo no
+    // snapshot (duracao/startup/ativo/recuperacao ja viajam).
+    var cadeiaSocoCancel = 0
+    // COMBO_DIRECIONAL_2026_12_30: cancels normal->normal ja
+    // usados nesta cadeia (teto 2: soco->chute->soco ou
+    // chute->soco->chute fecha no especial direcional; o
+    // alternado infinito soco/chute nao existe) e marca de
+    // que o golpe atual nasceu cancelando um normal que
+    // CONECTOU (combo basico: o especial direcional de
+    // fechamento sai no tempo e cobra so o que a barra tem,
+    // ver atacar/golpeUnico/golpeDirecional). Host decide no
+    // PvP e replay re-simula: sem campo novo no snapshot.
+    var cadeiaNormalCancel = 0
+    var cancelComboBasico = false
+    var descontoComboBasicoUsado = false
+    var ataqueDefendido = false
     // Efeitos que so saem no fim do startup (0.9.25)
     var projetilPendente = false
     var projetilForte = false
@@ -25586,7 +25607,7 @@ class JogoView(context: Context) : View(context) {
      *  jogador: mash da tontura, Empurrao CD/MAX
      *  remapeaveis, escape de agarrao, recuperacao
      *  aerea, rolamento, reversal, cancela defesa,
-     *  conversao CD, buffer 8f e cancel no acerto.
+     *  conversao CD, buffer 5f e cancel no acerto.
      *  [dirs] sao as direcoes absolutas do quadro. */
     private fun executarAcaoBoneco(nome: String,
             dirs: Set<String>) {
@@ -25613,7 +25634,7 @@ class JogoView(context: Context) : View(context) {
             else {
                 bufferBonecoNome = "evasao"
                 bufferBonecoTipo = 13
-                bufferBonecoT = 8f / 60f
+                bufferBonecoT = 5f / 60f
                 bufferBonecoDirs = dirs.toSet()
             }
             return
@@ -25623,7 +25644,7 @@ class JogoView(context: Context) : View(context) {
                 if (j2.ocupado()) {
                     bufferBonecoNome = "max"
                     bufferBonecoTipo = 9
-                    bufferBonecoT = 8f / 60f
+                    bufferBonecoT = 5f / 60f
                     bufferBonecoDirs = dirs.toSet()
                 } else atacar(j2, 9)
             } else if (!dirs.contains("baixo")) {
@@ -25637,7 +25658,7 @@ class JogoView(context: Context) : View(context) {
                     else {
                         bufferBonecoNome = "empurrao"
                         bufferBonecoTipo = 12
-                        bufferBonecoT = 8f / 60f
+                        bufferBonecoT = 5f / 60f
                         bufferBonecoDirs = dirs.toSet()
                     }
                 }
@@ -25686,7 +25707,7 @@ class JogoView(context: Context) : View(context) {
         if (j2.ocupado() && !cancela) {
             bufferBonecoNome = nome
             bufferBonecoTipo = tipo
-            bufferBonecoT = 8f / 60f
+            bufferBonecoT = 5f / 60f
             bufferBonecoDirs = dirs.toSet()
         } else executarAcaoLutador(j2, nome, dirs,
             forcado = cancela, tipoEspecial = tipo)
@@ -25710,7 +25731,7 @@ class JogoView(context: Context) : View(context) {
             "evasao")
         if (sequenciaTreinoAvisoT > 0f)
             sequenciaTreinoAvisoT -= dt
-        // Buffer do boneco (8f, igual ao jogador)
+        // Buffer do boneco (5f, igual ao jogador)
         if (bufferBonecoT > 0f) bufferBonecoT -= dt
         else {
             bufferBonecoNome = null
@@ -30867,17 +30888,22 @@ class JogoView(context: Context) : View(context) {
         volumeDe(l) > 0.8f
 
     // ---- musicas: tema de menu + um loop por cenario ----
-    // 0 menu (riff de sempre), 1 Treino/grade (arpejo synth),
-    // 2 Usina do Metal (riff pesado), 3 Corredor do Terror
-    // (drone menor lento e tenso), 4 Praca da Turma (riff
-    // melodico de show na praca). Tudo original, por codigo.
+    // 0 menu (riff de sempre), 1 Praca manha (rock'n'roll
+    // leve), 2 Usina do Metal (riff pesado), 3 Chatuba
+    // (doom lento e tenso), 4 Praca tarde (riff melodico
+    // de show), 5 Bar Amarelinho (blues-rock shuffle),
+    // 6 Garage Grindhouse (thrash rapido), 7 Praca noite
+    // (metal melodico menor). 2026-12-30: cada cenario
+    // com a sua, troca ao entrar no cenario (atualizarMusica
+    // le o tema desejado). Tudo original, sintetizado por
+    // codigo, sem asset oficial nem riff copiado.
 
     private fun temaMusicaDesejado(): Int = when {
         tela == Tela.SPLASH -> -1 // splash em silencio, igual arcade
         tela == Tela.LUTA || tela == Tela.ATTRACT ->
-            cenario.coerceIn(1, 4)
+            cenario.coerceIn(1, 7)
         tela == Tela.OPCOES && opcoesDeLuta ->
-            cenario.coerceIn(1, 4)
+            cenario.coerceIn(1, 7)
         // AUDITORIA_MENUS_SONS_MUSICA_2026_12_27 tabela
         // canonica: cutscene cena0 Usina, cena1-2 Praca
         // (show da turma), cena3/logo menu; igual 3DS/R36S
@@ -30910,10 +30936,23 @@ class JogoView(context: Context) : View(context) {
         val notasMenu = doubleArrayOf(82.4, 82.4, 98.0, 82.4,
             110.0, 82.4, 123.5, 146.8, 82.4, 82.4, 98.0, 82.4,
             164.8, 146.8, 123.5, 98.0)
-        // Treino: arpejo synth em la menor (A C E A G E C E...)
-        val notasTreino = doubleArrayOf(220.0, 261.6, 329.6,
-            440.0, 392.0, 329.6, 261.6, 329.6, 196.0, 246.9,
-            293.7, 392.0, 349.2, 293.7, 246.9, 293.7)
+        // Praca manha: rock'n'roll leve em sol (frase
+        // original da dupla, baixo andando junto)
+        val notasManha = doubleArrayOf(196.0, 246.9, 293.7,
+            246.9, 164.8, 196.0, 246.9, 196.0, 130.8, 164.8,
+            196.0, 164.8, 146.8, 185.0, 220.0, 185.0)
+        // Amarelinho: blues-rock em la (shuffle de bar)
+        val notasAmarelinho = doubleArrayOf(110.0, 138.6,
+            164.8, 196.0, 220.0, 196.0, 164.8, 138.6, 110.0,
+            110.0, 164.8, 196.0, 185.0, 164.8, 138.6, 110.0)
+        // Garage: thrash em mi menor, palm mute corrido
+        val notasGarage = doubleArrayOf(82.4, 82.4, 92.5,
+            82.4, 98.0, 82.4, 116.5, 110.0, 82.4, 82.4, 92.5,
+            82.4, 123.5, 116.5, 110.0, 98.0)
+        // Praca noite: metal melodico em re menor
+        val notasNoite = doubleArrayOf(146.8, 174.6, 220.0,
+            261.6, 246.9, 220.0, 174.6, 146.8, 130.8, 164.8,
+            196.0, 233.1, 220.0, 196.0, 174.6, 164.8)
         // Usina: riff pesado em mi, palm mute + subida
         val notasUsina = doubleArrayOf(82.4, 82.4, 82.4, 98.0,
             82.4, 82.4, 110.0, 82.4, 82.4, 82.4, 82.4, 123.5,
@@ -30926,21 +30965,98 @@ class JogoView(context: Context) : View(context) {
             val t = i.toDouble() / sr
             var v = 0.0
             when (tema) {
-                1 -> { // arpejo synth + baixo macio + chimbal
+                1 -> { // praca manha: rock'n'roll leve
                     val passo = (t * 4).toInt() % 16
-                    val f = notasTreino[passo]
+                    val f = notasManha[passo]
                     val noPasso = (t * 4) % 1.0
-                    val env = Math.pow(1.0 - noPasso, 1.4)
-                    v += (sin(2.0 * Math.PI * f * t) * 0.30 +
-                        sin(2.0 * Math.PI * f * 2.0 * t) * 0.10) *
-                        env
-                    val baixo = if (passo < 8) 110.0 else 98.0
-                    v += sin(2.0 * Math.PI * baixo * t) * 0.20
-                    if (passo % 4 == 0 && noPasso < 0.10)
-                        v += sin(2.0 * Math.PI * 55.0 * t) * 0.30 *
-                            (1.0 - noPasso * 8.0)
-                    if (passo % 2 == 1 && noPasso < 0.04)
-                        v += ruido() * 0.10
+                    val faseNota = (t * f) % 1.0
+                    var guitarra =
+                        (if (faseNota < 0.5) 0.22 else -0.22) +
+                        sin(2.0 * Math.PI * f * 0.5 * t) * 0.18
+                    guitarra = guitarra.coerceIn(-0.48, 0.48)
+                    v += guitarra *
+                        (0.5 + 0.5 * Math.pow(1.0 - noPasso, 1.1))
+                    // baixo andando (walking) atras da frase
+                    v += sin(2.0 * Math.PI * f * 0.25 * t) * 0.20
+                    if (passo % 4 == 0 && noPasso < 0.09)
+                        v += sin(2.0 * Math.PI * 55.0 * t) * 0.34 *
+                            (1.0 - noPasso * 9.0)
+                    if ((passo == 4 || passo == 12) &&
+                        noPasso < 0.06)
+                        v += ruido() * 0.15 *
+                            (1.0 - noPasso * 12.0)
+                    if (passo % 2 == 1 && noPasso < 0.03)
+                        v += ruido() * 0.05
+                }
+                5 -> { // amarelinho: blues-rock shuffle
+                    val passo = (t * 4).toInt() % 16
+                    val f = notasAmarelinho[passo]
+                    val noPasso = (t * 4) % 1.0
+                    val faseNota = (t * f) % 1.0
+                    var guitarra =
+                        (if (faseNota < 0.5) 0.26 else -0.26) +
+                        (faseNota * 2.0 - 1.0) * 0.12 +
+                        sin(2.0 * Math.PI * f * 0.5 * t) * 0.20
+                    guitarra = guitarra.coerceIn(-0.52, 0.52)
+                    // shuffle: contratempo segurado e solto
+                    val balanco = if (passo % 2 == 1)
+                        0.35 + 0.65 * Math.pow(noPasso, 0.6)
+                        else 0.55 + 0.45 *
+                            Math.pow(1.0 - noPasso, 1.3)
+                    v += guitarra * balanco
+                    v += sin(2.0 * Math.PI * 55.0 * t) * 0.18
+                    if (passo % 4 == 0 && noPasso < 0.09)
+                        v += sin(2.0 * Math.PI * 49.0 * t) * 0.36 *
+                            (1.0 - noPasso * 9.0)
+                    if ((passo == 4 || passo == 12) &&
+                        noPasso < 0.07)
+                        v += ruido() * 0.19 *
+                            (1.0 - noPasso * 10.0)
+                    if (noPasso < 0.025) v += ruido() * 0.05
+                }
+                6 -> { // garage: thrash corrido, bumbo dobrado
+                    val passo = (t * 8).toInt() % 16
+                    val f = notasGarage[passo]
+                    val noPasso = (t * 8) % 1.0
+                    val faseNota = (t * f) % 1.0
+                    val palm = Math.pow(1.0 - noPasso, 1.6)
+                    var guitarra =
+                        (if (faseNota < 0.5) 0.32 else -0.32) +
+                        (faseNota * 2.0 - 1.0) * 0.18 +
+                        sin(2.0 * Math.PI * f * 0.5 * t) * 0.24
+                    guitarra = guitarra.coerceIn(-0.58, 0.58)
+                    v += guitarra * (0.3 + 0.7 * palm)
+                    if (noPasso < 0.16)
+                        v += sin(2.0 * Math.PI * 49.0 * t) * 0.40 *
+                            (1.0 - noPasso * 5.0)
+                    if ((passo == 4 || passo == 12) &&
+                        noPasso < 0.14)
+                        v += ruido() * 0.24 *
+                            (1.0 - noPasso * 6.0)
+                    if (noPasso < 0.05) v += ruido() * 0.07
+                }
+                7 -> { // praca noite: metal melodico menor
+                    val passo = (t * 4).toInt() % 16
+                    val f = notasNoite[passo]
+                    val noPasso = (t * 4) % 1.0
+                    val faseNota = (t * f) % 1.0
+                    var guitarra =
+                        (if (faseNota < 0.5) 0.23 else -0.23) +
+                        sin(2.0 * Math.PI * f * 0.5 * t) * 0.21 +
+                        sin(2.0 * Math.PI * f * 2.0 * t) * 0.06
+                    guitarra = guitarra.coerceIn(-0.5, 0.5)
+                    v += guitarra *
+                        (0.42 + 0.58 * Math.pow(1.0 - noPasso, 1.2))
+                    v += sin(2.0 * Math.PI * 73.4 * t) * 0.17
+                    if (passo % 4 == 0 && noPasso < 0.09)
+                        v += sin(2.0 * Math.PI * 55.0 * t) * 0.36 *
+                            (1.0 - noPasso * 9.0)
+                    if ((passo == 4 || passo == 12) &&
+                        noPasso < 0.06)
+                        v += ruido() * 0.16 *
+                            (1.0 - noPasso * 12.0)
+                    if (passo % 2 == 1 && noPasso < 0.03)
+                        v += ruido() * 0.05
                 }
                 2 -> { // riff metal pesado, bumbo dobrado
                     val passo = (t * 4).toInt() % 16
@@ -31003,6 +31119,15 @@ class JogoView(context: Context) : View(context) {
                     if (sinoT < 1.6)
                         v += sin(2.0 * Math.PI * 164.8 * t) *
                             0.12 * Math.pow(1.0 - sinoT / 1.6, 2.0)
+                    // Guitarra doom: palm mute grave a cada
+                    // 2s, original, atras do drone
+                    val doomT = t % 2.0
+                    val fDoom = if ((t / 4.0).toInt() % 2 == 0)
+                        82.4 else 73.4
+                    val faseDoom = (t * fDoom) % 1.0
+                    v += ((if (faseDoom < 0.5) 0.16 else -0.16) +
+                        sin(2.0 * Math.PI * fDoom * 0.5 * t) *
+                        0.12) * Math.pow(1.0 - doomT / 2.0, 1.5)
                     // Pulso lento tipo coracao distante
                     val pulsoT = t % 2.0
                     if (pulsoT < 0.22)
@@ -31030,9 +31155,12 @@ class JogoView(context: Context) : View(context) {
             if (tema != 3) {
                 val compasso = (t / 4.0).toInt() % 4
                 val raiz = when (tema) {
-                    1 -> doubleArrayOf(110.0, 87.3, 130.8, 98.0)
+                    1 -> doubleArrayOf(98.0, 82.4, 130.8, 146.8)
                     2 -> doubleArrayOf(82.4, 82.4, 73.4, 98.0)
                     4 -> doubleArrayOf(146.8, 116.5, 130.8, 110.0)
+                    5 -> doubleArrayOf(110.0, 110.0, 146.8, 164.8)
+                    6 -> doubleArrayOf(82.4, 82.4, 98.0, 73.4)
+                    7 -> doubleArrayOf(146.8, 116.5, 174.6, 110.0)
                     else -> doubleArrayOf(82.4, 65.4, 98.0, 73.4)
                 }[compasso]
                 val respiroPad = 0.55 + 0.45 *
@@ -36380,6 +36508,12 @@ class JogoView(context: Context) : View(context) {
             // SDM desconta um fio (chip fecha)
             // 0.144.0 vida baixa emenda um fio
             // mais (a virada; teto 95%)
+            // FRAME_DATA_2026_12_30: cadeia soco,soco fechou
+            // (teto do podeCancelar): a CPU fecha em chute em
+            // vez de pedir um 3o soco que nunca cancela.
+            if (j2.ataque == 1 && proximoCpu == 1 &&
+                j2.cadeiaSocoCancel >= 1 &&
+                j2.garraEtapa == 0) proximoCpu = 2
             val chanceCancel = min(0.95f,
                 when (difCpu) { 0 -> 0.20f; 1 -> 0.60f; 2 -> 0.90f; else -> 0.95f } * cpuEnergiaDescontoCancel(j2, j1,
                     proximoCpu, difCpu) *
@@ -37298,12 +37432,43 @@ class JogoView(context: Context) : View(context) {
         // de novo (so o 1o custa, igual rekka de KOF); o
         // Assombrado troca de estilo a cada especial, entao pra
         // ele nao ha continuacao gratis.
+        // COMBO_DIRECIONAL_2026_12_30: este golpe nasceu
+        // cancelando um normal que conectou (combo basico)?
+        // Vale pro fechamento direcional (5/6/7/8) sair no
+        // tempo e cobrar so o que a barra tem; whiff, block
+        // e neutro nao ganham nada (anti-spam de sempre).
+        // So depois de DOIS normais conectados
+        // (cadeiaNormalCancel do normal anterior >= 1:
+        // soco->chute ou chute->soco). Um soco solto saindo
+        // de especial nao ganha desconto nem startup curto:
+        // sem isso especial->soco->baixo repetia drenando e
+        // reganhando a barra no mesmo combo (loop infinito).
+        if (prevAtaqueGarra == 0)
+            l.descontoComboBasicoUsado = false
+        l.cancelComboBasico = prevConectouGarra &&
+            prevAtaqueGarra in 1..2 &&
+            l.cadeiaNormalCancel >= 1
         val continuacaoGarra = prevEhDarkness && !l.assombrado &&
             prevConectouGarra && tipo in listOf(3, 5) &&
             prevAtaqueGarra in listOf(3, 5) &&
             prevEtapaGarra in 1..2 && l.golpeDano > 0f
-        val custoEspecial = if (continuacaoGarra) 0f
+        val custoEspecialBruto = if (continuacaoGarra) 0f
             else when (tipo) { 3 -> 30f; 5 -> 50f; else -> 0f }
+        // Fechamento do combo basico: o baixo+especial (50)
+        // cobra so o que a barra tem (inicio de round: 30 +
+        // ganho dos dois normais nao chega a 50 pra ninguem,
+        // e o combo basico tem que fechar). Drena a barra
+        // inteira: repetir exige reconstruir energia, e do
+        // neutro/whiff/block o preco cheio continua valendo.
+        val descontoBaixo = tipo == 5 &&
+            l.cancelComboBasico &&
+            !l.descontoComboBasicoUsado && l.energia >= 20f
+        val custoEspecial = if (descontoBaixo)
+            min(custoEspecialBruto, l.energia)
+            else custoEspecialBruto
+        if (descontoBaixo &&
+                custoEspecial < custoEspecialBruto)
+            l.descontoComboBasicoUsado = true
         if (custoEspecial > 0f && l.energia < custoEspecial) {
             if (ehMeuLutador(l)) somMenu("erro")
             return
@@ -37380,7 +37545,17 @@ class JogoView(context: Context) : View(context) {
         l.golpeRotulo = ""; l.golpeAgarrao = false
         l.golpeDerruba = false; l.golpeLanca = false
         l.golpeTrocaLado = false
-        l.ataqueConectou = false
+        l.ataqueConectou = false; l.ataqueDefendido = false
+        // FRAME_DATA_2026_12_30: conta o cancel soco->soco que
+        // nasce agora (hit confirm do soco anterior); qualquer
+        // outro golpe zera a cadeia. Garras leem etapa propria.
+        l.cadeiaSocoCancel =
+            if (tipo == 1 && prevAtaqueGarra == 1 &&
+                prevConectouGarra) l.cadeiaSocoCancel + 1 else 0
+        l.cadeiaNormalCancel =
+            if (tipo in 1..2 && prevAtaqueGarra in 1..2 &&
+                prevConectouGarra) l.cadeiaNormalCancel + 1
+            else 0
         l.projetilPendente = false; l.impulsoPendente = false
         l.unicoPendente = false; l.impulsoGolpeVy = 0f
         // ---- GARRAS DAS TREVAS (0.29.0, so Darkness) ----
@@ -37844,6 +38019,8 @@ class JogoView(context: Context) : View(context) {
         }
         l.ataqueRecuperacao = max(0.03f,
             l.ataqueDur - l.ataqueStartup - l.ataqueAtivoT)
+        if (tipo in listOf(1, 2, 3, 5))
+            normalizarFrameData(l, tipo)
     }
 
     /** 0.30.1: Punho Sismico -- unico projetil do jogo, so do
@@ -37942,12 +38119,21 @@ class JogoView(context: Context) : View(context) {
             "MUSHI", "JÃO" -> 25f
             else -> 0f // BATUTA/JONATHAN: agarrão de risco
         }
-        if (l.energia < custo) {
+        // COMBO_DIRECIONAL_2026_12_30: cima+especial
+        // fechando o combo basico cobra so o que a barra tem
+        // (igual ao baixo); do neutro o preco cheio vale.
+        val descontoCima = l.cancelComboBasico &&
+            !l.descontoComboBasicoUsado && l.energia >= 20f
+        val custoEfetivo = if (descontoCima)
+            min(custo, l.energia) else custo
+        if (descontoCima && custoEfetivo < custo)
+            l.descontoComboBasicoUsado = true
+        if (l.energia < custoEfetivo) {
             l.garraEtapa = 0; l.garraRotulo = ""
             if (ehMeuLutador(l)) somMenu("erro")
             return
         }
-        l.energia -= custo
+        l.energia -= custoEfetivo
         l.ataque = 6; l.jaAcertou = false
         l.ataqueDur = when (l.def.nome) {
             "DARKNESS" -> 0.22f
@@ -37997,6 +38183,7 @@ class JogoView(context: Context) : View(context) {
         l.ataqueStartup = tempos.startup
         l.ataqueAtivoT = tempos.ativo
         l.ataqueRecuperacao = tempos.recuperacao
+        normalizarFrameData(l, 6)
         l.unicoPendente = true
     }
 
@@ -38181,6 +38368,10 @@ class JogoView(context: Context) : View(context) {
      *  Frente = direcao do oponente (virado), tras = oposta. Sem
      *  energia: bip de erro e nao executa. TAUNT segue so provocacao. */
     private fun golpeDirecional(l: Lutador, tipo: Int) {
+        // COMBO_DIRECIONAL_2026_12_30: frente/tras custa os
+        // 20 de sempre, inclusive fechando o combo basico
+        // (e o piso que o desconto do baixo/cima exige: sem
+        // 20 na barra nenhum direcional fecha de graca).
         if (l.energia < 20f) { if (ehMeuLutador(l)) somMenu("erro"); return }
         l.energia -= 20f
         l.ataque = tipo
@@ -38314,7 +38505,14 @@ class JogoView(context: Context) : View(context) {
                     l.ataqueDur = 0.24f; l.impulsoGolpeVx = -l.virado * 980f
                     l.invulnT = max(l.invulnT, 0.28f)
                     l.costasT = max(l.costasT, 0.6f)
+                    // COMBO_DIRECIONAL_2026_12_30: corte curto
+                    // na saida (hitbox ativa propria, igual ao
+                    // recuo dos outros): o tras+especial fecha
+                    // o combo basico batendo, nao so fugindo.
+                    l.golpeDano = 5f; l.golpeAlcance = 104f
+                    l.golpeEmpurrao = 380f
                     l.golpeRotulo = "Sumiço Curto"
+                    l.jaAcertou = false
                 }
                 "JÃO" -> { // recuo seco empurrando
                     l.ataqueDur = 0.32f
@@ -38367,7 +38565,14 @@ class JogoView(context: Context) : View(context) {
                 else -> { // MUSHI: postura de contra-ataque recuando
                     l.ataqueDur = 0.42f; l.impulsoGolpeVx = -l.virado * 520f
                     l.contraT = 0.55f
+                    // COMBO_DIRECIONAL_2026_12_30: empurrao de
+                    // judo na entrada da postura (hitbox ativa
+                    // propria): o tras+especial fecha o combo
+                    // basico batendo e a postura segue armada.
+                    l.golpeDano = 6f; l.golpeAlcance = 110f
+                    l.golpeEmpurrao = 460f
                     l.golpeRotulo = "Postura de Contra-Ataque"
+                    l.jaAcertou = false
                 }
             }
         }
@@ -38379,6 +38584,7 @@ class JogoView(context: Context) : View(context) {
         l.ataqueStartup = tempos.startup
         l.ataqueAtivoT = tempos.ativo
         l.ataqueRecuperacao = tempos.recuperacao
+        normalizarFrameData(l, tipo)
         faiscas(l.x, CHAO - 170f - l.y, l.def.aura)
         // 0.102.0 ombrada dele (frente+especial) com
         // o whoosh grave proprio; recuo segue no
@@ -38652,6 +38858,17 @@ class JogoView(context: Context) : View(context) {
             nomeClipVar.startsWith("prePulo") ||
             nomeClipVar.startsWith("agachar") ||
             nomeClipVar.startsWith("bloquear") ||
+            // 2026-12-30 CAIR/LEVANTAR: variante tambem
+            // trocava NO MEIO da queda/levantamento/KO
+            // (ciclo pelo relogio global: cair 36 ticks,
+            // levantar 20) com altura/centro proprios =
+            // tremida e tamanho pulando, igual locomocao.
+            // Queda, chao, KO e wakeup ficam na pose base
+            // aprovada do clip, estavel ate o fim.
+            nomeClipVar.startsWith("cair") ||
+            nomeClipVar.startsWith("levantar") ||
+            nomeClipVar.startsWith("derrota") ||
+            nomeClipVar.startsWith("rolamento") ||
             nomeClipVar.startsWith("impactoGuarda"))
             return base
         val pasta = l.def.pasta
@@ -38893,8 +39110,15 @@ class JogoView(context: Context) : View(context) {
                 // aereas leem no ar, CD empurra de
                 // garra. Mesmos ticks/dx/caixas.
                 // 0.172.0 especial dedicado
+                // COMBO_DIRECIONAL_2026_12_30: frente+especial
+                // dele le o rasgo de avanco (rekka 1) e o
+                // baixo/neutro o especial dedicado: animacao
+                // distinta por direcao (cima teleporte, tras
+                // recuo, baixo especial, frente avanco).
+                garraSolo && l.ataque == 7 &&
+                    l.garraEtapa == 1 -> CLIP_GARRAS_REKKA1
                 garraSolo && l.ataque in
-                    listOf(3, 5, 7) &&
+                    listOf(3, 5) &&
                     l.garraEtapa == 1 ->
                     CLIP_GARRA_ESPECIAL_DARKNESS
                 garraSolo && l.ataque == 10 &&
@@ -40375,11 +40599,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // 0.91.0 pre-pulo dobra ease-in (carrega)
             clip.nome == "prePulo" ||
             (clip.nome == "prePuloDarkness" || clip.nome == "prePuloSombra") || clip.nome == "prePuloBatuta" || clip.nome == "prePuloNuscas" || clip.nome == "prePuloAlex" || clip.nome == "prePuloPiu" || clip.nome == "prePuloMushi" -> u * u
-            (clip.nome == "cair" ||
-                (clip.nome == "cairDarkness" || clip.nome == "cairSombra") || clip.nome == "cairBatuta" || clip.nome == "cairNuscas" || clip.nome == "cairAlex" || clip.nome == "cairPiu" || clip.nome == "cairMushi") &&
+            // 2026-12-30: derrota (KO) na mesma curva do
+            // cair -- antes caia no smoothstep generico
+            (clip.nome.startsWith("cair") ||
+                clip.nome.startsWith("derrota")) &&
                 idx < 16 -> u * u
-            clip.nome == "cair" ||
-                (clip.nome == "cairDarkness" || clip.nome == "cairSombra") || clip.nome == "cairBatuta" || clip.nome == "cairNuscas" || clip.nome == "cairAlex" || clip.nome == "cairPiu" || clip.nome == "cairMushi" ->
+            clip.nome.startsWith("cair") ||
+                clip.nome.startsWith("derrota") ->
                 1f - (1f - u) * (1f - u)
             // 0.65.0: agachar desce ease-in e sobe
             // ease-out; taunt sobe ease-in ate o pico
@@ -40956,7 +41182,26 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 CaixaAnim(hit.x, 140f, largura, 132f)
             else -> CaixaAnim(hit.x, hit.y, largura, hit.h)
         }
-        return caixaMundo(l, quadro, caixaDir)
+        // COMBO_DIRECIONAL_2026_12_30: hitbox DISTINTA por
+        // direcao sobre a caixa do lutador (so na janela
+        // ativa, ataqueAtivo): baixo varre baixo e largo,
+        // cima sobe alto e estreito, frente avanca mais
+        // longe no tronco, tras e guarda curta e alta.
+        // Todas ainda encostam no tronco/pernas de quem esta
+        // em hitstun colado (fechamento do combo basico).
+        val caixaFinal = when (l.ataque) {
+            5 -> CaixaAnim(caixaDir.x,
+                max(44f, caixaDir.y - 34f),
+                largura * 1.04f, caixaDir.h + 10f)
+            6 -> CaixaAnim(caixaDir.x, caixaDir.y + 36f,
+                largura * 0.92f, max(72f, caixaDir.h - 8f))
+            7 -> CaixaAnim(caixaDir.x, caixaDir.y,
+                largura * 1.08f, caixaDir.h)
+            8 -> CaixaAnim(caixaDir.x, caixaDir.y + 18f,
+                largura * 0.88f, max(72f, caixaDir.h - 14f))
+            else -> caixaDir
+        }
+        return caixaMundo(l, quadro, caixaFinal)
     }
 
     private fun caixasColidem(a: RectF, b: RectF): Boolean =
@@ -41134,17 +41379,126 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     }
 
     /**
-     * Cancelamento estilo KOF (0.25.0): SO no HIT de verdade.
-     * Golpe defendido (block) nao cancela e golpe no vazio
-     * (whiff) nao cancela -- fica a recuperacao inteira, punivel
-     * igual KOF. Soco que acertou cancela em soco/chute/
-     * especial/forte/unico/direcional; chute que acertou, em
-     * especial/forte/direcional. A janela abre no fim do
-     * startup e fecha no meio da recuperacao.
+     * FRAME_DATA_2026_12_30 (pesquisa aplicada, 60fps): tabela
+     * unica startup/ativo/recuperacao por peso do golpe, pra
+     * todo o elenco (Sombra copiando incluso, pois le o def do
+     * estilo). Leve 3-5/2-3/8-12, medio 6-9/2-4/12-18,
+     * pesado 10-18/3-6/16-25, especial recuperacao 20-40.
+     * O valor de cada lutador fica DENTRO da faixa (clamp, nao
+     * iguala todo mundo): rushdown segue rapido no piso da
+     * faixa, pesado segue lento no teto. Excecoes desenhadas:
+     * rekka de garras continua rapida no startup (a recuperacao
+     * entra na faixa do especial), unico de mobilidade
+     * (teleporte/sumico/giro que muda de lado) recupera 14-24
+     * porque a recuperacao e a viagem, esforco do Piu segue
+     * vulneravel ate 40, recuo (tras) sai quase imediato e
+     * recupera 12-20 (ferramenta de fuga com custo). Super ja
+     * estava 20-39 de recuperacao e CD 14/4/20: intactos.
+     * A hitbox so existe na janela ativa (ataqueAtivo) e o
+     * clip mapeia as fases por fracao (quadroAtualFrac), entao
+     * esticar a recuperacao alonga as poses de volta sem
+     * tremida nem hitbox fora do ativo.
+     */
+    private fun normalizarFrameData(l: Lutador, tipo: Int) {
+        val pesado = l.def.nome in listOf("BATUTA", "JHONATAN")
+        val especialRapido = l.def.nome in listOf(
+            "NUSCAS", "PIU", "ALEX", "RAFAEL", "GIL", "PV")
+        // faixas em frames: startup, ativo, recuperacao
+        val (faixaStartup, faixaAtivo, faixaRec) = when {
+            tipo == 1 && pesado ->
+                Triple(6f..9f, 2f..4f, 12f..18f) // soco pesado = medio
+            tipo == 1 && l.golpeBaixo ->
+                Triple(3f..6f, 2f..3f, 10f..14f) // command normal
+            tipo == 1 ->
+                Triple(3f..5f, 2f..3f, 8f..12f) // leve
+            tipo == 2 && l.golpeBaixo ->
+                Triple(8f..12f, 2f..4f, 14f..20f) // rasteira
+            tipo == 2 && pesado ->
+                Triple(10f..12f, 3f..6f, 16f..25f) // chute pesado
+            tipo == 2 ->
+                Triple(6f..9f, 2f..4f, 12f..18f) // medio
+            tipo == 3 && l.def.nome == "DARKNESS" ->
+                Triple(4f..10f, 3f..6f, 20f..32f) // rekka (excecao)
+            tipo == 3 && especialRapido ->
+                Triple(6f..9f, 3f..6f, 20f..32f)
+            tipo == 3 ->
+                Triple(10f..14f, 3f..6f, 20f..32f) // pesado/projetil
+            tipo == 5 && l.def.nome == "DARKNESS" ->
+                Triple(4f..12f, 3f..6f, 24f..36f)
+            tipo == 5 && especialRapido ->
+                Triple(7f..11f, 3f..6f, 24f..36f) // baixo+especial
+            tipo == 5 ->
+                Triple(12f..16f, 3f..6f, 24f..36f)
+            tipo == 6 && l.def.nome in
+                listOf("DARKNESS", "ALEX", "NUSCAS") ->
+                Triple(6f..12f, 3f..6f, 14f..24f) // mobilidade
+            tipo == 6 && l.def.nome == "PIU" ->
+                Triple(6f..12f, 3f..6f, 20f..40f) // esforco
+            tipo == 6 ->
+                Triple(6f..12f, 3f..6f, 20f..32f) // cima+especial
+            tipo == 7 ->
+                Triple(4f..9f, 3f..6f, 17f..23f) // frente+especial (recuperacao propria: entre o recuo 12-20 e o baixo 24-36, distinta do cima de cada um)
+            else ->
+                Triple(1.5f..3f, 3f..6f, 12f..20f) // tras: recuo
+        }
+        var startupF = (l.ataqueStartup * 60f)
+            .coerceIn(faixaStartup.start, faixaStartup.endInclusive)
+        // COMBO_DIRECIONAL_2026_12_30: baixo+especial fechando
+        // o combo basico (cancel de normal que conectou) sai
+        // em ate 12f, dentro do hitstun de 13f do soco -- os
+        // lentos (Batuta 15,3f, Jao/Jhonatan 14,2f) dropavam
+        // chute->soco->baixo. So o startup do fechamento
+        // encurta; ativo e recuperacao (24-36f, punivel no
+        // whiff/block) ficam exatamente os de sempre, e do
+        // neutro o forte continua lento como desenhado.
+        if (tipo == 5 && l.cancelComboBasico)
+            startupF = min(startupF, 12f)
+        val ativoF = (l.ataqueAtivoT * 60f)
+            .coerceIn(faixaAtivo.start, faixaAtivo.endInclusive)
+        var recF = (l.ataqueRecuperacao * 60f)
+            .coerceIn(faixaRec.start, faixaRec.endInclusive)
+        // Fechamentos seguem mais puniveis que o resto da
+        // sequencia mesmo com o piso da faixa: 3o rasgo da
+        // rekka +4f e tropeco do critico do Piu +6f.
+        if (l.def.nome == "DARKNESS" && tipo in listOf(3, 5) &&
+            l.garraEtapa == 3) recF += 4f
+        if (l.def.nome == "PIU" && tipo in listOf(3, 5) &&
+            l.contadorEspecial % 4 == 0) recF += 6f
+        l.ataqueStartup = startupF / 60f
+        l.ataqueAtivoT = ativoF / 60f
+        l.ataqueRecuperacao = recF / 60f
+        l.ataqueDur = (startupF + ativoF + recF) / 60f
+        l.ataqueT = l.ataqueDur
+    }
+
+    /**
+     * Cancelamento estilo KOF: chain leve -> command normal
+     * -> especial -> super, SO na janela certa da animacao
+     * (abre no fim do startup, fecha em startup+ativo+55% da
+     * recuperacao; a cauda nunca cancela). Whiff NUNCA cancela
+     * (recuperacao inteira, punivel). No block so o command
+     * normal baixo+soco cancela, e so pra especial/forte/
+     * frente (pressao com custo e risco: especial lento pode
+     * ser interrompido ao sair do blockstun); o resto so
+     * cancela em acerto limpo (hit confirm). Soco->soco uma
+     * vez por cadeia; chute que acertou cancela em especial/
+     * forte/unico/direcional/super; especial/avanco que
+     * pegou volta pra normal/direcional (loop so com custo
+     * de energia, nunca infinito gratis). Vale igual pra
+     * jogador, CPU, attract, boneco e amigo no PvP (host),
+     * porque todos passam por aqui.
      */
     private fun podeCancelar(l: Lutador, proximoTipo: Int): Boolean {
         if (l.empurraoCD) return false // 0.48.0 CD nao cancela
-        if (!l.ataqueConectou) return false // so hit, nao block/whiff
+        if (!l.ataqueConectou) {
+            // FRAME_DATA_2026_12_30: unico cancel no block do
+            // jogo (command normal); whiff segue sem cancel.
+            val blockCancel = l.ataqueDefendido &&
+                l.ataque == 1 && l.golpeBaixo &&
+                l.garraEtapa == 0 &&
+                proximoTipo in listOf(3, 5, 7)
+            if (!blockCancel) return false
+        }
         if (l.ataque == 10) return false // 0.69.0 super nao cancela
         if (proximoTipo == 4 ||
             (proximoTipo !in 1..8 && proximoTipo != 10))
@@ -41153,6 +41507,16 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         if (decorrido < l.ataqueStartup) return false
         if (decorrido > l.ataqueStartup + l.ataqueAtivoT +
             l.ataqueRecuperacao * 0.55f) return false
+        // COMBO_DIRECIONAL_2026_12_30: teto dos cancels
+        // normal->normal (2 por cadeia). Soco->chute e
+        // chute->soco valem pros dois lados do combo basico,
+        // mas o 3o cancel de normal nao sai: depois de 3
+        // normais so fecha em especial/direcional/super (ou
+        // a recuperacao inteira, punivel). Sem isso o
+        // alternado soco/chute seria infinito no hitstun
+        // (inclusive o gancho das garras relancando o juggle).
+        if (l.ataque in 1..2 && proximoTipo in 1..2 &&
+            l.cadeiaNormalCancel >= 2) return false
         // GARRAS (0.29.0): a sequencia continua rasgo a rasgo --
         // 1o rasgo cancela em tudo (cruzado/gancho/rekka),
         // cruzado fecha no gancho ou na rekka, rekka avanca
@@ -41163,10 +41527,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             return when {
                 l.ataque == 1 && l.garraEtapa == 1 -> true
                 l.ataque == 1 ->
-                    proximoTipo in listOf(2, 3, 5, 7, 10)
+                    proximoTipo in listOf(2, 3, 5, 6, 7, 8, 10)
                 l.ataque == 2 && l.garraEtapa == 1 -> true
                 l.ataque == 2 ->
-                    proximoTipo in listOf(3, 5, 7, 10)
+                    proximoTipo in listOf(1, 3, 5, 6, 7, 8, 10)
                 (l.ataque == 3 || l.ataque == 5) &&
                     l.garraEtapa in 1..2 ->
                     proximoTipo == l.ataque ||
@@ -41176,6 +41540,12 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 else -> false
             }
         }
+        // FRAME_DATA_2026_12_30: teto da cadeia de soco. O 2o
+        // soco que acertou fecha em chute/especial/super, mas
+        // nao num 3o soco (hitstun 13f x startup ~4f era mash
+        // infinito). Garras ja sairam na sequencia de etapas.
+        if (l.ataque == 1 && proximoTipo == 1 &&
+            l.cadeiaSocoCancel >= 1) return false
         // Especial/avanco que pegou cancela em normal/direcional
         // (giro do Nuscas, rodado do Piu, avanco do Alex);
         // agarrão que projeta/derruba nao cancela (0.30.0)
@@ -41184,10 +41554,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             return proximoTipo in listOf(1, 2, 7, 8)
         if (l.ataque != 1 && l.ataque != 2) return false
         // 0.69.0 soco/garra que acertou cancela em
-        // chute/especial/super; chute que acertou em
-        // especial/super (paridade R36S)
+        // chute/especial/super. COMBO_DIRECIONAL_2026_12_30:
+        // chute que acertou tambem cancela em SOCO (combo
+        // basico chute->soco->especial direcional, igual ao
+        // soco->chute->especial), com o teto de 2 cancels
+        // normal->normal acima segurando o infinito.
         return if (l.ataque == 1) true
-            else proximoTipo in listOf(3, 5, 6, 7, 8, 10)
+            else proximoTipo in listOf(1, 3, 5, 6, 7, 8, 10)
     }
 
     /**
@@ -41734,6 +42107,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         l.ataqueAtivoT = 4f / 60f
         l.ataqueRecuperacao = 20f / 60f
         l.jaAcertou = false; l.ataqueConectou = false
+        l.ataqueDefendido = false; l.cadeiaSocoCancel = 0
+        l.cadeiaNormalCancel = 0; l.cancelComboBasico = false
         l.golpeRotulo = "Empurrão CD"
         l.golpeDerruba = true; l.golpeAgarrao = false
         l.golpeLanca = false; l.golpeTrocaLado = false
@@ -42988,6 +43363,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // defendido/escudado NAO cancela, igual KOF.
         if (atacante.ataque == tipo && !defendeu && !escudado)
             atacante.ataqueConectou = true
+        // FRAME_DATA_2026_12_30: contato defendido do golpe
+        // atual (so o command normal usa, no podeCancelar)
+        if (atacante.ataque == tipo && defendeu)
+            atacante.ataqueDefendido = true
         // 0.76.0 SUPER MULTI-HIT (paridade 3DS
         // 0.67.0): acerto LIMPO com o defensor NO
         // CHAO vira sequencia de 5 golpes. Este
@@ -43390,24 +43769,27 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         } else if (tipo == 1 || tipo == 2) {
             atacante.vx = -atacante.virado * (20f + dano * 2f)
         }
-        // REMODELACAO_FISICA_2026_12_24: tabela canonica de
-        // hitstop das 3 versoes (esta ja era a referencia):
-        // defesa 2f, soco 3f, chute 4f, especial/pesado 6f,
-        // super 8f, partes do super 3f, contra/puniu +1f,
-        // K.O. 12f (no fimDoRound). Congela lutadores E
-        // efeitos juntos (ver atualizar). Cancel canonico
-        // startup..startup+ativo+55% recuperacao (podeCancelar)
-        // e fantasma do HUD 22%/s (vidaExibida) idem.
-        hitstopT = max(hitstopT, (when {
-            defendeu || escudado -> 4
-            // 0.76.0 super: partes 1-4 hitstop curto
-            // de 3f; final e golpe unico 8f (peso do
-            // desespero)
-            tipo == 10 -> if (parteSeqSuper) 4 else 10
-            tipo == 3 || tipo == 5 || tipo == 6 ||
-                tipo == 7 || tipo == 8 -> 8
-            tipo == 2 -> 6
-            else -> 5
+        // FRAME_DATA_2026_12_30 hitstop por peso (pesquisa
+        // 60fps): leve 6-9, medio 9-12, pesado 12-16. Soco 7,
+        // chute 10, especial 13, forte (baixo) 14, unico
+        // (cima) 12, frente 12, recuo 10, super 16, partes da
+        // sequencia do super 6 (nao trava o ritmo dos 9f),
+        // Empurrao CD 12. Defendido congela menos (4/6/8).
+        // Durante o hitstop o cancel e ACEITO no buffer e
+        // executa no 1o frame depois (buffer nao anda no
+        // congelamento, ver atualizar/apertar). Hitstun tambem
+        // congela junto: o combo nao muda, so o peso na tela.
+        hitstopT = max(hitstopT, min(16, when {
+            defendeu || escudado -> when (tipo) {
+                1 -> 4; 2 -> 6; else -> 8 }
+            empurraoCdHit -> 12
+            tipo == 10 -> if (parteSeqSuper) 6 else 16
+            tipo == 5 -> 14
+            tipo == 3 -> 13
+            tipo == 6 || tipo == 7 -> 12
+            tipo == 8 -> 10
+            tipo == 2 -> 10
+            else -> 7
         } + if (contraAtaque && !defendeu) 1 else 0 +
             if (puniu && !defendeu) 1 else 0) / 60f)
         // Flash proporcional ao dano (0.23.0): defesa pisca
@@ -44989,12 +45371,12 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             }
             // 0.69.0 tipo 11 = SUPER do amigo (comando
             // lido no aparelho dele): host decide igual
-            // ao local -- buffer de 8f, cancel so no
+            // ao local -- buffer de 5f, cancel so no
             // acerto e sem 70 vira especial normal;
             // host antigo ignora o 11 sem quebrar
             if (tipo == 11) {
                 pvpBufferRemotoTipo = 10
-                pvpBufferRemotoT = 8f / 60f
+                pvpBufferRemotoT = 5f / 60f
                 continue
             }
             // 0.82.0 tipo 12/13 = ESPECIAL+TAUNT
@@ -45056,7 +45438,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     continue
                 }
                 pvpBufferRemotoTipo = tipo
-                pvpBufferRemotoT = 8f / 60f // buffer unico 8f (0.22.0)
+                pvpBufferRemotoT = 5f / 60f // buffer 5f (FRAME_DATA_2026_12_30; era 8f)
             }
         }
         val tipo = pvpBufferRemotoTipo
@@ -50661,12 +51043,41 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
      *  em baseY. alfa/silhueta so pra cutscene do final
      *  (Assombrado = mesmo sprite aprovado escurecido, igual
      *  a luta; contorno roxo fino separa do fundo). */
+    // 2026-12-30 INTRO/MENU/CENA sem tremida (padrao da
+    // virada aprovada): ultima pose desenhada por lutador
+    // nas cenas, pra troca de pose sair apagando atras
+    // (crossfade curto) em vez de pular seco de tamanho/
+    // centro a cada ciclo da festa/clip de cena.
+    private val cenaPoseAnterior = HashMap<Int, String>()
+    private val cenaPoseTempo = HashMap<Int, Float>()
+    private val cenaPoseX = HashMap<Int, Float>()
+    private val cenaPoseY = HashMap<Int, Float>()
+    private val cenaTrocaTempo = HashMap<Int, Float>()
+    private val cenaTrocaPose = HashMap<Int, String>()
+
     private fun desenharPoseIntro(c: Canvas, idx: Int,
             pose: String, cx: Float, baseY: Float,
             altura: Float, flip: Boolean,
             alfa: Float = 1f, silhueta: Boolean = false,
             escXc: Float = 1f, escYc: Float = 1f,
             rotc: Float = 0f) {
+        // Crossfade da pose anterior (so desenho): troca
+        // perto no tempo/lugar apaga em 0,12s com teto
+        // baixo atras do corpo opaco, igual a transicao
+        // da luta; salto de tela/posicao nao fantasma.
+        val poseAnt = cenaPoseAnterior[idx]
+        val tempoAnt = cenaPoseTempo[idx] ?: -10f
+        if (poseAnt != null && poseAnt != pose &&
+                tempoGlobal - tempoAnt in 0f..0.25f &&
+                kotlin.math.abs((cenaPoseX[idx] ?: cx) - cx) < 80f &&
+                kotlin.math.abs((cenaPoseY[idx] ?: baseY) - baseY) < 80f) {
+            cenaTrocaPose[idx] = poseAnt
+            cenaTrocaTempo[idx] = tempoGlobal
+        }
+        cenaPoseAnterior[idx] = pose
+        cenaPoseTempo[idx] = tempoGlobal
+        cenaPoseX[idx] = cx
+        cenaPoseY[idx] = baseY
         val bmp = obterSprite(LUTADORES[idx], 1, pose) ?: return
         // 0.223.0 mesma proporcao visual da luta/selecao
         val altVisual = altura *
@@ -50680,7 +51091,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // 0.252.0 transform do quadro do clip de cena
         // (rotacao/escala em volta dos pes, igual a luta)
         if (rotc != 0f) c.rotate(rotc)
-        if (escXc != 1f || escYc != 1f) c.scale(escXc, escYc)
+        // Tamanho estavel igual a luta: escala do quadro
+        // uniforme e limitada a +-2% (sem esticar/encolher
+        // o corpo entre quadros da cena)
+        val escUniformeCena = kotlin.math.sqrt(
+            (escXc * escYc).coerceIn(0.96f, 1.04f))
+            .coerceIn(0.98f, 1.02f)
+        if (escUniformeCena != 1f)
+            c.scale(escUniformeCena, escUniformeCena)
         // 0.51.0 reducao suave: sem pontinhos/serrilhado na
         // intro; mesma caixa e proporcao, rosto nao deforma
         p.isFilterBitmap = true
@@ -50707,6 +51125,26 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     0f, 0f, 0f, a, 0f)))
             c.drawBitmap(bmp, null, destino, p)
         } else {
+            // Pose anterior apagando atras (crossfade)
+            val poseSaindo = cenaTrocaPose[idx]
+            val dtTroca = tempoGlobal -
+                (cenaTrocaTempo[idx] ?: -10f)
+            if (poseSaindo != null && poseSaindo != pose &&
+                    dtTroca in 0f..0.12f) {
+                val bmpAnt = obterSprite(
+                    LUTADORES[idx], 1, poseSaindo)
+                if (bmpAnt != null) {
+                    val largAnt = altVisual *
+                        bmpAnt.width / bmpAnt.height
+                    val resto = 1f - dtTroca / 0.12f
+                    p.alpha = (a * 0.22f * resto * resto *
+                        255f).toInt()
+                    p.colorFilter = null
+                    c.drawBitmap(bmpAnt, null, RectF(
+                        -largAnt / 2f, -altVisual,
+                        largAnt / 2f, 0f), p)
+                }
+            }
             p.alpha = (a * 255f).toInt()
             p.colorFilter = null
             c.drawBitmap(bmp, null, destino, p)
@@ -56608,7 +57046,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
      *  passa aqui e segue como sempre). */
     /** 0.352.0 pausar limpa a entrada pendente (paridade
      *  3DS limparEntradaPendente/R36S pausaAlterna):
-     *  buffer de 8f, toque duplo do dash e leitor do
+     *  buffer de 5f, toque duplo do dash e leitor do
      *  SUPER congelavam na pausa -- apertou, pausou por
      *  minutos, voltou e o golpe/dash/super velho
      *  executava. So o aperto velho some; estado da
@@ -70212,12 +70650,30 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 // valor anterior ate o atual)
                 if (!ativoTravado) {
                     val assent = resto * resto
+                    // 2026-12-30 CAIR->LEVANTAR: ancora do
+                    // corpo deitado (dx -32) pra guarda
+                    // (dx 0) assentava so 65% = salto de
+                    // ~15px no 1o desenho do wakeup. Vindo
+                    // de cair/derrota/rolamento o assentamento
+                    // e quase total e decai suave nos 0,14s
+                    // do blend (pe/centro coerentes, sem
+                    // teleportar); so desenho, caixa e
+                    // invencibilidade de wakeup intactas.
+                    val doChao = clipAtual.nome
+                        .startsWith("levantar") &&
+                        (l.animClipAnterior.startsWith("cair") ||
+                            l.animClipAnterior
+                                .startsWith("derrota") ||
+                            l.animClipAnterior
+                                .startsWith("rolamento"))
+                    val forcaAssent = if (doChao) 0.92f
+                        else 0.65f
                     dxAnim += (l.animDxTransicao - dxAnim) *
-                        assent * 0.65f
+                        assent * forcaAssent
                     dyAnim += (l.animDyTransicao - dyAnim) *
-                        assent * 0.65f
+                        assent * forcaAssent
                     rotAnim += (l.animRotTransicao - rotAnim) *
-                        assent * 0.5f
+                        assent * if (doChao) 0.8f else 0.5f
                 }
                 l.animTransicaoT -= dtVisual.coerceIn(0f, 0.05f)
                 if (l.animTransicaoT <= 0f)
@@ -72916,7 +73372,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                         // 0.70.0 atalhos remapeaveis (padrao
                         // R1/L1): Empurrao CD converte o
                         // soco/chute no startup ou comeca
-                        // do neutro sem BAIXO (buffer 8f
+                        // do neutro sem BAIXO (buffer 5f
                         // se ocupado); Modo MAX ativa so
                         // no aperto, sem agachar. No PvP
                         // convidado manda ACT 10/9, os de
@@ -72934,7 +73390,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                                     if (j1.ocupado()) {
                                         bufferNome = "max"
                                         bufferTipo = 9
-                                        bufferT = 8f / 60f
+                                        bufferT = 5f / 60f
                                     } else atacar(j1, 9)
                                 } else if (!apertados
                                         .contains("baixo")) {
@@ -72951,7 +73407,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                                             bufferNome =
                                                 "empurrao"
                                             bufferTipo = 12
-                                            bufferT = 8f / 60f
+                                            bufferT = 5f / 60f
                                         }
                                     }
                                 }
@@ -73120,9 +73576,16 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                         // na janela de cancelamento, sem perder toque
                         val tipo = tipoAcaoAtual(nome)
                         val cancela = podeCancelar(j1, tipo)
-                        if (fase == 1 && j1.ocupado() && !cancela) {
+                        // FRAME_DATA_2026_12_30: cancel apertado
+                        // DURANTE o hitstop e aceito no buffer e
+                        // executa no 1o frame depois do
+                        // congelamento (o relogio do buffer nao
+                        // anda no hitstop, ver atualizar) -- a
+                        // pose do impacto nao troca no meio.
+                        if (fase == 1 && j1.ocupado() &&
+                            (!cancela || hitstopT > 0f)) {
                             bufferNome = nome; bufferTipo = tipo
-                            bufferT = 8f / 60f // buffer unico 8f (0.22.0)
+                            bufferT = 5f / 60f // buffer 5f (FRAME_DATA_2026_12_30; era 8f)
                         } else executarAcao(nome, forcado = cancela,
                             tipoEspecial = tipo)
                     }
