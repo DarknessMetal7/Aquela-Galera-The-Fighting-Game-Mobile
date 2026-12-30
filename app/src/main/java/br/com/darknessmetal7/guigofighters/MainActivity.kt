@@ -28338,7 +28338,7 @@ class JogoView(context: Context) : View(context) {
             // 0.161.3 save antigo com Terror (3) na
             // opcao abre como Aleatorio, sem crash
             cenarioOpcao = lerInt("op_cenario", 2) // 0.215.0
-                .coerceIn(0, 4).let {
+                .coerceIn(0, 7).let {
                     if (it == 3) 0 else it }
             hitboxTreino = lerBool("op_hitbox", false)
             bonecoTreino = lerInt("op_boneco", 0)
@@ -31728,7 +31728,9 @@ class JogoView(context: Context) : View(context) {
         // (sala com espelho/sacos/tatame, sai a cidade roxa).
         if (cenariosBmp.containsKey(cenario)) return cenariosBmp[cenario]
         val nome = when (cenario) {
-            2 -> "bar"; 3 -> "terror"; 4 -> "praca"; else -> "treino" }
+            2 -> "bar"; 3 -> "terror"; 4 -> "praca_tarde"
+            5 -> "amarelinho"; 6 -> "garage"; 7 -> "praca_noite"
+            else -> "praca_manha" }
         val bruto = try {
             context.assets.open("cenarios/$nome.png").use {
                 BitmapFactory.decodeStream(it, null,
@@ -32197,8 +32199,11 @@ class JogoView(context: Context) : View(context) {
 
     /** Nome do cenario atual (VS/canto/TalkBack). */
     private fun nomeCenario(): String = when (cenario) {
-        2 -> "USINA DO METAL"; 3 -> "CORREDOR DO TERROR"
-        4 -> "PRAÇA DA ROLDÃO"; else -> "PRÁTICA" }
+        2 -> "USINA DO METAL"; 3 -> "CHATUBA DE MESQUITA"
+        4 -> "PRAÇA DA ROLDÃO (TARDE)"
+        5 -> "BAR AMARELINHO"; 6 -> "GARAGE GRINDHOUSE"
+        7 -> "PRAÇA DA ROLDÃO (NOITE)"
+        else -> "PRAÇA DA ROLDÃO (MANHÃ)" }
 
     /**
      * Cenario da proxima luta (0.161.3, decisoes
@@ -32227,20 +32232,33 @@ class JogoView(context: Context) : View(context) {
             (sobrevivenciaAtivo &&
                 sobrevivenciaOponente == ASSOMBRADO_IDX))
             return 3
-        if (cenarioOpcao in listOf(1, 2, 4))
+        // CENARIOS_POR_PERSONAGEM_2026_12_29 (Guigo):
+        // Arcade/historia: Darkness=Usina, Mushi=Praca
+        // manha, Rafael Magrao=Praca tarde, Sombra=Chatuba,
+        // Jao Sequela=Bar Amarelinho (5), Batuta/Rodolpho=Garage (6),
+        // Gil Kurtinho=Praca da Roldao noite (7, ID novo no fim).
+        // Save antigo Pratica (1) remapeia pra Praca manha.
+        if (modo == Modo.ARCADE) {
+            val oponente = equipeCpu.firstOrNull() ?: selCpu
+            when (oponente) {
+                0 -> return 2; 1 -> return 6; 4 -> return 1
+                7 -> return 5; 9 -> return 4; 10 -> return 7
+            }
+        }
+        if (cenarioOpcao in listOf(1, 2, 4, 5, 6, 7))
             return cenarioOpcao
         if (sobrevivenciaAtivo)
             // giro Praca/Usina/Pratica por vitoria
-            return listOf(4, 2, 1)[sobrevivenciaVitorias % 3]
+            return listOf(4, 2, 1, 5, 6, 7)[sobrevivenciaVitorias % 6]
         if (modo == Modo.ARCADE &&
             arcadeTimesCpu.isNotEmpty()) {
             // doFim: 0 chefao (Terror acima), 1
             // penultima (Darkness) Praca, 2 Pratica,
             // 3 Usina, 4 Praca... sem repetir vizinho
             val doFim = arcadeTimesCpu.size - arcadeEtapa
-            return listOf(2, 4, 1)[((doFim % 3) + 3) % 3]
+            return listOf(2, 4, 1, 5, 6, 7)[((doFim % 6) + 6) % 6]
         }
-        return listOf(1, 2, 4).random() // VS/Treino sorteia
+        return listOf(1, 2, 4, 5, 6, 7).random() // VS/Treino sorteia
     }
 
     private fun comecarPartida(comVs: Boolean = false) {
@@ -44497,8 +44515,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         pvpSkinP2 = pvpSkinsP2.firstOrNull() ?: 1
         // 0.161.3 PvP so palco comum (Terror e do
         // chefao; opcao antiga 3 ja virou Aleatorio)
-        pvpCenario = if (cenarioOpcao in listOf(1, 2, 4))
-            cenarioOpcao else listOf(1, 2, 4).random()
+        pvpCenario = if (cenarioOpcao in listOf(1, 2, 4, 5, 6, 7))
+            cenarioOpcao else listOf(1, 2, 4, 5, 6, 7).random()
         pvpTempoRound = tempoRound
         pvpProntoEu = false; pvpProntoAmigo = false
         pvpEnviarStart()
@@ -44575,7 +44593,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                             ?.toIntOrNull() ?: formatoN)
                             .coerceIn(1, 3)
                         pvpCenario = (partes.getOrNull(2)
-                            ?.toIntOrNull() ?: 1).coerceIn(1, 4)
+                            ?.toIntOrNull() ?: 1).coerceIn(1, 7)
                         // 999 = tempo infinito (0.30.5), o
                         // host manda e os dois mostram infinito
                         pvpTempoRound = (partes.getOrNull(3)
@@ -45793,7 +45811,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         if (!inteiro(campos[1], 0, 4)) return false // fase
         if (!real(campos[2], -1f, 999f)) return false // timer
         if (!inteiro(campos[3], 1, 9)) return false // round
-        if (!inteiro(campos[4], 1, 4)) return false // cenario
+        if (!inteiro(campos[4], 1, 7)) return false // cenario (7=noite)
         if (!inteiro(campos[5], 0, 1)) return false // pausa
         if (!real(campos[6], -1f, 100f)) return false // tremor
         if (!inteiro(campos[7], 0, 999)) return false // combo
@@ -45925,7 +45943,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             fase = campos[1].toInt()
             timer = campos[2].toFloat()
             round = campos[3].toInt()
-            cenario = campos[4].toInt().coerceIn(1, 4)
+            cenario = campos[4].toInt().coerceIn(1, 7)
             if (!replay) pvpPausaAmigo =
                 campos[5] == "1" && !pausado
             tremer(campos[6].toFloat(), 1, 0.20f) // shake do host
@@ -48763,9 +48781,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // AUDITORIA_CENARIOS_HUD_ATTRACT_2026_12_27:
         // gira Usina/Praca/Pratica igual R36S/3DS (era
         // sempre Usina, attractUltimoCenario morto)
-        val giroDemo = listOf(2, 4, 1)
+        val giroDemo = listOf(2, 4, 1, 5, 6, 7)
         cenarioOpcao = giroDemo[
-            (giroDemo.indexOf(attractUltimoCenario) + 1) % 3]
+            (giroDemo.indexOf(attractUltimoCenario) + 1) % 6]
         attractUltimoCenario = cenarioOpcao
         comecarPartida(comVs = true)
         cenarioOpcao = opcaoCenarioSalva
@@ -53394,8 +53412,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     3 -> if (musicaLigada) "Ligada"
                         else "Desligada"
                     4 -> when (cenarioOpcao) {
-                        1 -> "Prática"; 2 -> "Usina do Metal"
-                        4 -> "Praça da Roldão"
+                        1 -> "Praça da Roldão (manhã)"; 2 -> "Usina do Metal"
+                        4 -> "Praça da Roldão (tarde)"
+                        5 -> "Bar Amarelinho"; 6 -> "Garage Grindhouse"
+                        7 -> "Praça da Roldão (noite)"
                         else -> "Aleatório" }
                     5 -> if (hitboxTreino) "Ligada"
                         else "Desligada"
@@ -72317,7 +72337,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     // 0.161.3 ciclo so dos comuns
                     // (Terror fora das opcoes)
                     "opcao4" -> cenarioOpcao = when (cenarioOpcao) {
-                        0 -> 1; 1 -> 2; 2 -> 4; else -> 0 }
+                        0 -> 1; 1 -> 2; 2 -> 4; 4 -> 5; 5 -> 6; 6 -> 7; else -> 0 }
                     "opcao5" -> hitboxTreino = !hitboxTreino
                     "opcao6" -> {
                         // 0.75.0 mesmo ciclo da pagina
