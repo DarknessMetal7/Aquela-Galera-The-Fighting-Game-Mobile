@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "so18_entrada_prep",
+  "slot_antigo": "s2_entrada",
+  "clip": "CLIP_ENTRADA_SOMBRA",
+  "quadro": 0,
+  "ressalva": "sem hit; referencia repetida s2_* no clip proprio, fumaca roxa grande nos pes"
+ },
+ {
+  "pose": "so18_entrada_volta",
+  "slot_antigo": "s2_soco",
+  "clip": "CLIP_ENTRADA_SOMBRA",
+  "quadro": 18,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_taunt_prep",
+  "slot_antigo": "s2_taunt",
+  "clip": "CLIP_TAUNT_SOMBRA",
+  "quadro": 3,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_taunt_volta",
+  "slot_antigo": "s2_soco",
+  "clip": "CLIP_TAUNT_SOMBRA",
+  "quadro": 17,
+  "ressalva": "sem hit; referencia repetida no clip proprio, volta le guarda"
+ },
+ {
+  "pose": "so18_pular_prep",
+  "slot_antigo": "s2_pular",
+  "clip": "CLIP_PULAR_SOMBRA",
+  "quadro": 0,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_pular_volta",
+  "slot_antigo": "s2_idle",
+  "clip": "CLIP_POUSO_SOMBRA",
+  "quadro": 7,
+  "ressalva": "sem hit; referencia repetida vizinho pouso declarado, le agachar"
+ },
+ {
+  "pose": "so18_apanhar_prep",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_APANHAR_SOMBRA",
+  "quadro": 2,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_apanhar_volta",
+  "slot_antigo": "s2_idle",
+  "clip": "CLIP_APANHAR_SOMBRA",
+  "quadro": 16,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_bloquear_prep",
+  "slot_antigo": "s2_defender",
+  "clip": "CLIP_BLOQUEAR_SOMBRA",
+  "quadro": 2,
+  "ressalva": "sem hit; referencia repetida no clip proprio, maos altas"
+ },
+ {
+  "pose": "so18_bloquear_volta",
+  "slot_antigo": "s2_defender",
+  "clip": "CLIP_BLOQUEAR_SOMBRA",
+  "quadro": 8,
+  "ressalva": "sem hit; referencia repetida no clip proprio, volta le guarda"
+ },
+ {
+  "pose": "so18_agachar_prep",
+  "slot_antigo": "s2_agachar",
+  "clip": "CLIP_AGACHAR_SOMBRA",
+  "quadro": 0,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_agachar_volta",
+  "slot_antigo": "s2_agachar",
+  "clip": "CLIP_AGACHAR_SOMBRA",
+  "quadro": 14,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_cair_prep",
+  "slot_antigo": "s2_cair",
+  "clip": "CLIP_CAIR_SOMBRA",
+  "quadro": 5,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_cair_volta",
+  "slot_antigo": "s2_cair",
+  "clip": "CLIP_CAIR_SOMBRA",
+  "quadro": 22,
+  "ressalva": "sem hit; referencia repetida no clip proprio, horizontal"
+ },
+ {
+  "pose": "so18_levantar_prep",
+  "slot_antigo": "s2_levantar",
+  "clip": "CLIP_LEVANTAR_SOMBRA",
+  "quadro": 6,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_levantar_volta",
+  "slot_antigo": "s2_pular2",
+  "clip": "CLIP_LEVANTAR_SOMBRA",
+  "quadro": 16,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_rolamento_prep",
+  "slot_antigo": "s2_pular2",
+  "clip": "CLIP_ROLAMENTO_SOMBRA",
+  "quadro": 4,
+  "ressalva": "sem hit; referencia repetida no clip proprio, bola sem rosto"
+ },
+ {
+  "pose": "so18_rolamento_volta",
+  "slot_antigo": "s2_levantar",
+  "clip": "CLIP_ROLAMENTO_SOMBRA",
+  "quadro": 21,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_esquiva_prep",
+  "slot_antigo": "s2_pular2",
+  "clip": "CLIP_ESQUIVA_SOMBRA",
+  "quadro": 5,
+  "ressalva": "sem hit; referencia repetida no clip proprio, le agachar/dash"
+ },
+ {
+  "pose": "so18_esquiva_volta",
+  "slot_antigo": "s2_levantar",
+  "clip": "CLIP_ESQUIVA_SOMBRA",
+  "quadro": 21,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_rec_aerea_prep",
+  "slot_antigo": "s2_cair",
+  "clip": "CLIP_REC_AEREA_SOMBRA",
+  "quadro": 2,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_rec_aerea_volta",
+  "slot_antigo": "s2_pular2",
+  "clip": "CLIP_REC_AEREA_SOMBRA",
+  "quadro": 12,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_andar_tras_prep",
+  "slot_antigo": "s2_andar",
+  "clip": "CLIP_ANDAR_TRAS_SOMBRA",
+  "quadro": 2,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so18_andar_tras_volta",
+  "slot_antigo": "s2_andar2",
+  "clip": "CLIP_ANDAR_TRAS_SOMBRA",
+  "quadro": 0,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ }
+]
