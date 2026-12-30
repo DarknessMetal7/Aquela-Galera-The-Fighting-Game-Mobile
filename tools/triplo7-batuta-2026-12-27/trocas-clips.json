@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "bt7_entrada_estalando_dedos",
+  "slot_antigo": "v_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_BATUTA",
+  "quadro": 7,
+  "ressalva": ""
+ },
+ {
+  "pose": "bt7_taunt_chamando",
+  "slot_antigo": "v_b_especial_prep_especial33",
+  "clip": "CLIP_TAUNT_BATUTA",
+  "quadro": 10,
+  "ressalva": "aponta"
+ },
+ {
+  "pose": "bt7_vitoria_punhos_ceu",
+  "slot_antigo": "v_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_BATUTA",
+  "quadro": 8,
+  "ressalva": ""
+ },
+ {
+  "pose": "bt7_tonto_bambaleia",
+  "slot_antigo": "v_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_BATUTA",
+  "quadro": 15,
+  "ressalva": "olhos espiral"
+ },
+ {
+  "pose": "bt7_derrota_ajoelha",
+  "slot_antigo": "v_b_cair_levantar67",
+  "clip": "CLIP_DERROTA_BATUTA",
+  "quadro": 7,
+  "ressalva": "ajoelha"
+ },
+ {
+  "pose": "bt7_andar_passo",
+  "slot_antigo": "v_b_andar_andar267",
+  "clip": "CLIP_ANDAR_BATUTA",
+  "quadro": 10,
+  "ressalva": ""
+ },
+ {
+  "pose": "bt7_andar_tras_passo",
+  "slot_antigo": "v_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_BATUTA",
+  "quadro": 8,
+  "ressalva": ""
+ },
+ {
+  "pose": "bt7_correr_passada",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_CORRER_BATUTA",
+  "quadro": 10,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "bt7_pular_subindo",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_PULAR_BATUTA",
+  "quadro": 7,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "bt7_rolamento_meio",
+  "slot_antigo": "v_b_idle2_agachar33",
+  "clip": "CLIP_ROLAMENTO_BATUTA",
+  "quadro": 9,
+  "ressalva": "bola"
+ },
+ {
+  "pose": "bt7_esquiva_recuo",
+  "slot_antigo": "v_b_cair_levantar67",
+  "clip": "CLIP_ESQUIVA_BATUTA",
+  "quadro": 20,
+  "ressalva": "le recuo"
+ },
+ {
+  "pose": "bt7_cair_costas",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_CAIR_BATUTA",
+  "quadro": 12,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "bt7_levantar_mao_chao",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_BATUTA",
+  "quadro": 10,
+  "ressalva": "mao no chao"
+ },
+ {
+  "pose": "bt7_rec_aerea_pouso",
+  "slot_antigo": "v_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_BATUTA",
+  "quadro": 13,
+  "ressalva": ""
+ },
+ {
+  "pose": "bt7_max_carga_aura",
+  "slot_antigo": "v_b_especial_prep_especial33",
+  "clip": "CLIP_MAX_BATUTA",
+  "quadro": 10,
+  "ressalva": "aura roxa grande"
+ },
+ {
+  "pose": "bt7_dash_frente_passo",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_DASH_FRENTE_BATUTA",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "bt7_virar_passo",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_VIRAR_BATUTA",
+  "quadro": 7,
+  "ressalva": "costas parciais"
+ },
+ {
+  "pose": "bt7_freada_poeira",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_FREDA_BATUTA",
+  "quadro": 4,
+  "ressalva": "poeira esverdeada"
+ },
+ {
+  "pose": "bt7_ombrada_prep",
+  "slot_antigo": "v_b_idle_ombrada67",
+  "clip": "CLIP_BATUTA_OMBRADA",
+  "quadro": 4,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "bt7_onda_prep_palmas",
+  "slot_antigo": "v_b_idle_idle233",
+  "clip": "CLIP_BATUTA_ONDA_GIGANTE",
+  "quadro": 1,
+  "ressalva": "palmas abertas; ativa sem hit"
+ },
+ {
+  "pose": "bt7_sismico_prep_alto",
+  "slot_antigo": "v_b_idle_idle233",
+  "clip": "CLIP_BATUTA_PUNHO_SISMICO",
+  "quadro": 1,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "bt7_chute_pesado_prep",
+  "slot_antigo": "v_b_chute_prep_chute67",
+  "clip": "CLIP_BATUTA_CHUTE_PESADO",
+  "quadro": 4,
+  "ressalva": "joelho alto; ativa sem hit"
+ },
+ {
+  "pose": "bt7_soco_pesado_prep",
+  "slot_antigo": "v_b_especial_prep_especial33",
+  "clip": "CLIP_BATUTA_SOCO_PESADO",
+  "quadro": 9,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "bt7_especial_saida",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_BATUTA_PUNHO_ESPECIAL",
+  "quadro": 12,
+  "ressalva": "energia roxa; ativa sem hit"
+ }
+]

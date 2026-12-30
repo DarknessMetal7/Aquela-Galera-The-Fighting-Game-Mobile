@@ -1,0 +1,290 @@
+[
+ {
+  "pose": "bloquear_antebracos",
+  "slot_r36s": "bloquear25_b.png",
+  "molde": [
+   147,
+   244
+  ],
+  "conteudo": [
+   147,
+   220
+  ]
+ },
+ {
+  "pose": "bloquear_agachado",
+  "slot_r36s": "bloquear2_b.png",
+  "molde": [
+   313,
+   440
+  ],
+  "conteudo": [
+   313,
+   427
+  ]
+ },
+ {
+  "pose": "agachar_mao_joelho",
+  "slot_r36s": "agachar25_b.png",
+  "molde": [
+   277,
+   360
+  ],
+  "conteudo": [
+   260,
+   360
+  ]
+ },
+ {
+  "pose": "impacto_guarda_recua",
+  "slot_r36s": "bloquear15_c.png",
+  "molde": [
+   186,
+   244
+  ],
+  "conteudo": [
+   151,
+   244
+  ]
+ },
+ {
+  "pose": "impacto_agachado_recua",
+  "slot_r36s": "bloquear25_c.png",
+  "molde": [
+   147,
+   244
+  ],
+  "conteudo": [
+   147,
+   174
+  ]
+ },
+ {
+  "pose": "apanhar_tronco",
+  "slot_r36s": "hit15_b.png",
+  "molde": [
+   287,
+   440
+  ],
+  "conteudo": [
+   287,
+   426
+  ]
+ },
+ {
+  "pose": "apanhar_aereo_caindo",
+  "slot_r36s": "hit2_b.png",
+  "molde": [
+   282,
+   440
+  ],
+  "conteudo": [
+   282,
+   214
+  ]
+ },
+ {
+  "pose": "soco_baixo_prep",
+  "slot_r36s": "soco2_b.png",
+  "molde": [
+   434,
+   440
+  ],
+  "conteudo": [
+   430,
+   440
+  ]
+ },
+ {
+  "pose": "rasteira_perna_chao",
+  "slot_r36s": "chute25_b.png",
+  "molde": [
+   435,
+   440
+  ],
+  "conteudo": [
+   435,
+   252
+  ]
+ },
+ {
+  "pose": "dash_tras_passo",
+  "slot_r36s": "dash2_c.png",
+  "molde": [
+   386,
+   300
+  ],
+  "conteudo": [
+   291,
+   300
+  ]
+ },
+ {
+  "pose": "virar_agachado_olhar",
+  "slot_r36s": "virar2_b.png",
+  "molde": [
+   263,
+   440
+  ],
+  "conteudo": [
+   263,
+   358
+  ]
+ },
+ {
+  "pose": "pouso_joelhos",
+  "slot_r36s": "cair15_b.png",
+  "molde": [
+   374,
+   300
+  ],
+  "conteudo": [
+   277,
+   300
+  ]
+ },
+ {
+  "pose": "pouso_agachado_mao_chao",
+  "slot_r36s": "cair25_b.png",
+  "molde": [
+   317,
+   300
+  ],
+  "conteudo": [
+   317,
+   265
+  ]
+ },
+ {
+  "pose": "entrar_guarda_passo",
+  "slot_r36s": "idle25_b.png",
+  "molde": [
+   298,
+   440
+  ],
+  "conteudo": [
+   298,
+   433
+  ]
+ },
+ {
+  "pose": "sair_guarda_relaxa",
+  "slot_r36s": "idle2_b.png",
+  "molde": [
+   298,
+   440
+  ],
+  "conteudo": [
+   205,
+   440
+  ]
+ },
+ {
+  "pose": "subir_guarda",
+  "slot_r36s": "levantar25_b.png",
+  "molde": [
+   188,
+   171
+  ],
+  "conteudo": [
+   126,
+   171
+  ]
+ },
+ {
+  "pose": "descer_agachando",
+  "slot_r36s": "agachar25_c.png",
+  "molde": [
+   225,
+   360
+  ],
+  "conteudo": [
+   225,
+   265
+  ]
+ },
+ {
+  "pose": "pre_pulo_agachado",
+  "slot_r36s": "agachar2_c.png",
+  "molde": [
+   247,
+   360
+  ],
+  "conteudo": [
+   247,
+   294
+  ]
+ },
+ {
+  "pose": "corrida_inicio_lanco",
+  "slot_r36s": "correr2_b.png",
+  "molde": [
+   342,
+   440
+  ],
+  "conteudo": [
+   342,
+   330
+  ]
+ },
+ {
+  "pose": "andar_inicio_passo",
+  "slot_r36s": "andar2_b.png",
+  "molde": [
+   321,
+   440
+  ],
+  "conteudo": [
+   290,
+   440
+  ]
+ },
+ {
+  "pose": "andar_fim_guarda",
+  "slot_r36s": "andar3_b.png",
+  "molde": [
+   326,
+   440
+  ],
+  "conteudo": [
+   240,
+   440
+  ]
+ },
+ {
+  "pose": "recuo_guarda_passo",
+  "slot_r36s": "bloquear2_c.png",
+  "molde": [
+   262,
+   440
+  ],
+  "conteudo": [
+   262,
+   319
+  ]
+ },
+ {
+  "pose": "agarrao_forte_prep",
+  "slot_r36s": "especial2_b.png",
+  "molde": [
+   451,
+   440
+  ],
+  "conteudo": [
+   446,
+   440
+  ]
+ },
+ {
+  "pose": "empurrao_cd_prep",
+  "slot_r36s": "especial_c.png",
+  "molde": [
+   506,
+   431
+  ],
+  "conteudo": [
+   358,
+   431
+  ]
+ }
+]

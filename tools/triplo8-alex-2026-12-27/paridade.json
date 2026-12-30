@@ -1,0 +1,314 @@
+[
+ {
+  "pose": "esquiva_recua_baixo",
+  "slot_r36s": "esquiva_b.png",
+  "molde": [
+   269,
+   300
+  ],
+  "conteudo": [
+   269,
+   257
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "tonto_cabeca_rodando",
+  "slot_r36s": "tonto_b.png",
+  "molde": [
+   323,
+   440
+  ],
+  "conteudo": [
+   291,
+   440
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "cair_rolando_chao",
+  "slot_r36s": "cair_b.png",
+  "molde": [
+   193,
+   78
+  ],
+  "conteudo": [
+   186,
+   78
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "rolamento_saida_guarda",
+  "slot_r36s": "esquiva3_b.png",
+  "molde": [
+   398,
+   340
+  ],
+  "conteudo": [
+   325,
+   340
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "andar_tras_passo_longo",
+  "slot_r36s": "andar3_b.png",
+  "molde": [
+   304,
+   440
+  ],
+  "conteudo": [
+   304,
+   358
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "taunt_rock_aceno",
+  "slot_r36s": "taunt_b.png",
+  "molde": [
+   392,
+   440
+  ],
+  "conteudo": [
+   338,
+   440
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "max_aura_subindo",
+  "slot_r36s": "especial_c.png",
+  "molde": [
+   505,
+   418
+  ],
+  "conteudo": [
+   361,
+   418
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "vitoria_bracos_abertos",
+  "slot_r36s": "vitoria_b.png",
+  "molde": [
+   391,
+   440
+  ],
+  "conteudo": [
+   360,
+   440
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "avanco_rapido_saida",
+  "slot_r36s": "dash_b.png",
+  "molde": [
+   502,
+   360
+  ],
+  "conteudo": [
+   495,
+   360
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "rasteira_saida",
+  "slot_r36s": "chute2_b.png",
+  "molde": [
+   445,
+   440
+  ],
+  "conteudo": [
+   445,
+   251
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "chute_aereo_saida",
+  "slot_r36s": "chute3_b.png",
+  "molde": [
+   442,
+   435
+  ],
+  "conteudo": [
+   442,
+   312
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "empurrao_cd_saida",
+  "slot_r36s": "especial2_b.png",
+  "molde": [
+   475,
+   440
+  ],
+  "conteudo": [
+   475,
+   398
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "sumico_curto_saida",
+  "slot_r36s": "dash2_c.png",
+  "molde": [
+   417,
+   300
+  ],
+  "conteudo": [
+   320,
+   300
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "corte_costas_saida",
+  "slot_r36s": "especial2_c.png",
+  "molde": [
+   402,
+   440
+  ],
+  "conteudo": [
+   402,
+   330
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "avanco_baixo_forte_prep",
+  "slot_r36s": "especial25_b.png",
+  "molde": [
+   796,
+   440
+  ],
+  "conteudo": [
+   513,
+   440
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "levantar_joelho_guarda",
+  "slot_r36s": "levantar_b.png",
+  "molde": [
+   240,
+   171
+  ],
+  "conteudo": [
+   147,
+   171
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "avanco_baixo_saida",
+  "slot_r36s": "dash3_c.png",
+  "molde": [
+   498,
+   360
+  ],
+  "conteudo": [
+   498,
+   228
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "sumico_costas_saida",
+  "slot_r36s": "dash4_b.png",
+  "molde": [
+   396,
+   300
+  ],
+  "conteudo": [
+   257,
+   300
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "rec_aerea_abrindo",
+  "slot_r36s": "pular_b.png",
+  "molde": [
+   230,
+   307
+  ],
+  "conteudo": [
+   230,
+   270
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "derrota_caido_lado",
+  "slot_r36s": "cair25_b.png",
+  "molde": [
+   283,
+   300
+  ],
+  "conteudo": [
+   283,
+   100
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "soco_aereo_saida",
+  "slot_r36s": "soco25_b.png",
+  "molde": [
+   411,
+   440
+  ],
+  "conteudo": [
+   411,
+   346
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "impacto_guarda_recuo",
+  "slot_r36s": "bloquear_b.png",
+  "molde": [
+   202,
+   244
+  ],
+  "conteudo": [
+   202,
+   230
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "bloquear_passo_tras",
+  "slot_r36s": "bloquear2_b.png",
+  "molde": [
+   308,
+   440
+  ],
+  "conteudo": [
+   229,
+   440
+  ],
+  "slot_3ds": null
+ },
+ {
+  "pose": "agachar_guarda_baixa",
+  "slot_r36s": "agachar_b.png",
+  "molde": [
+   159,
+   204
+  ],
+  "conteudo": [
+   149,
+   204
+  ],
+  "slot_3ds": null
+ }
+]

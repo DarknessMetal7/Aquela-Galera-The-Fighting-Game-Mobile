@@ -1,0 +1,314 @@
+[
+ {
+  "pose": "entrada_gorro",
+  "slot_3ds": null,
+  "slot_r36s": "andar25_b.png",
+  "molde_r36s": [
+   381,
+   440
+  ],
+  "conteudo_r36s": [
+   224,
+   440
+  ]
+ },
+ {
+  "pose": "taunt_chamando",
+  "slot_3ds": null,
+  "slot_r36s": "agachar2_b.png",
+  "molde_r36s": [
+   259,
+   360
+  ],
+  "conteudo_r36s": [
+   259,
+   353
+  ]
+ },
+ {
+  "pose": "vitoria_bracos_alto",
+  "slot_3ds": null,
+  "slot_r36s": "idle15_b.png",
+  "molde_r36s": [
+   389,
+   440
+  ],
+  "conteudo_r36s": [
+   285,
+   440
+  ]
+ },
+ {
+  "pose": "tonto_maos_cabeca",
+  "slot_3ds": null,
+  "slot_r36s": "hit25_b.png",
+  "molde_r36s": [
+   332,
+   440
+  ],
+  "conteudo_r36s": [
+   236,
+   440
+  ]
+ },
+ {
+  "pose": "derrota_joelhos",
+  "slot_3ds": null,
+  "slot_r36s": "agachar_b.png",
+  "molde_r36s": [
+   224,
+   204
+  ],
+  "conteudo_r36s": [
+   177,
+   204
+  ]
+ },
+ {
+  "pose": "andar_passo",
+  "slot_3ds": null,
+  "slot_r36s": "andar15_b.png",
+  "molde_r36s": [
+   266,
+   422
+  ],
+  "conteudo_r36s": [
+   266,
+   418
+  ]
+ },
+ {
+  "pose": "andar_tras_passo",
+  "slot_3ds": null,
+  "slot_r36s": "andar_b.png",
+  "molde_r36s": [
+   287,
+   422
+  ],
+  "conteudo_r36s": [
+   226,
+   422
+  ]
+ },
+ {
+  "pose": "correr_passo",
+  "slot_3ds": null,
+  "slot_r36s": "correr15_b.png",
+  "molde_r36s": [
+   340,
+   360
+  ],
+  "conteudo_r36s": [
+   340,
+   346
+  ]
+ },
+ {
+  "pose": "pular_joelhos",
+  "slot_3ds": null,
+  "slot_r36s": "pular15_b.png",
+  "molde_r36s": [
+   200,
+   307
+  ],
+  "conteudo_r36s": [
+   187,
+   307
+  ]
+ },
+ {
+  "pose": "rolamento_ombro",
+  "slot_3ds": null,
+  "slot_r36s": "esquiva2_c.png",
+  "molde_r36s": [
+   208,
+   260
+  ],
+  "conteudo_r36s": [
+   208,
+   163
+  ]
+ },
+ {
+  "pose": "esquiva_recuo",
+  "slot_3ds": null,
+  "slot_r36s": "dash2_b.png",
+  "molde_r36s": [
+   417,
+   300
+  ],
+  "conteudo_r36s": [
+   293,
+   300
+  ]
+ },
+ {
+  "pose": "cair_costas",
+  "slot_3ds": null,
+  "slot_r36s": "hit15_b.png",
+  "molde_r36s": [
+   309,
+   440
+  ],
+  "conteudo_r36s": [
+   309,
+   213
+  ]
+ },
+ {
+  "pose": "levantar_apoio",
+  "slot_3ds": null,
+  "slot_r36s": "levantar15_b.png",
+  "molde_r36s": [
+   305,
+   171
+  ],
+  "conteudo_r36s": [
+   210,
+   171
+  ]
+ },
+ {
+  "pose": "rec_aerea_giro",
+  "slot_3ds": null,
+  "slot_r36s": "pular25_b.png",
+  "molde_r36s": [
+   218,
+   380
+  ],
+  "conteudo_r36s": [
+   218,
+   221
+  ]
+ },
+ {
+  "pose": "max_carga",
+  "slot_3ds": null,
+  "slot_r36s": "bloquear15_b.png",
+  "molde_r36s": [
+   175,
+   244
+  ],
+  "conteudo_r36s": [
+   175,
+   223
+  ]
+ },
+ {
+  "pose": "dash_frente_baixo",
+  "slot_3ds": null,
+  "slot_r36s": "dash3_b.png",
+  "molde_r36s": [
+   363,
+   360
+  ],
+  "conteudo_r36s": [
+   363,
+   279
+  ]
+ },
+ {
+  "pose": "virar_passo",
+  "slot_3ds": null,
+  "slot_r36s": "soco_c.png",
+  "molde_r36s": [
+   327,
+   381
+  ],
+  "conteudo_r36s": [
+   261,
+   381
+  ]
+ },
+ {
+  "pose": "freada_derrapagem",
+  "slot_3ds": null,
+  "slot_r36s": "chute_b.png",
+  "molde_r36s": [
+   442,
+   435
+  ],
+  "conteudo_r36s": [
+   391,
+   435
+  ]
+ },
+ {
+  "pose": "rasteira_prep",
+  "slot_3ds": null,
+  "slot_r36s": "chute15_b.png",
+  "molde_r36s": [
+   577,
+   440
+  ],
+  "conteudo_r36s": [
+   530,
+   440
+  ]
+ },
+ {
+  "pose": "soco_prep",
+  "slot_3ds": null,
+  "slot_r36s": "soco_b.png",
+  "molde_r36s": [
+   327,
+   381
+  ],
+  "conteudo_r36s": [
+   264,
+   381
+  ]
+ },
+ {
+  "pose": "chute_prep",
+  "slot_3ds": null,
+  "slot_r36s": "chute25_b.png",
+  "molde_r36s": [
+   412,
+   440
+  ],
+  "conteudo_r36s": [
+   202,
+   440
+  ]
+ },
+ {
+  "pose": "empurrao_cd_prep",
+  "slot_3ds": null,
+  "slot_r36s": "soco25_b.png",
+  "molde_r36s": [
+   397,
+   440
+  ],
+  "conteudo_r36s": [
+   362,
+   440
+  ]
+ },
+ {
+  "pose": "recuo_prep",
+  "slot_3ds": null,
+  "slot_r36s": "soco2_b.png",
+  "molde_r36s": [
+   315,
+   440
+  ],
+  "conteudo_r36s": [
+   260,
+   440
+  ]
+ },
+ {
+  "pose": "forte_prep",
+  "slot_3ds": null,
+  "slot_r36s": "soco15_b.png",
+  "molde_r36s": [
+   389,
+   440
+  ],
+  "conteudo_r36s": [
+   338,
+   440
+  ]
+ }
+]
