@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "n29_soco_prep",
+  "slot_antigo": "u_vitoria",
+  "clip": "CLIP_VITORIA_NUSCAS",
+  "quadro": 7,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_VITORIA_NUSCAS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "n29_soco_volta",
+  "slot_antigo": "u_vitoria",
+  "clip": "CLIP_VITORIA_NUSCAS",
+  "quadro": 17,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_VITORIA_NUSCAS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "n29_chute_prep",
+  "slot_antigo": "u_vitoria",
+  "clip": "CLIP_VITORIA_NUSCAS",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_VITORIA_NUSCAS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "n29_chute_volta",
+  "slot_antigo": "u_vitoria",
+  "clip": "CLIP_VITORIA_NUSCAS",
+  "quadro": 16,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_VITORIA_NUSCAS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "n29_samambaia_prep",
+  "slot_antigo": "u_giro",
+  "clip": "CLIP_NUSCAS_GIRO_SAMAMBAIA_TOTAL",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n29_samambaia_volta",
+  "slot_antigo": "u_giro",
+  "clip": "CLIP_NUSCAS_GIRO_SAMAMBAIA_TOTAL",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n29_especial_prep",
+  "slot_antigo": "u_giro",
+  "clip": "CLIP_NUSCAS_GIRO_AVANCANDO",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n29_especial_volta",
+  "slot_antigo": "u_idle2",
+  "clip": "CLIP_NUSCAS_GIRO_AVANCANDO",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n29_super_prep",
+  "slot_antigo": "u_giro",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO_FORTE",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n29_super_volta",
+  "slot_antigo": "u_giro",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO_FORTE",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n29_empurrao_prep",
+  "slot_antigo": "u_defender",
+  "clip": "CLIP_NUSCAS_EMPURRAO_CD",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n29_empurrao_volta",
+  "slot_antigo": "u_defender",
+  "clip": "CLIP_NUSCAS_EMPURRAO_CD",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n29_taunt_prep",
+  "slot_antigo": "u_giro",
+  "clip": "CLIP_VITORIA_NUSCAS",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_VITORIA_NUSCAS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "n29_taunt_volta",
+  "slot_antigo": "u_giro",
+  "clip": "CLIP_VITORIA_NUSCAS",
+  "quadro": 11,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_VITORIA_NUSCAS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "n29_vitoria_prep",
+  "slot_antigo": "u_cair",
+  "clip": "CLIP_DERROTA_NUSCAS",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_NUSCAS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "n29_vitoria_volta",
+  "slot_antigo": "u_cair",
+  "clip": "CLIP_DERROTA_NUSCAS",
+  "quadro": 22,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_NUSCAS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "n29_derrota_prep",
+  "slot_antigo": "u_cair",
+  "clip": "CLIP_DERROTA_NUSCAS",
+  "quadro": 9,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n29_derrota_volta",
+  "slot_antigo": "u_cair",
+  "clip": "CLIP_DERROTA_NUSCAS",
+  "quadro": 20,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n29_bloquear_prep",
+  "slot_antigo": "u_defender",
+  "clip": "CLIP_BLOQUEAR_NUSCAS",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n29_bloquear_volta",
+  "slot_antigo": "u_defender",
+  "clip": "CLIP_BLOQUEAR_NUSCAS",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n29_tonto_prep",
+  "slot_antigo": "u_apanhar",
+  "clip": "CLIP_TONTO_NUSCAS",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n29_tonto_volta",
+  "slot_antigo": "u_apanhar",
+  "clip": "CLIP_TONTO_NUSCAS",
+  "quadro": 33,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n29_max_prep",
+  "slot_antigo": "u_cair",
+  "clip": "CLIP_DERROTA_NUSCAS",
+  "quadro": 13,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_NUSCAS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "n29_max_volta",
+  "slot_antigo": "u_cair",
+  "clip": "CLIP_DERROTA_NUSCAS",
+  "quadro": 25,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_NUSCAS declarado (clip proprio sem repetida livre)"
+ }
+]

@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "z_idle_exalando_guarda_aberta",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_IDLE_BATUTA",
+  "quadro": 1,
+  "ressalva": ""
+ },
+ {
+  "pose": "z_idle_peso_trocado",
+  "slot_antigo": "v_b_idle_idle233",
+  "clip": "CLIP_IDLE_BATUTA",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "z_dash_frente_freada",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_FREDA_BATUTA",
+  "quadro": 5,
+  "ressalva": "folha le avanco/lunge, nao freada pura"
+ },
+ {
+  "pose": "z_backdash_pouso",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_DASH_TRAS_BATUTA",
+  "quadro": 9,
+  "ressalva": "folha le agachamento em guarda; direcao so no jogo"
+ },
+ {
+  "pose": "z_agachar_descendo",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_DESCER_BATUTA",
+  "quadro": 4,
+  "ressalva": ""
+ },
+ {
+  "pose": "z_agachar_subindo",
+  "slot_antigo": "v_b_idle2_agachar33",
+  "clip": "CLIP_SUBIR_BATUTA",
+  "quadro": 4,
+  "ressalva": ""
+ },
+ {
+  "pose": "z_defender_impacto_forte",
+  "slot_antigo": "v_b_idle_defender67",
+  "clip": "CLIP_IMPACTO_GUARDA_BATUTA",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "z_defender_agachado_impacto",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_BATUTA",
+  "quadro": 7,
+  "ressalva": ""
+ },
+ {
+  "pose": "z_pular_subida_joelhos",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_PULAR_BATUTA",
+  "quadro": 4,
+  "ressalva": ""
+ },
+ {
+  "pose": "z_pular_queda",
+  "slot_antigo": "v_b_pular_pular267",
+  "clip": "CLIP_PULAR_BATUTA",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "z_pouso_joelho_mao_chao",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_POUSO_AGACHADO_BATUTA",
+  "quadro": 6,
+  "ressalva": "joelho com pele exposta na folha"
+ },
+ {
+  "pose": "z_apanhar_rosto_virando",
+  "slot_antigo": "v_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_BATUTA",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "z_apanhar_corpo_dobrando",
+  "slot_antigo": "v_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_BATUTA",
+  "quadro": 9,
+  "ressalva": ""
+ },
+ {
+  "pose": "z_cair_girando",
+  "slot_antigo": "v_b_cair_levantar67",
+  "clip": "CLIP_CAIR_BATUTA",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "z_levantar_apoiando_mao",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_BATUTA",
+  "quadro": 7,
+  "ressalva": "vizinha do rolamento_fim x_*; tronco mais baixo, mao a frente"
+ },
+ {
+  "pose": "z_soco_aereo_descendente",
+  "slot_antigo": "v_b_soco_prep_soco67",
+  "clip": "CLIP_BATUTA_SOCO_AEREO",
+  "quadro": 7,
+  "ressalva": "pose ativa em slot sem hit= (regra da leva)"
+ },
+ {
+  "pose": "z_soco_pesado_carga",
+  "slot_antigo": "v_b_idle_idle233",
+  "clip": "CLIP_BATUTA_SOCO_PESADO",
+  "quadro": 1,
+  "ressalva": "punho armado sem tatuagem visivel"
+ },
+ {
+  "pose": "z_chute_baixo_recolhendo",
+  "slot_antigo": "v_b_idle2_agachar33",
+  "clip": "CLIP_BATUTA_RASTEIRA",
+  "quadro": 15,
+  "ressalva": "perna recolhida le quase passo; pose mais fraca da leva"
+ },
+ {
+  "pose": "z_chute_aereo_joelho",
+  "slot_antigo": "v_b_chute_prep_chute67",
+  "clip": "CLIP_BATUTA_CHUTE_AEREO",
+  "quadro": 8,
+  "ressalva": "pose ativa em slot sem hit= (regra da leva)"
+ },
+ {
+  "pose": "z_ombrada_impacto_avancado",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_BATUTA_OMBRADA",
+  "quadro": 9,
+  "ressalva": "pose ativa em slot sem hit= (regra da leva)"
+ },
+ {
+  "pose": "z_super_carga_profunda",
+  "slot_antigo": "v_b_super_prep_super33",
+  "clip": "CLIP_MAX_BATUTA",
+  "quadro": 7,
+  "ressalva": ""
+ },
+ {
+  "pose": "z_super_recuperacao",
+  "slot_antigo": "v_b_super_prep_super33",
+  "clip": "CLIP_MAX_BATUTA",
+  "quadro": 18,
+  "ressalva": ""
+ },
+ {
+  "pose": "z_taunt_chamando",
+  "slot_antigo": "v_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_BATUTA",
+  "quadro": 13,
+  "ressalva": "dedos aproximados na folha"
+ },
+ {
+  "pose": "z_ko_sentado_encostado",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_BATUTA",
+  "quadro": 24,
+  "ressalva": "um braco atras do corpo na folha"
+ }
+]

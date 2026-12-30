@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "p3_andartras_passo_cruzado",
+  "slot_antigo": "p_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_PIU",
+  "quadro": 8,
+  "ressalva": ""
+ },
+ {
+  "pose": "p3_esquiva_saida_rolando",
+  "slot_antigo": "p_b_cair_levantar67",
+  "clip": "CLIP_ESQUIVA_PIU",
+  "quadro": 21,
+  "ressalva": "le guarda baixa"
+ },
+ {
+  "pose": "p3_cair_rolando_ombro",
+  "slot_antigo": "p_b_cair_levantar33",
+  "clip": "CLIP_CAIR_PIU",
+  "quadro": 14,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "p3_tonto_maos_cabeca",
+  "slot_antigo": "p_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_PIU",
+  "quadro": 19,
+  "ressalva": ""
+ },
+ {
+  "pose": "p3_vitoria_dedos_rima",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_VITORIA_PIU",
+  "quadro": 18,
+  "ressalva": "dedos em V"
+ },
+ {
+  "pose": "p3_rodado_curto_saida",
+  "slot_antigo": "p_b_correr_pular33",
+  "clip": "CLIP_PIU_RODADO_CURTO",
+  "quadro": 17,
+  "ressalva": "ativa sem hit; notas roxas"
+ },
+ {
+  "pose": "p3_levantar_joelho_apoio",
+  "slot_antigo": "p_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_PIU",
+  "quadro": 10,
+  "ressalva": ""
+ },
+ {
+  "pose": "p3_derrota_deitado_lado",
+  "slot_antigo": "p_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_PIU",
+  "quadro": 21,
+  "ressalva": ""
+ },
+ {
+  "pose": "p3_rolamento_entrada",
+  "slot_antigo": "p_b_cair_levantar67",
+  "clip": "CLIP_ROLAMENTO_PIU",
+  "quadro": 5,
+  "ressalva": "bola sem rosto"
+ },
+ {
+  "pose": "p3_recuo_passos_rapidos",
+  "slot_antigo": "p_b_idle_defender33",
+  "clip": "CLIP_PIU_RECUO_TROPECANDO",
+  "quadro": 12,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "p3_rodado_forte_saida",
+  "slot_antigo": "p_b_soco_prep_soco67",
+  "clip": "CLIP_PIU_RODADO_FORTE",
+  "quadro": 17,
+  "ressalva": "ativa sem hit; notas roxas"
+ },
+ {
+  "pose": "p3_esforco_soltando",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_ESFORCO",
+  "quadro": 16,
+  "ressalva": "ativa sem hit; faiscas"
+ },
+ {
+  "pose": "p3_max_saida_notas",
+  "slot_antigo": "p_b_taunt_idle67",
+  "clip": "CLIP_MAX_PIU",
+  "quadro": 18,
+  "ressalva": "ativa sem hit; notas grandes roxas"
+ },
+ {
+  "pose": "p3_beat_final_prep",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_PIU_BEAT_FINAL",
+  "quadro": 5,
+  "ressalva": "ativa sem hit; notas roxas"
+ },
+ {
+  "pose": "p3_rec_aerea_pouso",
+  "slot_antigo": "p_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_PIU",
+  "quadro": 13,
+  "ressalva": ""
+ },
+ {
+  "pose": "p3_correr_passada_longa",
+  "slot_antigo": "p_b_correr_pular33",
+  "clip": "CLIP_CORRER_PIU",
+  "quadro": 10,
+  "ressalva": ""
+ },
+ {
+  "pose": "p3_taunt_maos_cintura",
+  "slot_antigo": "p_b_idle_aponta33",
+  "clip": "CLIP_TAUNT_PIU",
+  "quadro": 13,
+  "ressalva": "olha pra cima"
+ },
+ {
+  "pose": "p3_entrada_giro_aponta",
+  "slot_antigo": "p_b_idle_aponta33",
+  "clip": "CLIP_ENTRADA_PIU",
+  "quadro": 13,
+  "ressalva": "aponta"
+ },
+ {
+  "pose": "p3_rasteira_retorno",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_PIU_RASTEIRA",
+  "quadro": 14,
+  "ressalva": "ativa sem hit; le agachar"
+ },
+ {
+  "pose": "p3_chute_aereo_descendo",
+  "slot_antigo": "p_b_pular_pular267",
+  "clip": "CLIP_PIU_CHUTE_AEREO",
+  "quadro": 13,
+  "ressalva": "ativa sem hit; joelho dobrado"
+ },
+ {
+  "pose": "p3_apanhar_tronco",
+  "slot_antigo": "p_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_PIU",
+  "quadro": 9,
+  "ressalva": "cordao balanca"
+ },
+ {
+  "pose": "p3_bloquear_impacto",
+  "slot_antigo": "p_b_idle_defender67",
+  "clip": "CLIP_BLOQUEAR_PIU",
+  "quadro": 6,
+  "ressalva": ""
+ },
+ {
+  "pose": "p3_empurrao_retorno",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_EMPURRAO_CD",
+  "quadro": 15,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "p3_chute_rodado_saida",
+  "slot_antigo": "p_b_chute_prep_chute33",
+  "clip": "CLIP_PIU_CHUTE_RODADO",
+  "quadro": 15,
+  "ressalva": "ativa sem hit; costas parciais"
+ }
+]

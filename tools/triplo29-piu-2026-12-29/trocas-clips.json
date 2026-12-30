@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "p29_soco_prep",
+  "slot_antigo": "p_aponta",
+  "clip": "CLIP_TAUNT_PIU",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TAUNT_PIU declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "p29_soco_volta",
+  "slot_antigo": "p_taunt",
+  "clip": "CLIP_TAUNT_PIU",
+  "quadro": 18,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TAUNT_PIU declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "p29_chute_prep",
+  "slot_antigo": "p_aponta",
+  "clip": "CLIP_TAUNT_PIU",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TAUNT_PIU declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "p29_chute_volta",
+  "slot_antigo": "p_taunt",
+  "clip": "CLIP_TAUNT_PIU",
+  "quadro": 17,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TAUNT_PIU declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "p29_rodado_prep",
+  "slot_antigo": "p_agachar",
+  "clip": "CLIP_PIU_RODADO_FORTE",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_rodado_volta",
+  "slot_antigo": "p_agachar",
+  "clip": "CLIP_PIU_RODADO_FORTE",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_especial_prep",
+  "slot_antigo": "p_correr",
+  "clip": "CLIP_PIU_RODADO_ESFORCADO",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_especial_volta",
+  "slot_antigo": "p_soco_prep",
+  "clip": "CLIP_PIU_RODADO_ESFORCADO",
+  "quadro": 18,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_super_prep",
+  "slot_antigo": "p_idle2",
+  "clip": "CLIP_PIU_BEAT_FINAL",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_super_volta",
+  "slot_antigo": "p_idle2",
+  "clip": "CLIP_PIU_BEAT_FINAL",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_empurrao_prep",
+  "slot_antigo": "p_correr",
+  "clip": "CLIP_PIU_EMPURRAO_CD",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_empurrao_volta",
+  "slot_antigo": "p_correr",
+  "clip": "CLIP_PIU_EMPURRAO_CD",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_taunt_prep",
+  "slot_antigo": "p_taunt",
+  "clip": "CLIP_TAUNT_PIU",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_taunt_volta",
+  "slot_antigo": "p_aponta",
+  "clip": "CLIP_TAUNT_PIU",
+  "quadro": 16,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_vitoria_prep",
+  "slot_antigo": "p_vitoria",
+  "clip": "CLIP_VITORIA_PIU",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_vitoria_volta",
+  "slot_antigo": "p_vitoria",
+  "clip": "CLIP_VITORIA_PIU",
+  "quadro": 21,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_derrota_prep",
+  "slot_antigo": "p_cair",
+  "clip": "CLIP_DERROTA_PIU",
+  "quadro": 9,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_derrota_volta",
+  "slot_antigo": "p_cair",
+  "clip": "CLIP_DERROTA_PIU",
+  "quadro": 25,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_bloquear_prep",
+  "slot_antigo": "p_defender",
+  "clip": "CLIP_BLOQUEAR_PIU",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_bloquear_volta",
+  "slot_antigo": "p_defender",
+  "clip": "CLIP_BLOQUEAR_PIU",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_tonto_prep",
+  "slot_antigo": "p_apanhar",
+  "clip": "CLIP_TONTO_PIU",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_tonto_volta",
+  "slot_antigo": "p_apanhar",
+  "clip": "CLIP_TONTO_PIU",
+  "quadro": 30,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_max_prep",
+  "slot_antigo": "p_aponta",
+  "clip": "CLIP_MAX_PIU",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "p29_max_volta",
+  "slot_antigo": "p_super_prep",
+  "clip": "CLIP_MAX_PIU",
+  "quadro": 17,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ }
+]

@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "n3_esquiva_entrada_baixa",
+  "slot_antigo": "u_b_pular_pular267",
+  "clip": "CLIP_ESQUIVA_NUSCAS",
+  "quadro": 4,
+  "ressalva": ""
+ },
+ {
+  "pose": "n3_esquiva_saida_guarda",
+  "slot_antigo": "u_b_pular_pular267",
+  "clip": "CLIP_ESQUIVA_NUSCAS",
+  "quadro": 22,
+  "ressalva": "le guarda agachada"
+ },
+ {
+  "pose": "n3_tonto_balanco_frente",
+  "slot_antigo": "u_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_NUSCAS",
+  "quadro": 10,
+  "ressalva": ""
+ },
+ {
+  "pose": "n3_tonto_balanco_tras",
+  "slot_antigo": "u_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_NUSCAS",
+  "quadro": 23,
+  "ressalva": ""
+ },
+ {
+  "pose": "n3_cair_impacto_costas",
+  "slot_antigo": "u_b_cair_levantar67",
+  "clip": "CLIP_CAIR_NUSCAS",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "n3_cair_quique_lado",
+  "slot_antigo": "u_b_cair_levantar33",
+  "clip": "CLIP_CAIR_NUSCAS",
+  "quadro": 20,
+  "ressalva": ""
+ },
+ {
+  "pose": "n3_rolamento_entrada_ombro",
+  "slot_antigo": "u_b_pular_pular267",
+  "clip": "CLIP_ROLAMENTO_NUSCAS",
+  "quadro": 5,
+  "ressalva": "aereo encolhido"
+ },
+ {
+  "pose": "n3_rolamento_meio_costas",
+  "slot_antigo": "u_b_cair_levantar67",
+  "clip": "CLIP_ROLAMENTO_NUSCAS",
+  "quadro": 11,
+  "ressalva": "bola de costas"
+ },
+ {
+  "pose": "n3_andartras_passo_cruzado",
+  "slot_antigo": "u_b_andar_andar267",
+  "clip": "CLIP_ANDAR_TRAS_NUSCAS",
+  "quadro": 6,
+  "ressalva": ""
+ },
+ {
+  "pose": "n3_andartras_guarda_baixa",
+  "slot_antigo": "u_b_andar_andar267",
+  "clip": "CLIP_ANDAR_TRAS_NUSCAS",
+  "quadro": 12,
+  "ressalva": ""
+ },
+ {
+  "pose": "n3_taunt_riso_mao_barriga",
+  "slot_antigo": "u_b_especial_prep_especial33",
+  "clip": "CLIP_TAUNT_NUSCAS",
+  "quadro": 8,
+  "ressalva": "sorriso largo"
+ },
+ {
+  "pose": "n3_taunt_chamando_desafia",
+  "slot_antigo": "u_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_NUSCAS",
+  "quadro": 16,
+  "ressalva": "mao aberta"
+ },
+ {
+  "pose": "n3_super_giro_prep_baixo",
+  "slot_antigo": "u_b_super_prep_super33",
+  "clip": "CLIP_MAX_NUSCAS",
+  "quadro": 6,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "n3_super_giro_extensao_folhas",
+  "slot_antigo": "u_b_super_prep_super67",
+  "clip": "CLIP_MAX_NUSCAS",
+  "quadro": 11,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "n3_vitoria_bracos_abertos",
+  "slot_antigo": "u_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_NUSCAS",
+  "quadro": 9,
+  "ressalva": ""
+ },
+ {
+  "pose": "n3_vitoria_ajoelhado_mao_chao",
+  "slot_antigo": "u_b_vitoria_idle67",
+  "clip": "CLIP_VITORIA_NUSCAS",
+  "quadro": 20,
+  "ressalva": "vizinha do levantar"
+ },
+ {
+  "pose": "n3_levantar_apoio_mao",
+  "slot_antigo": "u_b_cair_levantar67",
+  "clip": "CLIP_LEVANTAR_NUSCAS",
+  "quadro": 9,
+  "ressalva": ""
+ },
+ {
+  "pose": "n3_derrota_joelhos_cabeca_baixa",
+  "slot_antigo": "u_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_NUSCAS",
+  "quadro": 15,
+  "ressalva": ""
+ },
+ {
+  "pose": "n3_entrada_caminhando",
+  "slot_antigo": "u_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_NUSCAS",
+  "quadro": 6,
+  "ressalva": ""
+ },
+ {
+  "pose": "n3_entrada_bracos_cruzados",
+  "slot_antigo": "u_b_idle_giro67",
+  "clip": "CLIP_ENTRADA_NUSCAS",
+  "quadro": 13,
+  "ressalva": ""
+ },
+ {
+  "pose": "n3_virar_meio_perfil",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_VIRAR_NUSCAS",
+  "quadro": 4,
+  "ressalva": "costas parciais"
+ },
+ {
+  "pose": "n3_virar_completa_guarda",
+  "slot_antigo": "u_b_idle_idle233",
+  "clip": "CLIP_VIRAR_NUSCAS",
+  "quadro": 6,
+  "ressalva": ""
+ },
+ {
+  "pose": "n3_giro_recuo_meio_costas",
+  "slot_antigo": "u_b_idle_giro67",
+  "clip": "CLIP_NUSCAS_GIRO_RECUO",
+  "quadro": 10,
+  "ressalva": "ativa sem hit; costas"
+ },
+ {
+  "pose": "n3_chute_rodado_forte_prep",
+  "slot_antigo": "u_b_idle_giro67",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO_FORTE",
+  "quadro": 5,
+  "ressalva": "ativa sem hit; aereo"
+ }
+]
