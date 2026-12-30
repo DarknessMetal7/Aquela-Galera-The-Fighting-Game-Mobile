@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu21_taunt_prep",
+  "slot_antigo": "m2_taunt",
+  "clip": "CLIP_TAUNT_MUSHI",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_taunt_volta",
+  "slot_antigo": "m2_taunt",
+  "clip": "CLIP_TAUNT_MUSHI",
+  "quadro": 21,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_vitoria_prep",
+  "slot_antigo": "m2_vitoria",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_vitoria_volta",
+  "slot_antigo": "m2_vitoria",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 23,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_apanhar_aereo_prep",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_APANHAR_AEREO_MUSHI",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_apanhar_aereo_volta",
+  "slot_antigo": "m2_pular2",
+  "clip": "CLIP_APANHAR_AEREO_MUSHI",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_tonto_prep",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_tonto_volta",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 32,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_cair_prep",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_cair_volta",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 25,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_rolamento_prep",
+  "slot_antigo": "m2_pular2",
+  "clip": "CLIP_ROLAMENTO_MUSHI",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_rolamento_volta",
+  "slot_antigo": "m2_levantar",
+  "clip": "CLIP_ROLAMENTO_MUSHI",
+  "quadro": 22,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_esquiva_prep",
+  "slot_antigo": "m2_pular2",
+  "clip": "CLIP_ESQUIVA_MUSHI",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_esquiva_volta",
+  "slot_antigo": "m2_levantar",
+  "clip": "CLIP_ESQUIVA_MUSHI",
+  "quadro": 21,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_andar_tras_prep",
+  "slot_antigo": "m2_entrada",
+  "clip": "CLIP_ENTRADA_MUSHI",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_andar_tras_volta",
+  "slot_antigo": "m2_entrada",
+  "clip": "CLIP_ENTRADA_MUSHI",
+  "quadro": 17,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_impacto_guarda_prep",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_IMPACTO_GUARDA_MUSHI",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_impacto_guarda_volta",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_IMPACTO_GUARDA_MUSHI",
+  "quadro": 9,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_impacto_guarda_agachado_prep",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_MUSHI",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_impacto_guarda_agachado_volta",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_MUSHI",
+  "quadro": 10,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_derrota_prep",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_derrota_volta",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 23,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_sair_guarda_prep",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_SAIR_GUARDA_MUSHI",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu21_sair_guarda_volta",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_SAIR_GUARDA_MUSHI",
+  "quadro": 6,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ }
+]

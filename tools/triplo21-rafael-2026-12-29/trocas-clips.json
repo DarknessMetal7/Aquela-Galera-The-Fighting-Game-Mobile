@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "rf21_taunt_prep",
+  "slot_antigo": "r2_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_RAFAEL",
+  "quadro": 1,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_taunt_volta",
+  "slot_antigo": "r2_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_RAFAEL",
+  "quadro": 13,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_vitoria_prep",
+  "slot_antigo": "r2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_RAFAEL",
+  "quadro": 1,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_vitoria_volta",
+  "slot_antigo": "r2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_RAFAEL",
+  "quadro": 18,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_apanhar_aereo_prep",
+  "slot_antigo": "r2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_TRAS_RAFAEL",
+  "quadro": 1,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_apanhar_aereo_volta",
+  "slot_antigo": "r2_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_RAFAEL",
+  "quadro": 12,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_tonto_prep",
+  "slot_antigo": "r2_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_RAFAEL",
+  "quadro": 0,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_tonto_volta",
+  "slot_antigo": "r2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_RAFAEL",
+  "quadro": 14,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_cair_prep",
+  "slot_antigo": "r2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_RAFAEL",
+  "quadro": 7,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_cair_volta",
+  "slot_antigo": "r2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_RAFAEL",
+  "quadro": 10,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_rolamento_prep",
+  "slot_antigo": "r2_b_pular_pular267",
+  "clip": "CLIP_ROLAMENTO_RAFAEL",
+  "quadro": 0,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_rolamento_volta",
+  "slot_antigo": "r2_b_idle2_agachar33",
+  "clip": "CLIP_ROLAMENTO_RAFAEL",
+  "quadro": 8,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_esquiva_prep",
+  "slot_antigo": "r2_b_cair_levantar67",
+  "clip": "CLIP_ESQUIVA_RAFAEL",
+  "quadro": 11,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_esquiva_volta",
+  "slot_antigo": "r2_b_idle2_agachar33",
+  "clip": "CLIP_ESQUIVA_RAFAEL",
+  "quadro": 16,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_andar_tras_prep",
+  "slot_antigo": "r2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_RAFAEL",
+  "quadro": 9,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_andar_tras_volta",
+  "slot_antigo": "r2_b_pular_pular267",
+  "clip": "CLIP_ESQUIVA_RAFAEL",
+  "quadro": 14,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_impacto_guarda_prep",
+  "slot_antigo": "r2_b_idle_defender67",
+  "clip": "CLIP_IMPACTO_GUARDA_RAFAEL",
+  "quadro": 12,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_impacto_guarda_volta",
+  "slot_antigo": "r2_b_idle_idle267",
+  "clip": "CLIP_ENTRADA_RAFAEL",
+  "quadro": 21,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_impacto_guarda_agachado_prep",
+  "slot_antigo": "r2_b_idle2_agachar67",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_RAFAEL",
+  "quadro": 1,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_impacto_guarda_agachado_volta",
+  "slot_antigo": "r2_b_idle2_agachar67",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_RAFAEL",
+  "quadro": 10,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_derrota_prep",
+  "slot_antigo": "r2_b_apanhar_idle33",
+  "clip": "CLIP_DERROTA_RAFAEL",
+  "quadro": 1,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_derrota_volta",
+  "slot_antigo": "r2_b_cair_levantar67",
+  "clip": "CLIP_DERROTA_RAFAEL",
+  "quadro": 11,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_sair_guarda_prep",
+  "slot_antigo": "r2_b_idle_defender67",
+  "clip": "CLIP_SAIR_GUARDA_RAFAEL",
+  "quadro": 2,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "rf21_sair_guarda_volta",
+  "slot_antigo": "r2_b_idle_idle233",
+  "clip": "CLIP_SAIR_GUARDA_RAFAEL",
+  "quadro": 5,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ }
+]
