@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "a14_soco_prep",
+  "slot_antigo": "a_b_soco_prep_soco33",
+  "clip": "CLIP_ALEX_SOCO_PRECISO",
+  "quadro": 1,
+  "ressalva": "preparacao le soco ativo sem hit"
+ },
+ {
+  "pose": "a14_soco_volta",
+  "slot_antigo": "a_b_soco_prep_soco67",
+  "clip": "CLIP_ALEX_SOCO_PRECISO",
+  "quadro": 11,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a14_soco_baixo_prep",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_ALEX_SOCO_BAIXO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a14_soco_baixo_volta",
+  "slot_antigo": "a_b_idle2_agachar33",
+  "clip": "CLIP_ALEX_SOCO_BAIXO",
+  "quadro": 9,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "a14_chute_pesado_prep",
+  "slot_antigo": "a_b_chute_prep_chute33",
+  "clip": "CLIP_ALEX_CHUTE_BAIXO",
+  "quadro": 3,
+  "ressalva": "preparacao joelho erguido ativa sem hit"
+ },
+ {
+  "pose": "a14_chute_pesado_volta",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ALEX_CHUTE_BAIXO",
+  "quadro": 16,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a14_rasteira_prep",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_ALEX_RASTEIRA",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a14_rasteira_volta",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_ALEX_RASTEIRA",
+  "quadro": 14,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a14_avanco_prep",
+  "slot_antigo": "a_b_entrada_idle67",
+  "clip": "CLIP_ALEX_AVANCO_RAPIDO",
+  "quadro": 1,
+  "ressalva": "preparacao le avanco ativo sem hit"
+ },
+ {
+  "pose": "a14_avanco_volta",
+  "slot_antigo": "a_b_idle_corte_costas33",
+  "clip": "CLIP_ALEX_AVANCO_RAPIDO",
+  "quadro": 12,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a14_agarrao_prep",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_ALEX_AVANCO_BAIXO",
+  "quadro": 3,
+  "ressalva": "agarrao vizinho avanco baixo declarado ativa sem hit"
+ },
+ {
+  "pose": "a14_agarrao_volta",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_ALEX_AVANCO_BAIXO",
+  "quadro": 19,
+  "ressalva": "agarrao vizinho volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a14_especial_prep",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ALEX_SUMICO_COSTAS",
+  "quadro": 2,
+  "ressalva": "preparacao pos-imagens azuis grandes ativa sem hit"
+ },
+ {
+  "pose": "a14_especial_volta",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ALEX_CORTE_COSTAS",
+  "quadro": 2,
+  "ressalva": "volta pos-imagens azuis ativa sem hit"
+ },
+ {
+  "pose": "a14_max_prep",
+  "slot_antigo": "a_b_super_prep_super33",
+  "clip": "CLIP_MAX_ALEX",
+  "quadro": 4,
+  "ressalva": "preparacao aura azul pes ativa sem hit"
+ },
+ {
+  "pose": "a14_max_volta",
+  "slot_antigo": "a_b_super_prep_super67",
+  "clip": "CLIP_MAX_ALEX",
+  "quadro": 18,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a14_empurrao_prep",
+  "slot_antigo": "a_b_soco_prep_soco67",
+  "clip": "CLIP_ALEX_EMPURRAO_CD",
+  "quadro": 4,
+  "ressalva": "preparacao palmas atras ativa sem hit"
+ },
+ {
+  "pose": "a14_empurrao_volta",
+  "slot_antigo": "a_b_correr_pular33",
+  "clip": "CLIP_ALEX_EMPURRAO_CD",
+  "quadro": 5,
+  "ressalva": "volta le empurrao ativo sem hit"
+ },
+ {
+  "pose": "a14_aereo_prep",
+  "slot_antigo": "a_b_correr_pular67",
+  "clip": "CLIP_ALEX_CHUTE_AEREO",
+  "quadro": 2,
+  "ressalva": "preparacao aerea ativa sem hit"
+ },
+ {
+  "pose": "a14_aereo_volta",
+  "slot_antigo": "a_b_correr_pular33",
+  "clip": "CLIP_ALEX_CHUTE_AEREO",
+  "quadro": 12,
+  "ressalva": "volta descendo ativa sem hit"
+ },
+ {
+  "pose": "a14_recuo_prep",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_ALEX_SUMICO_CURTO",
+  "quadro": 2,
+  "ressalva": "preparacao rastro azul ativa sem hit"
+ },
+ {
+  "pose": "a14_recuo_volta",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ALEX_SUMICO_CURTO",
+  "quadro": 19,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a14_ombro_prep",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ALEX_AVANCO_BAIXO_FORTE",
+  "quadro": 3,
+  "ressalva": "ombro vizinho avanco baixo forte le dash ativa sem hit"
+ },
+ {
+  "pose": "a14_ombro_volta",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ALEX_AVANCO_BAIXO_FORTE",
+  "quadro": 18,
+  "ressalva": "ombro vizinho volta le guarda ativa sem hit"
+ }
+]

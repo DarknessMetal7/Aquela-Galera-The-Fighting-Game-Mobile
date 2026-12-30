@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "rf13_andar_prep",
+  "slot_antigo": "r2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_RAFAEL",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_andar_volta",
+  "slot_antigo": "r2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_RAFAEL",
+  "quadro": 15,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_correr_prep",
+  "slot_antigo": "r2_b_correr_pular67",
+  "clip": "CLIP_CORRER_RAFAEL",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_correr_volta",
+  "slot_antigo": "r2_b_correr_pular33",
+  "clip": "CLIP_CORRER_RAFAEL",
+  "quadro": 15,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_pular_prep",
+  "slot_antigo": "r2_b_correr_pular67",
+  "clip": "CLIP_PULAR_RAFAEL",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_pouso_prep",
+  "slot_antigo": "r2_b_pular_pular267",
+  "clip": "CLIP_POUSO_ANDAR_RAFAEL",
+  "quadro": 2,
+  "ressalva": "sem hit; pouso sem slot blend livre, vizinho pouso_andar declarado"
+ },
+ {
+  "pose": "rf13_agachar_prep",
+  "slot_antigo": "r2_b_idle2_agachar33",
+  "clip": "CLIP_AGACHAR_RAFAEL",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_agachar_volta",
+  "slot_antigo": "r2_b_idle2_agachar67",
+  "clip": "CLIP_VIRAR_AGACHADO_RAFAEL",
+  "quadro": 6,
+  "ressalva": "sem hit; vizinho virar_agachado declarado"
+ },
+ {
+  "pose": "rf13_defender_prep",
+  "slot_antigo": "r2_b_idle_defender67",
+  "clip": "CLIP_BLOQUEAR_RAFAEL",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_defender_volta",
+  "slot_antigo": "r2_b_idle_defender67",
+  "clip": "CLIP_VIRAR_DEFESA_RAFAEL",
+  "quadro": 7,
+  "ressalva": "sem hit; vizinho virar_defesa declarado"
+ },
+ {
+  "pose": "rf13_dash_frente_prep",
+  "slot_antigo": "r2_b_correr_pular33",
+  "clip": "CLIP_CORRIDA_INICIO_RAFAEL",
+  "quadro": 6,
+  "ressalva": "sem hit; dash_frente/freda sem slot blend livre, vizinho corrida_inicio declarado"
+ },
+ {
+  "pose": "rf13_dash_tras_prep",
+  "slot_antigo": "r2_b_idle_idle267",
+  "clip": "CLIP_DASH_TRAS_RAFAEL",
+  "quadro": 0,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_apanhar_prep",
+  "slot_antigo": "r2_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_RAFAEL",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_apanhar_volta",
+  "slot_antigo": "r2_b_pular_pular267",
+  "clip": "CLIP_APANHAR_AEREO_RAFAEL",
+  "quadro": 14,
+  "ressalva": "sem hit; vizinho apanhar_aereo declarado"
+ },
+ {
+  "pose": "rf13_cair_prep",
+  "slot_antigo": "r2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_RAFAEL",
+  "quadro": 4,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_levantar_prep",
+  "slot_antigo": "r2_b_cair_levantar67",
+  "clip": "CLIP_LEVANTAR_RAFAEL",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_esquiva_prep",
+  "slot_antigo": "r2_b_pular_pular233",
+  "clip": "CLIP_ESQUIVA_RAFAEL",
+  "quadro": 4,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_esquiva_volta",
+  "slot_antigo": "r2_b_idle_idle233",
+  "clip": "CLIP_ESQUIVA_RAFAEL",
+  "quadro": 24,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_taunt_prep",
+  "slot_antigo": "r2_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_RAFAEL",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_taunt_volta",
+  "slot_antigo": "r2_b_idle_idle267",
+  "clip": "CLIP_TAUNT_RAFAEL",
+  "quadro": 21,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_vitoria_prep",
+  "slot_antigo": "r2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_RAFAEL",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_vitoria_volta",
+  "slot_antigo": "r2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_RAFAEL",
+  "quadro": 22,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_entrada_prep",
+  "slot_antigo": "r2_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_RAFAEL",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "rf13_guarda_prep",
+  "slot_antigo": "r2_b_idle_defender67",
+  "clip": "CLIP_IMPACTO_GUARDA_RAFAEL",
+  "quadro": 1,
+  "ressalva": "sem hit; entrar_guarda sem slot blend livre, vizinho impacto_guarda declarado"
+ }
+]

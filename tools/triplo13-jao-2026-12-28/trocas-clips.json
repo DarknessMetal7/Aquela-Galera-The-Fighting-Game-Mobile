@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "j13_andar_prep",
+  "slot_antigo": "j2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_JAO",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_andar_volta",
+  "slot_antigo": "j2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_JAO",
+  "quadro": 16,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_correr_prep",
+  "slot_antigo": "j2_b_correr_pular67",
+  "clip": "CLIP_CORRER_JAO",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_correr_volta",
+  "slot_antigo": "j2_b_correr_pular33",
+  "clip": "CLIP_CORRER_JAO",
+  "quadro": 16,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_pular_prep",
+  "slot_antigo": "j2_b_correr_pular67",
+  "clip": "CLIP_PULAR_JAO",
+  "quadro": 4,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_pouso_prep",
+  "slot_antigo": "j2_b_pular_pular267",
+  "clip": "CLIP_POUSO_ANDAR_JAO",
+  "quadro": 2,
+  "ressalva": "sem hit; pouso sem slot blend livre, vizinho pouso_andar declarado"
+ },
+ {
+  "pose": "j13_agachar_prep",
+  "slot_antigo": "j2_b_idle2_agachar33",
+  "clip": "CLIP_AGACHAR_JAO",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_agachar_volta",
+  "slot_antigo": "j2_b_idle2_agachar67",
+  "clip": "CLIP_VIRAR_AGACHADO_JAO",
+  "quadro": 6,
+  "ressalva": "sem hit; vizinho virar_agachado declarado"
+ },
+ {
+  "pose": "j13_defender_prep",
+  "slot_antigo": "j2_b_idle_defender67",
+  "clip": "CLIP_BLOQUEAR_JAO",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_defender_volta",
+  "slot_antigo": "j2_b_idle_defender67",
+  "clip": "CLIP_VIRAR_DEFESA_JAO",
+  "quadro": 7,
+  "ressalva": "sem hit; vizinho virar_defesa declarado"
+ },
+ {
+  "pose": "j13_dash_frente_prep",
+  "slot_antigo": "j2_b_idle_idle267",
+  "clip": "CLIP_ANDAR_INICIO_JAO",
+  "quadro": 2,
+  "ressalva": "sem hit; dash_frente/corrida_inicio/freda sem slot blend livre, vizinho andar_inicio declarado"
+ },
+ {
+  "pose": "j13_dash_tras_prep",
+  "slot_antigo": "j2_b_idle2_agachar67",
+  "clip": "CLIP_DASH_TRAS_JAO",
+  "quadro": 10,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_apanhar_prep",
+  "slot_antigo": "j2_b_apanhar_idle67",
+  "clip": "CLIP_APANHAR_JAO",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_apanhar_volta",
+  "slot_antigo": "j2_b_pular_pular267",
+  "clip": "CLIP_APANHAR_AEREO_JAO",
+  "quadro": 14,
+  "ressalva": "sem hit; vizinho apanhar_aereo declarado"
+ },
+ {
+  "pose": "j13_cair_prep",
+  "slot_antigo": "j2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_JAO",
+  "quadro": 4,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_levantar_prep",
+  "slot_antigo": "j2_b_cair_levantar67",
+  "clip": "CLIP_LEVANTAR_JAO",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_esquiva_prep",
+  "slot_antigo": "j2_b_pular_pular233",
+  "clip": "CLIP_ESQUIVA_JAO",
+  "quadro": 4,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_esquiva_volta",
+  "slot_antigo": "j2_b_idle_idle233",
+  "clip": "CLIP_ESQUIVA_JAO",
+  "quadro": 24,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_taunt_prep",
+  "slot_antigo": "j2_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_JAO",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_taunt_volta",
+  "slot_antigo": "j2_b_idle_idle267",
+  "clip": "CLIP_TAUNT_JAO",
+  "quadro": 21,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_vitoria_prep",
+  "slot_antigo": "j2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_JAO",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_vitoria_volta",
+  "slot_antigo": "j2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_JAO",
+  "quadro": 22,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_entrada_prep",
+  "slot_antigo": "j2_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_JAO",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "j13_guarda_prep",
+  "slot_antigo": "j2_b_idle_defender67",
+  "clip": "CLIP_IMPACTO_GUARDA_JAO",
+  "quadro": 1,
+  "ressalva": "sem hit; entrar_guarda sem slot blend livre, vizinho impacto_guarda declarado"
+ }
+]

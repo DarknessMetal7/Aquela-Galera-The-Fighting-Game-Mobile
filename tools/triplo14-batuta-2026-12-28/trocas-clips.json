@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "bt14_soco_prep",
+  "slot_antigo": "v_b_idle_defender33",
+  "clip": "CLIP_BATUTA_EMPURRAO_CD",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_soco_volta",
+  "slot_antigo": "v_b_idle_defender33",
+  "clip": "CLIP_BATUTA_EMPURRAO_CD",
+  "quadro": 12,
+  "ressalva": "sem hit; vizinho se esgotado"
+ },
+ {
+  "pose": "bt14_soco_baixo_prep",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_BATUTA_SOCO_BAIXO",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_soco_baixo_volta",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_BATUTA_SOCO_BAIXO",
+  "quadro": 13,
+  "ressalva": "sem hit; vizinho se esgotado"
+ },
+ {
+  "pose": "bt14_chute_prep",
+  "slot_antigo": "v_b_chute_prep_chute33",
+  "clip": "CLIP_BATUTA_CHUTE_PESADO",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_chute_volta",
+  "slot_antigo": "v_b_chute_prep_chute67",
+  "clip": "CLIP_BATUTA_CHUTE_PESADO",
+  "quadro": 16,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_rasteira_prep",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_BATUTA_RASTEIRA",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_rasteira_volta",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_BATUTA_RASTEIRA",
+  "quadro": 14,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_ombrada_prep",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_DASH_FRENTE_BATUTA",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_ombrada_volta",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_DASH_FRENTE_BATUTA",
+  "quadro": 6,
+  "ressalva": "sem hit; vizinho se esgotado"
+ },
+ {
+  "pose": "bt14_agarrao_prep",
+  "slot_antigo": "v_b_idle2_agachar33",
+  "clip": "CLIP_BATUTA_AGARRAO_FORTE",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_agarrao_volta",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_BATUTA_AGARRAO_FORTE",
+  "quadro": 9,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_sismico_prep",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_BATUTA_PUNHO_SISMICO",
+  "quadro": 14,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_sismico_volta",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_BATUTA_AGARRAO_FORTE",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_sismico_forte_prep",
+  "slot_antigo": "v_b_especial_prep_especial33",
+  "clip": "CLIP_BATUTA_PUNHO_SISMICO_FORTE",
+  "quadro": 5,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_sismico_forte_volta",
+  "slot_antigo": "v_b_soco_prep_soco67",
+  "clip": "CLIP_BATUTA_RECUO_GUARDA",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_especial_prep",
+  "slot_antigo": "v_b_idle_idle233",
+  "clip": "CLIP_BATUTA_PUNHO_ESPECIAL",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_especial_volta",
+  "slot_antigo": "v_b_super_prep_super33",
+  "clip": "CLIP_MAX_BATUTA",
+  "quadro": 21,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_onda_prep",
+  "slot_antigo": "v_b_idle_defender67",
+  "clip": "CLIP_BATUTA_EMPURRAO_CD",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_onda_volta",
+  "slot_antigo": "v_b_idle_defender67",
+  "clip": "CLIP_BATUTA_EMPURRAO_CD",
+  "quadro": 5,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_max_prep",
+  "slot_antigo": "v_b_especial_prep_especial67",
+  "clip": "CLIP_MAX_BATUTA",
+  "quadro": 4,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_recuo_prep",
+  "slot_antigo": "v_b_soco_prep_soco33",
+  "clip": "CLIP_BATUTA_RECUO_GUARDA",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_aereo_prep",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_BATUTA_SOCO_AEREO",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "bt14_aereo_volta",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_BATUTA_CHUTE_AEREO",
+  "quadro": 16,
+  "ressalva": "sem hit"
+ }
+]

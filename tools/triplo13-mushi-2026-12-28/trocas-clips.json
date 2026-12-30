@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu13_andar_prep",
+  "slot_antigo": "m2_b_andar_andar233",
+  "clip": "CLIP_ANDAR_MUSHI",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_andar_volta",
+  "slot_antigo": "m2_b_idle_idle267",
+  "clip": "CLIP_ANDAR_FIM_MUSHI",
+  "quadro": 5,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_correr_prep",
+  "slot_antigo": "m2_b_correr_pular33",
+  "clip": "CLIP_CORRER_MUSHI",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_correr_volta",
+  "slot_antigo": "m2_b_correr_pular67",
+  "clip": "CLIP_CORRER_MUSHI",
+  "quadro": 14,
+  "ressalva": "sem hit; freada/inicio sem slot blend livre, vizinho correr declarado"
+ },
+ {
+  "pose": "mu13_pular_prep",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_REC_AEREA_MUSHI",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_pouso_prep",
+  "slot_antigo": "m2_b_idle2_agachar67",
+  "clip": "CLIP_POUSO_MUSHI",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_agachar_prep",
+  "slot_antigo": "m2_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_MUSHI",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_agachar_volta",
+  "slot_antigo": "m2_b_idle_idle267",
+  "clip": "CLIP_SUBIR_MUSHI",
+  "quadro": 6,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_defender_prep",
+  "slot_antigo": "m2_b_idle_defender33",
+  "clip": "CLIP_IMPACTO_GUARDA_MUSHI",
+  "quadro": 12,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_defender_volta",
+  "slot_antigo": "m2_b_idle_defender67",
+  "clip": "CLIP_VIRAR_DEFESA_MUSHI",
+  "quadro": 6,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_dash_frente_prep",
+  "slot_antigo": "m2_b_correr_pular33",
+  "clip": "CLIP_CORRER_MUSHI",
+  "quadro": 13,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_dash_tras_prep",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_DASH_TRAS_MUSHI",
+  "quadro": 11,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_apanhar_prep",
+  "slot_antigo": "m2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 6,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_apanhar_volta",
+  "slot_antigo": "m2_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 31,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_cair_prep",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 4,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_levantar_prep",
+  "slot_antigo": "m2_b_cair_levantar67",
+  "clip": "CLIP_LEVANTAR_MUSHI",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_esquiva_prep",
+  "slot_antigo": "m2_b_pular_pular267",
+  "clip": "CLIP_ESQUIVA_MUSHI",
+  "quadro": 4,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_esquiva_volta",
+  "slot_antigo": "m2_b_idle_idle267",
+  "clip": "CLIP_ESQUIVA_MUSHI",
+  "quadro": 24,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_taunt_prep",
+  "slot_antigo": "m2_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_MUSHI",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_taunt_volta",
+  "slot_antigo": "m2_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_MUSHI",
+  "quadro": 19,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_vitoria_prep",
+  "slot_antigo": "m2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 4,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_vitoria_volta",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 24,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_entrada_prep",
+  "slot_antigo": "m2_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_MUSHI",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu13_guarda_prep",
+  "slot_antigo": "m2_b_idle_defender33",
+  "clip": "CLIP_ENTRAR_GUARDA_MUSHI",
+  "quadro": 6,
+  "ressalva": "sem hit"
+ }
+]

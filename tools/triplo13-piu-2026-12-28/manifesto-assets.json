@@ -1,0 +1,490 @@
+{
+ "data": "2026-12-28",
+ "canvas_h": 520,
+ "fator_pose_p13": 1.1818,
+ "referencia_conteudo_px": 435,
+ "lutador": "piu",
+ "pasta": "piu",
+ "poses": [
+  {
+   "pose": "andar_prep",
+   "folha": "folha1-andar-correr-pular.webp",
+   "referencia_escala": "andar_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/piu/skin1/p13_andar_prep.png",
+   "crua": [
+    257,
+    375
+   ],
+   "conteudo": [
+    298,
+    435
+   ],
+   "canvas": [
+    298,
+    520
+   ]
+  },
+  {
+   "pose": "andar_volta",
+   "folha": "folha1-andar-correr-pular.webp",
+   "referencia_escala": "andar_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/piu/skin1/p13_andar_volta.png",
+   "crua": [
+    254,
+    374
+   ],
+   "conteudo": [
+    295,
+    434
+   ],
+   "canvas": [
+    295,
+    520
+   ]
+  },
+  {
+   "pose": "correr_prep",
+   "folha": "folha1-andar-correr-pular.webp",
+   "referencia_escala": "andar_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/piu/skin1/p13_correr_prep.png",
+   "crua": [
+    297,
+    348
+   ],
+   "conteudo": [
+    345,
+    404
+   ],
+   "canvas": [
+    345,
+    520
+   ]
+  },
+  {
+   "pose": "correr_volta",
+   "folha": "folha1-andar-correr-pular.webp",
+   "referencia_escala": "andar_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/piu/skin1/p13_correr_volta.png",
+   "crua": [
+    278,
+    345
+   ],
+   "conteudo": [
+    322,
+    400
+   ],
+   "canvas": [
+    322,
+    520
+   ]
+  },
+  {
+   "pose": "pular_prep",
+   "folha": "folha1-andar-correr-pular.webp",
+   "referencia_escala": "andar_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/piu/skin1/p13_pular_prep.png",
+   "crua": [
+    232,
+    303
+   ],
+   "conteudo": [
+    269,
+    351
+   ],
+   "canvas": [
+    269,
+    520
+   ]
+  },
+  {
+   "pose": "pouso_prep",
+   "folha": "folha1-andar-correr-pular.webp",
+   "referencia_escala": "andar_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/piu/skin1/p13_pouso_prep.png",
+   "crua": [
+    288,
+    333
+   ],
+   "conteudo": [
+    334,
+    386
+   ],
+   "canvas": [
+    334,
+    520
+   ]
+  },
+  {
+   "pose": "agachar_prep",
+   "folha": "folha2-agachar-defender-dash.webp",
+   "referencia_escala": "defender_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.1328,
+   "arquivo": "sprites/piu/skin1/p13_agachar_prep.png",
+   "crua": [
+    269,
+    295
+   ],
+   "conteudo": [
+    305,
+    334
+   ],
+   "canvas": [
+    305,
+    520
+   ]
+  },
+  {
+   "pose": "agachar_volta",
+   "folha": "folha2-agachar-defender-dash.webp",
+   "referencia_escala": "defender_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.1328,
+   "arquivo": "sprites/piu/skin1/p13_agachar_volta.png",
+   "crua": [
+    266,
+    362
+   ],
+   "conteudo": [
+    301,
+    410
+   ],
+   "canvas": [
+    301,
+    520
+   ]
+  },
+  {
+   "pose": "defender_prep",
+   "folha": "folha2-agachar-defender-dash.webp",
+   "referencia_escala": "defender_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.1328,
+   "arquivo": "sprites/piu/skin1/p13_defender_prep.png",
+   "crua": [
+    227,
+    384
+   ],
+   "conteudo": [
+    257,
+    435
+   ],
+   "canvas": [
+    257,
+    520
+   ]
+  },
+  {
+   "pose": "defender_volta",
+   "folha": "folha2-agachar-defender-dash.webp",
+   "referencia_escala": "defender_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.1328,
+   "arquivo": "sprites/piu/skin1/p13_defender_volta.png",
+   "crua": [
+    233,
+    386
+   ],
+   "conteudo": [
+    264,
+    437
+   ],
+   "canvas": [
+    264,
+    520
+   ]
+  },
+  {
+   "pose": "dash_frente_prep",
+   "folha": "folha2-agachar-defender-dash.webp",
+   "referencia_escala": "defender_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.1328,
+   "arquivo": "sprites/piu/skin1/p13_dash_frente_prep.png",
+   "crua": [
+    414,
+    299
+   ],
+   "conteudo": [
+    469,
+    339
+   ],
+   "canvas": [
+    469,
+    520
+   ]
+  },
+  {
+   "pose": "dash_tras_prep",
+   "folha": "folha2-agachar-defender-dash.webp",
+   "referencia_escala": "defender_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.1328,
+   "arquivo": "sprites/piu/skin1/p13_dash_tras_prep.png",
+   "crua": [
+    334,
+    348
+   ],
+   "conteudo": [
+    378,
+    394
+   ],
+   "canvas": [
+    378,
+    520
+   ]
+  },
+  {
+   "pose": "apanhar_prep",
+   "folha": "folha3-apanhar-cair-esquiva.webp",
+   "referencia_escala": "apanhar_volta",
+   "alvo_referencia_px": 435,
+   "escala": 1.1885,
+   "arquivo": "sprites/piu/skin1/p13_apanhar_prep.png",
+   "crua": [
+    198,
+    387
+   ],
+   "conteudo": [
+    235,
+    460
+   ],
+   "canvas": [
+    235,
+    520
+   ]
+  },
+  {
+   "pose": "apanhar_volta",
+   "folha": "folha3-apanhar-cair-esquiva.webp",
+   "referencia_escala": "apanhar_volta",
+   "alvo_referencia_px": 435,
+   "escala": 1.1885,
+   "arquivo": "sprites/piu/skin1/p13_apanhar_volta.png",
+   "crua": [
+    219,
+    366
+   ],
+   "conteudo": [
+    260,
+    435
+   ],
+   "canvas": [
+    260,
+    520
+   ]
+  },
+  {
+   "pose": "cair_prep",
+   "folha": "folha3-apanhar-cair-esquiva.webp",
+   "referencia_escala": "apanhar_volta",
+   "alvo_referencia_px": 435,
+   "escala": 1.1885,
+   "arquivo": "sprites/piu/skin1/p13_cair_prep.png",
+   "crua": [
+    300,
+    372
+   ],
+   "conteudo": [
+    357,
+    442
+   ],
+   "canvas": [
+    357,
+    520
+   ]
+  },
+  {
+   "pose": "levantar_prep",
+   "folha": "folha3-apanhar-cair-esquiva.webp",
+   "referencia_escala": "apanhar_volta",
+   "alvo_referencia_px": 435,
+   "escala": 1.1885,
+   "arquivo": "sprites/piu/skin1/p13_levantar_prep.png",
+   "crua": [
+    373,
+    253
+   ],
+   "conteudo": [
+    443,
+    301
+   ],
+   "canvas": [
+    443,
+    520
+   ]
+  },
+  {
+   "pose": "esquiva_prep",
+   "folha": "folha3-apanhar-cair-esquiva.webp",
+   "referencia_escala": "apanhar_volta",
+   "alvo_referencia_px": 435,
+   "escala": 1.1885,
+   "arquivo": "sprites/piu/skin1/p13_esquiva_prep.png",
+   "crua": [
+    251,
+    209
+   ],
+   "conteudo": [
+    298,
+    248
+   ],
+   "canvas": [
+    298,
+    520
+   ]
+  },
+  {
+   "pose": "esquiva_volta",
+   "folha": "folha3-apanhar-cair-esquiva.webp",
+   "referencia_escala": "apanhar_volta",
+   "alvo_referencia_px": 435,
+   "escala": 1.1885,
+   "arquivo": "sprites/piu/skin1/p13_esquiva_volta.png",
+   "crua": [
+    215,
+    367
+   ],
+   "conteudo": [
+    256,
+    436
+   ],
+   "canvas": [
+    256,
+    520
+   ]
+  },
+  {
+   "pose": "taunt_prep",
+   "folha": "folha4-taunt-vitoria-entrada.webp",
+   "referencia_escala": "entrada_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.1757,
+   "arquivo": "sprites/piu/skin1/p13_taunt_prep.png",
+   "crua": [
+    233,
+    374
+   ],
+   "conteudo": [
+    274,
+    440
+   ],
+   "canvas": [
+    274,
+    520
+   ]
+  },
+  {
+   "pose": "taunt_volta",
+   "folha": "folha4-taunt-vitoria-entrada.webp",
+   "referencia_escala": "entrada_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.1757,
+   "arquivo": "sprites/piu/skin1/p13_taunt_volta.png",
+   "crua": [
+    204,
+    376
+   ],
+   "conteudo": [
+    240,
+    442
+   ],
+   "canvas": [
+    240,
+    520
+   ]
+  },
+  {
+   "pose": "vitoria_prep",
+   "folha": "folha4-taunt-vitoria-entrada.webp",
+   "referencia_escala": "entrada_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.1757,
+   "arquivo": "sprites/piu/skin1/p13_vitoria_prep.png",
+   "crua": [
+    221,
+    390
+   ],
+   "conteudo": [
+    260,
+    459
+   ],
+   "canvas": [
+    260,
+    520
+   ]
+  },
+  {
+   "pose": "vitoria_volta",
+   "folha": "folha4-taunt-vitoria-entrada.webp",
+   "referencia_escala": "entrada_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.1757,
+   "arquivo": "sprites/piu/skin1/p13_vitoria_volta.png",
+   "crua": [
+    208,
+    370
+   ],
+   "conteudo": [
+    245,
+    435
+   ],
+   "canvas": [
+    245,
+    520
+   ]
+  },
+  {
+   "pose": "entrada_prep",
+   "folha": "folha4-taunt-vitoria-entrada.webp",
+   "referencia_escala": "entrada_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.1757,
+   "arquivo": "sprites/piu/skin1/p13_entrada_prep.png",
+   "crua": [
+    221,
+    370
+   ],
+   "conteudo": [
+    260,
+    435
+   ],
+   "canvas": [
+    260,
+    520
+   ]
+  },
+  {
+   "pose": "guarda_prep",
+   "folha": "folha4-taunt-vitoria-entrada.webp",
+   "referencia_escala": "entrada_prep",
+   "alvo_referencia_px": 435,
+   "escala": 1.1757,
+   "arquivo": "sprites/piu/skin1/p13_guarda_prep.png",
+   "crua": [
+    215,
+    366
+   ],
+   "conteudo": [
+    253,
+    430
+   ],
+   "canvas": [
+    253,
+    520
+   ]
+  }
+ ]
+}
