@@ -5798,12 +5798,20 @@ class MainActivity : Activity() {
 
     // 0.605.0 LOGO_TEAM_DARKNESS_METAL_2026_12_29: logo da
     // desenvolvedora aprovada pelo Guigo antes da intro, 2,4s,
-    // FIT_CENTER sem cortar, toque pula pra intro (sem travar:
-    // handler removido no pulo e inicio unico garantido).
+    // FIT_CENTER sem cortar, completa sempre sem pulo
+    // (2026-12-30, correcao do Guigo); depois a intro.
     private var logoDesenvolvedoraAtiva = false
+    // 2026-12-30 FLUXO DA ABERTURA (correcao do Guigo):
+    // a LOGO NAO pode ser pulada -- toca completa sempre
+    // (2,4s com efeito e riff), toque/tecla/voltar nela
+    // nao fazem nada. Depois vem a intro aprovada do
+    // jogo, essa sim pulavel com toque/tecla/voltar pra
+    // tela inicial/titulo, e dai pro menu. Nada pula
+    // direto pro menu.
     private fun mostrarLogoDesenvolvedora(raiz: FrameLayout) {
         if (logoDesenvolvedoraAtiva) return
         logoDesenvolvedoraAtiva = true
+        jogo?.aberturaLogoAtiva = true
         try {
             val img = ImageView(this)
             img.setBackgroundColor(Color.BLACK)
@@ -5839,13 +5847,12 @@ class MainActivity : Activity() {
                 try { raiz.removeView(img) }
                 catch (t: Throwable) { }
                 logoDesenvolvedoraAtiva = false
+                jogo?.aberturaLogoAtiva = false
                 iniciarIntroVideo(raiz)
             }
-            img.setOnTouchListener { _, ev ->
-                if (ev.action ==
-                    MotionEvent.ACTION_DOWN) seguir()
-                true
-            }
+            // Logo completa sempre: toque nela e consumido
+            // e nao pula nada (nem fica guardado pra intro)
+            img.setOnTouchListener { _, _ -> true }
             vigia.postDelayed({
                 try { img.animate().alpha(0f).setDuration(400L).start() }
                 catch (t: Throwable) { } }, 2000L)
@@ -5854,6 +5861,7 @@ class MainActivity : Activity() {
                 "logo_desenvolvedora", "team_darkness_metal")
         } catch (t: Throwable) {
             logoDesenvolvedoraAtiva = false
+            jogo?.aberturaLogoAtiva = false
             LogJogo.erro("logo_desenvolvedora_falhou", t)
             iniciarIntroVideo(raiz)
         }
@@ -5862,7 +5870,11 @@ class MainActivity : Activity() {
     private fun iniciarIntroVideo(raiz: FrameLayout) {
         try {
             val vv = VideoView(this)
-            vv.setBackgroundColor(Color.BLACK)
+            // 2026-12-30: SEM fundo preto no VideoView -- o
+            // fundo opaco da view pode tapar a superficie do
+            // video em alguns aparelhos (intro preta que
+            // "nao apareceu" e caia no titulo). Quem pinta
+            // preto atras e a raiz/JogoView.
             // Superficie por cima da janela (nunca atras
             // do Canvas opaco do jogo)
             vv.setZOrderMediaOverlay(true)
@@ -5879,9 +5891,25 @@ class MainActivity : Activity() {
                 if (introVideoAtiva) vv.start()
             }
             vv.setOnCompletionListener {
-                LogJogo.registrar("INFO",
-                    "intro_video_fim", "caiu pro titulo")
-                encerrarIntroVideo() }
+                // 2026-12-30: terminou cedo demais (codec
+                // desistiu na largada) nao e fim de intro --
+                // cai na intro desenhada aprovada, nunca
+                // direto no titulo sem intro nenhuma
+                val decorrido = SystemClock.uptimeMillis() -
+                    introVideoInicioMs
+                if (decorrido < 2500L) {
+                    LogJogo.registrar("AVISO",
+                        "intro_video_curta",
+                        "decorridoMs=$decorrido " +
+                            "caiu pra intro desenhada")
+                    encerrarIntroVideo(
+                        paraIntroDesenhada = true)
+                } else {
+                    LogJogo.registrar("INFO",
+                        "intro_video_fim", "caiu pro titulo")
+                    encerrarIntroVideo()
+                }
+            }
             vv.setOnErrorListener { _, what, extra ->
                 LogJogo.registrar("AVISO",
                     "intro_video_erro",
@@ -5897,13 +5925,15 @@ class MainActivity : Activity() {
             // Sem legenda sobre o video (pedido do Guigo,
             // intro sem escrito no canto): o proprio
             // video fecha com TOQUE NA TELA OU APERTE
-            // START sobre a lua. Toque pula, com carencia
-            // de 350ms pra toque fantasma da abertura nao
-            // pular a intro antes de ela aparecer.
+            // START sobre a lua. Toque pula a intro (a logo
+            // antes dela nao pula), com carencia de 700ms.
             val pular = View.OnTouchListener { _, ev ->
+                // pular SO a intro, com gesto novo: carencia
+                // de 700ms pra toque fantasma da abertura
+                // nao pular antes de a intro aparecer
                 if (ev.action == MotionEvent.ACTION_DOWN &&
                     SystemClock.uptimeMillis() -
-                        introVideoInicioMs >= 350L)
+                        introVideoInicioMs >= 700L)
                     encerrarIntroVideo()
                 true
             }
@@ -5930,12 +5960,31 @@ class MainActivity : Activity() {
             // Vigia: se em 4s nao preparou (codec/
             // superficie travada no aparelho), mostra a
             // intro desenhada em vez de tela preta/titulo
+            // Vigia de imagem de verdade: preparou mas nao
+            // esta tocando/posicao nao anda (superficie
+            // preta) tambem cai na intro desenhada
             introVigia.postDelayed({
-                if (introVideoAtiva &&
-                    !introVideoPreparada) {
+                if (introVideoAtiva && !introVideoPausada &&
+                    (!introVideoPreparada ||
+                        (introVideo?.isPlaying != true &&
+                            (introVideo?.currentPosition
+                                ?: 0) < 200))) {
+                    LogJogo.registrar("AVISO",
+                        "intro_video_sem_imagem",
+                        "preparada=$introVideoPreparada " +
+                            "posicao=${introVideo?.currentPosition} " +
+                            "caiu pra intro desenhada")
+                    encerrarIntroVideo(
+                        paraIntroDesenhada = true)
+                }
+            }, 1800L)
+            introVigia.postDelayed({
+                if (introVideoAtiva && !introVideoPausada &&
+                    (introVideo?.currentPosition ?: 0) < 400 &&
+                    introVideo?.isPlaying != true) {
                     LogJogo.registrar("AVISO",
                         "intro_video_sem_preparar",
-                        "4s sem preparar, caiu pra " +
+                        "4s sem tocar, caiu pra " +
                             "intro desenhada")
                     encerrarIntroVideo(
                         paraIntroDesenhada = true)
@@ -6019,7 +6068,10 @@ class MainActivity : Activity() {
             onBackInvokedDispatcher.registerOnBackInvokedCallback(
                 OnBackInvokedDispatcher.PRIORITY_DEFAULT,
                 OnBackInvokedCallback {
-                    if (introVideoAtiva) encerrarIntroVideo()
+                    // logo completa sempre: voltar nela nao
+                    // pula nem fecha; na intro, pula a intro
+                    if (logoDesenvolvedoraAtiva) Unit
+                    else if (introVideoAtiva) encerrarIntroVideo()
                     else if (jogo?.voltarAndroid() != true)
                         finish()
                 })
@@ -6028,7 +6080,8 @@ class MainActivity : Activity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (introVideoAtiva) encerrarIntroVideo()
+        if (logoDesenvolvedoraAtiva) return // logo completa sempre
+        else if (introVideoAtiva) encerrarIntroVideo()
         else if (jogo?.voltarAndroid() != true)
             super.onBackPressed()
     }
@@ -6037,6 +6090,18 @@ class MainActivity : Activity() {
     // jogo conhece ele consome; o resto (volume, voltar do
     // Android) segue o caminho normal do sistema.
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        // Logo completa sempre: tecla de pulo nela e
+        // consumida e nao pula nada (nem a intro depois)
+        if (logoDesenvolvedoraAtiva &&
+            event.keyCode in intArrayOf(
+                KeyEvent.KEYCODE_BUTTON_START,
+                KeyEvent.KEYCODE_ENTER,
+                KeyEvent.KEYCODE_NUMPAD_ENTER,
+                KeyEvent.KEYCODE_SPACE,
+                KeyEvent.KEYCODE_BUTTON_A,
+                KeyEvent.KEYCODE_BUTTON_B)) {
+            return true
+        }
         // Intro em video: START/Enter/espaco/A/B pula
         if (introVideoAtiva &&
             event.action == KeyEvent.ACTION_DOWN &&
@@ -24932,6 +24997,11 @@ class JogoView(context: Context) : View(context) {
     // splash/intro desenhada nao avancam nem tocam musica
     // por baixo; ao pular/terminar, cai direto no titulo
     var introVideoAtiva = false
+    // 2026-12-30: logo da desenvolvedora na tela -- o
+    // fluxo splash/intro fica congelado atras dela (antes
+    // o splash avancava por baixo da logo e a abertura
+    // podia cair direto no titulo sem intro visivel)
+    var aberturaLogoAtiva = false
     // 0.217.0: fim/pulo do video -> TITULO (o video ja
     // mostrou show lotado + titulo na lua); falha do
     // video -> INTRO desenhada (mesmo show/lua/logo),
@@ -26621,6 +26691,58 @@ class JogoView(context: Context) : View(context) {
     // Tamanho dos botoes de toque: 0 pequeno,
     // 1 normal, 2 grande
     private var tamanhoToqueOpcao = 1
+    // 2026-12-30 LAYOUT DOS CONTROLES (pedido do Guigo):
+    // direcional MAIOR por padrao e presets de posicao/
+    // tamanho em OPCOES > TOQUE, salvos no aparelho.
+    // 0 Grande (padrao) 1 Compacto 2 Alto 3 Cantos
+    // baixos 4 Invertido (direcional na direita)
+    private var layoutToqueOpcao = 0
+    private val nomesLayoutToque = arrayOf(
+        "Grande (padrão)", "Compacto", "Alto",
+        "Cantos baixos", "Invertido")
+    // Tamanho do direcional: 0 pequeno 1 normal 2 grande
+    private var tamanhoDirecionalOpcao = 1
+    /** Centro/escala do direcional pelo preset+tamanho.
+     *  Escala 1 = geometria antiga (toque 198px); o
+     *  padrao novo e 1,22 (desenho e toque maiores). */
+    private fun centroDirecionalX(): Float = when (layoutToqueOpcao) {
+        1 -> 178f; 3 -> 168f; 4 -> 755f; else -> 205f }
+    private fun centroDirecionalY(): Float = when (layoutToqueOpcao) {
+        1 -> 386f; 2 -> 322f; 3 -> 398f; else -> 368f }
+    private fun escalaDirecional(): Float =
+        (when (layoutToqueOpcao) { 1 -> 0.95f; else -> 1.22f }) *
+        when (tamanhoDirecionalOpcao) {
+            0 -> 0.88f; 2 -> 1.16f; else -> 1f }
+    /** Posicoes (x,y,raio) das 4 casas dos botoes pelo
+     *  preset; a permutacao mapaToque segue valendo. */
+    private fun posicoesBotoesToque(): Array<FloatArray> =
+        when (layoutToqueOpcao) {
+            1 -> arrayOf(
+                floatArrayOf(676f, 452f, 26f),
+                floatArrayOf(748f, 452f, 30f),
+                floatArrayOf(820f, 452f, 32f),
+                floatArrayOf(892f, 452f, 36f))
+            2 -> arrayOf(
+                floatArrayOf(652f, 398f, 26f),
+                floatArrayOf(736f, 398f, 30f),
+                floatArrayOf(820f, 398f, 32f),
+                floatArrayOf(900f, 398f, 36f))
+            3 -> arrayOf(
+                floatArrayOf(640f, 458f, 26f),
+                floatArrayOf(724f, 458f, 30f),
+                floatArrayOf(808f, 458f, 32f),
+                floatArrayOf(892f, 458f, 36f))
+            4 -> arrayOf(
+                floatArrayOf(60f, 440f, 26f),
+                floatArrayOf(144f, 440f, 30f),
+                floatArrayOf(228f, 440f, 32f),
+                floatArrayOf(312f, 440f, 36f))
+            else -> arrayOf(
+                floatArrayOf(652f, 440f, 26f),
+                floatArrayOf(736f, 440f, 30f),
+                floatArrayOf(820f, 440f, 32f),
+                floatArrayOf(900f, 440f, 36f))
+        }
 
     // ---- PvP 2 jogadores (0.9.28) ----
     // Local sem internet: Wi-Fi Direct (WifiP2pManager); o dono do
@@ -28425,6 +28547,10 @@ class JogoView(context: Context) : View(context) {
                 "op_analogico", 1).coerceIn(0, 3)
             tamanhoToqueOpcao = lerInt(
                 "op_tamanho_toque", 1).coerceIn(0, 2)
+            layoutToqueOpcao = lerInt(
+                "op_layout_toque", 0).coerceIn(0, 4)
+            tamanhoDirecionalOpcao = lerInt(
+                "op_tamanho_direcional", 1).coerceIn(0, 2)
             // 0.79.0 acessibilidade: fora da faixa
             // cai no padrao, igual as outras opcoes
             acessFlash = lerInt(
@@ -28560,6 +28686,10 @@ class JogoView(context: Context) : View(context) {
                 .putInt("op_analogico", analogicoOpcao)
                 .putInt("op_tamanho_toque",
                     tamanhoToqueOpcao)
+                .putInt("op_layout_toque",
+                    layoutToqueOpcao)
+                .putInt("op_tamanho_direcional",
+                    tamanhoDirecionalOpcao)
                 .putInt("op_acess_flash", acessFlash)
                 .putInt("op_acess_tremor", acessTremor)
                 .putInt("op_acess_vibracao",
@@ -33574,9 +33704,12 @@ class JogoView(context: Context) : View(context) {
             (!l.ocupado() || pousoArmado)
         if (segurandoFrente) {
             estado.segurandoFrenteT += dt
-            val longe = abs(outro.x - l.x) > 210f
+            // 2026-12-30: segurar pra frente corre tambem de
+            // media distancia (era so >210px apos 0,25s: de
+            // perto nunca corria e parecia que nao andava)
+            val longe = abs(outro.x - l.x) > 140f
             if ((l.dashT > 0f && l.dashDir == l.virado) ||
-                (longe && estado.segurandoFrenteT > 0.25f)) {
+                (longe && estado.segurandoFrenteT > 0.20f)) {
                 l.correndo = true
             }
         } else {
@@ -33685,7 +33818,10 @@ class JogoView(context: Context) : View(context) {
             dist: Float, dif: Int): Int {
         val canto = cpuCantoPressao(cpu, alvo)
         if (canto == 0) return acao
-        val chance = when (dif) { 0 -> 0.30f; 1 -> 0.55f; 2 -> 0.80f; else -> 0.95f }
+        // 2026-12-30: pressao de canto mais leve no
+        // Facil/Normal (jogador encurralado mal conseguia
+        // se movimentar); Dificil/Sombra seguem fortes
+        val chance = when (dif) { 0 -> 0.15f; 1 -> 0.35f; 2 -> 0.80f; else -> 0.95f }
         if (Random.nextFloat() >= chance) return acao
         if (canto > 0) {
             // Mushi projetando solta o canto:
@@ -35439,6 +35575,10 @@ class JogoView(context: Context) : View(context) {
             if (chefeAtivo) 0.8f else 1f
         if (cpuT <= 0f) {
             cpuT = reacao * (0.65f + Random.nextFloat() * 0.55f)
+            // 2026-12-30 respiro no canto (Facil/Normal):
+            // jogador encurralado ganha janela pra sair
+            if (difCpu <= 1 &&
+                cpuCantoPressao(j2, j1) > 0) cpuT *= 1.6f
             cpuAcao = when {
                 // 0.27.0: nada de soco/chute no vazio de longe
                 // (alcance real ~160px); longe e aproximar/especial
@@ -38329,15 +38469,42 @@ class JogoView(context: Context) : View(context) {
     /** Indice do loop + fracao 0..1 DENTRO do quadro (0.28.0:
      *  a fracao alimenta os inbetweens visuais; o indice continua
      *  o mesmo de sempre pra colisao/treino). */
+    // 2026-12-30 TREMIDA idle: os clips de idle tinham
+    // poses de 3 ticks (~60ms) espremidas entre holds de
+    // 18/19 -- 3-5 desenhos diferentes piscando em
+    // sequencia com a mesma transformacao. Tick efetivo
+    // minimo 6 no idle, tirando o excesso dos holds
+    // longos: total do ciclo (110) e poses intactos.
+    private val cacheTicksIdle = HashMap<String, IntArray>()
+    private fun ticksEfetivosIdle(clip: ClipAnim): IntArray =
+        cacheTicksIdle.getOrPut(clip.nome) {
+            val t = IntArray(clip.quadros.size) {
+                max(6, clip.quadros[it].ticks) }
+            var excesso = t.sum() - clip.ticksTotal
+            while (excesso > 0) {
+                var progrediu = false
+                for (j in t.indices) {
+                    if (excesso <= 0) break
+                    if (t[j] > 9) {
+                        t[j]--; excesso--; progrediu = true
+                    }
+                }
+                if (!progrediu) break
+            }
+            t
+        }
     private fun indiceLoopFrac(clip: ClipAnim, ritmo: Float):
             Pair<Int, Float> {
-        val total = clip.ticksTotal
+        val ticksEf = if (clip.nome.startsWith("idle"))
+            ticksEfetivosIdle(clip) else null
+        val total = ticksEf?.sum() ?: clip.ticksTotal
         var pos = (tempoGlobal * 60f * ritmo) % total
         if (pos < 0f) pos += total
         for ((i, q) in clip.quadros.withIndex()) {
-            if (pos < q.ticks)
-                return i to (pos / q.ticks).coerceIn(0f, 1f)
-            pos -= q.ticks
+            val tk = ticksEf?.get(i) ?: q.ticks
+            if (pos < tk)
+                return i to (pos / tk).coerceIn(0f, 1f)
+            pos -= tk
         }
         return clip.quadros.lastIndex to 1f
     }
@@ -38461,11 +38628,40 @@ class JogoView(context: Context) : View(context) {
             Triple<ClipAnim, Int, Float> {
         val base = quadroBaseFrac(l, idleForcado)
         val (clip, idx, frac) = base
+        // 2026-12-30 TREMIDA (Guigo no video): variante de
+        // pose em locomocao/idle/guarda/transicao alternava
+        // a cada ciclo (correr ~0,7s) e a pose variante tem
+        // altura/centro proprios (medido: quadro do correr
+        // 437px -> variante 366px) = corpo pulando de
+        // tamanho no meio do movimento. Movimento fica na
+        // pose base aprovada; variante segue nos golpes
+        // (por ativacao) e gestos, onde nao treme.
+        val nomeClipVar = clip.nome
+        if (nomeClipVar.startsWith("idle") ||
+            nomeClipVar.startsWith("andar") ||
+            nomeClipVar.startsWith("correr") ||
+            nomeClipVar.startsWith("corridaInicio") ||
+            nomeClipVar.startsWith("dash") ||
+            nomeClipVar.startsWith("virar") ||
+            nomeClipVar.startsWith("descer") ||
+            nomeClipVar.startsWith("subir") ||
+            nomeClipVar.startsWith("entrarGuarda") ||
+            nomeClipVar.startsWith("sairGuarda") ||
+            nomeClipVar.startsWith("freada") ||
+            nomeClipVar.startsWith("pouso") ||
+            nomeClipVar.startsWith("prePulo") ||
+            nomeClipVar.startsWith("agachar") ||
+            nomeClipVar.startsWith("bloquear") ||
+            nomeClipVar.startsWith("impactoGuarda"))
+            return base
         val pasta = l.def.pasta
         val nVar = VARIANTES_CONTAGEM[pasta + "|" + clip.nome] ?: return base
         val ciclo = when {
+            // loop (taunt/vitoria): variante segura 4 ciclos
+            // antes de trocar, sem piscar a cada volta
             clip.loop -> kotlin.math.floor(
-                tempoGlobal * 60f * ritmoAnim(l) / clip.ticksTotal).toLong()
+                tempoGlobal * 60f * ritmoAnim(l) /
+                    clip.ticksTotal / 4f).toLong()
             l.ataqueDur > 0f && l.ataqueT > 0f -> kotlin.math.floor(
                 (tempoGlobal - (l.ataqueDur - l.ataqueT)) * 60f).toLong()
             else -> kotlin.math.floor(
@@ -40307,11 +40503,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // quem bate na parede cede o resto pro outro
             // (antes o clamp de fora reintroduzia a
             // sobreposicao e tremia no canto quadro a quadro).
-            val metade = sobre / 2f + 0.5f
+            // 2026-12-30: sem folga de +0,5px por lado -- a
+            // folga fazia o corpo colado oscilar entrando/
+            // saindo do contato quadro a quadro no canto
+            val metade = sobre / 2f
             val x1Antes = j1.x; val x2Antes = j2.x
             j1.x = (j1.x - dir * metade).coerceIn(50f, VW - 50f)
             j2.x = (j2.x + dir * metade).coerceIn(50f, VW - 50f)
-            val resto = (sobre + 1f) -
+            val resto = sobre -
                 (abs(j1.x - x1Antes) + abs(j2.x - x2Antes))
             if (resto > 0f) {
                 val x2b = j2.x
@@ -42352,13 +42551,22 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // virar freia rapido. Andar continua direto (KOF).
             val velAlvo = if (correndoAgora)
                 vel * estiloMecanica(l.def).corridaMult else vel
-            val taxa = if (velAlvo > l.corridaVel) 3200f else 5200f
-            l.corridaVel = when {
-                l.corridaVel < velAlvo ->
-                    min(velAlvo, l.corridaVel + taxa * dt)
-                l.corridaVel > velAlvo ->
-                    max(velAlvo, l.corridaVel - taxa * dt)
-                else -> velAlvo
+            // 2026-12-30 MAL MOVIMENTA: andar e INSTANTANEO
+            // (KOF) -- antes corridaVel zerava apos golpe/ar
+            // e o passo rampava de 0 em ~0,14s a cada saida,
+            // sensacao de lutador preso. So a CORRIDA acelera,
+            // e parte da velocidade de andar, nunca do zero.
+            if (!correndoAgora) l.corridaVel = vel
+            else {
+                if (l.corridaVel < vel) l.corridaVel = vel
+                val taxa = if (velAlvo > l.corridaVel) 3200f else 5200f
+                l.corridaVel = when {
+                    l.corridaVel < velAlvo ->
+                        min(velAlvo, l.corridaVel + taxa * dt)
+                    l.corridaVel > velAlvo ->
+                        max(velAlvo, l.corridaVel - taxa * dt)
+                    else -> velAlvo
+                }
             }
             val dxPasso = l.andando * l.corridaVel * dt
             l.x += dxPasso
@@ -48651,7 +48859,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
      *  titulo/menu ocioso entra na demonstracao, a demo
      *  troca de luta e o loop fecha nas pontuacoes. */
     private fun atualizarFluxoArcade(dt: Float) {
-        if (introVideoAtiva) return // video manda na abertura
+        if (introVideoAtiva || aberturaLogoAtiva)
+            return // logo/intro mandam na abertura
         tempoTela += dt
         if (selecaoBloqueioAvisoT > 0f)
             selecaoBloqueioAvisoT -= dt
@@ -53393,6 +53602,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                         0 -> "Pequeno"; 2 -> "Grande"
                         else -> "Normal" }))
                 linhas.add(Triple("toque5",
+                    "Layout dos controles",
+                    nomesLayoutToque[layoutToqueOpcao]))
+                linhas.add(Triple("toque6",
+                    "Tamanho do direcional",
+                    when (tamanhoDirecionalOpcao) {
+                        0 -> "Pequeno"; 2 -> "Grande"
+                        else -> "Normal" }))
+                linhas.add(Triple("toque7",
                     "Restaurar toque", "padrão"))
             }
             else -> {
@@ -53458,7 +53675,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             "toque0", "toque1", "toque2", "toque3" ->
                 "toque pra girar a posição deste botão na tela (troca com quem tinha)"
             "toque4" -> "tamanho dos botões de toque: Pequeno, Normal ou Grande"
-            "toque5" -> "volta os botões de toque à posição e tamanho padrão"
+            "toque5" -> "posição dos controles: Grande, Compacto, Alto, Cantos baixos ou Invertido"
+            "toque6" -> "tamanho do direcional: Pequeno, Normal ou Grande"
+            "toque7" -> "volta os controles de toque ao layout e tamanhos padrão"
             "treino0" -> "quem fica de boneco parado no treino"
             "treino1" -> "energia cheia no treino pra testar super e MAX"
             "treino2" -> "vida do boneco cheia ou regenerando no treino"
@@ -55924,11 +56143,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // 2026-12-22 fileira igual ao video: SOCO/CHUTE/
         // ESPECIAL/TAUNT no canto direito (TAUNT dourado
         // saiu do meio embaixo, onde nao estava no video)
-        val posicoes = arrayOf(
-            floatArrayOf(652f, 440f, 26f),
-            floatArrayOf(736f, 440f, 30f),
-            floatArrayOf(820f, 440f, 32f),
-            floatArrayOf(900f, 440f, 36f))
+        val posicoes = posicoesBotoesToque()
         val escalaToque = when (tamanhoToqueOpcao) {
             0 -> 0.88f; 2 -> 1.12f; else -> 1f }
         // 2026-12-22 pedido do Guigo: botao vermelho
@@ -55956,14 +56171,19 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     }
 
     private fun desenharDirecionalArcade(c: Canvas) {
-        // 2026-12-22 centro (208,372): pedido do Guigo,
-        // seta direcional mais pra direita ainda (era
-        // 168), continua na parte esquerda e longe dos
-        // botoes; desenho E area de toque andam juntos
-        botoes["direcional"] = RectF(109f, 263f, 307f, 461f)
+        // 2026-12-30 centro/escala pelo preset de layout
+        // (padrao MAIOR que o desenho menor do video, a
+        // pedido do Guigo); desenho E area de toque
+        // andam juntos na mesma geometria
+        val cxDir = centroDirecionalX()
+        val cyDir = centroDirecionalY()
+        val escDir = escalaDirecional()
+        botoes["direcional"] = RectF(
+            cxDir - 99f * escDir, cyDir - 99f * escDir,
+            cxDir + 99f * escDir, cyDir + 99f * escDir)
         c.save()
-        c.translate(208f, 372f)
-        c.scale(0.74f, 0.74f) // 0.198.0 desenho menor igual video; toque igual
+        c.translate(cxDir, cyDir)
+        c.scale(0.74f * escDir, 0.74f * escDir)
         c.translate(-208f, -372f)
         // quatro quadrados roxos separados + bola central,
         // igual ao video
@@ -56069,18 +56289,72 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     }
 
     /** Ponto dentro da cruz do direcional (cantos vazios nao contam). */
-    private fun pontoNoDirecional(x: Float, y: Float): Boolean =
-        (x in 175f..241f && y in 263f..461f) || (x in 109f..307f && y in 329f..395f)
+    private fun pontoNoDirecional(x: Float, y: Float): Boolean {
+        val cx = centroDirecionalX(); val cy = centroDirecionalY()
+        val esc = escalaDirecional()
+        val dx = abs(x - cx); val dy = abs(y - cy)
+        return (dx <= 33f * esc && dy <= 99f * esc) ||
+            (dx <= 99f * esc && dy <= 33f * esc)
+    }
 
-    /** Recalcula as direcoes seguradas a partir de todos os dedos no direcional. */
+    /** Recalcula as direcoes seguradas a partir de todos os dedos no direcional.
+     *  2026-12-30 MAL MOVIMENTA/TREMIDA: antes cada eixo
+     *  ligava sozinho com limiar de 26px -- o polegar na
+     *  seta da direita um pouco abaixo do centro ligava
+     *  BAIXO junto (agachava e o andar zerava), um pouco
+     *  acima ligava CIMA (pulava), e o dedo tremendo na
+     *  fronteira ligava/desligava a direcao varias vezes
+     *  (borda nova = dash sem querer). Agora e setor de
+     *  8 vias por angulo com histerese: horizontal puro
+     *  ate ~22 graus, diagonal so com os dois eixos
+     *  comparaveis, e a fronteira alarga pra quem ja
+     *  esta no setor (sem piscar). Diagonal de verdade
+     *  (defesa baixa, pulo pra frente) continua saindo
+     *  mirando no canto da cruz. */
     private fun atualizarDirecional(id: Int, x: Float, y: Float) {
         val dirs = mutableSetOf<String>()
+        val cx = centroDirecionalX(); val cy = centroDirecionalY()
+        val esc = escalaDirecional()
         // Fora da area expandida da manete, solta a direcao
-        if (x in 78f..338f && y in 232f..492f) {
-            val dx = x - 208f
-            val dy = y - 372f
-            if (dx < -26f) dirs.add("esq") else if (dx > 26f) dirs.add("dir")
-            if (dy < -26f) dirs.add("cima") else if (dy > 26f) dirs.add("baixo")
+        if (abs(x - cx) <= 132f * esc &&
+                abs(y - cy) <= 126f * esc) {
+            val dx = x - cx
+            val dy = y - cy
+            val adx = abs(dx); val ady = abs(dy)
+            val zonaMorta = 30f * esc
+            if (adx > zonaMorta || ady > zonaMorta) {
+                val antes = direcoesPorPonteiro[id]
+                    ?: emptySet()
+                val tinhaH = antes.contains("esq") ||
+                    antes.contains("dir")
+                val tinhaV = antes.contains("cima") ||
+                    antes.contains("baixo")
+                // limiar angular com histerese (tan do setor)
+                val limH = if (tinhaH && !tinhaV) 0.58f
+                    else if (tinhaH && tinhaV) 0.32f else 0.45f
+                val limV = if (tinhaV && !tinhaH) 0.58f
+                    else if (tinhaH && tinhaV) 0.32f else 0.45f
+                val horizontal = adx > zonaMorta * 0.8f &&
+                    ady <= adx * (1f / limV) &&
+                    (ady <= adx / 0.45f || tinhaH)
+                val vertical = ady > zonaMorta * 0.8f &&
+                    adx <= ady * (1f / limH) &&
+                    (adx <= ady / 0.45f || tinhaV)
+                // setor puro vence quando um eixo domina
+                val soH = ady <= adx * limH
+                val soV = adx <= ady * limV
+                if (horizontal && !soV)
+                    dirs.add(if (dx < 0f) "esq" else "dir")
+                if (vertical && !soH)
+                    dirs.add(if (dy < 0f) "cima" else "baixo")
+                if (dirs.isEmpty()) {
+                    // fronteira exata: eixo maior manda
+                    if (adx >= ady)
+                        dirs.add(if (dx < 0f) "esq" else "dir")
+                    else
+                        dirs.add(if (dy < 0f) "cima" else "baixo")
+                }
+            }
         }
         direcoesPorPonteiro[id] = dirs
         recalcularDirecoes()
@@ -69590,7 +69864,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // Andar/correr seguem dx=0: o pe plantado nao desliza.
         // andar/correr com teto menor: a cabeca da proxima pose
         // nao pode virar "segundo rosto" ao lado da atual
-        val alfaMaxPose = when {
+        var alfaMaxPose = when {
             ehGolpe -> 0.26f
             clipAtual.nome == "andar" ||
                 (clipAtual.nome == "andarDarkness" || clipAtual.nome == "andarSombra") || clipAtual.nome == "andarBatuta" || clipAtual.nome == "andarNuscas" || clipAtual.nome == "andarAlex" || clipAtual.nome == "andarPiu" || clipAtual.nome == "andarMushi" ||
@@ -69698,6 +69972,19 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 (clipAtual.nome == "maxDarkness" || clipAtual.nome == "maxSombra") || clipAtual.nome == "maxBatuta" || clipAtual.nome == "maxNuscas" || clipAtual.nome == "maxAlex" || clipAtual.nome == "maxPiu" || clipAtual.nome == "maxMushi" -> 0.22f
             else -> 0.30f
         }
+        // 2026-12-30 TREMIDA: fantasma de pose vizinha em
+        // idle/locomocao com teto baixo (era 0,18-0,22 dos
+        // dois lados ao mesmo tempo = 3 silhuetas juntas
+        // tremendo); golpe/gesto seguem como aprovados.
+        val clipMovimento = clipAtual.nome.startsWith("idle") ||
+            clipAtual.nome.startsWith("andar") ||
+            clipAtual.nome.startsWith("correr") ||
+            clipAtual.nome.startsWith("dash") ||
+            clipAtual.nome.startsWith("freada") ||
+            clipAtual.nome.startsWith("virar") ||
+            clipAtual.nome.startsWith("descer") ||
+            clipAtual.nome.startsWith("subir")
+        if (clipMovimento) alfaMaxPose = min(alfaMaxPose, 0.10f)
         val antQuadro = when {
             clipAtual.loop -> clipAtual.quadros[
                 (idxQuadro - 1 + clipAtual.quadros.size) %
@@ -69714,7 +70001,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val alfaAntPose = if (primeiroAtivo || antQuadro == null ||
                 antQuadro.pose == quadro.pose) 0f
             else alfaMaxPose * (1f - easeAntPose) *
-                (1f - easeAntPose)
+                (1f - easeAntPose) *
+                if (clipMovimento) 0.5f else 1f
         // TRANSICAO ENTRE ESTADOS (0.60.0): era o degrau que
         // sobrou -- dentro do clip ja havia inbetween, mas a
         // TROCA de estado teleportava (levantar->guarda,
@@ -70216,18 +70504,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             escalaY -= 0.04f * bloqueioInt
             escalaX += 0.03f * bloqueioInt
         }
-        // Pixel-perfect com inbetween (0.28.0): degraus FINOS --
-        // rotacao de 0,5 em 0,5 grau, escala de 0,005 em 0,005,
-        // deslocamento de 1 em 1px. Continua sprite de arcade
-        // (nearest, sem borrao), mas a transicao entre quadros
-        // nao pula mais em degrau grosso.
-        if (!idleForcado) {
-            rotacao = (rotacao / 0.5f).roundToInt() * 0.5f
-            escalaX = (escalaX * 200f).roundToInt() / 200f
-            escalaY = (escalaY * 200f).roundToInt() / 200f
-            deslocX = deslocX.roundToInt().toFloat()
-            bob = bob.roundToInt().toFloat()
-        }
+        // 2026-12-30 TREMIDA: a quantizacao antiga (rotacao
+        // de 0,5 em 0,5 grau, bob/desloc de 1 em 1px virtual)
+        // fazia a interpolacao andar em DEGRAUS visiveis na
+        // tela do celular (bob parado 3-4 quadros e pulando
+        // 1px, cabeca pulando ~3px por degrau de rotacao).
+        // Sem quantizar: transformacao continua, com o
+        // filtro suave do bitmap que ja existia.
         // 2026-12-29 tamanho estavel (feedback Guigo):
         // personagem nao muda de tamanho entre quadros --
         // escala do clip/squash limitada a +-2% e uniforme
@@ -71649,6 +71932,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     }
 
     private fun apertar(nome: String) {
+        // 2026-12-30 abertura: toque/tecla atras da logo
+        // ou do video nao avancam splash/intro por baixo
+        // (quem pula cada etapa e a MainActivity)
+        if (aberturaLogoAtiva || introVideoAtiva) return
         // Funcionalidade usada (sem texto digitado/IP):
         // da pra reconstruir o caminho do jogador no log
         if (!nome.startsWith("ini"))
@@ -71659,7 +71946,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 somMenu("confirmar")
                 irPara(Tela.INTRO)
             }
-            Tela.INTRO -> if (tempoTela > 0.25f) {
+            // pular a intro desenhada so com gesto novo,
+            // depois da carencia da abertura
+            Tela.INTRO -> if (tempoTela > 0.6f) {
                 somMenu("confirmar")
                 irPara(Tela.TITULO)
             }
@@ -72318,10 +72607,16 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                             in 0..3 -> girarMapa(mapaToque, i)
                             4 -> tamanhoToqueOpcao =
                                 (tamanhoToqueOpcao + 1) % 3
-                            5 -> {
+                            5 -> layoutToqueOpcao =
+                                (layoutToqueOpcao + 1) % 5
+                            6 -> tamanhoDirecionalOpcao =
+                                (tamanhoDirecionalOpcao + 1) % 3
+                            7 -> {
                                 for (j in mapaToque.indices)
                                     mapaToque[j] = j
                                 tamanhoToqueOpcao = 1
+                                layoutToqueOpcao = 0
+                                tamanhoDirecionalOpcao = 1
                             }
                         }
                     }
