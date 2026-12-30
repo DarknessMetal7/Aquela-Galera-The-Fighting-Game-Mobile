@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "bt23_chute_pesado_prep",
+  "slot_antigo": "v_b_chute_prep_chute67",
+  "clip": "CLIP_BATUTA_CHUTE_PESADO",
+  "quadro": 9,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt23_chute_pesado_volta",
+  "slot_antigo": "v_b_chute_prep_chute33",
+  "clip": "CLIP_BATUTA_CHUTE_PESADO",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt23_chute_aereo_prep",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_BATUTA_CHUTE_AEREO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt23_chute_aereo_volta",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_BATUTA_CHUTE_AEREO",
+  "quadro": 17,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt23_soco_aereo_prep",
+  "slot_antigo": "v_b_soco_prep_soco33",
+  "clip": "CLIP_BATUTA_SOCO_AEREO",
+  "quadro": 10,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt23_soco_aereo_volta",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_BATUTA_CHUTE_AEREO",
+  "quadro": 12,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt23_andar_tras_prep",
+  "slot_antigo": "v_b_andar_andar267",
+  "clip": "CLIP_ANDAR_TRAS_BATUTA",
+  "quadro": 0,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt23_andar_tras_volta",
+  "slot_antigo": "v_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_BATUTA",
+  "quadro": 5,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt23_corrida_inicio_parado_prep",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_CORRIDA_INICIO_PARADO_BATUTA",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt23_corrida_inicio_parado_volta",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_CORRIDA_INICIO_PARADO_BATUTA",
+  "quadro": 2,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt23_sair_guarda_agachado_prep",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_BATUTA",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt23_sair_guarda_agachado_volta",
+  "slot_antigo": "v_b_idle2_agachar33",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_BATUTA",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt23_descer_defesa_prep",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_DESCER_DEFESA_BATUTA",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt23_descer_defesa_volta",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_DESCER_BATUTA",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt23_subir_defesa_prep",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_SUBIR_DEFESA_BATUTA",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt23_subir_defesa_volta",
+  "slot_antigo": "v_b_idle2_agachar33",
+  "clip": "CLIP_POUSO_AGACHADO_BATUTA",
+  "quadro": 10,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt23_impacto_guarda_prep",
+  "slot_antigo": "v_b_idle_defender33",
+  "clip": "CLIP_IMPACTO_GUARDA_BATUTA",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt23_impacto_guarda_volta",
+  "slot_antigo": "v_b_idle_defender67",
+  "clip": "CLIP_VIRAR_DEFESA_BATUTA",
+  "quadro": 5,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt23_impacto_guarda_agachado_prep",
+  "slot_antigo": "v_b_especial_prep_especial67",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_BATUTA",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt23_impacto_guarda_agachado_volta",
+  "slot_antigo": "v_b_idle2_agachar33",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_BATUTA",
+  "quadro": 3,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt23_apanhar_aereo_prep",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_APANHAR_AEREO_BATUTA",
+  "quadro": 7,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt23_apanhar_aereo_volta",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_CAIR_BATUTA",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt23_bloquear_agachado_prep",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_CAIR_BATUTA",
+  "quadro": 10,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt23_bloquear_agachado_volta",
+  "slot_antigo": "v_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_BATUTA",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit"
+ }
+]

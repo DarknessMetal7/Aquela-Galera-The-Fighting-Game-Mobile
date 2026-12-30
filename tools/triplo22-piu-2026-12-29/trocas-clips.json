@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "p22_virar_defesa_prep",
+  "slot_antigo": "p_b_idle_defender67",
+  "clip": "CLIP_ENTRAR_GUARDA_PIU",
+  "quadro": 7,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado, clip proprio sem blend"
+ },
+ {
+  "pose": "p22_virar_defesa_volta",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_SUBIR_DEFESA_PIU",
+  "quadro": 4,
+  "ressalva": "volta ativa sem hit; vizinho declarado, clip proprio sem blend"
+ },
+ {
+  "pose": "p22_cair_prep",
+  "slot_antigo": "p_b_cair_levantar33",
+  "clip": "CLIP_CAIR_PIU",
+  "quadro": 8,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p22_cair_volta",
+  "slot_antigo": "p_b_cair_levantar67",
+  "clip": "CLIP_CAIR_PIU",
+  "quadro": 10,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "p22_levantar_prep",
+  "slot_antigo": "p_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_PIU",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p22_levantar_volta",
+  "slot_antigo": "p_b_cair_levantar67",
+  "clip": "CLIP_LEVANTAR_PIU",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "p22_tonto_prep",
+  "slot_antigo": "p_b_apanhar_idle67",
+  "clip": "CLIP_APANHAR_PIU",
+  "quadro": 12,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado, clip proprio sem blend"
+ },
+ {
+  "pose": "p22_tonto_volta",
+  "slot_antigo": "p_b_apanhar_idle67",
+  "clip": "CLIP_APANHAR_PIU",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit; vizinho declarado, clip proprio sem blend"
+ },
+ {
+  "pose": "p22_virar_agachado_prep",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_VIRAR_AGACHADO_PIU",
+  "quadro": 7,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p22_virar_agachado_volta",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_PIU",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit; vizinho declarado, clip proprio esgotou"
+ },
+ {
+  "pose": "p22_pouso_prep",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_PRE_PULO_PIU",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado, clip proprio sem blend"
+ },
+ {
+  "pose": "p22_pouso_volta",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_DESCER_PIU",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit; vizinho declarado, clip proprio sem blend"
+ },
+ {
+  "pose": "p22_pouso_corrida_prep",
+  "slot_antigo": "p_b_pular_pular267",
+  "clip": "CLIP_POUSO_CORRIDA_PIU",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p22_pouso_corrida_volta",
+  "slot_antigo": "p_b_pular_pular233",
+  "clip": "CLIP_POUSO_CORRIDA_PIU",
+  "quadro": 4,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "p22_pouso_andar_prep",
+  "slot_antigo": "p_b_pular_pular233",
+  "clip": "CLIP_POUSO_ANDAR_PIU",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p22_pouso_andar_volta",
+  "slot_antigo": "p_b_pular_pular267",
+  "clip": "CLIP_POUSO_ANDAR_PIU",
+  "quadro": 4,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "p22_pouso_agachado_prep",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_POUSO_AGACHADO_PIU",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p22_pouso_agachado_volta",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_POUSO_AGACHADO_PIU",
+  "quadro": 9,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "p22_entrar_guarda_prep",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_DESCER_DEFESA_PIU",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado, clip proprio esgotou"
+ },
+ {
+  "pose": "p22_entrar_guarda_volta",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_PIU",
+  "quadro": 9,
+  "ressalva": "volta ativa sem hit; vizinho declarado, clip proprio esgotou"
+ },
+ {
+  "pose": "p22_sair_guarda_passo_prep",
+  "slot_antigo": "p_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_PIU",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado, clip proprio sem blend"
+ },
+ {
+  "pose": "p22_sair_guarda_passo_volta",
+  "slot_antigo": "p_b_andar_andar267",
+  "clip": "CLIP_ANDAR_TRAS_PIU",
+  "quadro": 12,
+  "ressalva": "volta ativa sem hit; vizinho declarado, clip proprio sem blend"
+ },
+ {
+  "pose": "p22_entrar_guarda_agachado_prep",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_ENTRAR_GUARDA_AGACHADO_PIU",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p22_entrar_guarda_agachado_volta",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_ENTRAR_GUARDA_AGACHADO_PIU",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit"
+ }
+]

@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu22_virar_defesa_prep",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_VIRAR_DEFESA_MUSHI",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_virar_defesa_volta",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_VIRAR_DEFESA_MUSHI",
+  "quadro": 5,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_cair_prep",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 6,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_cair_volta",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 20,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_levantar_prep",
+  "slot_antigo": "m2_levantar",
+  "clip": "CLIP_LEVANTAR_MUSHI",
+  "quadro": 6,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_levantar_volta",
+  "slot_antigo": "m2_levantar",
+  "clip": "CLIP_LEVANTAR_MUSHI",
+  "quadro": 8,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_tonto_prep",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 8,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_tonto_volta",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 33,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_virar_agachado_prep",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_VIRAR_AGACHADO_MUSHI",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_virar_agachado_volta",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_VIRAR_AGACHADO_MUSHI",
+  "quadro": 5,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_pouso_prep",
+  "slot_antigo": "m2_pular2",
+  "clip": "CLIP_POUSO_MUSHI",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_pouso_volta",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_POUSO_MUSHI",
+  "quadro": 9,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_pouso_corrida_prep",
+  "slot_antigo": "m2_entrada",
+  "clip": "CLIP_ENTRADA_MUSHI",
+  "quadro": 6,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_pouso_corrida_volta",
+  "slot_antigo": "m2_entrada",
+  "clip": "CLIP_ENTRADA_MUSHI",
+  "quadro": 14,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_pouso_andar_prep",
+  "slot_antigo": "m2_pular2",
+  "clip": "CLIP_POUSO_ANDAR_MUSHI",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_pouso_andar_volta",
+  "slot_antigo": "m2_andar2",
+  "clip": "CLIP_POUSO_ANDAR_MUSHI",
+  "quadro": 10,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_pouso_agachado_prep",
+  "slot_antigo": "m2_pular2",
+  "clip": "CLIP_POUSO_AGACHADO_MUSHI",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_pouso_agachado_volta",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_POUSO_AGACHADO_MUSHI",
+  "quadro": 10,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_entrar_guarda_prep",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_ENTRAR_GUARDA_MUSHI",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_entrar_guarda_volta",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_ENTRAR_GUARDA_MUSHI",
+  "quadro": 4,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_sair_guarda_passo_prep",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_SAIR_GUARDA_PASSO_MUSHI",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_sair_guarda_passo_volta",
+  "slot_antigo": "m2_andar2",
+  "clip": "CLIP_SAIR_GUARDA_PASSO_MUSHI",
+  "quadro": 6,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_entrar_guarda_agachado_prep",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_ENTRAR_GUARDA_AGACHADO_MUSHI",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu22_entrar_guarda_agachado_volta",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_ENTRAR_GUARDA_AGACHADO_MUSHI",
+  "quadro": 6,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ }
+]

@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "dk23_rekka2_prep_garras",
+  "slot_antigo": "w_b_garra_prep_garra33",
+  "clip": "CLIP_GARRAS_REKKA2",
+  "quadro": 10,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk23_rekka2_volta_garras",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_GARRAS_REKKA2",
+  "quadro": 16,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk23_rekka3_prep_garras",
+  "slot_antigo": "w_b_garra_prep_garra67",
+  "clip": "CLIP_GARRAS_REKKA3",
+  "quadro": 8,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk23_rekka3_volta_garras",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_GARRAS_REKKA3",
+  "quadro": 16,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk23_garra_recuo_prep_garras",
+  "slot_antigo": "w_b_garra_prep_garra33",
+  "clip": "CLIP_GARRA_RECUO",
+  "quadro": 13,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk23_garra_recuo_volta_garras",
+  "slot_antigo": "w_b_idle_defender67",
+  "clip": "CLIP_GARRA_RECUO",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk23_garra_aerea_cruzada_prep_garras",
+  "slot_antigo": "w_b_garra_prep_garra67",
+  "clip": "CLIP_GARRA_AEREA_CRUZADA",
+  "quadro": 13,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk23_garra_aerea_cruzada_volta_garras",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_GARRA_AEREA_CRUZADA",
+  "quadro": 17,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk23_garra_empurrao_cd_prep_garras",
+  "slot_antigo": "w_b_idle_defender33",
+  "clip": "CLIP_GARRA_EMPURRAO_CD",
+  "quadro": 16,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk23_garra_empurrao_cd_volta_garras",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_GARRA_EMPURRAO_CD",
+  "quadro": 17,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk23_bloquear_agachado_prep_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_DARKNESS",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk23_bloquear_agachado_volta_garras",
+  "slot_antigo": "w_b_idle2_agachar33",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_DARKNESS",
+  "quadro": 12,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk23_levantar_prep_garras",
+  "slot_antigo": "w_b_cair_levantar67",
+  "clip": "CLIP_LEVANTAR_DARKNESS",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk23_levantar_volta_garras",
+  "slot_antigo": "w_b_cair_levantar67",
+  "clip": "CLIP_LEVANTAR_DARKNESS",
+  "quadro": 14,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk23_rec_aerea_prep_garras",
+  "slot_antigo": "w_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_DARKNESS",
+  "quadro": 10,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk23_rec_aerea_volta_garras",
+  "slot_antigo": "w_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_DARKNESS",
+  "quadro": 17,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk23_descer_defesa_prep_garras",
+  "slot_antigo": "w_b_idle2_agachar33",
+  "clip": "CLIP_DESCER_DEFESA_DARKNESS",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk23_descer_defesa_volta_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_DESCER_DEFESA_DARKNESS",
+  "quadro": 5,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk23_subir_defesa_prep_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_SUBIR_DEFESA_DARKNESS",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk23_subir_defesa_volta_garras",
+  "slot_antigo": "w_b_idle2_agachar33",
+  "clip": "CLIP_SUBIR_DEFESA_DARKNESS",
+  "quadro": 4,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk23_entrar_guarda_agachado_prep_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_ENTRAR_GUARDA_AGACHADO_DARKNESS",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk23_entrar_guarda_agachado_volta_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_ENTRAR_GUARDA_AGACHADO_DARKNESS",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk23_sair_guarda_agachado_prep_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_DARKNESS",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk23_sair_guarda_agachado_volta_garras",
+  "slot_antigo": "w_b_idle2_agachar33",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_DARKNESS",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit"
+ }
+]
