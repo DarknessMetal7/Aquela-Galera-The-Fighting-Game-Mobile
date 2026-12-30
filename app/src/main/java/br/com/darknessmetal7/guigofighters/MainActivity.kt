@@ -29446,15 +29446,27 @@ class JogoView(context: Context) : View(context) {
             }
             if (passos == 4) acumuladorNs = 0L
             acumulador = acumuladorNs / 1_000_000_000f
+            // AUDITORIA_LEITURA_2026_12_30 (tremedeira
+            // eletrica): o passo da luta (24,15ms = 0,69x)
+            // nao e multiplo do vsync de 60Hz (16,67ms):
+            // sem interpolacao os ticks caiam em intervalos
+            // de parede desiguais (16/16/33ms...) e a tela
+            // de 60Hz nem redesenhava no quadro sem passo
+            // -- corpo andando aos trancos mesmo devagar.
+            // Na luta/attract a posicao/camera interpolam
+            // SEMPRE entre o tick anterior e o atual e a
+            // tela redesenha em todo vsync; tick, frame
+            // data, hitbox, cancel, PvP e replay intactos
+            // (so o desenho entre ticks muda, com ate 1
+            // tick de atraso visual). Fora da luta segue
+            // a histerese de tela rapida de sempre.
+            val emLuta = tela == Tela.LUTA ||
+                tela == Tela.ATTRACT
+            if (emLuta) interpolacaoAtiva = true
             alphaVisual = if (interpolacaoAtiva)
                 (acumuladorNs.toFloat() / passoNs.toFloat())
                     .coerceIn(0f, 1f) else 1f
-            // Sem passo novo a imagem e a MESMA (o relogio do
-            // jogo so anda no atualizar): nao redesenha, salvo
-            // interpolando a luta numa tela rapida.
-            if (passos > 0 || (interpolacaoAtiva &&
-                    (tela == Tela.LUTA ||
-                        tela == Tela.ATTRACT))) invalidate()
+            if (passos > 0 || emLuta) invalidate()
         }
     }
 
@@ -38567,6 +38579,7 @@ class JogoView(context: Context) : View(context) {
                 // 0.29.0: surge atras ja com a garra armada --
                 // SOCO logo em seguida sai o rasgo cruzado
                 l.garraEtapa = 1; l.ataqueConectou = true
+                l.conectadoEm = l.decorridoAtaque()
                 l.garraRotulo = "Teleporte Sombrio" 
                 faiscas(l.x, CHAO - 170f, Color.rgb(216, 180, 254))
                 somLutador(l, "unico")
@@ -39280,6 +39293,20 @@ class JogoView(context: Context) : View(context) {
                                 idleForcado: Boolean = false):
             Triple<ClipAnim, Int, Float> {
         val base = quadroBaseFrac(l, idleForcado)
+        // AUDITORIA_LEITURA_2026_12_30: variantes de pose
+        // DESLIGADAS na selecao (tabela em
+        // VariantesPoses.kt intacta, sem apagar). Causa
+        // raiz do tamanho/tremida que voltava: a pose
+        // variante tem canvas/bbox proprios (corpo
+        // desenhado muda de altura/centro ao trocar) e o
+        // ciclo de troca era o relogio global -- em
+        // apanhar/tonto/pular/entrada trocava NO MEIO do
+        // clip, em golpe trocava de ativacao pra
+        // ativacao. A pose base aprovada do clip (com
+        // os subquadros triplo ja dentro dele) e a
+        // leitura estavel; ticks/hit/hurt ja eram os
+        // mesmos, entao mecanica nao muda.
+        return base
         val (clip, idx, frac) = base
         // 2026-12-30 TREMIDA (Guigo no video): variante de
         // pose em locomocao/idle/guarda/transicao alternava
@@ -41140,6 +41167,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         "RAFAEL" -> floatArrayOf(5f,111f,12f,99f,12f,85f,105f,175f,105f,211f,134f,135f)
         "GIL" -> floatArrayOf(15f,82f,29f,119f,32f,118f,114f,175f,105f,212f,110f,148f)
         "PV" -> floatArrayOf(25f,97f,37f,97f,-34f,100f,119f,175f,105f,205f,143f,127f)
+        // AUDITORIA_LEITURA_2026_12_30: Jhonatan era o
+        // unico fora da tabela (caia no else generico).
+        // Linha explicita com os valores genericos de
+        // sempre -- sprite dele e full-bleed (bbox =
+        // canvas inteiro), sem medicao honesta possivel
+        // ate a foto/arte aprovada; ninguem fora da lista
+        "JHONATAN" -> floatArrayOf(0f,104f,0f,118f,0f,102f,128f,222f,126f,226f,138f,200f)
         else -> floatArrayOf(0f,104f,0f,118f,0f,102f,128f,222f,126f,226f,138f,200f)
     }
 
@@ -43003,7 +43037,17 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         if (!l.caido) { l.rolamentoDecidido = false; l.reversalDecidido = false }
         if (l.hitstun > 0f || l.vida <= 0f) l.reversalArmado = false
         if (l.caido) {
-            l.caidoT += dt
+            // AUDITORIA_LEITURA_2026_12_30: a timeline da
+            // queda nao entra em impacto/deitado NO AR --
+            // caidoT segura em 0,44s (fim da queda, antes
+            // do impacto 0,54s) enquanto o corpo voa e
+            // retoma no toque do chao. Antes o relogio
+            // corria no voo (deitado no ar) e o pouso
+            // REBOBINAVA o clip pra 0,44 (pop de pose e
+            // de escala do fatorQueda). Wakeup/levantar
+            // contam do impacto real no chao.
+            l.caidoT = if (l.noChao()) l.caidoT + dt
+                else min(l.caidoT + dt, 0.44f)
             // 0.38.0 CPU caida com o jogador perto (oki) rola
             // com chance por dificuldade, UMA decisao por
             // derrubada, nunca sempre; treino/PvP nao sorteiam
@@ -43265,6 +43309,12 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                             // 0.44.0 defendido, drena o minimo
                             // da guarda (e pode quebrar)
                             l.ataqueConectou = true
+                            // AUDITORIA: contato confirmado
+                            // tambem no empurrao puro (sem
+                            // conectadoEm o cancel abria
+                            // sem esperar a janela pos-hit)
+                            l.conectadoEm =
+                                l.decorridoAtaque()
                             val defendiaEmpurrao =
                                 outro.defendendo ||
                                     outro.blockstun > 0f
@@ -49430,9 +49480,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val t = tempoGlobal
         val agit = plateiaAgitacao
         val ritmo = 0.95f + (fase % 3f) * 0.25f
+        // AUDITORIA_LEITURA_2026_12_30: plateia visivel
+        // de verdade (pulo/balanco maiores, ritmo lento
+        // de sempre -- o tempoGlobal da luta anda a
+        // 0,69x, entao ela lia quase parada)
         val pulo = abs(sin(t * ritmo + fase * 1.71f)) *
-            (3f + agit * 5f)
-        val balanco = sin(t * ritmo * 0.5f + fase) * 2.6f
+            (5f + agit * 7f)
+        val balanco = sin(t * ritmo * 0.5f + fase) * 3.6f
         val r = alt * 0.17f
         val cy = base - alt + r - pulo
         p.style = Paint.Style.FILL
@@ -57484,7 +57538,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val h = ALTURA_LUTADOR * l.def.alturaEscala *
             l.fatorPropAtual
         val ux = h * f // x local (fracao de h) ja espelhado
-        val tetoY = base - h
+        // AUDITORIA: teto na altura do corpo desenhado
+        // (cabeca do idle ~0,93h; h inteiro ficava ~20px
+        // acima da cabeca e a referencia mentia)
+        val tetoY = base - 0.94f * h
         // Referencias: teto idle rosa (com abas nas pontas)
         // e eixo central ciano tracejado do teto ate o chao
         p.style = Paint.Style.STROKE
@@ -72188,6 +72245,12 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             ghostAtual = min(ghostAtual, 0.08f)
         }
         if (l.caido) ghostAtual = min(ghostAtual, 0.08f)
+        // AUDITORIA_LEITURA_2026_12_30: ghost do quadro
+        // (copia da MESMA pose deslocada pra tras)
+        // desligado -- somava com inbetween/transicao/
+        // smear e lia como corpo borrado mudando de
+        // tamanho. O arco de smear do golpe fica.
+        ghostAtual = 0f
         // INBETWEEN DE POSE (0.60.0): a proxima pose entra ATRAS
         // do sprite atual com alpha crescente baixo e a anterior
         // sai atras apagando -- o rosto atual, opaco e na frente,
@@ -72343,18 +72406,19 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             idxQuadro > 0 -> clipAtual.quadros[idxQuadro - 1]
             else -> null
         }
-        val alfaProxPose = if (snapImpacto || proxQuadro == null ||
+        var alfaProxPose = if (snapImpacto || proxQuadro == null ||
                 proxQuadro.pose == quadro.pose) 0f
             else alfaMaxPose * ease * ease
         val primeiroAtivo = ehGolpe &&
             idxQuadro == clipAtual.inicioAtivo
         val easeAntPose = easeInbetween(clipAtual, fracQuadro, idxQuadro)
-        val alfaAntPose = if (primeiroAtivo || antQuadro == null ||
-                antQuadro.pose == quadro.pose) 0f
-            else alfaMaxPose * (1f - easeAntPose) *
-                (1f - easeAntPose) *
-                0.5f // 2026-12-30 anterior sempre metade:
-                // prox+ant juntas nao viram 3 silhuetas
+        // AUDITORIA_LEITURA_2026_12_30: pose ANTERIOR do
+        // inbetween desligada -- anterior+proxima+
+        // transicao+ghost eram ate 4 copias do corpo
+        // deslocadas ao mesmo tempo (embacado/tremida).
+        // Fica UMA copia fantasma por vez: a proxima
+        // pose (ou a transicao entre estados, abaixo).
+        val alfaAntPose = 0f
         // TRANSICAO ENTRE ESTADOS (0.60.0): era o degrau que
         // sobrou -- dentro do clip ja havia inbetween, mas a
         // TROCA de estado teleportava (levantar->guarda,
@@ -72729,6 +72793,12 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             l.animDefAnterior = l.def.nome
             l.animSkinAnterior = l.skin
         }
+        // AUDITORIA_LEITURA_2026_12_30: um fantasma por
+        // vez -- transicao entre estados ou morph/
+        // teleporte ativos apagam a pose proxima do
+        // inbetween (eram copias somadas atras do corpo)
+        if (alfaTransicao > 0.01f ||
+                alfaEspecial > 0.01f) alfaProxPose = 0f
         // Rampa de smear no fim da antecipacao: o arco nasce
         // crescendo antes do snap, sem avancar o corpo/punho
         if (snapImpacto && fracQuadro > 0.6f) {
@@ -72934,11 +73004,17 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // 2026-12-30 squash so uniforme e curto
         // (+-1%, era +-2%): respiracao sem o corpo
         // pulsar de tamanho entre quadros
-        val escUniforme = kotlin.math.sqrt(
-            (escalaX * escalaY).coerceIn(0.98f, 1.02f))
-            .coerceIn(0.995f, 1.005f)
-        escalaX = escUniforme * fatorQ
-        escalaY = escUniforme * fatorQ
+        // AUDITORIA_LEITURA_2026_12_30: o clamp uniforme
+        // +-0,5% anulava TODO squash desenhado (virada
+        // estreitando 12%, pre-pulo, pouso, levantar,
+        // escX de perfil 0,46 do clip de virar) -- a
+        // troca de lado/pose virava snap seco. Squash
+        // anisotropico limitado e suave de volta:
+        // largura 0,86..1,08, altura 0,88..1,08 (golpe
+        // segue esc=1,0 estavel; fatorQ da queda igual
+        // nos dois eixos, sem mudar proporcao deitado)
+        escalaX = escalaX.coerceIn(0.86f, 1.08f) * fatorQ
+        escalaY = escalaY.coerceIn(0.88f, 1.08f) * fatorQ
         val largura = larguraCanvasReal(alturaBaseSprite, bmp)
         // Flash branco de 1 tick (0.25.0) + piscar de invuln.
         // 0.79.0 flash reduzido/desligado: sprite nao
@@ -73124,7 +73200,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val corOlhos = if (l.assombrado)
             corOlhosAssombrado(l.skin) else Color.rgb(255, 60, 60)
         // Fantasma da reacao: silhueta deslocada pra tras no impacto
-        if (reacaoInt > 0.05f) {
+        // AUDITORIA_LEITURA_2026_12_30: fantasma da
+        // reacao (silhueta deslocada) desligado, mesmo
+        // motivo do ghost -- a reacao le na pose/rotacao
+        if (false && reacaoInt > 0.05f) {
             val corFantasma = if (l.reacaoTipo == 3 || l.reacaoTipo == 5)
                 l.def.aura else Color.rgb(250, 204, 21)
             p.colorFilter = ColorMatrixColorFilter(ColorMatrix(floatArrayOf(
@@ -73166,9 +73245,11 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 0f, 0f, 0f, 0f, if (emSilhueta) 150f else 18f,
                 0f, 0f, 0f, if (emSilhueta) 0.8f else 0.92f, 0f)))
             val contorno = 2.2f * s
+            // AUDITORIA_LEITURA_2026_12_30: contorno em
+            // 4 lados (diagonais eram copias redundantes
+            // do sprite inteiro, metade do custo/blur)
             for ((ox, oy) in listOf(-contorno to 0f, contorno to 0f, 0f to -contorno,
-                    0f to contorno, -contorno to -contorno, contorno to -contorno,
-                    -contorno to contorno, contorno to contorno)) {
+                    0f to contorno)) {
                 c.drawBitmap(bmp, null, RectF(destino.left + ox, destino.top + oy,
                     destino.right + ox, destino.bottom + oy), p)
             }
@@ -73455,7 +73536,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 "PV" -> 1.2f
                 else -> 0.9f        // MUSHI
             } * if (l.assombrado) 1.15f else 1f
+            // AUDITORIA_LEITURA_2026_12_30: cisalha em
+            // faixas desligada -- 10 fatias do sprite
+            // deslocadas em seno (ate ~5px no meio do
+            // corpo) borravam/tremiam locomocao e ar e
+            // custavam 10 drawBitmap por lutador/quadro.
+            // Corpo inteiro numa peca, como aprovado.
             val ampFaixa = when {
+                true -> 0f
                 idleForcado || l.caido -> 0f
                 correndoAgora || l.dashT > 0f -> 4f
                 poseBase == "andar" -> 2.6f
