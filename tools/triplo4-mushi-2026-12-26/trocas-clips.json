@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu4_bloquear_bracos_cruzados",
+  "slot_antigo": "m2_b_idle_defender67",
+  "clip": "CLIP_BLOQUEAR_MUSHI",
+  "quadro": 5,
+  "ressalva": "punhos fechados"
+ },
+ {
+  "pose": "mu4_bloquear_agachado_baixo",
+  "slot_antigo": "m2_b_idle2_agachar33",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_MUSHI",
+  "quadro": 4,
+  "ressalva": "punhos fechados"
+ },
+ {
+  "pose": "mu4_agachar_descendo",
+  "slot_antigo": "m2_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_MUSHI",
+  "quadro": 10,
+  "ressalva": ""
+ },
+ {
+  "pose": "mu4_impacto_guarda_recua",
+  "slot_antigo": "m2_b_idle_defender67",
+  "clip": "CLIP_IMPACTO_GUARDA_MUSHI",
+  "quadro": 5,
+  "ressalva": "cabeca pra tras"
+ },
+ {
+  "pose": "mu4_impacto_guarda_agachado_recua",
+  "slot_antigo": "m2_b_idle2_agachar33",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_MUSHI",
+  "quadro": 7,
+  "ressalva": ""
+ },
+ {
+  "pose": "mu4_apanhar_aereo_arqueado",
+  "slot_antigo": "m2_b_pular_pular267",
+  "clip": "CLIP_APANHAR_AEREO_MUSHI",
+  "quadro": 12,
+  "ressalva": "aereo boca aberta"
+ },
+ {
+  "pose": "mu4_palma_judo_prep",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_MUSHI_PALMA_JUDO",
+  "quadro": 4,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "mu4_palma_baixa_esticada",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_MUSHI_PALMA_BAIXA",
+  "quadro": 5,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "mu4_palma_aerea_descendo",
+  "slot_antigo": "m2_b_pular_pular233",
+  "clip": "CLIP_MUSHI_PALMA_AEREA",
+  "quadro": 11,
+  "ressalva": "ativa sem hit; aereo"
+ },
+ {
+  "pose": "mu4_projecao_prep",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_MUSHI_PROJECAO",
+  "quadro": 4,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "mu4_queda_pesada_prep",
+  "slot_antigo": "m2_b_especial_prep_especial67",
+  "clip": "CLIP_MUSHI_QUEDA_PESADA",
+  "quadro": 4,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "mu4_contra_ataque_saida",
+  "slot_antigo": "m2_b_idle_idle267",
+  "clip": "CLIP_MUSHI_CONTRA_ATAQUE",
+  "quadro": 13,
+  "ressalva": "ativa sem hit; punhos"
+ },
+ {
+  "pose": "mu4_dash_tras_passo",
+  "slot_antigo": "m2_b_correr_pular33",
+  "clip": "CLIP_DASH_TRAS_MUSHI",
+  "quadro": 9,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "mu4_dash_frente_ombro",
+  "slot_antigo": "m2_b_correr_pular33",
+  "clip": "CLIP_CORRIDA_INICIO_MUSHI",
+  "quadro": 9,
+  "ressalva": "dash frente sem blend; slot corrida inicio"
+ },
+ {
+  "pose": "mu4_virar_olhar_ombro",
+  "slot_antigo": "m2_b_idle_idle267",
+  "clip": "CLIP_VIRAR_MUSHI",
+  "quadro": 5,
+  "ressalva": "costas parciais"
+ },
+ {
+  "pose": "mu4_virar_agachado_giro",
+  "slot_antigo": "m2_b_idle2_agachar67",
+  "clip": "CLIP_VIRAR_AGACHADO_MUSHI",
+  "quadro": 4,
+  "ressalva": "mao no chao vizinho pouso"
+ },
+ {
+  "pose": "mu4_pouso_joelho_dobrado",
+  "slot_antigo": "m2_b_pular_pular233",
+  "clip": "CLIP_POUSO_MUSHI",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "mu4_pouso_agachado_mao_chao",
+  "slot_antigo": "m2_b_idle2_agachar67",
+  "clip": "CLIP_POUSO_AGACHADO_MUSHI",
+  "quadro": 6,
+  "ressalva": "vizinho virar agachado"
+ },
+ {
+  "pose": "mu4_entrar_guarda_passo",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_ENTRAR_GUARDA_MUSHI",
+  "quadro": 2,
+  "ressalva": ""
+ },
+ {
+  "pose": "mu4_sair_guarda_passo",
+  "slot_antigo": "m2_b_idle_idle267",
+  "clip": "CLIP_SAIR_GUARDA_MUSHI",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "mu4_subir_guarda_passo",
+  "slot_antigo": "m2_b_idle2_agachar67",
+  "clip": "CLIP_SUBIR_MUSHI",
+  "quadro": 4,
+  "ressalva": "punhos fechados"
+ },
+ {
+  "pose": "mu4_descer_guarda_passo",
+  "slot_antigo": "m2_b_idle2_agachar67",
+  "clip": "CLIP_DESCER_MUSHI",
+  "quadro": 4,
+  "ressalva": ""
+ },
+ {
+  "pose": "mu4_pre_pulo_agachado",
+  "slot_antigo": "m2_b_correr_pular67",
+  "clip": "CLIP_PULAR_MUSHI",
+  "quadro": 2,
+  "ressalva": "pre-pulo sem blend; slot pular inicio; aereo agachado"
+ },
+ {
+  "pose": "mu4_idle_quicando",
+  "slot_antigo": "m2_b_idle_idle267",
+  "clip": "CLIP_IDLE_MUSHI",
+  "quadro": 5,
+  "ressalva": ""
+ }
+]

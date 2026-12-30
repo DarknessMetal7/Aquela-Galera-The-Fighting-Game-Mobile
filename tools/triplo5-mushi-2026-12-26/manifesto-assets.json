@@ -1,0 +1,490 @@
+{
+ "data": "2026-12-26",
+ "canvas_h": 520,
+ "fator_pose_mu5": 1.1818,
+ "referencia_conteudo_px": 435,
+ "lutador": "mushi",
+ "pasta": "mushi",
+ "poses": [
+  {
+   "pose": "entrada_saudacao_judo",
+   "folha": "folha1-entrada-taunt-vitoria-tonto-derrota-andar.webp",
+   "referencia_escala": "vitoria_bracos_altos",
+   "alvo_referencia_px": 435,
+   "escala": 1.0821,
+   "arquivo": "sprites/mushi/skin1/mu5_entrada_saudacao_judo.png",
+   "crua": [
+    174,
+    354
+   ],
+   "conteudo": [
+    188,
+    383
+   ],
+   "canvas": [
+    188,
+    520
+   ]
+  },
+  {
+   "pose": "taunt_chamando_mao",
+   "folha": "folha1-entrada-taunt-vitoria-tonto-derrota-andar.webp",
+   "referencia_escala": "vitoria_bracos_altos",
+   "alvo_referencia_px": 435,
+   "escala": 1.0821,
+   "arquivo": "sprites/mushi/skin1/mu5_taunt_chamando_mao.png",
+   "crua": [
+    184,
+    383
+   ],
+   "conteudo": [
+    199,
+    414
+   ],
+   "canvas": [
+    199,
+    520
+   ]
+  },
+  {
+   "pose": "vitoria_bracos_altos",
+   "folha": "folha1-entrada-taunt-vitoria-tonto-derrota-andar.webp",
+   "referencia_escala": "vitoria_bracos_altos",
+   "alvo_referencia_px": 435,
+   "escala": 1.0821,
+   "arquivo": "sprites/mushi/skin1/mu5_vitoria_bracos_altos.png",
+   "crua": [
+    219,
+    402
+   ],
+   "conteudo": [
+    237,
+    435
+   ],
+   "canvas": [
+    237,
+    520
+   ]
+  },
+  {
+   "pose": "tonto_cabeca_torta",
+   "folha": "folha1-entrada-taunt-vitoria-tonto-derrota-andar.webp",
+   "referencia_escala": "vitoria_bracos_altos",
+   "alvo_referencia_px": 435,
+   "escala": 1.0821,
+   "arquivo": "sprites/mushi/skin1/mu5_tonto_cabeca_torta.png",
+   "crua": [
+    231,
+    326
+   ],
+   "conteudo": [
+    250,
+    353
+   ],
+   "canvas": [
+    250,
+    520
+   ]
+  },
+  {
+   "pose": "derrota_caido_joelhos",
+   "folha": "folha1-entrada-taunt-vitoria-tonto-derrota-andar.webp",
+   "referencia_escala": "vitoria_bracos_altos",
+   "alvo_referencia_px": 435,
+   "escala": 1.0821,
+   "arquivo": "sprites/mushi/skin1/mu5_derrota_caido_joelhos.png",
+   "crua": [
+    276,
+    209
+   ],
+   "conteudo": [
+    299,
+    226
+   ],
+   "canvas": [
+    299,
+    520
+   ]
+  },
+  {
+   "pose": "andar_passo_frente",
+   "folha": "folha1-entrada-taunt-vitoria-tonto-derrota-andar.webp",
+   "referencia_escala": "vitoria_bracos_altos",
+   "alvo_referencia_px": 435,
+   "escala": 1.0821,
+   "arquivo": "sprites/mushi/skin1/mu5_andar_passo_frente.png",
+   "crua": [
+    228,
+    369
+   ],
+   "conteudo": [
+    247,
+    399
+   ],
+   "canvas": [
+    247,
+    520
+   ]
+  },
+  {
+   "pose": "andar_tras_passo",
+   "folha": "folha2-andartras-correr-pular-rolamento-esquiva-cair.webp",
+   "referencia_escala": "andar_tras_passo",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/mushi/skin1/mu5_andar_tras_passo.png",
+   "crua": [
+    258,
+    375
+   ],
+   "conteudo": [
+    299,
+    435
+   ],
+   "canvas": [
+    299,
+    520
+   ]
+  },
+  {
+   "pose": "correr_inclinado",
+   "folha": "folha2-andartras-correr-pular-rolamento-esquiva-cair.webp",
+   "referencia_escala": "andar_tras_passo",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/mushi/skin1/mu5_correr_inclinado.png",
+   "crua": [
+    327,
+    299
+   ],
+   "conteudo": [
+    379,
+    347
+   ],
+   "canvas": [
+    379,
+    520
+   ]
+  },
+  {
+   "pose": "pular_joelhos_dobrados",
+   "folha": "folha2-andartras-correr-pular-rolamento-esquiva-cair.webp",
+   "referencia_escala": "andar_tras_passo",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/mushi/skin1/mu5_pular_joelhos_dobrados.png",
+   "crua": [
+    171,
+    320
+   ],
+   "conteudo": [
+    198,
+    371
+   ],
+   "canvas": [
+    198,
+    520
+   ]
+  },
+  {
+   "pose": "rolamento_bola_baixa",
+   "folha": "folha2-andartras-correr-pular-rolamento-esquiva-cair.webp",
+   "referencia_escala": "andar_tras_passo",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/mushi/skin1/mu5_rolamento_bola_baixa.png",
+   "crua": [
+    272,
+    176
+   ],
+   "conteudo": [
+    316,
+    204
+   ],
+   "canvas": [
+    316,
+    520
+   ]
+  },
+  {
+   "pose": "esquiva_giro_baixo",
+   "folha": "folha2-andartras-correr-pular-rolamento-esquiva-cair.webp",
+   "referencia_escala": "andar_tras_passo",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/mushi/skin1/mu5_esquiva_giro_baixo.png",
+   "crua": [
+    296,
+    220
+   ],
+   "conteudo": [
+    343,
+    255
+   ],
+   "canvas": [
+    343,
+    520
+   ]
+  },
+  {
+   "pose": "cair_costas_ar",
+   "folha": "folha2-andartras-correr-pular-rolamento-esquiva-cair.webp",
+   "referencia_escala": "andar_tras_passo",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/mushi/skin1/mu5_cair_costas_ar.png",
+   "crua": [
+    384,
+    361
+   ],
+   "conteudo": [
+    445,
+    419
+   ],
+   "canvas": [
+    445,
+    520
+   ]
+  },
+  {
+   "pose": "levantar_apoio_mao",
+   "folha": "folha3-levantar-recaerea-max-empurrao-rasteira-chuteaereo.webp",
+   "referencia_escala": "empurrao_palmas",
+   "alvo_referencia_px": 435,
+   "escala": 1.2682,
+   "arquivo": "sprites/mushi/skin1/mu5_levantar_apoio_mao.png",
+   "crua": [
+    305,
+    314
+   ],
+   "conteudo": [
+    387,
+    398
+   ],
+   "canvas": [
+    387,
+    520
+   ]
+  },
+  {
+   "pose": "rec_aerea_torcendo",
+   "folha": "folha3-levantar-recaerea-max-empurrao-rasteira-chuteaereo.webp",
+   "referencia_escala": "empurrao_palmas",
+   "alvo_referencia_px": 435,
+   "escala": 1.2682,
+   "arquivo": "sprites/mushi/skin1/mu5_rec_aerea_torcendo.png",
+   "crua": [
+    269,
+    377
+   ],
+   "conteudo": [
+    341,
+    478
+   ],
+   "canvas": [
+    341,
+    520
+   ]
+  },
+  {
+   "pose": "max_aura_postura",
+   "folha": "folha3-levantar-recaerea-max-empurrao-rasteira-chuteaereo.webp",
+   "referencia_escala": "empurrao_palmas",
+   "alvo_referencia_px": 435,
+   "escala": 1.2682,
+   "arquivo": "sprites/mushi/skin1/mu5_max_aura_postura.png",
+   "crua": [
+    290,
+    357
+   ],
+   "conteudo": [
+    368,
+    453
+   ],
+   "canvas": [
+    368,
+    520
+   ]
+  },
+  {
+   "pose": "empurrao_palmas",
+   "folha": "folha3-levantar-recaerea-max-empurrao-rasteira-chuteaereo.webp",
+   "referencia_escala": "empurrao_palmas",
+   "alvo_referencia_px": 435,
+   "escala": 1.2682,
+   "arquivo": "sprites/mushi/skin1/mu5_empurrao_palmas.png",
+   "crua": [
+    378,
+    343
+   ],
+   "conteudo": [
+    479,
+    435
+   ],
+   "canvas": [
+    479,
+    520
+   ]
+  },
+  {
+   "pose": "rasteira_perna_esticada",
+   "folha": "folha3-levantar-recaerea-max-empurrao-rasteira-chuteaereo.webp",
+   "referencia_escala": "empurrao_palmas",
+   "alvo_referencia_px": 435,
+   "escala": 1.2682,
+   "arquivo": "sprites/mushi/skin1/mu5_rasteira_perna_esticada.png",
+   "crua": [
+    417,
+    251
+   ],
+   "conteudo": [
+    529,
+    318
+   ],
+   "canvas": [
+    529,
+    520
+   ]
+  },
+  {
+   "pose": "chute_aereo_perna_alta",
+   "folha": "folha3-levantar-recaerea-max-empurrao-rasteira-chuteaereo.webp",
+   "referencia_escala": "empurrao_palmas",
+   "alvo_referencia_px": 435,
+   "escala": 1.2682,
+   "arquivo": "sprites/mushi/skin1/mu5_chute_aereo_perna_alta.png",
+   "crua": [
+    379,
+    366
+   ],
+   "conteudo": [
+    481,
+    464
+   ],
+   "canvas": [
+    481,
+    520
+   ]
+  },
+  {
+   "pose": "palma_judo_esticada",
+   "folha": "folha4-palma-projecao-queda-contra-freada-apanhar.webp",
+   "referencia_escala": "palma_judo_esticada",
+   "alvo_referencia_px": 435,
+   "escala": 1.2719,
+   "arquivo": "sprites/mushi/skin1/mu5_palma_judo_esticada.png",
+   "crua": [
+    404,
+    342
+   ],
+   "conteudo": [
+    514,
+    435
+   ],
+   "canvas": [
+    514,
+    520
+   ]
+  },
+  {
+   "pose": "projecao_arremesso",
+   "folha": "folha4-palma-projecao-queda-contra-freada-apanhar.webp",
+   "referencia_escala": "palma_judo_esticada",
+   "alvo_referencia_px": 435,
+   "escala": 1.2719,
+   "arquivo": "sprites/mushi/skin1/mu5_projecao_arremesso.png",
+   "crua": [
+    375,
+    309
+   ],
+   "conteudo": [
+    477,
+    393
+   ],
+   "canvas": [
+    477,
+    520
+   ]
+  },
+  {
+   "pose": "queda_pesada_corpo",
+   "folha": "folha4-palma-projecao-queda-contra-freada-apanhar.webp",
+   "referencia_escala": "palma_judo_esticada",
+   "alvo_referencia_px": 435,
+   "escala": 1.2719,
+   "arquivo": "sprites/mushi/skin1/mu5_queda_pesada_corpo.png",
+   "crua": [
+    374,
+    248
+   ],
+   "conteudo": [
+    476,
+    315
+   ],
+   "canvas": [
+    476,
+    520
+   ]
+  },
+  {
+   "pose": "contra_ataque_postura",
+   "folha": "folha4-palma-projecao-queda-contra-freada-apanhar.webp",
+   "referencia_escala": "palma_judo_esticada",
+   "alvo_referencia_px": 435,
+   "escala": 1.2719,
+   "arquivo": "sprites/mushi/skin1/mu5_contra_ataque_postura.png",
+   "crua": [
+    293,
+    354
+   ],
+   "conteudo": [
+    373,
+    450
+   ],
+   "canvas": [
+    373,
+    520
+   ]
+  },
+  {
+   "pose": "freada_poeira",
+   "folha": "folha4-palma-projecao-queda-contra-freada-apanhar.webp",
+   "referencia_escala": "palma_judo_esticada",
+   "alvo_referencia_px": 435,
+   "escala": 1.2719,
+   "arquivo": "sprites/mushi/skin1/mu5_freada_poeira.png",
+   "crua": [
+    384,
+    313
+   ],
+   "conteudo": [
+    488,
+    398
+   ],
+   "canvas": [
+    488,
+    520
+   ]
+  },
+  {
+   "pose": "apanhar_recua",
+   "folha": "folha4-palma-projecao-queda-contra-freada-apanhar.webp",
+   "referencia_escala": "palma_judo_esticada",
+   "alvo_referencia_px": 435,
+   "escala": 1.2719,
+   "arquivo": "sprites/mushi/skin1/mu5_apanhar_recua.png",
+   "crua": [
+    300,
+    350
+   ],
+   "conteudo": [
+    382,
+    445
+   ],
+   "canvas": [
+    382,
+    520
+   ]
+  }
+ ]
+}

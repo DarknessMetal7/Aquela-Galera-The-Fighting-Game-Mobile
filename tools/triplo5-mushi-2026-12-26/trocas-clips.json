@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu5_entrada_saudacao_judo",
+  "slot_antigo": "m2_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_MUSHI",
+  "quadro": 10,
+  "ressalva": ""
+ },
+ {
+  "pose": "mu5_taunt_chamando_mao",
+  "slot_antigo": "m2_b_taunt_idle67",
+  "clip": "CLIP_TAUNT_MUSHI",
+  "quadro": 9,
+  "ressalva": "aponta dedo sorriso largo"
+ },
+ {
+  "pose": "mu5_vitoria_bracos_altos",
+  "slot_antigo": "m2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 13,
+  "ressalva": "sorriso boca aberta"
+ },
+ {
+  "pose": "mu5_tonto_cabeca_torta",
+  "slot_antigo": "m2_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 19,
+  "ressalva": ""
+ },
+ {
+  "pose": "mu5_derrota_caido_joelhos",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 12,
+  "ressalva": ""
+ },
+ {
+  "pose": "mu5_andar_passo_frente",
+  "slot_antigo": "m2_b_andar_andar233",
+  "clip": "CLIP_ANDAR_MUSHI",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "mu5_andar_tras_passo",
+  "slot_antigo": "m2_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_MUSHI",
+  "quadro": 10,
+  "ressalva": "palmas abertas"
+ },
+ {
+  "pose": "mu5_correr_inclinado",
+  "slot_antigo": "m2_b_correr_pular67",
+  "clip": "CLIP_CORRER_MUSHI",
+  "quadro": 11,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "mu5_pular_joelhos_dobrados",
+  "slot_antigo": "m2_b_pular_pular267",
+  "clip": "CLIP_PULAR_MUSHI",
+  "quadro": 11,
+  "ressalva": "punhos fechados aereo"
+ },
+ {
+  "pose": "mu5_rolamento_bola_baixa",
+  "slot_antigo": "m2_b_cair_levantar67",
+  "clip": "CLIP_ROLAMENTO_MUSHI",
+  "quadro": 11,
+  "ressalva": "bola sem rosto"
+ },
+ {
+  "pose": "mu5_esquiva_giro_baixo",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_ESQUIVA_MUSHI",
+  "quadro": 12,
+  "ressalva": "costas parciais mao chao"
+ },
+ {
+  "pose": "mu5_cair_costas_ar",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 14,
+  "ressalva": "aereo boca aberta"
+ },
+ {
+  "pose": "mu5_levantar_apoio_mao",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_MUSHI",
+  "quadro": 10,
+  "ressalva": ""
+ },
+ {
+  "pose": "mu5_rec_aerea_torcendo",
+  "slot_antigo": "m2_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_MUSHI",
+  "quadro": 11,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "mu5_max_aura_postura",
+  "slot_antigo": "m2_b_super_prep_super33",
+  "clip": "CLIP_MAX_MUSHI",
+  "quadro": 9,
+  "ressalva": "aura laranja grande punhos"
+ },
+ {
+  "pose": "mu5_empurrao_palmas",
+  "slot_antigo": "m2_b_chute_prep_chute33",
+  "clip": "CLIP_MUSHI_EMPURRAO_CD",
+  "quadro": 11,
+  "ressalva": "ativa sem hit palmas abertas"
+ },
+ {
+  "pose": "mu5_rasteira_perna_esticada",
+  "slot_antigo": "m2_b_chute_prep_chute67",
+  "clip": "CLIP_MUSHI_RASTEIRA_JUDO",
+  "quadro": 12,
+  "ressalva": "ativa sem hit mao chao"
+ },
+ {
+  "pose": "mu5_chute_aereo_perna_alta",
+  "slot_antigo": "m2_b_correr_pular33",
+  "clip": "CLIP_MUSHI_CHUTE_AEREO",
+  "quadro": 6,
+  "ressalva": "ativa sem hit aereo"
+ },
+ {
+  "pose": "mu5_palma_judo_esticada",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_MUSHI_PALMA_JUDO",
+  "quadro": 13,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "mu5_projecao_arremesso",
+  "slot_antigo": "m2_b_idle_idle267",
+  "clip": "CLIP_MUSHI_PROJECAO",
+  "quadro": 11,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "mu5_queda_pesada_corpo",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_MUSHI_QUEDA_PESADA",
+  "quadro": 5,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "mu5_contra_ataque_postura",
+  "slot_antigo": "m2_b_idle_idle267",
+  "clip": "CLIP_MUSHI_CONTRA_ATAQUE",
+  "quadro": 11,
+  "ressalva": "ativa sem hit punho"
+ },
+ {
+  "pose": "mu5_freada_poeira",
+  "slot_antigo": "m2_b_especial_prep_especial67",
+  "clip": "CLIP_FREDA_MUSHI",
+  "quadro": 9,
+  "ressalva": "sem poeira le avanco"
+ },
+ {
+  "pose": "mu5_apanhar_recua",
+  "slot_antigo": "m2_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_MUSHI",
+  "quadro": 12,
+  "ressalva": "cabeca pra tras"
+ }
+]

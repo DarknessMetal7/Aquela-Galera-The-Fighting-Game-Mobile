@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "pv5_entrada_quique_corrente",
+  "slot_antigo": "pv2_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_PV",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "pv5_taunt_riso_chamando",
+  "slot_antigo": "pv2_b_taunt_idle67",
+  "clip": "CLIP_TAUNT_PV",
+  "quadro": 10,
+  "ressalva": "palma aberta"
+ },
+ {
+  "pose": "pv5_vitoria_bracos_alto",
+  "slot_antigo": "pv2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_PV",
+  "quadro": 12,
+  "ressalva": "sorriso largo"
+ },
+ {
+  "pose": "pv5_tonto_maos_cabeca",
+  "slot_antigo": "pv2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_PV",
+  "quadro": 17,
+  "ressalva": ""
+ },
+ {
+  "pose": "pv5_derrota_joelhos",
+  "slot_antigo": "pv2_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_PV",
+  "quadro": 12,
+  "ressalva": ""
+ },
+ {
+  "pose": "pv5_andar_passo",
+  "slot_antigo": "pv2_b_andar_andar233",
+  "clip": "CLIP_ANDAR_PV",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "pv5_andar_tras_guarda",
+  "slot_antigo": "pv2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_TRAS_PV",
+  "quadro": 7,
+  "ressalva": ""
+ },
+ {
+  "pose": "pv5_correr_ombro",
+  "slot_antigo": "pv2_b_correr_pular33",
+  "clip": "CLIP_CORRER_PV",
+  "quadro": 10,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "pv5_pular_joelhos",
+  "slot_antigo": "pv2_b_correr_pular67",
+  "clip": "CLIP_PULAR_PV",
+  "quadro": 7,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "pv5_rolamento_ombro",
+  "slot_antigo": "pv2_b_cair_levantar33",
+  "clip": "CLIP_ROLAMENTO_PV",
+  "quadro": 12,
+  "ressalva": "cabeca baixa sem rosto"
+ },
+ {
+  "pose": "pv5_esquiva_abaixa",
+  "slot_antigo": "pv2_b_cair_levantar33",
+  "clip": "CLIP_ESQUIVA_PV",
+  "quadro": 12,
+  "ressalva": ""
+ },
+ {
+  "pose": "pv5_cair_de_costas",
+  "slot_antigo": "pv2_b_cair_levantar67",
+  "clip": "CLIP_CAIR_PV",
+  "quadro": 15,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "pv5_levantar_mao_chao",
+  "slot_antigo": "pv2_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_PV",
+  "quadro": 10,
+  "ressalva": ""
+ },
+ {
+  "pose": "pv5_rec_aerea_giro",
+  "slot_antigo": "pv2_b_idle2_agachar67",
+  "clip": "CLIP_REC_AEREA_PV",
+  "quadro": 7,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "pv5_max_aura_roxa",
+  "slot_antigo": "pv2_b_super_prep_super67",
+  "clip": "CLIP_MAX_PV",
+  "quadro": 11,
+  "ressalva": "aura grande"
+ },
+ {
+  "pose": "pv5_chute_frente",
+  "slot_antigo": "pv2_b_chute_prep_chute67",
+  "clip": "CLIP_CHUTE_PV",
+  "quadro": 8,
+  "ressalva": ""
+ },
+ {
+  "pose": "pv5_rasteira_baixa",
+  "slot_antigo": "pv2_b_chute_prep_chute67",
+  "clip": "CLIP_RASTEIRA_PV",
+  "quadro": 10,
+  "ressalva": ""
+ },
+ {
+  "pose": "pv5_empurrao_palmas",
+  "slot_antigo": "pv2_b_chute_prep_chute33",
+  "clip": "CLIP_EMPURRAO_CD_PV",
+  "quadro": 9,
+  "ressalva": "palmas abertas"
+ },
+ {
+  "pose": "pv5_especial_chute_giro",
+  "slot_antigo": "pv2_b_especial_prep_especial33",
+  "clip": "CLIP_ESPECIAL_PV",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "pv5_forte_soco_avanco",
+  "slot_antigo": "pv2_b_soco_palma33",
+  "clip": "CLIP_FORTE_PV",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "pv5_unico_chute_alto",
+  "slot_antigo": "pv2_b_chute_prep_chute33",
+  "clip": "CLIP_UNICO_PV",
+  "quadro": 11,
+  "ressalva": "chute altissimo"
+ },
+ {
+  "pose": "pv5_frente_avanco_guarda",
+  "slot_antigo": "pv2_b_soco_palma33",
+  "clip": "CLIP_FRENTE_PV",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "pv5_recuo_guarda",
+  "slot_antigo": "pv2_b_chute_prep_chute33",
+  "clip": "CLIP_RECUO_PV",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "pv5_super_aura_final",
+  "slot_antigo": "pv2_b_super_prep_super33",
+  "clip": "CLIP_SUPER_PV",
+  "quadro": 11,
+  "ressalva": "aura grande"
+ }
+]

@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "q_vitoria_punho_peito",
+  "slot_antigo": "v_b_vitoria_idle67",
+  "clip": "CLIP_VITORIA_BATUTA",
+  "quadro": 10,
+  "ressalva": ""
+ },
+ {
+  "pose": "q_esquiva_desvio_tronco",
+  "slot_antigo": "v_b_cair_levantar67",
+  "clip": "CLIP_ESQUIVA_BATUTA",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "q_cair_impacto_chao",
+  "slot_antigo": "v_b_cair_levantar67",
+  "clip": "CLIP_CAIR_BATUTA",
+  "quadro": 17,
+  "ressalva": ""
+ },
+ {
+  "pose": "q_tonto_joelhos_bambos",
+  "slot_antigo": "v_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_BATUTA",
+  "quadro": 16,
+  "ressalva": ""
+ },
+ {
+  "pose": "q_andartras_guarda_alta_ponta_pe",
+  "slot_antigo": "v_b_andar_andar267",
+  "clip": "CLIP_ANDAR_TRAS_BATUTA",
+  "quadro": 9,
+  "ressalva": "aereo na ponta do pe na folha"
+ },
+ {
+  "pose": "q_taunt_batendo_peito",
+  "slot_antigo": "v_b_especial_prep_especial67",
+  "clip": "CLIP_TAUNT_BATUTA",
+  "quadro": 11,
+  "ressalva": "palma no peito, vizinha da vitoria punho no peito"
+ },
+ {
+  "pose": "q_entrada_apontando",
+  "slot_antigo": "v_b_especial_prep_especial67",
+  "clip": "CLIP_ENTRADA_BATUTA",
+  "quadro": 11,
+  "ressalva": "braco que aponta sem tatuagem"
+ },
+ {
+  "pose": "q_rolamento_ombro_chao",
+  "slot_antigo": "v_b_cair_levantar67",
+  "clip": "CLIP_ROLAMENTO_BATUTA",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "q_super_disparo_punho",
+  "slot_antigo": "v_b_super_prep_super67",
+  "clip": "CLIP_MAX_BATUTA",
+  "quadro": 11,
+  "ressalva": "pose ativa em slot sem hit=; barba curta de perfil"
+ },
+ {
+  "pose": "q_chute_pesado_prep_joelho_alto",
+  "slot_antigo": "v_b_chute_prep_chute33",
+  "clip": "CLIP_BATUTA_CHUTE_PESADO",
+  "quadro": 5,
+  "ressalva": "pose ativa em slot sem hit="
+ },
+ {
+  "pose": "q_levantar_giro_guarda",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_BATUTA",
+  "quadro": 12,
+  "ressalva": ""
+ },
+ {
+  "pose": "q_rec_aerea_giro",
+  "slot_antigo": "v_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_BATUTA",
+  "quadro": 9,
+  "ressalva": "arqueada, vizinha do apanhar aereo"
+ },
+ {
+  "pose": "q_empurrao_palmas",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_BATUTA_EMPURRAO_CD",
+  "quadro": 10,
+  "ressalva": "pose ativa em slot sem hit=; palmas fundidas numa so"
+ },
+ {
+  "pose": "q_chute_aereo_mergulho",
+  "slot_antigo": "v_b_chute_prep_chute67",
+  "clip": "CLIP_BATUTA_CHUTE_AEREO",
+  "quadro": 9,
+  "ressalva": "pose ativa em slot sem hit=; le joelhada descendente"
+ },
+ {
+  "pose": "q_recuo_guarda_deslizando",
+  "slot_antigo": "v_b_idle_defender67",
+  "clip": "CLIP_BATUTA_RECUO_GUARDA",
+  "quadro": 7,
+  "ressalva": "direcao do deslize so le no jogo"
+ },
+ {
+  "pose": "q_derrota_rolando_lado",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_BATUTA",
+  "quadro": 18,
+  "ressalva": ""
+ },
+ {
+  "pose": "q_rasteira_varrida_giro",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_BATUTA_RASTEIRA",
+  "quadro": 9,
+  "ressalva": "pose ativa em slot sem hit="
+ },
+ {
+  "pose": "q_andar_contato_calcanhar_frente",
+  "slot_antigo": "v_b_andar_andar233",
+  "clip": "CLIP_ANDAR_BATUTA",
+  "quadro": 5,
+  "ressalva": "calcanhar pouco marcado na folha"
+ },
+ {
+  "pose": "q_apanhar_aereo_arqueado",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_APANHAR_AEREO_BATUTA",
+  "quadro": 9,
+  "ressalva": ""
+ },
+ {
+  "pose": "q_soco_aereo_subindo",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_BATUTA_SOCO_AEREO",
+  "quadro": 4,
+  "ressalva": "pose ativa em slot sem hit=; braco tatuado embaixo"
+ },
+ {
+  "pose": "q_punho_especial_carga_baixa",
+  "slot_antigo": "v_b_especial_prep_especial67",
+  "clip": "CLIP_BATUTA_PUNHO_ESPECIAL",
+  "quadro": 5,
+  "ressalva": "pose ativa em slot sem hit="
+ },
+ {
+  "pose": "q_agachar_guarda_baixa",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_BATUTA",
+  "quadro": 10,
+  "ressalva": ""
+ },
+ {
+  "pose": "q_bloquear_guarda_fechada",
+  "slot_antigo": "v_b_idle_defender33",
+  "clip": "CLIP_BLOQUEAR_BATUTA",
+  "quadro": 6,
+  "ressalva": "rosto escondido atras dos antebracos"
+ },
+ {
+  "pose": "q_bloquear_agachado_fechado",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_BATUTA",
+  "quadro": 6,
+  "ressalva": "rosto escondido atras dos antebracos"
+ }
+]

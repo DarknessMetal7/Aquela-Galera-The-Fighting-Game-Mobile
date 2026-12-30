@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "gl5_bloquear_cabelo",
+  "slot_antigo": "g2_b_idle_defender33",
+  "clip": "CLIP_BLOQUEAR_GIL",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "gl5_bloquear_agachado",
+  "slot_antigo": "g2_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_GIL",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "gl5_agachar_descendo",
+  "slot_antigo": "g2_b_idle2_agachar33",
+  "clip": "CLIP_AGACHAR_GIL",
+  "quadro": 7,
+  "ressalva": ""
+ },
+ {
+  "pose": "gl5_impacto_guarda_recua",
+  "slot_antigo": "g2_b_idle_defender33",
+  "clip": "CLIP_IMPACTO_GUARDA_GIL",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "gl5_impacto_guarda_agachado",
+  "slot_antigo": "g2_b_idle2_agachar67",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_GIL",
+  "quadro": 7,
+  "ressalva": ""
+ },
+ {
+  "pose": "gl5_apanhar_cabelo",
+  "slot_antigo": "g2_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_GIL",
+  "quadro": 9,
+  "ressalva": "cabeca tras"
+ },
+ {
+  "pose": "gl5_apanhar_aereo",
+  "slot_antigo": "g2_b_cair_levantar33",
+  "clip": "CLIP_APANHAR_AEREO_GIL",
+  "quadro": 9,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "gl5_soco_baixo",
+  "slot_antigo": "g2_b_soco_prep_soco67",
+  "clip": "CLIP_SOCO_BAIXO_GIL",
+  "quadro": 9,
+  "ressalva": "le medio"
+ },
+ {
+  "pose": "gl5_soco_aereo_descendo",
+  "slot_antigo": "g2_b_correr_pular67",
+  "clip": "CLIP_SOCO_AEREO_GIL",
+  "quadro": 12,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "gl5_chute_aereo_descendo",
+  "slot_antigo": "g2_b_chute_prep_chute67",
+  "clip": "CLIP_CHUTE_AEREO_GIL",
+  "quadro": 10,
+  "ressalva": "le queda perna estendida"
+ },
+ {
+  "pose": "gl5_dash_tras",
+  "slot_antigo": "g2_b_correr_pular33",
+  "clip": "CLIP_DASH_TRAS_GIL",
+  "quadro": 7,
+  "ressalva": "aereo inclinado"
+ },
+ {
+  "pose": "gl5_dash_frente",
+  "slot_antigo": "g2_b_correr_pular33",
+  "clip": "CLIP_DASH_FRENTE_GIL",
+  "quadro": 3,
+  "ressalva": ""
+ },
+ {
+  "pose": "gl5_virar_giro",
+  "slot_antigo": "g2_b_idle_idle267",
+  "clip": "CLIP_VIRAR_GIL",
+  "quadro": 3,
+  "ressalva": "costas parciais"
+ },
+ {
+  "pose": "gl5_virar_agachado_giro",
+  "slot_antigo": "g2_b_idle2_agachar67",
+  "clip": "CLIP_VIRAR_AGACHADO_GIL",
+  "quadro": 2,
+  "ressalva": "mao chao"
+ },
+ {
+  "pose": "gl5_pouso_mao_chao",
+  "slot_antigo": "g2_b_idle_idle267",
+  "clip": "CLIP_POUSO_GIL",
+  "quadro": 7,
+  "ressalva": ""
+ },
+ {
+  "pose": "gl5_pouso_agachado",
+  "slot_antigo": "g2_b_pular_pular233",
+  "clip": "CLIP_POUSO_AGACHADO_GIL",
+  "quadro": 3,
+  "ressalva": ""
+ },
+ {
+  "pose": "gl5_entrar_guarda_passo",
+  "slot_antigo": "g2_b_idle_defender67",
+  "clip": "CLIP_ENTRAR_GUARDA_GIL",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "gl5_sair_guarda_passo",
+  "slot_antigo": "g2_b_idle_idle267",
+  "clip": "CLIP_SAIR_GUARDA_PASSO_GIL",
+  "quadro": 3,
+  "ressalva": ""
+ },
+ {
+  "pose": "gl5_subir_guarda_passo",
+  "slot_antigo": "g2_b_idle2_agachar67",
+  "clip": "CLIP_SUBIR_GIL",
+  "quadro": 2,
+  "ressalva": "vizinho descer"
+ },
+ {
+  "pose": "gl5_descer_guarda_passo",
+  "slot_antigo": "g2_b_idle2_agachar67",
+  "clip": "CLIP_DESCER_GIL",
+  "quadro": 2,
+  "ressalva": "vizinho subir"
+ },
+ {
+  "pose": "gl5_pre_pulo_agachado",
+  "slot_antigo": "g2_b_correr_pular67",
+  "clip": "CLIP_PRE_PULO_GIL",
+  "quadro": 4,
+  "ressalva": ""
+ },
+ {
+  "pose": "gl5_idle_quicando",
+  "slot_antigo": "g2_b_idle_idle267",
+  "clip": "CLIP_IDLE_GIL",
+  "quadro": 2,
+  "ressalva": "cabeca tras"
+ },
+ {
+  "pose": "gl5_freada_escorregando",
+  "slot_antigo": "g2_b_correr_pular67",
+  "clip": "CLIP_FREDA_GIL",
+  "quadro": 5,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "gl5_apanhar_giro_costas",
+  "slot_antigo": "g2_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_GIL",
+  "quadro": 5,
+  "ressalva": "costas"
+ }
+]
