@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "j24_soco_prep",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_SOCO_JAO",
+  "quadro": 0,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_soco_volta",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_SOCO_JAO",
+  "quadro": 13,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_chute_prep",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_CHUTE_JAO",
+  "quadro": 4,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_chute_volta",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_CHUTE_JAO",
+  "quadro": 15,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_especial_prep",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_ESPECIAL_JAO",
+  "quadro": 4,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_especial_volta",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_ESPECIAL_JAO",
+  "quadro": 18,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_rasteira_prep",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_RASTEIRA_JAO",
+  "quadro": 4,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_rasteira_volta",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_RASTEIRA_JAO",
+  "quadro": 14,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_entrada_prep",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_ENTRADA_JAO",
+  "quadro": 4,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_entrada_volta",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_ENTRADA_JAO",
+  "quadro": 18,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_taunt_prep",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_TAUNT_JAO",
+  "quadro": 4,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_taunt_volta",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_TAUNT_JAO",
+  "quadro": 19,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_max_prep",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_MAX_JAO",
+  "quadro": 7,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_max_volta",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_MAX_JAO",
+  "quadro": 14,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_andar_prep",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_ANDAR_JAO",
+  "quadro": 3,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_andar_volta",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_ANDAR_JAO",
+  "quadro": 15,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_correr_prep",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_CORRER_JAO",
+  "quadro": 3,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_correr_volta",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_CORRER_JAO",
+  "quadro": 15,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_pular_prep",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_PULAR_JAO",
+  "quadro": 3,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_pular_volta",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_PULAR_JAO",
+  "quadro": 12,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_apanhar_prep",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_APANHAR_JAO",
+  "quadro": 2,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_apanhar_volta",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_APANHAR_JAO",
+  "quadro": 15,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_esquiva_prep",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_ESQUIVA_JAO",
+  "quadro": 5,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ },
+ {
+  "pose": "j24_esquiva_volta",
+  "slot_antigo": "reconstruido do clip apos assert do gradle interromper o remapear (KT ja escrito)",
+  "clip": "CLIP_ESQUIVA_JAO",
+  "quadro": 23,
+  "ressalva": "preparacao/volta ativa sem hit; slot blend j2_b_* ou referencia repetida sem hit onde blend do clip esgotou (2 blend + 22 referencia no total)"
+ }
+]

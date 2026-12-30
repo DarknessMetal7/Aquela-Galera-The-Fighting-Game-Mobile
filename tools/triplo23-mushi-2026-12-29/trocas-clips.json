@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu23_chute_judo_prep",
+  "slot_antigo": "m2_chute_prep",
+  "clip": "CLIP_MUSHI_CHUTE_JUDO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_chute_judo_volta",
+  "slot_antigo": "mu3_chute_judo_retorno",
+  "clip": "CLIP_MUSHI_CHUTE_JUDO",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_chute_aereo_prep",
+  "slot_antigo": "m2_pular",
+  "clip": "CLIP_MUSHI_CHUTE_AEREO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_chute_aereo_volta",
+  "slot_antigo": "mu8_chute_aereo_saida",
+  "clip": "CLIP_MUSHI_CHUTE_AEREO",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_palma_aerea_prep",
+  "slot_antigo": "mu6_palma_aerea_descendo",
+  "clip": "CLIP_MUSHI_PALMA_AEREA",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_palma_aerea_volta",
+  "slot_antigo": "m2_pular",
+  "clip": "CLIP_MUSHI_PALMA_AEREA",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_andar_tras_prep",
+  "slot_antigo": "m2_entrada",
+  "clip": "CLIP_ENTRADA_MUSHI",
+  "quadro": 0,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_andar_tras_volta",
+  "slot_antigo": "m2_entrada",
+  "clip": "CLIP_ENTRADA_MUSHI",
+  "quadro": 12,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_corrida_inicio_parado_prep",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_CORRIDA_INICIO_PARADO_MUSHI",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_corrida_inicio_parado_volta",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_CORRIDA_INICIO_PARADO_MUSHI",
+  "quadro": 0,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_sair_guarda_agachado_prep",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_MUSHI",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_sair_guarda_agachado_volta",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_MUSHI",
+  "quadro": 4,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_descer_defesa_prep",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_DESCER_DEFESA_MUSHI",
+  "quadro": 0,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_descer_defesa_volta",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_DESCER_DEFESA_MUSHI",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_subir_defesa_prep",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_SUBIR_DEFESA_MUSHI",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_subir_defesa_volta",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_SUBIR_DEFESA_MUSHI",
+  "quadro": 6,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_impacto_guarda_prep",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_IMPACTO_GUARDA_MUSHI",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_impacto_guarda_volta",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_IMPACTO_GUARDA_MUSHI",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_impacto_guarda_agachado_prep",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_MUSHI",
+  "quadro": 0,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_impacto_guarda_agachado_volta",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_MUSHI",
+  "quadro": 12,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_apanhar_aereo_prep",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_APANHAR_AEREO_MUSHI",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_apanhar_aereo_volta",
+  "slot_antigo": "m2_pular2",
+  "clip": "CLIP_APANHAR_AEREO_MUSHI",
+  "quadro": 16,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_bloquear_agachado_prep",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_MUSHI",
+  "quadro": 0,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "mu23_bloquear_agachado_volta",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_MUSHI",
+  "quadro": 8,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ }
+]

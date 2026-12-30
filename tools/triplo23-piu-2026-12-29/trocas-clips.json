@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "p23_soco_baixo_prep",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_PIU_SOCO_BAIXO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_soco_baixo_volta",
+  "slot_antigo": "p_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_PIU",
+  "quadro": 8,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_rodado_esforcado_prep",
+  "slot_antigo": "p_b_especial_prep_especial33",
+  "clip": "CLIP_PIU_RODADO_ESFORCADO",
+  "quadro": 15,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_rodado_esforcado_volta",
+  "slot_antigo": "p_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_PIU",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_rodado_curto_prep",
+  "slot_antigo": "p_b_correr_pular67",
+  "clip": "CLIP_PIU_RODADO_CURTO",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_rodado_curto_volta",
+  "slot_antigo": "p_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_PIU",
+  "quadro": 6,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_apanhar_aereo_prep",
+  "slot_antigo": "p_b_pular_pular267",
+  "clip": "CLIP_APANHAR_AEREO_PIU",
+  "quadro": 11,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_apanhar_aereo_volta",
+  "slot_antigo": "p_b_apanhar_idle33",
+  "clip": "CLIP_DERROTA_PIU",
+  "quadro": 1,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_pouso_agachado_prep",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_POUSO_AGACHADO_PIU",
+  "quadro": 8,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_pouso_agachado_volta",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_POUSO_AGACHADO_PIU",
+  "quadro": 10,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_entrar_guarda_agachado_prep",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_ENTRAR_GUARDA_AGACHADO_PIU",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_entrar_guarda_agachado_volta",
+  "slot_antigo": "p_b_andar_andar267",
+  "clip": "CLIP_ANDAR_TRAS_PIU",
+  "quadro": 6,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_sair_guarda_agachado_prep",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_PIU",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_sair_guarda_agachado_volta",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_PIU",
+  "quadro": 5,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_corrida_inicio_parado_prep",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_CORRIDA_INICIO_PARADO_PIU",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_corrida_inicio_parado_volta",
+  "slot_antigo": "p_idle2",
+  "clip": "CLIP_CORRIDA_INICIO_PARADO_PIU",
+  "quadro": 1,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p23_andar_tras_prep",
+  "slot_antigo": "p_correr",
+  "clip": "CLIP_ENTRADA_PIU",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p23_andar_tras_volta",
+  "slot_antigo": "p_entrada",
+  "clip": "CLIP_ENTRADA_PIU",
+  "quadro": 19,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p23_impacto_guarda_agachado_prep",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_PIU",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_impacto_guarda_agachado_volta",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_PIU",
+  "quadro": 8,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "p23_derrota_prep",
+  "slot_antigo": "p_cair",
+  "clip": "CLIP_DERROTA_PIU",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p23_derrota_volta",
+  "slot_antigo": "p_cair",
+  "clip": "CLIP_DERROTA_PIU",
+  "quadro": 22,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p23_bloquear_agachado_prep",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_PIU",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado, blend restante do impacto agachado"
+ },
+ {
+  "pose": "p23_bloquear_agachado_volta",
+  "slot_antigo": "p_agachar",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_PIU",
+  "quadro": 9,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ }
+]

@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "bt24_chute_pesado_prep",
+  "slot_antigo": "v_b_chute_prep_chute33",
+  "clip": "CLIP_BATUTA_CHUTE_PESADO",
+  "quadro": 10,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt24_chute_pesado_volta",
+  "slot_antigo": "v_b_chute_prep_chute67",
+  "clip": "CLIP_BATUTA_CHUTE_PESADO",
+  "quadro": 12,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt24_chute_aereo_prep",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_BATUTA_CHUTE_AEREO",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt24_chute_aereo_volta",
+  "slot_antigo": "v_b_chute_prep_chute33",
+  "clip": "CLIP_BATUTA_CHUTE_AEREO",
+  "quadro": 11,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt24_vitoria_prep",
+  "slot_antigo": "v_vitoria",
+  "clip": "CLIP_VITORIA_BATUTA",
+  "quadro": 0,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt24_vitoria_volta",
+  "slot_antigo": "v_vitoria",
+  "clip": "CLIP_VITORIA_BATUTA",
+  "quadro": 18,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt24_andar_prep",
+  "slot_antigo": "v_b_andar_andar233",
+  "clip": "CLIP_ANDAR_BATUTA",
+  "quadro": 13,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt24_andar_volta",
+  "slot_antigo": "v_andar2",
+  "clip": "CLIP_ANDAR_BATUTA",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt24_andar_fim_prep",
+  "slot_antigo": "v_b_andar_andar233",
+  "clip": "CLIP_ANDAR_FIM_BATUTA",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt24_andar_fim_volta",
+  "slot_antigo": "v_andar2",
+  "clip": "CLIP_ANDAR_FIM_BATUTA",
+  "quadro": 2,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt24_virar_corrida_prep",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_VIRAR_CORRIDA_BATUTA",
+  "quadro": 0,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt24_virar_corrida_volta",
+  "slot_antigo": "v_correr",
+  "clip": "CLIP_VIRAR_CORRIDA_BATUTA",
+  "quadro": 9,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt24_virar_defesa_prep",
+  "slot_antigo": "v_b_idle_defender33",
+  "clip": "CLIP_VIRAR_DEFESA_BATUTA",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt24_virar_defesa_volta",
+  "slot_antigo": "v_defender",
+  "clip": "CLIP_VIRAR_DEFESA_BATUTA",
+  "quadro": 2,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt24_pouso_andar_prep",
+  "slot_antigo": "v_b_pular_pular233",
+  "clip": "CLIP_POUSO_ANDAR_BATUTA",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt24_pouso_andar_volta",
+  "slot_antigo": "v_andar",
+  "clip": "CLIP_POUSO_ANDAR_BATUTA",
+  "quadro": 9,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt24_tonto_prep",
+  "slot_antigo": "v_apanhar",
+  "clip": "CLIP_TONTO_BATUTA",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt24_tonto_volta",
+  "slot_antigo": "v_apanhar",
+  "clip": "CLIP_TONTO_BATUTA",
+  "quadro": 32,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt24_agachar_prep",
+  "slot_antigo": "v_agachar",
+  "clip": "CLIP_AGACHAR_BATUTA",
+  "quadro": 0,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt24_agachar_volta",
+  "slot_antigo": "v_agachar",
+  "clip": "CLIP_AGACHAR_BATUTA",
+  "quadro": 14,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt24_rolamento_prep",
+  "slot_antigo": "v_pular2",
+  "clip": "CLIP_ROLAMENTO_BATUTA",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt24_rolamento_volta",
+  "slot_antigo": "v_levantar",
+  "clip": "CLIP_ROLAMENTO_BATUTA",
+  "quadro": 12,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt24_esquiva_prep",
+  "slot_antigo": "v_pular2",
+  "clip": "CLIP_ESQUIVA_BATUTA",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "bt24_esquiva_volta",
+  "slot_antigo": "v_pular2",
+  "clip": "CLIP_ESQUIVA_BATUTA",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ }
+]

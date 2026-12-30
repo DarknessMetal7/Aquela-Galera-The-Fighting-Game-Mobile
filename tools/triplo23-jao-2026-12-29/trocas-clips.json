@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "j23_chute_forte_prep",
+  "slot_antigo": "j2_soco_prep",
+  "clip": "CLIP_FORTE_JAO",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_chute_forte_volta",
+  "slot_antigo": "j2_soco_prep",
+  "clip": "CLIP_FORTE_JAO",
+  "quadro": 18,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_chute_aereo_prep",
+  "slot_antigo": "j2_pular",
+  "clip": "CLIP_CHUTE_AEREO_JAO",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_chute_aereo_volta",
+  "slot_antigo": "j6_chute_aereo_estendido",
+  "clip": "CLIP_CHUTE_AEREO_JAO",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_soco_aereo_prep",
+  "slot_antigo": "j8_soco_aereo_saida",
+  "clip": "CLIP_SOCO_AEREO_JAO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_soco_aereo_volta",
+  "slot_antigo": "j2_pular",
+  "clip": "CLIP_SOCO_AEREO_JAO",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_andar_tras_prep",
+  "slot_antigo": "j2_andar2",
+  "clip": "CLIP_ANDAR_TRAS_JAO",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_andar_tras_volta",
+  "slot_antigo": "j2_andar2",
+  "clip": "CLIP_ANDAR_TRAS_JAO",
+  "quadro": 14,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_corrida_inicio_parado_prep",
+  "slot_antigo": "j2_idle2",
+  "clip": "CLIP_CORRIDA_INICIO_PARADO_JAO",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_corrida_inicio_parado_volta",
+  "slot_antigo": "j2_idle2",
+  "clip": "CLIP_CORRIDA_INICIO_PARADO_JAO",
+  "quadro": 0,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_sair_guarda_agachado_prep",
+  "slot_antigo": "j2_b_idle2_agachar67",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_JAO",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "j23_sair_guarda_agachado_volta",
+  "slot_antigo": "j2_b_idle2_agachar67",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_JAO",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "j23_descer_defesa_prep",
+  "slot_antigo": "j2_b_idle2_agachar67",
+  "clip": "CLIP_DESCER_DEFESA_JAO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "j23_descer_defesa_volta",
+  "slot_antigo": "j2_b_idle2_agachar67",
+  "clip": "CLIP_DESCER_DEFESA_JAO",
+  "quadro": 4,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "j23_subir_defesa_prep",
+  "slot_antigo": "j2_b_idle2_agachar67",
+  "clip": "CLIP_SUBIR_DEFESA_JAO",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "j23_subir_defesa_volta",
+  "slot_antigo": "j2_defender",
+  "clip": "CLIP_SUBIR_DEFESA_JAO",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_impacto_guarda_prep",
+  "slot_antigo": "j2_defender",
+  "clip": "CLIP_IMPACTO_GUARDA_JAO",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_impacto_guarda_volta",
+  "slot_antigo": "j2_defender",
+  "clip": "CLIP_IMPACTO_GUARDA_JAO",
+  "quadro": 11,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_impacto_guarda_agachado_prep",
+  "slot_antigo": "j2_b_idle2_agachar67",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_JAO",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "j23_impacto_guarda_agachado_volta",
+  "slot_antigo": "j2_b_idle2_agachar67",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_JAO",
+  "quadro": 12,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "j23_apanhar_aereo_prep",
+  "slot_antigo": "j2_b_cair_levantar33",
+  "clip": "CLIP_APANHAR_AEREO_JAO",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "j23_apanhar_aereo_volta",
+  "slot_antigo": "j2_pular2",
+  "clip": "CLIP_APANHAR_AEREO_JAO",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_bloquear_agachado_prep",
+  "slot_antigo": "j2_agachar",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_JAO",
+  "quadro": 0,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "j23_bloquear_agachado_volta",
+  "slot_antigo": "j2_agachar",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_JAO",
+  "quadro": 9,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ }
+]
