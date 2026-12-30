@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "x_virar_meio",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_VIRAR_DARKNESS",
+  "quadro": 4,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_tonto_cambaleio",
+  "slot_antigo": "w_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_DARKNESS",
+  "quadro": 17,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_bloquear_agachado",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_DARKNESS",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_apanhar_agachado",
+  "slot_antigo": "w_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_DARKNESS",
+  "quadro": 10,
+  "ressalva": "sem clip de apanhar agachado; clip de apanhar"
+ },
+ {
+  "pose": "x_apanhar_aereo",
+  "slot_antigo": "w_b_cair_levantar33",
+  "clip": "CLIP_APANHAR_AEREO_DARKNESS",
+  "quadro": 9,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_cair_costas",
+  "slot_antigo": "w_b_cair_levantar33",
+  "clip": "CLIP_CAIR_DARKNESS",
+  "quadro": 15,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_levantar_rolando",
+  "slot_antigo": "w_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_DARKNESS",
+  "quadro": 9,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_esquiva_rolamento",
+  "slot_antigo": "w_b_cair_levantar67",
+  "clip": "CLIP_ESQUIVA_DARKNESS",
+  "quadro": 13,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_dash_fim",
+  "slot_antigo": "w_b_correr_pular33",
+  "clip": "CLIP_DASH_FRENTE_DARKNESS",
+  "quadro": 6,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_correr_freio",
+  "slot_antigo": "w_b_correr_pular33",
+  "clip": "CLIP_FREDA_DARKNESS",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_garra_curta_recupera",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_GARRA_DESCENDENTE",
+  "quadro": 13,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_chute_recupera",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_GARRA_LARGO",
+  "quadro": 14,
+  "ressalva": "Darkness sem clip de chute; garra larga (onde o t_chute_alto ja entrou)"
+ },
+ {
+  "pose": "x_garras_cruzadas_fim",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_GARRA_CRUZADA",
+  "quadro": 13,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_especial_recupera",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_GARRA_ESPECIAL_DARKNESS",
+  "quadro": 17,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_super_carga_profunda",
+  "slot_antigo": "w_b_idle2_agachar33",
+  "clip": "CLIP_MAX_DARKNESS",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_super_recupera",
+  "slot_antigo": "w_b_super_prep_super33",
+  "clip": "CLIP_MAX_DARKNESS",
+  "quadro": 19,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_teleporte_saindo",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_TELEPORTE_SOMBRIO",
+  "quadro": 4,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_teleporte_chegando",
+  "slot_antigo": "w_b_garra_prep_garra67",
+  "clip": "CLIP_TELEPORTE_SOMBRIO",
+  "quadro": 16,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_entrada_passo",
+  "slot_antigo": "w_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_DARKNESS",
+  "quadro": 7,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_taunt_garra_alta",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_TAUNT_DARKNESS",
+  "quadro": 12,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_vitoria_cabelo",
+  "slot_antigo": "w_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_DARKNESS",
+  "quadro": 15,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_idle_peso",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_IDLE_DARKNESS",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_ko_deitado",
+  "slot_antigo": "w_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 21,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_varrida_recupera",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_GARRA_RASTEIRA",
+  "quadro": 14,
+  "ressalva": ""
+ }
+]

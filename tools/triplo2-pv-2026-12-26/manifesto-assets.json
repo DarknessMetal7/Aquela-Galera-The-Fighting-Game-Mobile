@@ -1,0 +1,466 @@
+{
+ "data": "2026-12-26",
+ "canvas_h": 520,
+ "fator_pose_pv3": 1.1818,
+ "referencia_conteudo_px": 435,
+ "lutador": "pv",
+ "pasta": "pv",
+ "poses": [
+  {
+   "pose": "vitoria_quique",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-c8d23fbe-b958-4b4f-8baf-eedfdaa49185.webp",
+   "referencia_escala": "entrada_corrente",
+   "escala": 0.7073,
+   "arquivo": "sprites/pv/skin1/pv3_vitoria_quique.png",
+   "crua": [
+    282,
+    572
+   ],
+   "conteudo": [
+    199,
+    405
+   ],
+   "canvas": [
+    199,
+    520
+   ]
+  },
+  {
+   "pose": "cair_joelho",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-c8d23fbe-b958-4b4f-8baf-eedfdaa49185.webp",
+   "referencia_escala": "entrada_corrente",
+   "escala": 0.7073,
+   "arquivo": "sprites/pv/skin1/pv3_cair_joelho.png",
+   "crua": [
+    513,
+    421
+   ],
+   "conteudo": [
+    363,
+    298
+   ],
+   "canvas": [
+    363,
+    520
+   ]
+  },
+  {
+   "pose": "rolamento_giro",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-c8d23fbe-b958-4b4f-8baf-eedfdaa49185.webp",
+   "referencia_escala": "entrada_corrente",
+   "escala": 0.7073,
+   "arquivo": "sprites/pv/skin1/pv3_rolamento_giro.png",
+   "crua": [
+    416,
+    299
+   ],
+   "conteudo": [
+    294,
+    211
+   ],
+   "canvas": [
+    294,
+    520
+   ]
+  },
+  {
+   "pose": "max_quique",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-c8d23fbe-b958-4b4f-8baf-eedfdaa49185.webp",
+   "referencia_escala": "entrada_corrente",
+   "escala": 0.7073,
+   "arquivo": "sprites/pv/skin1/pv3_max_quique.png",
+   "crua": [
+    423,
+    475
+   ],
+   "conteudo": [
+    299,
+    336
+   ],
+   "canvas": [
+    299,
+    520
+   ]
+  },
+  {
+   "pose": "entrada_corrente",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-c8d23fbe-b958-4b4f-8baf-eedfdaa49185.webp",
+   "referencia_escala": "entrada_corrente",
+   "escala": 0.7073,
+   "arquivo": "sprites/pv/skin1/pv3_entrada_corrente.png",
+   "crua": [
+    251,
+    615
+   ],
+   "conteudo": [
+    178,
+    435
+   ],
+   "canvas": [
+    178,
+    520
+   ]
+  },
+  {
+   "pose": "taunt_chama",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-c8d23fbe-b958-4b4f-8baf-eedfdaa49185.webp",
+   "referencia_escala": "entrada_corrente",
+   "escala": 0.7073,
+   "arquivo": "sprites/pv/skin1/pv3_taunt_chama.png",
+   "crua": [
+    321,
+    600
+   ],
+   "conteudo": [
+    227,
+    424
+   ],
+   "canvas": [
+    227,
+    520
+   ]
+  },
+  {
+   "pose": "esquiva_abaixa",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-6220a90b-6286-451f-8ccf-0b99657b47e6.webp",
+   "referencia_escala": "recuo_quique",
+   "escala": 0.7513,
+   "arquivo": "sprites/pv/skin1/pv3_esquiva_abaixa.png",
+   "crua": [
+    378,
+    518
+   ],
+   "conteudo": [
+    284,
+    389
+   ],
+   "canvas": [
+    284,
+    520
+   ]
+  },
+  {
+   "pose": "tonto_quique",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-6220a90b-6286-451f-8ccf-0b99657b47e6.webp",
+   "referencia_escala": "recuo_quique",
+   "escala": 0.7513,
+   "arquivo": "sprites/pv/skin1/pv3_tonto_quique.png",
+   "crua": [
+    308,
+    581
+   ],
+   "conteudo": [
+    231,
+    437
+   ],
+   "canvas": [
+    231,
+    520
+   ]
+  },
+  {
+   "pose": "derrota_joelhos",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-6220a90b-6286-451f-8ccf-0b99657b47e6.webp",
+   "referencia_escala": "recuo_quique",
+   "escala": 0.7513,
+   "arquivo": "sprites/pv/skin1/pv3_derrota_joelhos.png",
+   "crua": [
+    381,
+    494
+   ],
+   "conteudo": [
+    286,
+    371
+   ],
+   "canvas": [
+    286,
+    520
+   ]
+  },
+  {
+   "pose": "unico_chute_giro",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-6220a90b-6286-451f-8ccf-0b99657b47e6.webp",
+   "referencia_escala": "recuo_quique",
+   "escala": 0.7513,
+   "arquivo": "sprites/pv/skin1/pv3_unico_chute_giro.png",
+   "crua": [
+    476,
+    556
+   ],
+   "conteudo": [
+    358,
+    418
+   ],
+   "canvas": [
+    358,
+    520
+   ]
+  },
+  {
+   "pose": "super_tornado_prep",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-6220a90b-6286-451f-8ccf-0b99657b47e6.webp",
+   "referencia_escala": "recuo_quique",
+   "escala": 0.7513,
+   "arquivo": "sprites/pv/skin1/pv3_super_tornado_prep.png",
+   "crua": [
+    462,
+    548
+   ],
+   "conteudo": [
+    347,
+    412
+   ],
+   "canvas": [
+    347,
+    520
+   ]
+  },
+  {
+   "pose": "recuo_quique",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-6220a90b-6286-451f-8ccf-0b99657b47e6.webp",
+   "referencia_escala": "recuo_quique",
+   "escala": 0.7513,
+   "arquivo": "sprites/pv/skin1/pv3_recuo_quique.png",
+   "crua": [
+    245,
+    579
+   ],
+   "conteudo": [
+    184,
+    435
+   ],
+   "canvas": [
+    184,
+    520
+   ]
+  },
+  {
+   "pose": "frente_cotovelo",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-740e0c36-7beb-4a00-a9d9-22cd401af56a.webp",
+   "referencia_escala": "andar_tras_quique",
+   "escala": 0.7938,
+   "arquivo": "sprites/pv/skin1/pv3_frente_cotovelo.png",
+   "crua": [
+    257,
+    528
+   ],
+   "conteudo": [
+    204,
+    419
+   ],
+   "canvas": [
+    204,
+    520
+   ]
+  },
+  {
+   "pose": "forte_chute_alto",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-740e0c36-7beb-4a00-a9d9-22cd401af56a.webp",
+   "referencia_escala": "andar_tras_quique",
+   "escala": 0.7938,
+   "arquivo": "sprites/pv/skin1/pv3_forte_chute_alto.png",
+   "crua": [
+    489,
+    524
+   ],
+   "conteudo": [
+    388,
+    416
+   ],
+   "canvas": [
+    388,
+    520
+   ]
+  },
+  {
+   "pose": "especial_tornado",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-740e0c36-7beb-4a00-a9d9-22cd401af56a.webp",
+   "referencia_escala": "andar_tras_quique",
+   "escala": 0.7938,
+   "arquivo": "sprites/pv/skin1/pv3_especial_tornado.png",
+   "crua": [
+    407,
+    594
+   ],
+   "conteudo": [
+    323,
+    472
+   ],
+   "canvas": [
+    323,
+    520
+   ]
+  },
+  {
+   "pose": "levantar_quique",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-740e0c36-7beb-4a00-a9d9-22cd401af56a.webp",
+   "referencia_escala": "andar_tras_quique",
+   "escala": 0.7938,
+   "arquivo": "sprites/pv/skin1/pv3_levantar_quique.png",
+   "crua": [
+    398,
+    408
+   ],
+   "conteudo": [
+    316,
+    324
+   ],
+   "canvas": [
+    316,
+    520
+   ]
+  },
+  {
+   "pose": "andar_tras_quique",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-740e0c36-7beb-4a00-a9d9-22cd401af56a.webp",
+   "referencia_escala": "andar_tras_quique",
+   "escala": 0.7938,
+   "arquivo": "sprites/pv/skin1/pv3_andar_tras_quique.png",
+   "crua": [
+    265,
+    548
+   ],
+   "conteudo": [
+    210,
+    435
+   ],
+   "canvas": [
+    210,
+    520
+   ]
+  },
+  {
+   "pose": "rec_aerea_giro",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-740e0c36-7beb-4a00-a9d9-22cd401af56a.webp",
+   "referencia_escala": "andar_tras_quique",
+   "escala": 0.7938,
+   "arquivo": "sprites/pv/skin1/pv3_rec_aerea_giro.png",
+   "crua": [
+    295,
+    473
+   ],
+   "conteudo": [
+    234,
+    375
+   ],
+   "canvas": [
+    234,
+    520
+   ]
+  },
+  {
+   "pose": "empurrao_palmas",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-14fe3b5a-1b9c-4a95-a8bc-fb768b2e78eb.webp",
+   "referencia_escala": "andar_quique",
+   "escala": 0.7436,
+   "arquivo": "sprites/pv/skin1/pv3_empurrao_palmas.png",
+   "crua": [
+    429,
+    498
+   ],
+   "conteudo": [
+    319,
+    370
+   ],
+   "canvas": [
+    319,
+    520
+   ]
+  },
+  {
+   "pose": "correr_passada",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-14fe3b5a-1b9c-4a95-a8bc-fb768b2e78eb.webp",
+   "referencia_escala": "andar_quique",
+   "escala": 0.7436,
+   "arquivo": "sprites/pv/skin1/pv3_correr_passada.png",
+   "crua": [
+    384,
+    470
+   ],
+   "conteudo": [
+    286,
+    349
+   ],
+   "canvas": [
+    286,
+    520
+   ]
+  },
+  {
+   "pose": "rasteira_varrida",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-14fe3b5a-1b9c-4a95-a8bc-fb768b2e78eb.webp",
+   "referencia_escala": "andar_quique",
+   "escala": 0.7436,
+   "arquivo": "sprites/pv/skin1/pv3_rasteira_varrida.png",
+   "crua": [
+    573,
+    341
+   ],
+   "conteudo": [
+    426,
+    254
+   ],
+   "canvas": [
+    426,
+    520
+   ]
+  },
+  {
+   "pose": "chute_recupera",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-14fe3b5a-1b9c-4a95-a8bc-fb768b2e78eb.webp",
+   "referencia_escala": "andar_quique",
+   "escala": 0.7436,
+   "arquivo": "sprites/pv/skin1/pv3_chute_recupera.png",
+   "crua": [
+    213,
+    589
+   ],
+   "conteudo": [
+    158,
+    438
+   ],
+   "canvas": [
+    158,
+    520
+   ]
+  },
+  {
+   "pose": "chute_aereo_giro",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-14fe3b5a-1b9c-4a95-a8bc-fb768b2e78eb.webp",
+   "referencia_escala": "andar_quique",
+   "escala": 0.7436,
+   "arquivo": "sprites/pv/skin1/pv3_chute_aereo_giro.png",
+   "crua": [
+    510,
+    470
+   ],
+   "conteudo": [
+    379,
+    349
+   ],
+   "canvas": [
+    379,
+    520
+   ]
+  },
+  {
+   "pose": "andar_quique",
+   "folha": "media-generation-sprite-sheet-for-a-2d-fighting-0-14fe3b5a-1b9c-4a95-a8bc-fb768b2e78eb.webp",
+   "referencia_escala": "andar_quique",
+   "escala": 0.7436,
+   "arquivo": "sprites/pv/skin1/pv3_andar_quique.png",
+   "crua": [
+    339,
+    585
+   ],
+   "conteudo": [
+    252,
+    435
+   ],
+   "canvas": [
+    252,
+    520
+   ]
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "x_andartras_passagem",
+  "slot_antigo": "v_b_andar_andar267",
+  "clip": "CLIP_ANDAR_TRAS_BATUTA",
+  "quadro": 7,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_andartras_calcanhar",
+  "slot_antigo": "v_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_BATUTA",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_tonto_esquerda",
+  "slot_antigo": "v_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_BATUTA",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_tonto_direita",
+  "slot_antigo": "v_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_BATUTA",
+  "quadro": 19,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_tonto_cabeca_baixa",
+  "slot_antigo": "v_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_BATUTA",
+  "quadro": 27,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_soco_baixo_ativo",
+  "slot_antigo": "v_b_idle2_agachar33",
+  "clip": "CLIP_BATUTA_SOCO_BAIXO",
+  "quadro": 7,
+  "ressalva": "pose ativa em slot sem hit= (regra da leva)"
+ },
+ {
+  "pose": "x_agarrao_fechando",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_BATUTA_AGARRAO_FORTE",
+  "quadro": 7,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_empurrao_ombro",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_BATUTA_EMPURRAO_CD",
+  "quadro": 8,
+  "ressalva": "folha le ombro/cotovelo, nao ombrada pura"
+ },
+ {
+  "pose": "x_onda_carga",
+  "slot_antigo": "v_b_especial_prep_especial67",
+  "clip": "CLIP_BATUTA_ONDA_GIGANTE",
+  "quadro": 5,
+  "ressalva": "esfera pequena entre palmas mantida"
+ },
+ {
+  "pose": "x_onda_disparo",
+  "slot_antigo": "v_b_especial_prep_especial33",
+  "clip": "CLIP_BATUTA_ONDA_GIGANTE",
+  "quadro": 9,
+  "ressalva": "brilho minimo nas maos mantido"
+ },
+ {
+  "pose": "x_sismico_carga",
+  "slot_antigo": "v_b_especial_prep_especial33",
+  "clip": "CLIP_BATUTA_PUNHO_SISMICO",
+  "quadro": 3,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_chute_pesado_meio",
+  "slot_antigo": "v_b_chute_prep_chute67",
+  "clip": "CLIP_BATUTA_CHUTE_PESADO",
+  "quadro": 8,
+  "ressalva": "folha quase em extensao total, nao meio dobrado"
+ },
+ {
+  "pose": "x_virar_meio",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_VIRAR_BATUTA",
+  "quadro": 3,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_virar_costas",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_VIRAR_BATUTA",
+  "quadro": 4,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_derrota_chao",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_BATUTA",
+  "quadro": 21,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_derrota_joelhos",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_BATUTA",
+  "quadro": 15,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_entrada_chegada",
+  "slot_antigo": "v_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_BATUTA",
+  "quadro": 14,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_vitoria_final",
+  "slot_antigo": "v_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_BATUTA",
+  "quadro": 20,
+  "ressalva": "braco erguido sem tatuagem visivel na folha; canvas 520 capeou a altura"
+ },
+ {
+  "pose": "x_correr_passagem",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_CORRER_BATUTA",
+  "quadro": 8,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_correr_contato",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_CORRER_BATUTA",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_esquiva_mergulho",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_ESQUIVA_BATUTA",
+  "quadro": 13,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_rolamento_inicio",
+  "slot_antigo": "v_b_pular_pular233",
+  "clip": "CLIP_ROLAMENTO_BATUTA",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_rolamento_fim",
+  "slot_antigo": "v_b_idle2_agachar33",
+  "clip": "CLIP_ROLAMENTO_BATUTA",
+  "quadro": 19,
+  "ressalva": ""
+ },
+ {
+  "pose": "x_recuo_guarda_passo",
+  "slot_antigo": "v_b_idle_defender33",
+  "clip": "CLIP_BATUTA_RECUO_GUARDA",
+  "quadro": 8,
+  "ressalva": ""
+ }
+]

@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "n2_esquiva_desvio_lateral",
+  "slot_antigo": "u_b_cair_levantar33",
+  "clip": "CLIP_ESQUIVA_NUSCAS",
+  "quadro": 13,
+  "ressalva": "le guarda agachada, desvio lateral fraco"
+ },
+ {
+  "pose": "n2_tonto_cabeca_girando",
+  "slot_antigo": "u_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_NUSCAS",
+  "quadro": 17,
+  "ressalva": ""
+ },
+ {
+  "pose": "n2_cair_girando_costas",
+  "slot_antigo": "u_b_cair_levantar33",
+  "clip": "CLIP_CAIR_NUSCAS",
+  "quadro": 12,
+  "ressalva": ""
+ },
+ {
+  "pose": "n2_rolamento_saida_guarda",
+  "slot_antigo": "u_b_idle2_agachar33",
+  "clip": "CLIP_ROLAMENTO_NUSCAS",
+  "quadro": 19,
+  "ressalva": ""
+ },
+ {
+  "pose": "n2_andartras_guarda_alta",
+  "slot_antigo": "u_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_NUSCAS",
+  "quadro": 8,
+  "ressalva": "direcao do passo so le no jogo"
+ },
+ {
+  "pose": "n2_taunt_chamando_mao",
+  "slot_antigo": "u_b_especial_prep_especial67",
+  "clip": "CLIP_TAUNT_NUSCAS",
+  "quadro": 11,
+  "ressalva": "mao chamando le apontando"
+ },
+ {
+  "pose": "n2_super_giro_total_meio",
+  "slot_antigo": "u_b_idle_giro67",
+  "clip": "CLIP_MAX_NUSCAS",
+  "quadro": 12,
+  "ressalva": "pose ativa em slot sem hit="
+ },
+ {
+  "pose": "n2_vitoria_folha_alta",
+  "slot_antigo": "u_b_idle_giro67",
+  "clip": "CLIP_VITORIA_NUSCAS",
+  "quadro": 15,
+  "ressalva": ""
+ },
+ {
+  "pose": "n2_levantar_giro_guarda",
+  "slot_antigo": "u_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_NUSCAS",
+  "quadro": 12,
+  "ressalva": ""
+ },
+ {
+  "pose": "n2_derrota_joelhos_caindo",
+  "slot_antigo": "u_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_NUSCAS",
+  "quadro": 18,
+  "ressalva": ""
+ },
+ {
+  "pose": "n2_entrada_passo_folhas",
+  "slot_antigo": "u_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_NUSCAS",
+  "quadro": 9,
+  "ressalva": ""
+ },
+ {
+  "pose": "n2_rasteira_giro_baixo",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_NUSCAS_RASTEIRA",
+  "quadro": 9,
+  "ressalva": "pose ativa em slot sem hit=; perna estendida alta"
+ },
+ {
+  "pose": "n2_empurrao_palmas_folhas",
+  "slot_antigo": "u_b_correr_pular67",
+  "clip": "CLIP_NUSCAS_EMPURRAO_CD",
+  "quadro": 10,
+  "ressalva": "pose ativa em slot sem hit=; palmas fundidas numa so"
+ },
+ {
+  "pose": "n2_chute_aereo_mergulho",
+  "slot_antigo": "u_b_chute_prep_chute67",
+  "clip": "CLIP_NUSCAS_CHUTE_AEREO",
+  "quadro": 9,
+  "ressalva": "pose ativa em slot sem hit=; joelho dobrado"
+ },
+ {
+  "pose": "n2_giro_avancando_meio",
+  "slot_antigo": "u_b_idle_giro67",
+  "clip": "CLIP_NUSCAS_GIRO_AVANCANDO",
+  "quadro": 10,
+  "ressalva": "pose ativa em slot sem hit=; costas parciais do giro"
+ },
+ {
+  "pose": "n2_rec_aerea_virando",
+  "slot_antigo": "u_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_NUSCAS",
+  "quadro": 9,
+  "ressalva": ""
+ },
+ {
+  "pose": "n2_soco_aereo_descendente",
+  "slot_antigo": "u_b_soco_prep_soco67",
+  "clip": "CLIP_NUSCAS_SOCO_AEREO",
+  "quadro": 8,
+  "ressalva": "pose ativa em slot sem hit="
+ },
+ {
+  "pose": "n2_correr_impulso_baixo",
+  "slot_antigo": "u_b_correr_pular67",
+  "clip": "CLIP_CORRER_NUSCAS",
+  "quadro": 8,
+  "ressalva": "aereo, dois pes fora do chao"
+ },
+ {
+  "pose": "n2_soco_baixo_prep",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_NUSCAS_SOCO_BAIXO",
+  "quadro": 5,
+  "ressalva": "pose ativa em slot sem hit="
+ },
+ {
+  "pose": "n2_chute_rodado_prep_joelho",
+  "slot_antigo": "u_b_idle_giro33",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO",
+  "quadro": 6,
+  "ressalva": "pose ativa em slot sem hit="
+ },
+ {
+  "pose": "n2_andar_contato_frente",
+  "slot_antigo": "u_b_andar_andar233",
+  "clip": "CLIP_ANDAR_NUSCAS",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "n2_apanhar_aereo_arqueado",
+  "slot_antigo": "u_b_cair_levantar33",
+  "clip": "CLIP_APANHAR_AEREO_NUSCAS",
+  "quadro": 9,
+  "ressalva": ""
+ },
+ {
+  "pose": "n2_soco_giratorio_meio",
+  "slot_antigo": "u_b_soco_prep_soco33",
+  "clip": "CLIP_NUSCAS_SOCO_GIRATORIO",
+  "quadro": 10,
+  "ressalva": "pose ativa em slot sem hit=; extensao total"
+ },
+ {
+  "pose": "n2_bloquear_agachado_fechado",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_NUSCAS",
+  "quadro": 6,
+  "ressalva": "rosto escondido atras dos antebracos"
+ }
+]

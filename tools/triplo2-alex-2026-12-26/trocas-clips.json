@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "a2_tonto_cambaleio_lateral",
+  "slot_antigo": "a_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_ALEX",
+  "quadro": 17,
+  "ressalva": ""
+ },
+ {
+  "pose": "a2_cair_girando_costas",
+  "slot_antigo": "a_b_cair_levantar33",
+  "clip": "CLIP_CAIR_ALEX",
+  "quadro": 12,
+  "ressalva": ""
+ },
+ {
+  "pose": "a2_andartras_guarda_alta",
+  "slot_antigo": "a_b_andar_andar267",
+  "clip": "CLIP_ANDAR_TRAS_ALEX",
+  "quadro": 9,
+  "ressalva": "direcao do passo so le no jogo"
+ },
+ {
+  "pose": "a2_esquiva_desvio_baixo",
+  "slot_antigo": "a_b_pular_pular267",
+  "clip": "CLIP_ESQUIVA_ALEX",
+  "quadro": 13,
+  "ressalva": ""
+ },
+ {
+  "pose": "a2_sumico_curto_meio",
+  "slot_antigo": "a_b_entrada_idle33",
+  "clip": "CLIP_ALEX_SUMICO_CURTO",
+  "quadro": 10,
+  "ressalva": "fantasmas afterimage desenhados; pose ativa sem hit="
+ },
+ {
+  "pose": "a2_avanco_baixo_forte_meio",
+  "slot_antigo": "a_b_idle_corte_costas67",
+  "clip": "CLIP_ALEX_AVANCO_BAIXO_FORTE",
+  "quadro": 10,
+  "ressalva": "pose ativa em slot sem hit="
+ },
+ {
+  "pose": "a2_vitoria_aponta_ceu",
+  "slot_antigo": "a_b_taunt_idle67",
+  "clip": "CLIP_VITORIA_ALEX",
+  "quadro": 16,
+  "ressalva": ""
+ },
+ {
+  "pose": "a2_entrada_passo_dramatico",
+  "slot_antigo": "a_b_taunt_idle33",
+  "clip": "CLIP_ENTRADA_ALEX",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "a2_levantar_giro_guarda",
+  "slot_antigo": "a_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_ALEX",
+  "quadro": 12,
+  "ressalva": ""
+ },
+ {
+  "pose": "a2_empurrao_palmas",
+  "slot_antigo": "a_b_soco_prep_soco67",
+  "clip": "CLIP_ALEX_EMPURRAO_CD",
+  "quadro": 9,
+  "ressalva": "pose ativa em slot sem hit="
+ },
+ {
+  "pose": "a2_derrota_joelhos_caindo",
+  "slot_antigo": "a_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_ALEX",
+  "quadro": 18,
+  "ressalva": ""
+ },
+ {
+  "pose": "a2_rolamento_saida_guarda",
+  "slot_antigo": "a_b_cair_levantar67",
+  "clip": "CLIP_ROLAMENTO_ALEX",
+  "quadro": 19,
+  "ressalva": ""
+ },
+ {
+  "pose": "a2_taunt_apontando",
+  "slot_antigo": "a_b_taunt_idle67",
+  "clip": "CLIP_TAUNT_ALEX",
+  "quadro": 11,
+  "ressalva": "aponta em vez de chamar com o dedo"
+ },
+ {
+  "pose": "a2_max_carga_corte",
+  "slot_antigo": "a_b_idle_corte_costas67",
+  "clip": "CLIP_MAX_ALEX",
+  "quadro": 13,
+  "ressalva": "aura grande; pose ativa em slot sem hit="
+ },
+ {
+  "pose": "a2_rasteira_giro_baixo",
+  "slot_antigo": "a_b_chute_prep_chute67",
+  "clip": "CLIP_ALEX_RASTEIRA",
+  "quadro": 9,
+  "ressalva": "pose ativa em slot sem hit="
+ },
+ {
+  "pose": "a2_chute_baixo_prep",
+  "slot_antigo": "a_b_chute_prep_chute33",
+  "clip": "CLIP_ALEX_CHUTE_BAIXO",
+  "quadro": 5,
+  "ressalva": "joelho armado le prep generica; sem hit="
+ },
+ {
+  "pose": "a2_chute_aereo_mergulho",
+  "slot_antigo": "a_b_chute_prep_chute67",
+  "clip": "CLIP_ALEX_CHUTE_AEREO",
+  "quadro": 9,
+  "ressalva": "pose ativa em slot sem hit="
+ },
+ {
+  "pose": "a2_sumico_costas_meio",
+  "slot_antigo": "a_b_entrada_idle33",
+  "clip": "CLIP_ALEX_SUMICO_COSTAS",
+  "quadro": 10,
+  "ressalva": "fantasmas afterimage; pose ativa sem hit="
+ },
+ {
+  "pose": "a2_rec_aerea_virando",
+  "slot_antigo": "a_b_idle2_agachar33",
+  "clip": "CLIP_REC_AEREA_ALEX",
+  "quadro": 7,
+  "ressalva": ""
+ },
+ {
+  "pose": "a2_soco_aereo_descendente",
+  "slot_antigo": "a_b_soco_prep_soco67",
+  "clip": "CLIP_ALEX_SOCO_AEREO",
+  "quadro": 8,
+  "ressalva": "pose ativa em slot sem hit="
+ },
+ {
+  "pose": "a2_avanco_baixo_meio",
+  "slot_antigo": "a_b_idle_corte_costas67",
+  "clip": "CLIP_ALEX_AVANCO_BAIXO",
+  "quadro": 10,
+  "ressalva": "pose ativa em slot sem hit="
+ },
+ {
+  "pose": "a2_correr_impulso_baixo",
+  "slot_antigo": "a_b_correr_pular67",
+  "clip": "CLIP_CORRER_ALEX",
+  "quadro": 8,
+  "ressalva": ""
+ },
+ {
+  "pose": "a2_soco_baixo_prep",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_ALEX_SOCO_BAIXO",
+  "quadro": 5,
+  "ressalva": "pose ativa em slot sem hit="
+ },
+ {
+  "pose": "a2_corte_costas_meio",
+  "slot_antigo": "a_b_idle_corte_costas33",
+  "clip": "CLIP_ALEX_CORTE_COSTAS",
+  "quadro": 12,
+  "ressalva": "de costas pra camera; pose ativa sem hit="
+ }
+]
