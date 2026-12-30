@@ -6596,7 +6596,7 @@ val LUTADORES by lazy { listOf(
         skins = listOf("Garras das trevas · cabelão roxo"),
         // Balanceamento 0.55.0: protagonista nao e o mais
         // fraco do elenco (simulacao: 28,8% -> faixa do grupo)
-        vidaMax = 110f, velocidade = 460f, alturaEscala = 1.02f,
+        vidaMax = 110f, velocidade = 405f // SFA2_NORMAL_2026_12_30 andar -12% (era 460), alturaEscala = 1.02f,
         larguraEscala = 1.0f, // referencia: ele mesmo
         botaoEspecial = "GARRAS"),
     // Golpes potentes (mecanica tipo Maxima, sem asset SNK):
@@ -6609,7 +6609,7 @@ val LUTADORES by lazy { listOf(
         Color.rgb(22, 22, 26), Color.rgb(30, 30, 36), Color.rgb(239, 68, 68),
         pasta = "rodolpho",
         skins = listOf("Clássico"),
-        vidaMax = 132f, velocidade = 315f, puloVy = 820f, gravidade = 2850f, // SFA2_2026_12_30 pulo pesado 36,6->42,6f total
+        vidaMax = 132f, velocidade = 277f // SFA2_NORMAL_2026_12_30 andar -12% (era 315), puloVy = 820f, gravidade = 2850f, // SFA2_2026_12_30 pulo pesado 36,6->42,6f total
         danoSoco = 9f, danoChute = 13f, danoEspecial = 18f, velEspecial = 780f,
         durSoco = 0.3500f, durChute = 0.5333f, durEspecial = 0.5800f, alturaEscala = 1.02f,
         larguraEscala = 1.0f, // 0.167.0 uniforme
@@ -6623,7 +6623,7 @@ val LUTADORES by lazy { listOf(
         Color.rgb(52, 84, 44), Color.rgb(36, 40, 48), Color.rgb(74, 222, 128),
         pasta = "nuscas",
         skins = listOf("Camiseta Verde"),
-        vidaMax = 100f, velocidade = 472f, puloVy = 880f, gravidade = 2850f,
+        vidaMax = 100f, velocidade = 415f // SFA2_NORMAL_2026_12_30 andar -12% (era 472), puloVy = 880f, gravidade = 2850f,
         danoSoco = 6f, danoChute = 9f, danoEspecial = 11f, velEspecial = 1050f,
         durSoco = 0.2333f, durChute = 0.3667f, durEspecial = 0.3700f, alturaEscala = 1.02f,
         larguraEscala = 1.0f, // 0.167.0 uniforme
@@ -6637,7 +6637,7 @@ val LUTADORES by lazy { listOf(
         Color.rgb(29, 78, 216), Color.rgb(24, 24, 32), Color.rgb(56, 189, 248),
         pasta = "piu",
         skins = listOf("Azul Detalhado"),
-        vidaMax = 96f, velocidade = 480f, puloVy = 960f, gravidade = 2700f,
+        vidaMax = 96f, velocidade = 422f // SFA2_NORMAL_2026_12_30 andar -12% (era 480), puloVy = 960f, gravidade = 2700f,
         danoSoco = 5f, danoChute = 8f, danoEspecial = 11f, velEspecial = 920f,
         durSoco = 0.2333f, durChute = 0.3667f, durEspecial = 0.4000f, alturaEscala = 1.02f,
         larguraEscala = 1.0f, // 0.167.0 uniforme
@@ -6653,7 +6653,7 @@ val LUTADORES by lazy { listOf(
         Color.rgb(185, 28, 28), // 0.123.0 aura vermelha da camiseta (era ciano eletrico do raio)
         pasta = "mushi",
         skins = listOf("Camisa Vermelha"),
-        vidaMax = 122f, velocidade = 335f, puloVy = 860f, gravidade = 2800f, // SFA2_2026_12_30 pulo pesado 37,7->42,7f total
+        vidaMax = 122f, velocidade = 295f // SFA2_NORMAL_2026_12_30 andar -12% (era 335), puloVy = 860f, gravidade = 2800f, // SFA2_2026_12_30 pulo pesado 37,7->42,7f total
         danoSoco = 6f, danoChute = 9f, danoEspecial = 16f, velEspecial = 760f,
         durSoco = 0.2833f, durChute = 0.4333f, durEspecial = 0.5000f, alturaEscala = 1.02f,
         larguraEscala = 1.0f, // 0.167.0 uniforme
@@ -6667,7 +6667,7 @@ val LUTADORES by lazy { listOf(
         Color.rgb(18, 18, 22), Color.rgb(30, 34, 44), Color.rgb(37, 99, 235), // 0.113.0 aura azul da bandana (era laranja de fogo)
         pasta = "alex",
         skins = listOf("Bandana Azul"),
-        vidaMax = 100f, velocidade = 488f, puloVy = 900f, gravidade = 2850f,
+        vidaMax = 100f, velocidade = 429f // SFA2_NORMAL_2026_12_30 andar -12% (era 488), puloVy = 900f, gravidade = 2850f,
         danoSoco = 6f, danoChute = 7f, danoEspecial = 12f, velEspecial = 1080f,
         durSoco = 0.2333f, durChute = 0.3333f, durEspecial = 0.3800f, alturaEscala = 1.02f,
         larguraEscala = 1.0f, // 0.167.0 uniforme
@@ -6713,7 +6713,7 @@ val LUTADORES by lazy { listOf(
         Color.rgb(45, 212, 191),
         pasta = "joao",
         skins = listOf("Touca xadrez + camiseta branca"),
-        vidaMax = 104f, velocidade = 430f, puloVy = 880f,
+        vidaMax = 104f, velocidade = 378f // SFA2_NORMAL_2026_12_30 andar -12% (era 430), puloVy = 880f,
         gravidade = 2800f, danoSoco = 5f, danoChute = 8f,
         danoEspecial = 11f, velEspecial = 620f,
         durSoco = 0.2500f, durChute = 0.4000f,
@@ -6729,7 +6729,7 @@ val LUTADORES by lazy { listOf(
         Color.rgb(249, 115, 22),
         pasta = "jonathan",
         skins = listOf("Colete refletivo + boné"),
-        vidaMax = 128f, velocidade = 330f, puloVy = 740f,
+        vidaMax = 128f, velocidade = 290f // SFA2_NORMAL_2026_12_30 andar -12% (era 330), puloVy = 740f,
         gravidade = 3100f, danoSoco = 8f, danoChute = 11f,
         danoEspecial = 15f, velEspecial = 700f,
         durSoco = 0.3300f, durChute = 0.5000f,
@@ -6745,7 +6745,7 @@ val LUTADORES by lazy { listOf(
         Color.rgb(217, 70, 239),
         pasta = "rafael",
         skins = listOf("Faixa vermelha · platinado"),
-        vidaMax = 100f, velocidade = 455f, puloVy = 920f,
+        vidaMax = 100f, velocidade = 400f // SFA2_NORMAL_2026_12_30 andar -12% (era 455), puloVy = 920f,
         gravidade = 2750f, danoSoco = 4f, danoChute = 7f,
         danoEspecial = 11f, velEspecial = 900f,
         durSoco = 0.2333f, durChute = 0.3833f,
@@ -6761,7 +6761,7 @@ val LUTADORES by lazy { listOf(
         Color.rgb(74, 222, 128),
         pasta = "gil",
         skins = listOf("Camiseta cinza-escuro + corrente"),
-        vidaMax = 108f, velocidade = 450f, puloVy = 900f,
+        vidaMax = 108f, velocidade = 396f // SFA2_NORMAL_2026_12_30 andar -12% (era 450), puloVy = 900f,
         gravidade = 2800f, danoSoco = 6f, danoChute = 8f,
         danoEspecial = 12f, velEspecial = 850f,
         durSoco = 0.2500f, durChute = 0.3833f,
@@ -6777,7 +6777,7 @@ val LUTADORES by lazy { listOf(
         Color.rgb(239, 68, 68),
         pasta = "pv",
         skins = listOf("Camiseta bege + calça verde"),
-        vidaMax = 96f, velocidade = 500f, puloVy = 940f,
+        vidaMax = 96f, velocidade = 440f // SFA2_NORMAL_2026_12_30 andar -12% (era 500), puloVy = 940f,
         gravidade = 2700f, danoSoco = 5f, danoChute = 7f,
         danoEspecial = 11f, velEspecial = 1000f,
         durSoco = 0.2167f, durChute = 0.3333f,
@@ -26563,6 +26563,80 @@ class JogoView(context: Context) : View(context) {
         tocarPcm(pcm, 0.95f, if (l.lado == 0) -0.35f else 0.35f)
     }
 
+    // PATO_REAL_PIU_2026_12_30: audio real do Piu
+    // (autorizado por ele, enviado pelo Guigo), recorte
+    // dos dois grasnados iniciais em assets/piu/pato.wav
+    // PCM16 mono 22050Hz 0,58s. So som de pato do taunt
+    // e do idle raro; frase de referencia de voz dele
+    // vem depois e nao nasce deste audio. Asset
+    // ausente/invalido = quack sintetizado de reserva.
+    private var patoRealPiu: ShortArray? = null
+    private var patoRealPiuTentou = false
+    private var patoRealPiuAgendado: Runnable? = null
+    private fun pcmPatoRealPiu(): ShortArray? {
+        patoRealPiu?.let { return it }
+        if (patoRealPiuTentou) return null
+        patoRealPiuTentou = true
+        try {
+            val dados = context.assets.open(
+                "piu/pato.wav").use { it.readBytes() }
+            if (dados.size < 44 ||
+                dados[0] != 'R'.code.toByte() ||
+                dados[1] != 'I'.code.toByte() ||
+                dados[2] != 'F'.code.toByte() ||
+                dados[3] != 'F'.code.toByte()) return null
+            var o = 12
+            while (o + 8 <= dados.size) {
+                val tam = (dados[o + 4].toInt() and 0xFF) or
+                    ((dados[o + 5].toInt() and 0xFF) shl 8) or
+                    ((dados[o + 6].toInt() and 0xFF) shl 16) or
+                    ((dados[o + 7].toInt() and 0xFF) shl 24)
+                if (dados[o] == 'd'.code.toByte() &&
+                    dados[o + 1] == 'a'.code.toByte() &&
+                    dados[o + 2] == 't'.code.toByte() &&
+                    dados[o + 3] == 'a'.code.toByte()) {
+                    val ini = o + 8
+                    val fim = minOf(dados.size, ini + tam)
+                    val n = (fim - ini) / 2
+                    if (n <= 0) return null
+                    val pcm = ShortArray(n)
+                    for (i in 0 until n) {
+                        pcm[i] = ((dados[ini + i * 2].toInt()
+                            and 0xFF) or
+                            (dados[ini + i * 2 + 1].toInt()
+                                shl 8)).toShort()
+                    }
+                    patoRealPiu = pcm
+                    return pcm
+                }
+                if (tam < 0) return null
+                o += 8 + tam + (tam and 1)
+            }
+        } catch (e: Throwable) {
+            LogJogo.erro("pato_real_piu_falhou", e)
+        }
+        return null
+    }
+    private fun tocarPatoRealPiu(l: Lutador,
+            volumeMult: Float, atrasoMs: Long = 0L): Boolean {
+        if (!somLigado || attractAtivo) return false
+        val pcm = pcmPatoRealPiu() ?: return false
+        val volume = volumeDe(l) * volumeMult
+        val pan = ((l.x / VW) * 1.5f - 0.75f)
+            .coerceIn(-0.8f, 0.8f)
+        if (atrasoMs <= 0L)
+            return tocarPcm(pcm, volume, pan) > 0
+        patoRealPiuAgendado?.let {
+            pvpHandler.removeCallbacks(it) }
+        val tarefa = Runnable {
+            patoRealPiuAgendado = null
+            if (somLigado) tocarPcm(pcm, volume, pan)
+        }
+        patoRealPiuAgendado = tarefa
+        pvpHandler.postDelayed(tarefa, atrasoMs)
+        return true
+    }
+
     // Posicao VISUAL interpolada (so desenho): delta grande
     // (teleporte, round novo, snapshot do PvP) nao interpola.
     private fun xVisual(l: Lutador): Float {
@@ -30418,8 +30492,7 @@ class JogoView(context: Context) : View(context) {
                         // nos gestos dele (taunt/unico/
                         // entrada), nunca em todo golpe
                         var quack = 0.0
-                        if ((tipo == "tauntPiu" ||
-                                tipo == "unicoPiu" ||
+                        if ((tipo == "unicoPiu" ||
                                 tipo == "entradaPiu") &&
                                 u >= 0.72) {
                             val localQ = (u - 0.72) / 0.28
@@ -30724,6 +30797,9 @@ class JogoView(context: Context) : View(context) {
         }
         trilhasEfeito.clear()
         trilhaNarrador = null
+        patoRealPiuAgendado?.let {
+            pvpHandler.removeCallbacks(it) }
+        patoRealPiuAgendado = null
         try { ttsNarrador?.stop() } catch (e: Throwable) { }
         try { tom?.stopTone() } catch (e: Throwable) { }
     }
@@ -30981,6 +31057,18 @@ class JogoView(context: Context) : View(context) {
                 tipo == "superSDM" -> "corteCostasSDM"
             else -> tipo
         }
+        // PATO_REAL_PIU_2026_12_30: idle raro toca o
+        // grasnado real na hora; taunt toca o beat/rima
+        // e agenda o real no fecho (0,66s = 72% de
+        // 0,92s, onde o sintetizado saia). Sem asset,
+        // cai no sintetizado de reserva. So som: taunt
+        // segue so provocando, sem golpe/dano novo.
+        if (l.def.nome == "PIU" && !l.assombrado &&
+                tipo == "pato" &&
+                tocarPatoRealPiu(l, volumeMult)) return
+        if (l.def.nome == "PIU" && !l.assombrado &&
+                tipo == "taunt")
+            tocarPatoRealPiu(l, volumeMult, 660L)
         // Pan pela posicao na tela: esquerda soa na esquerda
         somEfeito(l.def.nome, tipoFinal,
             volumeDe(l) * volumeMult, forca,
@@ -33145,7 +33233,7 @@ class JogoView(context: Context) : View(context) {
             l.rastroT = 0f; l.reacaoT = 0f; l.reacaoDur = 0f; l.reacaoTipo = 0
             l.reacaoForca = 0f; l.bloqueioT = 0f; l.recuoT = 0f; l.caidoT = 0f
             // Levanta agachado pro anuncio do round (cair/levantar)
-            l.levantarT = 20f / 60f // SFA2 quick rise
+            l.levantarT = 24f / 60f // SFA2_NORMAL levantar
             l.animEspecialT = 0f // 0.67.0 sem fantasma
             l.animEspecialTipo = 0 // do round anterior
             l.energia = max(l.energia, 30f)
@@ -35607,7 +35695,7 @@ class JogoView(context: Context) : View(context) {
                 alvo) > 0) 165f else 180f
             when {
                 // levantando de perto: guarda em pe
-                alvo.caidoT > 0.64f && dist < 180f -> { // SFA2_2026_12_30: wakeup 47f
+                alvo.caidoT > 0.76f && dist < 180f -> { // SFA2_NORMAL: wakeup 56f
                     cpu.defendendo = true
                     cpu.andando = -direcao
                 }
@@ -39043,33 +39131,56 @@ class JogoView(context: Context) : View(context) {
      *  ticks pingando em 0,60s e o resto parado no ultimo
      *  quadro. SFA2_2026_12_30: fases comprimidas sem perder
      *  a leitura hit->queda->impacto->deitado: reacao ao hit
-     *  0-0,12s (ticks 0-5), queda 0,12-0,47s (5-24, hurtbox
-     *  baixa do tick 16 em ~0,35s), impacto+quique
-     *  0,47-0,57s (24-32, fundo do impacto ticks 28-30 em
-     *  ~0,52-0,55s) e assenta deitado 0,57-0,75s (32-36,
-     *  HURT_CAIDO). Total visual 0,75s; wakeup em 47f
-     *  (0,783s, referencia SFA2) + levantar de 20f (quick
-     *  rise) = 67f pos-impacto (era 61+25=86f).
+     *  0-0,14s (ticks 0-5), queda 0,14-0,54s (5-24),
+     *  impacto+quique 0,54-0,70s (24-32) e assenta
+     *  deitado 0,70-0,90s (32-36, HURT_CAIDO). Wakeup
+     *  em 56f + levantar de 24f = 80f do hit ao pe
+     *  (SFA2_NORMAL_2026_12_30; era 47+20=67f).
      *  Ticks/poses/caixas
      *  do clip intactos -- so o relogio de leitura muda,
      *  e a hurtbox le o mesmo quadro (caixaHurtMundo),
      *  entao caixa e desenho andam juntos. Crossfade
-     *  existente intacto (entrar em cair segue snap de
-     *  impacto, levantar segue com transicao). */
-    private fun posicaoClipCaido(caidoT: Float): Float =
-        when {
-            caidoT <= 0f -> 0f
-            caidoT < 0.12f -> caidoT / 0.12f * 5f
-            caidoT < 0.31f ->
-                5f + (caidoT - 0.12f) / 0.19f * 8f
-            caidoT < 0.47f ->
-                13f + (caidoT - 0.31f) / 0.16f * 11f
-            caidoT < 0.57f ->
-                24f + (caidoT - 0.47f) / 0.10f * 8f
-            caidoT < 0.75f ->
-                32f + (caidoT - 0.57f) / 0.18f * 4f
-            else -> 36f
+     *  curto ao entrar em cair/derrota (0,12s) e no
+     *  levantar (0,18s), todos os lutadores. */
+    private fun posicaoClipCaido(caidoT: Float): Float {
+        // SFA2_NORMAL_2026_12_30 (Guigo: ainda acelerado e
+        // passagem do derrotado nao fluida): timeline
+        // alongada ~20% (impacto 0,47->0,54s, deitado
+        // assentado em 0,90s, wakeup 56f) e interpolacao
+        // Hermite entre as ancoras -- a velocidade do clip
+        // e CONTINUA nas viradas de fase (antes linear por
+        // fase: impacto 24-32 em 0,10s e degrau de
+        // velocidade em cada fronteira = pop/tremida).
+        // Ancoras (tempo, tick): hit 0/0, reacao 0,14/5,
+        // queda 0,34/13, impacto 0,54/24, quique 0,70/32,
+        // deitado 0,90/36. Monotona (sem voltar pose),
+        // hurtbox le o mesmo quadro em caixaHurtMundo.
+        val tempos = floatArrayOf(0f, 0.14f, 0.34f,
+            0.54f, 0.70f, 0.90f)
+        val ticks = floatArrayOf(0f, 5f, 13f, 24f, 32f, 36f)
+        if (caidoT <= 0f) return 0f
+        if (caidoT >= tempos.last()) return ticks.last()
+        var i = 0
+        while (caidoT > tempos[i + 1]) i++
+        val dtSeg = tempos[i + 1] - tempos[i]
+        val u = (caidoT - tempos[i]) / dtSeg
+        fun incl(k: Int): Float = when {
+            k <= 0 -> (ticks[1] - ticks[0]) /
+                (tempos[1] - tempos[0])
+            k >= ticks.lastIndex ->
+                (ticks[k] - ticks[k - 1]) /
+                    (tempos[k] - tempos[k - 1])
+            else -> (ticks[k + 1] - ticks[k - 1]) /
+                (tempos[k + 1] - tempos[k - 1])
         }
+        val m0 = incl(i) * dtSeg
+        val m1 = incl(i + 1) * dtSeg
+        val u2 = u * u; val u3 = u2 * u
+        return (2f * u3 - 3f * u2 + 1f) * ticks[i] +
+            (u3 - 2f * u2 + u) * m0 +
+            (-2f * u3 + 3f * u2) * ticks[i + 1] +
+            (u3 - u2) * m1
+    }
 
     /** ESCALA_QUEDA_2026_12_30 (Rodolfo aumentava ao
      *  cair: deitado bbox 631x188 contra ~437 de altura
@@ -39078,17 +39189,17 @@ class JogoView(context: Context) : View(context) {
      *  deitado (0,82 x 520/440 = 0,97: corpo deitado no
      *  mesmo tamanho do corpo em pe), interpolado em
      *  smoothstep do hit (1,0) ao impacto (0,82 em
-     *  0,47s), sem pop, e de volta a 1,0 ao longo do
-     *  levantar (20f, SFA2_2026_12_30). Desenho (escalaX/Y + offsets) e
+     *  0,54s), sem pop, e de volta a 1,0 ao longo do
+     *  levantar (24f, SFA2_NORMAL_2026_12_30). Desenho (escalaX/Y + offsets) e
      *  caixas (caixaMundo/caixaPushMundo) leem o MESMO
      *  fator: hitbox/hurtbox/pushbox acompanham. */
     private fun fatorQueda(l: Lutador): Float {
         if (l.caido) {
-            val u = (l.caidoT / 0.47f).coerceIn(0f, 1f)
+            val u = (l.caidoT / 0.54f).coerceIn(0f, 1f) // SFA2_NORMAL impacto
             return 1f - 0.18f * u * u * (3f - 2f * u)
         }
         if (l.levantarT > 0f) {
-            val u = (1f - l.levantarT / (20f / 60f))
+            val u = (1f - l.levantarT / (24f / 60f)) // SFA2_NORMAL levantar 24f
                 .coerceIn(0f, 1f)
             return 0.82f + 0.18f * u * u * (3f - 2f * u)
         }
@@ -39878,7 +39989,7 @@ class JogoView(context: Context) : View(context) {
                 CLIP_LEVANTAR_DARKNESS else if (soloBatuta) CLIP_LEVANTAR_BATUTA else if (soloNuscas) CLIP_LEVANTAR_NUSCAS else if (soloAlex) CLIP_LEVANTAR_ALEX else if (soloPiu) CLIP_LEVANTAR_PIU else if (soloMushi) CLIP_LEVANTAR_MUSHI else if (soloRafael) CLIP_LEVANTAR_RAFAEL else if (soloJhonatan) CLIP_LEVANTAR_JHONATAN else if (soloGil) CLIP_LEVANTAR_GIL else if (soloJao) CLIP_LEVANTAR_JAO else if (soloPv) CLIP_LEVANTAR_PV else CLIP_LEVANTAR
             val (i, f) = indiceFaseFrac(clipLev, 0,
                 clipLev.quadros.size,
-                1f - (l.levantarT / (20f / 60f)).coerceIn(0f, 1f))
+                1f - (l.levantarT / (24f / 60f)).coerceIn(0f, 1f)) // SFA2_NORMAL
             return Triple(clipLev, i, f)
         }
         if (l.bloqueioT > 0f) {
@@ -40749,20 +40860,17 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 0.04f + 0.14f * (idx.coerceAtLeast(0)
                     .toFloat() / n)
             }
-            clip.nome == "cair" ||
-                clip.nome == "derrotaDarkness" ||
-                clip.nome == "derrotaBatuta" ||
-                clip.nome == "derrotaNuscas" ||
-                clip.nome == "derrotaAlex" ||
-                clip.nome == "derrotaPiu" ||
-                clip.nome == "derrotaMushi" ||
-                clip.nome == "derrotaSombra" ||
-                (clip.nome == "cairDarkness" || clip.nome == "cairSombra") || clip.nome == "cairBatuta" || clip.nome == "cairNuscas" || clip.nome == "cairAlex" || clip.nome == "cairPiu" || clip.nome == "cairMushi" ->
-                if (idx < 16) 0.02f else 0.16f
-            clip.nome == "levantar" ||
-                (clip.nome == "levantarDarkness" || clip.nome == "levantarSombra") || clip.nome == "levantarBatuta" || clip.nome == "levantarNuscas" || clip.nome == "levantarAlex" || clip.nome == "levantarPiu" || clip.nome == "levantarMushi" -> {
+            // SFA2_NORMAL: prefixo cobre TODOS (antes a
+            // lista enumerada esquecia Rafael/Jhonatan/
+            // Gil/Jao/PV e derrota deles caia no hold
+            // generico 0,10); queda solta, assentado
+            // segurado sem travar (0,16 -> 0,10)
+            clip.nome.startsWith("cair") ||
+                clip.nome.startsWith("derrota") ->
+                if (idx < 16) 0.02f else 0.10f
+            clip.nome.startsWith("levantar") -> {
                 val n = max(1, clip.quadros.size - 1)
-                0.14f - 0.08f * (idx.coerceAtLeast(0)
+                0.10f - 0.07f * (idx.coerceAtLeast(0)
                     .toFloat() / n)
             }
             // 0.65.0 agachar/taunt: hold graduado por
@@ -41706,40 +41814,40 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // faixas em frames: startup, ativo, recuperacao
         val (faixaStartup, faixaAtivo, faixaRec) = when {
             tipo == 1 && pesado ->
-                Triple(6f..7f, 3f..4f, 12f..18f) // soco pesado = medio SFA2
+                Triple(7f..8f, 3f..4f, 15f..22f) // soco pesado = medio SFA2_NORMAL
             tipo == 1 && l.golpeBaixo ->
-                Triple(3f..4f, 3f..4f, 10f..14f) // command normal leve SFA2
+                Triple(4f..5f, 3f..4f, 12f..17f) // command normal leve SFA2_NORMAL
             tipo == 1 ->
-                Triple(3f..4f, 3f..4f, 8f..12f) // leve SFA2
+                Triple(4f..5f, 3f..4f, 10f..15f) // leve SFA2_NORMAL
             tipo == 2 && l.golpeBaixo ->
-                Triple(7f..10f, 3f..4f, 14f..20f) // rasteira = pesado SFA2
+                Triple(8f..11f, 3f..4f, 17f..24f) // rasteira = pesado SFA2_NORMAL
             tipo == 2 && pesado ->
-                Triple(7f..10f, 3f..4f, 16f..25f) // chute pesado SFA2
+                Triple(8f..11f, 3f..4f, 19f..29f) // chute pesado SFA2_NORMAL
             tipo == 2 ->
-                Triple(6f..7f, 3f..4f, 12f..18f) // medio SFA2
+                Triple(7f..8f, 3f..4f, 15f..22f) // medio SFA2_NORMAL
             tipo == 3 && l.def.nome == "DARKNESS" ->
-                Triple(4f..10f, 3f..6f, 20f..32f) // rekka (excecao)
+                Triple(4f..10f, 3f..6f, 24f..38f) // rekka (excecao) SFA2_NORMAL
             tipo == 3 && especialRapido ->
-                Triple(6f..9f, 3f..6f, 20f..32f)
+                Triple(6f..9f, 3f..6f, 24f..38f)
             tipo == 3 ->
-                Triple(10f..14f, 3f..6f, 20f..32f) // pesado/projetil
+                Triple(10f..14f, 3f..6f, 24f..38f) // pesado/projetil
             tipo == 5 && l.def.nome == "DARKNESS" ->
-                Triple(4f..12f, 3f..6f, 24f..36f)
+                Triple(4f..12f, 3f..6f, 28f..42f)
             tipo == 5 && especialRapido ->
-                Triple(7f..11f, 3f..6f, 24f..36f) // baixo+especial
+                Triple(7f..11f, 3f..6f, 28f..42f) // baixo+especial
             tipo == 5 ->
-                Triple(12f..16f, 3f..6f, 24f..36f)
+                Triple(12f..16f, 3f..6f, 28f..42f)
             tipo == 6 && l.def.nome in
                 listOf("DARKNESS", "ALEX", "NUSCAS") ->
-                Triple(6f..12f, 3f..6f, 14f..24f) // mobilidade
+                Triple(6f..12f, 3f..6f, 16f..28f) // mobilidade
             tipo == 6 && l.def.nome == "PIU" ->
-                Triple(6f..12f, 3f..6f, 20f..40f) // esforco
+                Triple(6f..12f, 3f..6f, 24f..46f) // esforco
             tipo == 6 ->
-                Triple(6f..12f, 3f..6f, 20f..32f) // cima+especial
+                Triple(6f..12f, 3f..6f, 24f..38f) // cima+especial
             tipo == 7 ->
-                Triple(4f..9f, 3f..6f, 17f..23f) // frente+especial (recuperacao propria: entre o recuo 12-20 e o baixo 24-36, distinta do cima de cada um)
+                Triple(4f..9f, 3f..6f, 20f..27f) // frente+especial (recuperacao propria: entre o recuo 12-20 e o baixo 24-36, distinta do cima de cada um)
             else ->
-                Triple(1.5f..3f, 3f..6f, 12f..20f) // tras: recuo
+                Triple(1.5f..3f, 3f..6f, 14f..23f) // tras: recuo
         }
         var startupF = (l.ataqueStartup * 60f)
             .coerceIn(faixaStartup.start, faixaStartup.endInclusive)
@@ -42157,12 +42265,12 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
      *  levanta igual a antes. K.O./no ar/levantando nao rola. */
     private fun tentarRolamento(l: Lutador, outro: Lutador): Boolean {
         if (fase != 1 || !l.caido || !l.noChao() || l.vida <= 0f ||
-            l.caidoT < 0.42f || l.caidoT > 0.70f ||
+            l.caidoT < 0.50f || l.caidoT > 0.88f || // SFA2_NORMAL janela do rolamento
             l.rolamentoT > 0f) return false // SFA2_2026_12_30: rola da queda final em diante, sem cortar hit/queda/impacto
         val dirFora = if (l.x >= outro.x) 1 else -1
         l.rolamentoDir = dirFora
         l.rolamentoT = 0.32f
-        if (l.caidoT < 0.47f) l.caidoT = 0.47f // wakeup 47f = impacto + rolamento
+        if (l.caidoT < 0.54f) l.caidoT = 0.54f // SFA2_NORMAL impacto + rolamento
         l.vx = dirFora * 430f
         l.hitstun = 0f
         rolamentoAvisoT = 0.9f
@@ -42803,7 +42911,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // derrubada, nunca sempre; treino/PvP nao sorteiam
             if (ehCpuDefensora(l) && modo != Modo.TREINO &&
                 !l.rolamentoDecidido && l.noChao() &&
-                l.caidoT >= 0.47f && abs(outro.x - l.x) < 300f) { // SFA2_2026_12_30: CPU decide rolar no impacto, nao corta a queda
+                l.caidoT >= 0.54f && abs(outro.x - l.x) < 300f) { // SFA2_NORMAL: CPU decide rolar no impacto, nao corta a queda
                 l.rolamentoDecidido = true
                 val difCpuRol = if (chefeAtivo)
                     min(3, dificuldade + 1) else dificuldade
@@ -42829,10 +42937,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // levanta sozinho com invulnerabilidade curta de
             // wakeup; K.O. de verdade (vida 0) nao levanta
             if (fase == 1 && l.vida > 0f && l.noChao() &&
-                l.caidoT > 47f / 60f) { // SFA2_2026_12_30 wakeup 47f apos assentar deitado (0,75s)
+                l.caidoT > 56f / 60f) { // SFA2_NORMAL wakeup 56f apos assentar deitado (0,90s)
                 l.caido = false; l.caidoT = 0f
-                l.levantarT = 20f / 60f; l.hitstun = 0f
-                l.invulnT = max(l.invulnT, 0.27f)
+                l.levantarT = 24f / 60f; l.hitstun = 0f // SFA2_NORMAL
+                l.invulnT = max(l.invulnT, 0.34f) // wakeup cobre quase todo o levantar 24f
                 l.ataqueAereoFeito = false
             }
         }
@@ -42841,7 +42949,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val alvoAgach = if (l.noChao() && (l.agachado ||
             (l.hitstun > 0f && l.reacaoAgachado) || l.defendendo ||
             (l.golpeBaixo && l.ataque in 1..2) ||
-            l.puloPreT > 0f || l.pousoT > 0.03f || l.levantarT > 0.13f)) 1f else 0f
+            l.puloPreT > 0f || l.pousoT > 0.03f || l.levantarT > 0.16f)) 1f else 0f
         l.agachamento += (alvoAgach - l.agachamento) *
             min(1f, dt * 16f)
         if (l.piscar > 0f) l.piscar -= dt
@@ -43294,10 +43402,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // topo) e queda bem mais rapida (1,65x). Hop e pulo
         // alto leem secos, sem sensacao de lua.
         if (l.y > 0f || l.vy > 0f) {
+            // SFA2_NORMAL_2026_12_30: subida/apice/queda
+            // menos secos (era 1,18/1,30/1,65): pulo e
+            // lancado leem no ritmo Normal, sem flutuar
             val grav = l.def.gravidade * when {
-                l.vy > 140f -> 1.18f
-                l.vy < -140f -> 1.65f
-                else -> 1.30f
+                l.vy > 140f -> 1.08f
+                l.vy < -140f -> 1.38f
+                else -> 1.16f
             }
             val vyAntes = l.vy
             l.y += l.vy * dt
@@ -43317,8 +43428,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 // baixa), impacto logo depois em 0,47s,
                 // sem o voo comer o deitado ate o wakeup
                 // de 47f.
-                if (l.caido && l.caidoT > 0.38f)
-                    l.caidoT = 0.38f
+                if (l.caido && l.caidoT > 0.44f)
+                    l.caidoT = 0.44f // SFA2_NORMAL: pouso entra na queda final, impacto em 0,54s
                 // 0.27.0: pouso cancela o golpe aereo (a
                 // recuperacao e a do pouso, nao a do golpe)
                 if (l.ataqueAereoFeito && l.ataque in 1..2) {
@@ -43893,8 +44004,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // ~60% do hitstun (defender e melhor, mas nao age no
         // meio da sequencia); contra-ataque +3f de hitstun.
         val travaFrames = when (tipo) {
-            1 -> 13f; 2 -> 17f; 3 -> 20f; 5 -> 24f // HITBOX_PRO_2026_12_29 hitstun igual faixa 3DS/R36S
-            6, 7, 8 -> 18f
+            1 -> 16f; 2 -> 20f; 3 -> 24f; 5 -> 28f // SFA2_NORMAL hitstun +~20% // HITBOX_PRO_2026_12_29 hitstun igual faixa 3DS/R36S
+            6, 7, 8 -> 21f
             // 0.69.0 hitstun do super por lutador
             // (R36S). 0.76.0: partes 1-4 da sequencia
             // travam 14f (cobre o gap de 9f sem soltar
@@ -43997,8 +44108,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 alvo.blockstun = when {
                     // 0.48.0 CD defendido: blockstun 16f
                     // (defesa perfeita corta pela metade)
-                    empurraoCdHit && defesaPerfeita -> 8f / 60f
-                    empurraoCdHit -> 16f / 60f
+                    empurraoCdHit && defesaPerfeita -> 9f / 60f
+                    empurraoCdHit -> 19f / 60f
                     // 0.69.0 blockstun do super por
                     // lutador (R36S); perfeita metade
                     tipo == 10 -> {
@@ -44015,7 +44126,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     }
                     defesaPerfeita ->
                         max(3f / 60f, trava * 0.30f)
-                    else -> (when (tipo) { 1 -> 8f; 2 -> 11f; 3 -> 13f; 5 -> 15f; 6,7,8 -> 12f; else -> 9f }) / 60f // HITBOX_PRO blockstun logico
+                    else -> (when (tipo) { 1 -> 10f; 2 -> 13f; 3 -> 16f; 5 -> 18f; 6,7,8 -> 14f; else -> 11f } // SFA2_NORMAL blockstun) / 60f // HITBOX_PRO blockstun logico
                 }
             // 0.39.0 CPU PUNE GOLPE DEFENDIDO: uma decisao no
             // contato, so se a conta de frames fecha (o que
@@ -44104,11 +44215,11 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         hitstopT = max(hitstopT, min(16, when {
             defendeu || escudado -> 8
             empurraoCdHit -> 12
-            tipo == 10 -> if (parteSeqSuper) 6 else 16
-            tipo == 5 -> 14
-            tipo == 3 -> 13
-            tipo == 6 || tipo == 7 -> 12
-            tipo == 8 -> 10
+            tipo == 10 -> if (parteSeqSuper) 6 else 15
+            tipo == 5 -> 13
+            tipo == 3 -> 12
+            tipo == 6 || tipo == 7 -> 11
+            tipo == 8 -> 9
             tipo == 2 -> 7 // normal medio: 7f igual ao leve
             else -> 7
         } + if (contraAtaque && !defendeu) 1 else 0 +
@@ -71760,6 +71871,15 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             clipAtual.nome.startsWith("descer") ||
             clipAtual.nome.startsWith("subir")
         if (clipMovimento) alfaMaxPose = min(alfaMaxPose, 0.08f)
+        // SFA2_NORMAL: cair/derrota/levantar/apanhar de
+        // TODOS os lutadores no mesmo teto (a lista
+        // enumerada esquecia os 5 novos: 0,16 contra
+        // 0,22 dos antigos = passagem diferente)
+        if (clipAtual.nome.startsWith("cair") ||
+            clipAtual.nome.startsWith("derrota") ||
+            clipAtual.nome.startsWith("levantar") ||
+            clipAtual.nome.startsWith("apanhar"))
+            alfaMaxPose = 0.20f
         val antQuadro = when {
             clipAtual.loop -> clipAtual.quadros[
                 (idxQuadro - 1 + clipAtual.quadros.size) %
@@ -71871,22 +71991,17 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             val cancelMesmoClip = !trocouClip && ehGolpe &&
                 l.animClipAnterior == clipAtual.nome &&
                 idxQuadro < l.animIdxAnterior
-            val impactoSnap = clipAtual.nome == "apanhar" ||
-                (clipAtual.nome == "apanharDarkness" || clipAtual.nome == "apanharSombra") || clipAtual.nome == "apanharBatuta" || clipAtual.nome == "apanharNuscas" || clipAtual.nome == "apanharAlex" || clipAtual.nome == "apanharPiu" || clipAtual.nome == "apanharMushi" ||
-                clipAtual.nome == "apanharAereo" ||
-                (clipAtual.nome == "apanharAereoDarkness" || clipAtual.nome == "apanharAereoSombra") || clipAtual.nome == "apanharAereoBatuta" || clipAtual.nome == "apanharAereoNuscas" || clipAtual.nome == "apanharAereoAlex" || clipAtual.nome == "apanharAereoPiu" || clipAtual.nome == "apanharAereoMushi" ||
-                clipAtual.nome == "cair" ||
-                (clipAtual.nome == "cairDarkness" || clipAtual.nome == "cairSombra") || clipAtual.nome == "cairBatuta" || clipAtual.nome == "cairNuscas" || clipAtual.nome == "cairAlex" || clipAtual.nome == "cairPiu" || clipAtual.nome == "cairMushi" ||
-                // 0.68.0 escapada aerea entra em SNAP
-                // (alpha zero, sem fantasma do impacto)
-                clipAtual.nome == "recAerea" ||
-                (clipAtual.nome == "recAereaDarkness" || clipAtual.nome == "recAereaSombra") || clipAtual.nome == "recAereaBatuta" || clipAtual.nome == "recAereaNuscas" || clipAtual.nome == "recAereaAlex" || clipAtual.nome == "recAereaPiu" || clipAtual.nome == "recAereaMushi" ||
-                ((clipAtual.nome == "bloquear" ||
-                    (clipAtual.nome == "bloquearDarkness" || clipAtual.nome == "bloquearSombra") || clipAtual.nome == "bloquearBatuta" || clipAtual.nome == "bloquearNuscas" || clipAtual.nome == "bloquearAlex" || clipAtual.nome == "bloquearPiu" || clipAtual.nome == "bloquearMushi" ||
-                    clipAtual.nome == "bloquearAgachado" ||
-                    clipAtual.nome ==
-                        "bloquearAgachadoDarkness" ||
-                        clipAtual.nome == "bloquearAgachadoBatuta" || clipAtual.nome == "bloquearAgachadoNuscas" || clipAtual.nome == "bloquearAgachadoAlex" || clipAtual.nome == "bloquearAgachadoPiu" || clipAtual.nome == "bloquearAgachadoMushi") &&
+            // SFA2_NORMAL: entrar em cair/derrota nao e
+            // mais snap seco -- crossfade curto da pose do
+            // hit pra queda (duracao abaixo), estado/
+            // hurtbox imediatos; apanhar/bloquear/recAerea
+            // seguem snap de impacto. Prefixo = todos os
+            // lutadores (antes cair enumerava so 7).
+            val impactoSnap =
+                clipAtual.nome.startsWith("apanhar") ||
+                clipAtual.nome.startsWith("recAerea") ||
+                ((clipAtual.nome.startsWith("bloquear") ||
+                    clipAtual.nome.startsWith("impactoGuarda")) &&
                     l.bloqueioT > 0f)
             if (!salto && (trocouClip || cancelMesmoClip) &&
                     !impactoSnap && l.animEspecialT <= 0f &&
@@ -71896,10 +72011,15 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 l.animDyTransicao = l.animDyAnterior
                 l.animRotTransicao = l.animRotAnterior
                 l.animTransicaoDur = when {
-                    clipAtual.nome == "levantar" ||
-                        clipAtual.nome ==
-                        "levantarDarkness" ||
-                        clipAtual.nome == "levantarBatuta" || clipAtual.nome == "levantarNuscas" || clipAtual.nome == "levantarAlex" || clipAtual.nome == "levantarPiu" || clipAtual.nome == "levantarMushi" -> 0.14f
+                    // SFA2_NORMAL: hit->caindo 0,12s e
+                    // deitado->levantar 0,18s pra TODOS
+                    // (prefixo; antes levantar enumerava 7
+                    // e durava 0,14s, cair era snap)
+                    clipAtual.nome.startsWith("cair") ||
+                        clipAtual.nome.startsWith("derrota") ->
+                        0.12f
+                    clipAtual.nome.startsWith("levantar") ->
+                        0.18f
                     clipAtual.nome == "pular" ||
                         clipAtual.nome ==
                         "pularDarkness" ||
@@ -71964,7 +72084,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     "corridaInicioParado", "corridaInicioParadoDarkness", "corridaInicioParadoSombra", "corridaInicioParadoBatuta", "corridaInicioParadoNuscas", "corridaInicioParadoAlex", "corridaInicioParadoPiu", "corridaInicioParadoMushi")
                 l.animAlfaTransicaoMax =
                     if (l.animClipAnterior in reacao ||
-                        clipAtual.nome in reacao) 0.16f
+                        clipAtual.nome in reacao ||
+                        // SFA2_NORMAL prefixo: os 5 novos
+                        // tambem no teto baixo da reacao
+                        listOf("cair", "derrota", "levantar",
+                            "apanhar", "rolamento").any { p ->
+                            clipAtual.nome.startsWith(p) ||
+                                l.animClipAnterior
+                                    .startsWith(p) }) 0.16f
                     else 0.20f // 2026-12-30 sem fantasma forte
                 l.animTransicaoT = l.animTransicaoDur
             }
@@ -72248,7 +72375,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             }
             if (l.levantarT > 0f) {
                 // Levantando agachado pro comeco do round
-                val forca = (l.levantarT / (20f / 60f)).coerceIn(0f, 1f)
+                // SFA2_NORMAL: squash do levantar 24f em
+                // smoothstep (sem degrau de escala no
+                // comeco/fim da subida)
+                val restoLev = (l.levantarT / (24f / 60f))
+                    .coerceIn(0f, 1f)
+                val forca = restoLev * restoLev *
+                    (3f - 2f * restoLev)
                 escalaY -= 0.10f * forca * pers.squash
                 escalaX += 0.08f * forca * pers.squash
             }
@@ -72439,10 +72572,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // impacto do clip (0,47-0,57s; pico junto do
             // fundo ticks 28-30 em ~0,52s), assentando
             // ate ~0,64s
-            val quique = if (l.caidoT > 0.47f)
-                sin((l.caidoT - 0.47f) * 29f) * 3.5f *
-                    max(0f, 1f - (l.caidoT - 0.47f) * 5.9f)
-                else 0f
+            val quique = if (l.caidoT > 0.54f)
+                sin((l.caidoT - 0.54f) * 22f) * 3.0f *
+                    max(0f, 1f - (l.caidoT - 0.54f) * 4.2f)
+                else 0f // SFA2_NORMAL quique no impacto 0,54s
             c.rotate(rotacao + quique * 0.4f)
         } else {
             c.rotate(rotacao)
