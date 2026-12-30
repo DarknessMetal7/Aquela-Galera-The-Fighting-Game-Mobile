@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "p16_entrada_prep",
+  "slot_antigo": "p_b_soco_prep_soco67",
+  "clip": "CLIP_ENTRADA_PIU",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p16_entrada_volta",
+  "slot_antigo": "p_b_idle_aponta67",
+  "clip": "CLIP_ENTRADA_PIU",
+  "quadro": 17,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "p16_taunt_prep",
+  "slot_antigo": "p_b_idle_aponta33",
+  "clip": "CLIP_TAUNT_PIU",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p16_taunt_volta",
+  "slot_antigo": "p_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_PIU",
+  "quadro": 21,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "p16_idle_prep",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_IDLE_PIU",
+  "quadro": 6,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p16_idle_volta",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_IDLE_PIU",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "p16_correr_prep",
+  "slot_antigo": "p_b_correr_pular33",
+  "clip": "CLIP_CORRER_PIU",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p16_correr_volta",
+  "slot_antigo": "p_b_correr_pular67",
+  "clip": "CLIP_CORRER_PIU",
+  "quadro": 14,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "p16_pular_prep",
+  "slot_antigo": "p_b_correr_pular67",
+  "clip": "CLIP_PULAR_PIU",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p16_pular_volta",
+  "slot_antigo": "p_b_pular_pular267",
+  "clip": "CLIP_PULAR_PIU",
+  "quadro": 14,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "p16_agachar_prep",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_PIU",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p16_agachar_volta",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_AGACHAR_PIU",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "p16_dash_frente_prep",
+  "slot_antigo": "p_b_correr_pular33",
+  "clip": "CLIP_CORRER_PIU",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit vizinho declarado"
+ },
+ {
+  "pose": "p16_dash_frente_volta",
+  "slot_antigo": "p_b_correr_pular67",
+  "clip": "CLIP_CORRER_PIU",
+  "quadro": 17,
+  "ressalva": "volta ativa sem hit vizinho declarado"
+ },
+ {
+  "pose": "p16_dash_tras_prep",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_DASH_TRAS_PIU",
+  "quadro": 10,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p16_dash_tras_volta",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_DASH_TRAS_PIU",
+  "quadro": 11,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "p16_virar_prep",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_VIRAR_PIU",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p16_virar_volta",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_VIRAR_PIU",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "p16_pouso_prep",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_POUSO_PIU",
+  "quadro": 8,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p16_pouso_volta",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_POUSO_PIU",
+  "quadro": 10,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "p16_freada_prep",
+  "slot_antigo": "p_b_correr_pular33",
+  "clip": "CLIP_CORRER_PIU",
+  "quadro": 13,
+  "ressalva": "preparacao ativa sem hit vizinho declarado"
+ },
+ {
+  "pose": "p16_freada_volta",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_ANDAR_FIM_PIU",
+  "quadro": 5,
+  "ressalva": "volta ativa sem hit vizinho declarado"
+ },
+ {
+  "pose": "p16_bloquear_agachado_prep",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_PIU",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p16_bloquear_agachado_volta",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_PIU",
+  "quadro": 11,
+  "ressalva": "volta ativa sem hit"
+ }
+]

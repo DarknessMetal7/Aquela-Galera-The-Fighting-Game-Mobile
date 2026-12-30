@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu17_ombrada_prep",
+  "slot_antigo": "m2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 3,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_ombrada_volta",
+  "slot_antigo": "m2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 34,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_agarrao_prep",
+  "slot_antigo": "m2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 10,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_agarrao_volta",
+  "slot_antigo": "m2_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 35,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_especial_prep",
+  "slot_antigo": "m2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 2,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_especial_volta",
+  "slot_antigo": "m2_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 27,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_super_prep",
+  "slot_antigo": "m2_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 11,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_super_volta",
+  "slot_antigo": "m2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 26,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_max_prep",
+  "slot_antigo": "m2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 13,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_max_volta",
+  "slot_antigo": "m2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 22,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_empurrao_prep",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 5,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_empurrao_volta",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 24,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_recuo_prep",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 1,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_recuo_volta",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 21,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_aereo_prep",
+  "slot_antigo": "m2_b_correr_pular67",
+  "clip": "CLIP_MUSHI_CHUTE_AEREO",
+  "quadro": 4,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_aereo_volta",
+  "slot_antigo": "m2_b_pular_pular267",
+  "clip": "CLIP_MUSHI_CHUTE_AEREO",
+  "quadro": 13,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_vitoria_prep",
+  "slot_antigo": "m2_b_vitoria_idle67",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 6,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_vitoria_volta",
+  "slot_antigo": "m2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 10,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_andar_prep",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 7,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_andar_volta",
+  "slot_antigo": "m2_b_cair_levantar67",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 19,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_tonto_prep",
+  "slot_antigo": "m2_b_cair_levantar67",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 9,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_tonto_volta",
+  "slot_antigo": "m2_b_cair_levantar67",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 18,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_esquiva_prep",
+  "slot_antigo": "m2_b_idle2_agachar67",
+  "clip": "CLIP_ESQUIVA_MUSHI",
+  "quadro": 17,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ },
+ {
+  "pose": "mu17_esquiva_volta",
+  "slot_antigo": "m2_b_especial_prep_especial67",
+  "clip": "CLIP_ESQUIVA_MUSHI",
+  "quadro": 25,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou (blend do Mushi ja baixo)"
+ }
+]

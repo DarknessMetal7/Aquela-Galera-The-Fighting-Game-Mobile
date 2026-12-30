@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "j17_ombrada_prep",
+  "slot_antigo": "j2_b_chute_prep_chute67",
+  "clip": "CLIP_UNICO_JAO",
+  "quadro": 2,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_ombrada_volta",
+  "slot_antigo": "j2_b_chute_prep_chute33",
+  "clip": "CLIP_UNICO_JAO",
+  "quadro": 17,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_agarrao_prep",
+  "slot_antigo": "j2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_JAO",
+  "quadro": 3,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_agarrao_volta",
+  "slot_antigo": "j2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_JAO",
+  "quadro": 35,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_especial_prep",
+  "slot_antigo": "j2_b_especial_prep_especial33",
+  "clip": "CLIP_ESPECIAL_JAO",
+  "quadro": 1,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_especial_volta",
+  "slot_antigo": "j2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_JAO",
+  "quadro": 27,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_super_prep",
+  "slot_antigo": "j2_b_super_prep_super33",
+  "clip": "CLIP_SUPER_JAO",
+  "quadro": 3,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_super_volta",
+  "slot_antigo": "j2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_JAO",
+  "quadro": 23,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_max_prep",
+  "slot_antigo": "j2_b_especial_prep_especial33",
+  "clip": "CLIP_MAX_JAO",
+  "quadro": 1,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_max_volta",
+  "slot_antigo": "j2_b_super_prep_super33",
+  "clip": "CLIP_MAX_JAO",
+  "quadro": 16,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_empurrao_prep",
+  "slot_antigo": "j2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_JAO",
+  "quadro": 11,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_empurrao_volta",
+  "slot_antigo": "j2_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_JAO",
+  "quadro": 14,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_recuo_prep",
+  "slot_antigo": "j2_b_idle_defender67",
+  "clip": "CLIP_RECUO_JAO",
+  "quadro": 1,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_recuo_volta",
+  "slot_antigo": "j2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_JAO",
+  "quadro": 13,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_aereo_prep",
+  "slot_antigo": "j2_b_correr_pular67",
+  "clip": "CLIP_CHUTE_AEREO_JAO",
+  "quadro": 1,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_aereo_volta",
+  "slot_antigo": "j2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_JAO",
+  "quadro": 24,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_vitoria_prep",
+  "slot_antigo": "j2_b_vitoria_idle67",
+  "clip": "CLIP_VITORIA_JAO",
+  "quadro": 2,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_vitoria_volta",
+  "slot_antigo": "j2_b_vitoria_idle67",
+  "clip": "CLIP_VITORIA_JAO",
+  "quadro": 19,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_andar_prep",
+  "slot_antigo": "j2_b_andar_andar233",
+  "clip": "CLIP_ANDAR_JAO",
+  "quadro": 1,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_andar_volta",
+  "slot_antigo": "j2_b_andar_andar233",
+  "clip": "CLIP_ANDAR_JAO",
+  "quadro": 17,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_tonto_prep",
+  "slot_antigo": "j2_b_apanhar_idle33",
+  "clip": "CLIP_CAIR_JAO",
+  "quadro": 1,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_tonto_volta",
+  "slot_antigo": "j2_b_cair_levantar67",
+  "clip": "CLIP_CAIR_JAO",
+  "quadro": 21,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_esquiva_prep",
+  "slot_antigo": "j2_b_pular_pular267",
+  "clip": "CLIP_ESQUIVA_JAO",
+  "quadro": 2,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ },
+ {
+  "pose": "j17_esquiva_volta",
+  "slot_antigo": "j2_b_cair_levantar67",
+  "clip": "CLIP_ESQUIVA_JAO",
+  "quadro": 19,
+  "ressalva": "preparacao/volta ativa sem hit; vizinho declarado onde o clip proprio esgotou"
+ }
+]

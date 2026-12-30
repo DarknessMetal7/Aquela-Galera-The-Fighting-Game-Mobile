@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "so16_entrada_prep",
+  "slot_antigo": "s2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_SOMBRA",
+  "quadro": 8,
+  "ressalva": "sem hit; blend restante no vizinho cair declarado, fumaca roxa grande"
+ },
+ {
+  "pose": "so16_entrada_volta",
+  "slot_antigo": "s2_soco",
+  "clip": "CLIP_ENTRADA_SOMBRA",
+  "quadro": 19,
+  "ressalva": "sem hit; referencia repetida s2_* no clip proprio, nenhuma pose apagada"
+ },
+ {
+  "pose": "so16_taunt_prep",
+  "slot_antigo": "s2_soco",
+  "clip": "CLIP_TAUNT_SOMBRA",
+  "quadro": 14,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so16_taunt_volta",
+  "slot_antigo": "s2_soco",
+  "clip": "CLIP_TAUNT_SOMBRA",
+  "quadro": 19,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so16_idle_prep",
+  "slot_antigo": "s2_idle",
+  "clip": "CLIP_IDLE_SOMBRA",
+  "quadro": 0,
+  "ressalva": "sem hit; referencia repetida no clip proprio, prep/volta parecidas"
+ },
+ {
+  "pose": "so16_idle_volta",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_SUBIR_DEFESA_SOMBRA",
+  "quadro": 1,
+  "ressalva": "sem hit; blend restante no vizinho subir defesa declarado"
+ },
+ {
+  "pose": "so16_correr_prep",
+  "slot_antigo": "s2_correr",
+  "clip": "CLIP_CORRER_SOMBRA",
+  "quadro": 3,
+  "ressalva": "sem hit; referencia repetida no clip proprio, maos semicerradas"
+ },
+ {
+  "pose": "so16_correr_volta",
+  "slot_antigo": "s2_correr",
+  "clip": "CLIP_CORRER_SOMBRA",
+  "quadro": 15,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so16_pular_prep",
+  "slot_antigo": "s2_pular",
+  "clip": "CLIP_PULAR_SOMBRA",
+  "quadro": 3,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so16_pular_volta",
+  "slot_antigo": "s2_pular2",
+  "clip": "CLIP_PULAR_SOMBRA",
+  "quadro": 13,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so16_agachar_prep",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_DESCER_DEFESA_SOMBRA",
+  "quadro": 7,
+  "ressalva": "sem hit; blend restante no vizinho descer defesa declarado"
+ },
+ {
+  "pose": "so16_agachar_volta",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_VIRAR_AGACHADO_SOMBRA",
+  "quadro": 7,
+  "ressalva": "sem hit; blend restante no vizinho virar agachado declarado"
+ },
+ {
+  "pose": "so16_dash_frente_prep",
+  "slot_antigo": "s2_correr",
+  "clip": "CLIP_DASH_FRENTE_SOMBRA",
+  "quadro": 1,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so16_dash_frente_volta",
+  "slot_antigo": "s2_correr",
+  "clip": "CLIP_DASH_FRENTE_SOMBRA",
+  "quadro": 6,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so16_dash_tras_prep",
+  "slot_antigo": "s2_agachar",
+  "clip": "CLIP_DASH_TRAS_SOMBRA",
+  "quadro": 2,
+  "ressalva": "sem hit; referencia repetida no clip proprio, le avanco"
+ },
+ {
+  "pose": "so16_dash_tras_volta",
+  "slot_antigo": "s2_correr",
+  "clip": "CLIP_DASH_TRAS_SOMBRA",
+  "quadro": 8,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so16_virar_prep",
+  "slot_antigo": "s2_idle2",
+  "clip": "CLIP_VIRAR_SOMBRA",
+  "quadro": 1,
+  "ressalva": "sem hit; referencia repetida no clip proprio, manto grande"
+ },
+ {
+  "pose": "so16_virar_volta",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_SOMBRA",
+  "quadro": 1,
+  "ressalva": "sem hit; blend restante no vizinho sair guarda agachado declarado"
+ },
+ {
+  "pose": "so16_pouso_prep",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_POUSO_AGACHADO_SOMBRA",
+  "quadro": 9,
+  "ressalva": "sem hit; blend restante no vizinho pouso agachado declarado"
+ },
+ {
+  "pose": "so16_pouso_volta",
+  "slot_antigo": "s2_b_idle2_agachar33",
+  "clip": "CLIP_POUSO_AGACHADO_SOMBRA",
+  "quadro": 10,
+  "ressalva": "sem hit; blend restante no vizinho pouso agachado declarado"
+ },
+ {
+  "pose": "so16_freada_prep",
+  "slot_antigo": "s2_correr",
+  "clip": "CLIP_FREDA_SOMBRA",
+  "quadro": 0,
+  "ressalva": "sem hit; referencia repetida no clip proprio"
+ },
+ {
+  "pose": "so16_freada_volta",
+  "slot_antigo": "s2_idle",
+  "clip": "CLIP_FREDA_SOMBRA",
+  "quadro": 7,
+  "ressalva": "sem hit; referencia repetida no clip proprio, le guarda"
+ },
+ {
+  "pose": "so16_bloquear_agachado_prep",
+  "slot_antigo": "s2_b_idle2_agachar33",
+  "clip": "CLIP_ENTRAR_GUARDA_AGACHADO_SOMBRA",
+  "quadro": 7,
+  "ressalva": "sem hit; blend restante no vizinho entrar guarda agachado declarado"
+ },
+ {
+  "pose": "so16_bloquear_agachado_volta",
+  "slot_antigo": "s2_b_idle2_agachar33",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_SOMBRA",
+  "quadro": 7,
+  "ressalva": "sem hit; blend restante no vizinho sair guarda agachado declarado, le guarda em pe"
+ }
+]

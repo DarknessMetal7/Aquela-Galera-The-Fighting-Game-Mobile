@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "pv16_entrada_prep",
+  "slot_antigo": "pv2_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_PV",
+  "quadro": 2,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "pv16_entrada_volta",
+  "slot_antigo": "pv2_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_PV",
+  "quadro": 17,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "pv16_taunt_prep",
+  "slot_antigo": "pv2_b_taunt_idle67",
+  "clip": "CLIP_TAUNT_PV",
+  "quadro": 2,
+  "ressalva": "sem hit; clip proprio, palma aberta"
+ },
+ {
+  "pose": "pv16_taunt_volta",
+  "slot_antigo": "pv2_b_idle_idle267",
+  "clip": "CLIP_TAUNT_PV",
+  "quadro": 21,
+  "ressalva": "sem hit; clip proprio, rindo"
+ },
+ {
+  "pose": "pv16_idle_prep",
+  "slot_antigo": "pv2_b_idle_idle267",
+  "clip": "CLIP_IDLE_PV",
+  "quadro": 7,
+  "ressalva": "sem hit; idle esgotado, vizinho sair guarda declarado"
+ },
+ {
+  "pose": "pv16_idle_volta",
+  "slot_antigo": "pv2_b_idle_defender67",
+  "clip": "CLIP_ENTRAR_GUARDA_PV",
+  "quadro": 7,
+  "ressalva": "sem hit; vizinho entrar/sair guarda declarado"
+ },
+ {
+  "pose": "pv16_correr_prep",
+  "slot_antigo": "pv2_b_correr_pular33",
+  "clip": "CLIP_CORRER_PV",
+  "quadro": 4,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "pv16_correr_volta",
+  "slot_antigo": "pv2_b_correr_pular67",
+  "clip": "CLIP_CORRER_PV",
+  "quadro": 14,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "pv16_pular_prep",
+  "slot_antigo": "pv2_b_correr_pular67",
+  "clip": "CLIP_PULAR_PV",
+  "quadro": 1,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "pv16_pular_volta",
+  "slot_antigo": "pv2_b_pular_pular267",
+  "clip": "CLIP_PULAR_PV",
+  "quadro": 13,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "pv16_agachar_prep",
+  "slot_antigo": "pv2_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_PV",
+  "quadro": 3,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "pv16_agachar_volta",
+  "slot_antigo": "pv2_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_PV",
+  "quadro": 13,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "pv16_dash_frente_prep",
+  "slot_antigo": "pv2_b_correr_pular33",
+  "clip": "CLIP_CORRER_PV",
+  "quadro": 1,
+  "ressalva": "sem hit; dash frente esgotado, vizinho corrida declarado"
+ },
+ {
+  "pose": "pv16_dash_frente_volta",
+  "slot_antigo": "pv2_b_idle_idle267",
+  "clip": "CLIP_CORRIDA_INICIO_PARADO_PV",
+  "quadro": 2,
+  "ressalva": "sem hit; vizinho corrida declarado"
+ },
+ {
+  "pose": "pv16_dash_tras_prep",
+  "slot_antigo": "pv2_b_idle_idle267",
+  "clip": "CLIP_DASH_TRAS_PV",
+  "quadro": 11,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "pv16_dash_tras_volta",
+  "slot_antigo": "pv2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_TRAS_PV",
+  "quadro": 15,
+  "ressalva": "sem hit; dash tras esgotado, vizinho andar tras declarado"
+ },
+ {
+  "pose": "pv16_virar_prep",
+  "slot_antigo": "pv2_b_idle_idle267",
+  "clip": "CLIP_VIRAR_PV",
+  "quadro": 7,
+  "ressalva": "sem hit; virar esgotado, vizinho declarado, de costas"
+ },
+ {
+  "pose": "pv16_virar_volta",
+  "slot_antigo": "pv2_b_idle2_agachar67",
+  "clip": "CLIP_VIRAR_AGACHADO_PV",
+  "quadro": 7,
+  "ressalva": "sem hit; virar esgotado, vizinho declarado"
+ },
+ {
+  "pose": "pv16_pouso_prep",
+  "slot_antigo": "pv2_b_pular_pular267",
+  "clip": "CLIP_POUSO_AGACHADO_PV",
+  "quadro": 2,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "pv16_pouso_volta",
+  "slot_antigo": "pv2_b_pular_pular267",
+  "clip": "CLIP_POUSO_ANDAR_PV",
+  "quadro": 6,
+  "ressalva": "sem hit; vizinho pouso declarado"
+ },
+ {
+  "pose": "pv16_freada_prep",
+  "slot_antigo": "pv2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_FIM_PV",
+  "quadro": 3,
+  "ressalva": "sem hit; freada esgotado, vizinho andar fim declarado"
+ },
+ {
+  "pose": "pv16_freada_volta",
+  "slot_antigo": "pv2_b_idle_idle267",
+  "clip": "CLIP_ANDAR_FIM_PV",
+  "quadro": 7,
+  "ressalva": "sem hit; vizinho andar fim declarado"
+ },
+ {
+  "pose": "pv16_bloquear_agachado_prep",
+  "slot_antigo": "pv2_b_idle2_agachar33",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_PV",
+  "quadro": 2,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "pv16_bloquear_agachado_volta",
+  "slot_antigo": "pv2_b_idle2_agachar33",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_PV",
+  "quadro": 11,
+  "ressalva": "sem hit; clip proprio, parecida com prep"
+ }
+]

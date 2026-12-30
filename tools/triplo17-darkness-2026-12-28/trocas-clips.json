@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "dk17_rekka2_prep_garras",
+  "slot_antigo": "w_b_garra_prep_garra67",
+  "clip": "CLIP_GARRAS_REKKA2",
+  "quadro": 7,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk17_rekka2_volta_garras",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_GARRAS_REKKA2",
+  "quadro": 17,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk17_rekka3_prep_garras",
+  "slot_antigo": "w_b_garra_prep_garra67",
+  "clip": "CLIP_GARRAS_REKKA3",
+  "quadro": 7,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk17_rekka3_volta_garras",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_GARRAS_REKKA3",
+  "quadro": 18,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk17_recuo_prep_garras",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_GARRA_RECUO",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk17_recuo_volta_garras",
+  "slot_antigo": "w_b_idle_defender33",
+  "clip": "CLIP_GARRA_RECUO",
+  "quadro": 19,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk17_teleporte_prep_garras",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_TELEPORTE_SOMBRIO",
+  "quadro": 7,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk17_teleporte_volta_garras",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_TELEPORTE_SOMBRIO",
+  "quadro": 20,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk17_aerea_prep_garras",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_GARRA_AEREA",
+  "quadro": 14,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk17_aerea_volta_garras",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_GARRA_AEREA",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk17_aerea_cruzada_prep_garras",
+  "slot_antigo": "w_b_garra_prep_garra33",
+  "clip": "CLIP_GARRA_AEREA_CRUZADA",
+  "quadro": 11,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk17_aerea_cruzada_volta_garras",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_GARRA_AEREA_CRUZADA",
+  "quadro": 16,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk17_empurrao_prep_garras",
+  "slot_antigo": "w_b_idle_defender33",
+  "clip": "CLIP_GARRA_EMPURRAO_CD",
+  "quadro": 13,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk17_empurrao_volta_garras",
+  "slot_antigo": "w_b_idle_defender67",
+  "clip": "CLIP_GARRA_EMPURRAO_CD",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk17_descendente_prep_garras",
+  "slot_antigo": "w_b_idle_soco33",
+  "clip": "CLIP_GARRA_DESCENDENTE",
+  "quadro": 10,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk17_descendente_volta_garras",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_GARRA_DESCENDENTE",
+  "quadro": 14,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk17_vitoria_prep_garras",
+  "slot_antigo": "w_b_entrada_idle67",
+  "clip": "CLIP_VITORIA_DARKNESS",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk17_vitoria_volta_garras",
+  "slot_antigo": "w_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_DARKNESS",
+  "quadro": 20,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk17_max_prep_garras",
+  "slot_antigo": "w_b_idle2_agachar33",
+  "clip": "CLIP_MAX_DARKNESS",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk17_max_volta_garras",
+  "slot_antigo": "w_b_super_prep_super33",
+  "clip": "CLIP_MAX_DARKNESS",
+  "quadro": 21,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk17_andar_prep_garras",
+  "slot_antigo": "w_b_andar_andar267",
+  "clip": "CLIP_ANDAR_DARKNESS",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk17_andar_volta_garras",
+  "slot_antigo": "w_b_andar_andar267",
+  "clip": "CLIP_ANDAR_DARKNESS",
+  "quadro": 14,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk17_tonto_prep_garras",
+  "slot_antigo": "w_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_DARKNESS",
+  "quadro": 7,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk17_tonto_volta_garras",
+  "slot_antigo": "w_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_DARKNESS",
+  "quadro": 33,
+  "ressalva": "volta ativa sem hit"
+ }
+]
