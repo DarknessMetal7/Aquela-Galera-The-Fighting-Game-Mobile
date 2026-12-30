@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "n14_soco_prep",
+  "slot_antigo": "u_b_soco_prep_soco33",
+  "clip": "CLIP_NUSCAS_SOCO_GIRATORIO",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n14_soco_volta",
+  "slot_antigo": "u_b_pular_pular233",
+  "clip": "CLIP_NUSCAS_SOCO_AEREO",
+  "quadro": 14,
+  "ressalva": "volta vizinho soco aereo declarado (clip soco esgotado) ativa sem hit"
+ },
+ {
+  "pose": "n14_soco_baixo_prep",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_NUSCAS_SOCO_BAIXO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n14_soco_baixo_volta",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_NUSCAS_SOCO_BAIXO",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n14_chute_pesado_prep",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO_FORTE",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n14_chute_pesado_volta",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO_FORTE",
+  "quadro": 19,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "n14_rasteira_prep",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_NUSCAS_RASTEIRA",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n14_rasteira_volta",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_NUSCAS_RASTEIRA",
+  "quadro": 14,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n14_rodado_prep",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n14_rodado_volta",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO",
+  "quadro": 16,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n14_agarrao_prep",
+  "slot_antigo": "u_b_idle_giro67",
+  "clip": "CLIP_NUSCAS_EMPURRAO_CD",
+  "quadro": 4,
+  "ressalva": "agarrao vizinho declarado ativa sem hit"
+ },
+ {
+  "pose": "n14_agarrao_volta",
+  "slot_antigo": "u_b_idle_defender67",
+  "clip": "CLIP_NUSCAS_EMPURRAO_CD",
+  "quadro": 13,
+  "ressalva": "agarrao vizinho volta ativa sem hit"
+ },
+ {
+  "pose": "n14_especial_prep",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_SAMAMBAIA_TOTAL",
+  "quadro": 2,
+  "ressalva": "preparacao folhas grandes ativa sem hit"
+ },
+ {
+  "pose": "n14_especial_volta",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_SAMAMBAIA_TOTAL",
+  "quadro": 19,
+  "ressalva": "volta folhas ativa sem hit"
+ },
+ {
+  "pose": "n14_max_prep",
+  "slot_antigo": "u_b_idle_giro67",
+  "clip": "CLIP_MAX_NUSCAS",
+  "quadro": 5,
+  "ressalva": "preparacao aura verde pes ativa sem hit"
+ },
+ {
+  "pose": "n14_max_volta",
+  "slot_antigo": "u_b_super_prep_super33",
+  "clip": "CLIP_MAX_NUSCAS",
+  "quadro": 20,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "n14_empurrao_prep",
+  "slot_antigo": "u_b_idle_defender33",
+  "clip": "CLIP_NUSCAS_EMPURRAO_CD",
+  "quadro": 5,
+  "ressalva": "preparacao le empurrao ativo folhas ativa sem hit"
+ },
+ {
+  "pose": "n14_empurrao_volta",
+  "slot_antigo": "u_b_idle_giro33",
+  "clip": "CLIP_NUSCAS_EMPURRAO_CD",
+  "quadro": 12,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "n14_aereo_prep",
+  "slot_antigo": "u_b_correr_pular67",
+  "clip": "CLIP_NUSCAS_CHUTE_AEREO",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n14_aereo_volta",
+  "slot_antigo": "u_b_pular_pular233",
+  "clip": "CLIP_NUSCAS_CHUTE_AEREO",
+  "quadro": 16,
+  "ressalva": "volta le pouso ativo sem hit"
+ },
+ {
+  "pose": "n14_recuo_prep",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_RECUO",
+  "quadro": 2,
+  "ressalva": "preparacao palmas abertas ativa sem hit"
+ },
+ {
+  "pose": "n14_recuo_volta",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_RECUO",
+  "quadro": 19,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "n14_ombro_prep",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_AVANCANDO",
+  "quadro": 2,
+  "ressalva": "ombro vizinho giro le soco/dash ativa sem hit"
+ },
+ {
+  "pose": "n14_ombro_volta",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_AVANCANDO",
+  "quadro": 19,
+  "ressalva": "ombro vizinho volta le guarda ativa sem hit"
+ }
+]

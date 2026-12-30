@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "gl15_tonto_prep",
+  "slot_antigo": "g2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_GIL",
+  "quadro": 7,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_tonto_volta",
+  "slot_antigo": "g2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_GIL",
+  "quadro": 31,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_esquiva_prep",
+  "slot_antigo": "g2_b_pular_pular233",
+  "clip": "CLIP_ESQUIVA_GIL",
+  "quadro": 2,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_esquiva_volta",
+  "slot_antigo": "g2_b_idle_idle267",
+  "clip": "CLIP_ESQUIVA_GIL",
+  "quadro": 25,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_cair_prep",
+  "slot_antigo": "g2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_GIL",
+  "quadro": 3,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_cair_volta",
+  "slot_antigo": "g2_b_cair_levantar67",
+  "clip": "CLIP_CAIR_GIL",
+  "quadro": 22,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_vitoria_prep",
+  "slot_antigo": "g2_b_vitoria_idle67",
+  "clip": "CLIP_VITORIA_GIL",
+  "quadro": 5,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_vitoria_volta",
+  "slot_antigo": "g2_b_idle_idle267",
+  "clip": "CLIP_VITORIA_GIL",
+  "quadro": 25,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_rolamento_prep",
+  "slot_antigo": "g2_b_pular_pular233",
+  "clip": "CLIP_ROLAMENTO_GIL",
+  "quadro": 3,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_rolamento_volta",
+  "slot_antigo": "g2_b_cair_levantar67",
+  "clip": "CLIP_ROLAMENTO_GIL",
+  "quadro": 21,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_levantar_prep",
+  "slot_antigo": "g2_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_GIL",
+  "quadro": 2,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_levantar_volta",
+  "slot_antigo": "g2_b_pular_pular233",
+  "clip": "CLIP_LEVANTAR_GIL",
+  "quadro": 17,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_max_prep",
+  "slot_antigo": "g2_b_especial_prep_especial67",
+  "clip": "CLIP_MAX_GIL",
+  "quadro": 2,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_max_volta",
+  "slot_antigo": "g2_b_super_prep_super33",
+  "clip": "CLIP_MAX_GIL",
+  "quadro": 20,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_andar_prep",
+  "slot_antigo": "g2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_GIL",
+  "quadro": 4,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_andar_volta",
+  "slot_antigo": "g2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_GIL",
+  "quadro": 14,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_apanhar_aereo_prep",
+  "slot_antigo": "g2_b_apanhar_idle67",
+  "clip": "CLIP_APANHAR_AEREO_GIL",
+  "quadro": 2,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_apanhar_aereo_volta",
+  "slot_antigo": "g2_b_pular_pular267",
+  "clip": "CLIP_APANHAR_AEREO_GIL",
+  "quadro": 12,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_rec_aerea_prep",
+  "slot_antigo": "g2_b_apanhar_idle33",
+  "clip": "CLIP_REC_AEREA_GIL",
+  "quadro": 1,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_rec_aerea_volta",
+  "slot_antigo": "g2_b_pular_pular233",
+  "clip": "CLIP_REC_AEREA_GIL",
+  "quadro": 17,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_derrota_prep",
+  "slot_antigo": "g2_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_GIL",
+  "quadro": 4,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_derrota_volta",
+  "slot_antigo": "g2_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_GIL",
+  "quadro": 24,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_bloquear_prep",
+  "slot_antigo": "g2_b_idle_defender33",
+  "clip": "CLIP_BLOQUEAR_GIL",
+  "quadro": 9,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "gl15_bloquear_volta",
+  "slot_antigo": "g2_b_idle_defender67",
+  "clip": "CLIP_BLOQUEAR_GIL",
+  "quadro": 10,
+  "ressalva": "sem hit; clip proprio"
+ }
+]

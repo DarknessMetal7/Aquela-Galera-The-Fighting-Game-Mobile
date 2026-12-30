@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "p14_soco_prep",
+  "slot_antigo": "p_b_soco_prep_soco67",
+  "clip": "CLIP_PIU_ESFORCO",
+  "quadro": 1,
+  "ressalva": "sem hit; vizinho esforco declarado"
+ },
+ {
+  "pose": "p14_soco_volta",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_PIU_BEAT_FINAL",
+  "quadro": 18,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_soco_baixo_prep",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_PIU_SOCO_BAIXO",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_soco_baixo_volta",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_SOCO_BAIXO",
+  "quadro": 13,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_chute_rodado_prep",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_PIU_RODADO_FORTE",
+  "quadro": 5,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_chute_rodado_volta",
+  "slot_antigo": "p_b_soco_prep_soco67",
+  "clip": "CLIP_PIU_RODADO_FORTE",
+  "quadro": 15,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_rasteira_prep",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_PIU_RASTEIRA",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_rasteira_volta",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_PIU_RASTEIRA",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_rodado_curto_prep",
+  "slot_antigo": "p_b_chute_prep_chute67",
+  "clip": "CLIP_PIU_RODADO_CURTO",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_rodado_curto_volta",
+  "slot_antigo": "p_b_correr_pular33",
+  "clip": "CLIP_PIU_RODADO_CURTO",
+  "quadro": 15,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_agarrao_prep",
+  "slot_antigo": "p_b_especial_prep_especial67",
+  "clip": "CLIP_PIU_RODADO_ESFORCADO",
+  "quadro": 3,
+  "ressalva": "sem hit; agarrao vizinho rodado declarado"
+ },
+ {
+  "pose": "p14_agarrao_volta",
+  "slot_antigo": "p_b_soco_prep_soco33",
+  "clip": "CLIP_PIU_RODADO_ESFORCADO",
+  "quadro": 17,
+  "ressalva": "sem hit; agarrao vizinho rodado declarado"
+ },
+ {
+  "pose": "p14_especial_prep",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_PIU_ESFORCO",
+  "quadro": 5,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_especial_volta",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_PIU_ESFORCO",
+  "quadro": 20,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_beat_final_prep",
+  "slot_antigo": "p_b_soco_prep_soco67",
+  "clip": "CLIP_PIU_BEAT_FINAL",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_beat_final_volta",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_BEAT_FINAL",
+  "quadro": 19,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_max_prep",
+  "slot_antigo": "p_b_super_prep_super33",
+  "clip": "CLIP_MAX_PIU",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_max_volta",
+  "slot_antigo": "p_b_super_prep_super67",
+  "clip": "CLIP_MAX_PIU",
+  "quadro": 20,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_empurrao_prep",
+  "slot_antigo": "p_b_especial_prep_especial67",
+  "clip": "CLIP_PIU_RODADO_ESFORCADO",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_empurrao_volta",
+  "slot_antigo": "p_b_soco_prep_soco33",
+  "clip": "CLIP_PIU_RODADO_ESFORCADO",
+  "quadro": 19,
+  "ressalva": "sem hit; volta le empurrao ativo"
+ },
+ {
+  "pose": "p14_aereo_prep",
+  "slot_antigo": "p_b_correr_pular67",
+  "clip": "CLIP_PIU_CHUTE_AEREO",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_aereo_volta",
+  "slot_antigo": "p_b_pular_pular267",
+  "clip": "CLIP_PULAR_PIU",
+  "quadro": 13,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_recuo_prep",
+  "slot_antigo": "p_b_chute_prep_chute33",
+  "clip": "CLIP_PIU_RECUO_TROPECANDO",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "p14_recuo_volta",
+  "slot_antigo": "p_b_apanhar_idle33",
+  "clip": "CLIP_PIU_RECUO_TROPECANDO",
+  "quadro": 17,
+  "ressalva": "sem hit"
+ }
+]

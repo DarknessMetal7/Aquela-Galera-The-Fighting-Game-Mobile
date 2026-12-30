@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu14_soco_prep",
+  "slot_antigo": "m2_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_MUSHI",
+  "quadro": 4,
+  "ressalva": "sem hit; clip proprio sem blend livre, vizinho declarado"
+ },
+ {
+  "pose": "mu14_soco_volta",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_MAX_MUSHI",
+  "quadro": 20,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "mu14_soco_baixo_prep",
+  "slot_antigo": "m2_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_MUSHI",
+  "quadro": 2,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "mu14_soco_baixo_volta",
+  "slot_antigo": "m2_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_MUSHI",
+  "quadro": 11,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "mu14_chute_prep",
+  "slot_antigo": "m2_b_chute_prep_chute67",
+  "clip": "CLIP_MUSHI_CHUTE_JUDO",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu14_chute_volta",
+  "slot_antigo": "m2_b_chute_prep_chute67",
+  "clip": "CLIP_MUSHI_CHUTE_JUDO",
+  "quadro": 12,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu14_rasteira_prep",
+  "slot_antigo": "m2_b_chute_prep_chute67",
+  "clip": "CLIP_MUSHI_RASTEIRA_JUDO",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu14_rasteira_volta",
+  "slot_antigo": "m2_b_chute_prep_chute67",
+  "clip": "CLIP_MUSHI_CHUTE_JUDO",
+  "quadro": 4,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "mu14_agarrao_prep",
+  "slot_antigo": "m2_b_super_prep_super67",
+  "clip": "CLIP_MAX_MUSHI",
+  "quadro": 4,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "mu14_agarrao_volta",
+  "slot_antigo": "m2_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_MUSHI",
+  "quadro": 18,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "mu14_ombrada_prep",
+  "slot_antigo": "m2_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_MUSHI",
+  "quadro": 2,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "mu14_ombrada_volta",
+  "slot_antigo": "m2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_TRAS_MUSHI",
+  "quadro": 15,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "mu14_especial_prep",
+  "slot_antigo": "m2_b_super_prep_super33",
+  "clip": "CLIP_MAX_MUSHI",
+  "quadro": 2,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "mu14_especial_volta",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_TAUNT_MUSHI",
+  "quadro": 20,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "mu14_super_prep",
+  "slot_antigo": "m2_b_especial_prep_especial67",
+  "clip": "CLIP_MAX_MUSHI",
+  "quadro": 1,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "mu14_super_volta",
+  "slot_antigo": "m2_b_vitoria_idle67",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 21,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "mu14_max_prep",
+  "slot_antigo": "m2_b_super_prep_super33",
+  "clip": "CLIP_MAX_MUSHI",
+  "quadro": 5,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu14_max_volta",
+  "slot_antigo": "m2_b_super_prep_super67",
+  "clip": "CLIP_MAX_MUSHI",
+  "quadro": 21,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu14_empurrao_prep",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_ENTRADA_MUSHI",
+  "quadro": 5,
+  "ressalva": "sem hit; vizinho declarado, palmas abertas"
+ },
+ {
+  "pose": "mu14_empurrao_volta",
+  "slot_antigo": "m2_b_vitoria_idle67",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 17,
+  "ressalva": "sem hit; vizinho declarado, volta le empurrao ativo"
+ },
+ {
+  "pose": "mu14_aereo_prep",
+  "slot_antigo": "m2_b_correr_pular33",
+  "clip": "CLIP_MUSHI_PALMA_AEREA",
+  "quadro": 14,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu14_aereo_volta",
+  "slot_antigo": "m2_b_correr_pular33",
+  "clip": "CLIP_MUSHI_CHUTE_AEREO",
+  "quadro": 16,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu14_recuo_prep",
+  "slot_antigo": "m2_b_idle_defender67",
+  "clip": "CLIP_MUSHI_POSTURA_RECUO",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "mu14_recuo_volta",
+  "slot_antigo": "m2_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_MUSHI",
+  "quadro": 16,
+  "ressalva": "sem hit; vizinho declarado"
+ }
+]

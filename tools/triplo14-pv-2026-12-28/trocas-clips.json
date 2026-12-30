@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "pv14_soco_prep",
+  "slot_antigo": "pv2_b_andar_andar233",
+  "clip": "CLIP_FRENTE_PV",
+  "quadro": 3,
+  "ressalva": "sem hit; soco sem slot blend livre, vizinho frente declarado"
+ },
+ {
+  "pose": "pv14_soco_volta",
+  "slot_antigo": "pv2_b_andar_andar233",
+  "clip": "CLIP_FRENTE_PV",
+  "quadro": 15,
+  "ressalva": "sem hit; soco sem slot blend livre, vizinho frente declarado"
+ },
+ {
+  "pose": "pv14_soco_baixo_prep",
+  "slot_antigo": "pv2_b_andar_andar233",
+  "clip": "CLIP_FRENTE_PV",
+  "quadro": 1,
+  "ressalva": "sem hit; vizinho frente declarado onde esgotou"
+ },
+ {
+  "pose": "pv14_soco_baixo_volta",
+  "slot_antigo": "pv2_b_soco_palma67",
+  "clip": "CLIP_FRENTE_PV",
+  "quadro": 8,
+  "ressalva": "sem hit; vizinho frente declarado onde esgotou"
+ },
+ {
+  "pose": "pv14_chute_prep",
+  "slot_antigo": "pv2_b_correr_pular67",
+  "clip": "CLIP_CHUTE_AEREO_PV",
+  "quadro": 3,
+  "ressalva": "sem hit; chute sem slot blend livre, vizinho chute_aereo declarado"
+ },
+ {
+  "pose": "pv14_chute_volta",
+  "slot_antigo": "pv2_b_correr_pular67",
+  "clip": "CLIP_CHUTE_AEREO_PV",
+  "quadro": 1,
+  "ressalva": "sem hit; chute sem slot blend livre, vizinho chute_aereo declarado"
+ },
+ {
+  "pose": "pv14_rasteira_prep",
+  "slot_antigo": "pv2_b_idle2_agachar67",
+  "clip": "CLIP_RASTEIRA_PV",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv14_rasteira_volta",
+  "slot_antigo": "pv2_b_idle2_agachar67",
+  "clip": "CLIP_RASTEIRA_PV",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv14_forte_prep",
+  "slot_antigo": "pv2_b_soco_prep_soco33",
+  "clip": "CLIP_FORTE_PV",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv14_forte_volta",
+  "slot_antigo": "pv2_b_andar_andar233",
+  "clip": "CLIP_FRENTE_PV",
+  "quadro": 5,
+  "ressalva": "sem hit; forte sem slot blend livre p/ volta, vizinho frente declarado"
+ },
+ {
+  "pose": "pv14_unico_prep",
+  "slot_antigo": "pv2_b_chute_prep_chute33",
+  "clip": "CLIP_UNICO_PV",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv14_unico_volta",
+  "slot_antigo": "pv2_b_idle_idle267",
+  "clip": "CLIP_UNICO_PV",
+  "quadro": 19,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv14_especial_prep",
+  "slot_antigo": "pv2_b_especial_prep_especial33",
+  "clip": "CLIP_ESPECIAL_PV",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv14_especial_volta",
+  "slot_antigo": "pv2_b_especial_prep_especial33",
+  "clip": "CLIP_ESPECIAL_PV",
+  "quadro": 15,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv14_super_prep",
+  "slot_antigo": "pv2_b_super_prep_super33",
+  "clip": "CLIP_SUPER_PV",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv14_super_volta",
+  "slot_antigo": "pv2_b_super_prep_super33",
+  "clip": "CLIP_SUPER_PV",
+  "quadro": 15,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv14_max_prep",
+  "slot_antigo": "pv2_b_especial_prep_especial33",
+  "clip": "CLIP_MAX_PV",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv14_max_volta",
+  "slot_antigo": "pv2_b_super_prep_super67",
+  "clip": "CLIP_MAX_PV",
+  "quadro": 19,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv14_empurrao_prep",
+  "slot_antigo": "pv2_b_idle_defender67",
+  "clip": "CLIP_EMPURRAO_CD_PV",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv14_empurrao_volta",
+  "slot_antigo": "pv2_b_idle_defender67",
+  "clip": "CLIP_EMPURRAO_CD_PV",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv14_aereo_prep",
+  "slot_antigo": "pv2_b_apanhar_idle33",
+  "clip": "CLIP_REC_AEREA_PV",
+  "quadro": 1,
+  "ressalva": "sem hit; vizinho rec_aerea declarado onde esgotou"
+ },
+ {
+  "pose": "pv14_aereo_volta",
+  "slot_antigo": "pv2_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_PV",
+  "quadro": 15,
+  "ressalva": "sem hit; vizinho rec_aerea declarado onde esgotou"
+ },
+ {
+  "pose": "pv14_recuo_prep",
+  "slot_antigo": "pv2_b_idle_defender67",
+  "clip": "CLIP_RECUO_PV",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv14_recuo_volta",
+  "slot_antigo": "pv2_b_idle_defender67",
+  "clip": "CLIP_RECUO_PV",
+  "quadro": 5,
+  "ressalva": "sem hit"
+ }
+]

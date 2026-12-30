@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "so14_garra_prep",
+  "slot_antigo": "s2_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_SOMBRA",
+  "quadro": 1,
+  "ressalva": "sem hit; golpe copia estilo, vizinho taunt declarado"
+ },
+ {
+  "pose": "so14_garra_volta",
+  "slot_antigo": "s2_b_taunt_idle67",
+  "clip": "CLIP_TAUNT_SOMBRA",
+  "quadro": 21,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_garra_baixa_prep",
+  "slot_antigo": "s2_b_idle2_agachar33",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_SOMBRA",
+  "quadro": 12,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_garra_baixa_volta",
+  "slot_antigo": "s2_b_idle2_agachar33",
+  "clip": "CLIP_ENTRAR_GUARDA_AGACHADO_SOMBRA",
+  "quadro": 6,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_chute_prep",
+  "slot_antigo": "s2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_SOMBRA",
+  "quadro": 2,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_chute_volta",
+  "slot_antigo": "s2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_SOMBRA",
+  "quadro": 25,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_rasteira_prep",
+  "slot_antigo": "s2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_SOMBRA",
+  "quadro": 3,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_rasteira_volta",
+  "slot_antigo": "s2_b_pular_pular267",
+  "clip": "CLIP_LEVANTAR_SOMBRA",
+  "quadro": 18,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_agarrao_prep",
+  "slot_antigo": "s2_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_SOMBRA",
+  "quadro": 1,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_agarrao_volta",
+  "slot_antigo": "s2_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_SOMBRA",
+  "quadro": 21,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_teleporte_prep",
+  "slot_antigo": "s2_b_pular_pular233",
+  "clip": "CLIP_ESQUIVA_SOMBRA",
+  "quadro": 6,
+  "ressalva": "sem hit; vizinho declarado, fumaca roxa"
+ },
+ {
+  "pose": "so14_teleporte_volta",
+  "slot_antigo": "s2_b_idle_idle233",
+  "clip": "CLIP_ESQUIVA_SOMBRA",
+  "quadro": 25,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_especial_prep",
+  "slot_antigo": "s2_b_idle2_agachar33",
+  "clip": "CLIP_MAX_SOMBRA",
+  "quadro": 3,
+  "ressalva": "sem hit; vizinho declarado, energia roxa grande"
+ },
+ {
+  "pose": "so14_especial_volta",
+  "slot_antigo": "s2_b_super_prep_super67",
+  "clip": "CLIP_MAX_SOMBRA",
+  "quadro": 21,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_super_prep",
+  "slot_antigo": "s2_b_idle2_agachar33",
+  "clip": "CLIP_MAX_SOMBRA",
+  "quadro": 4,
+  "ressalva": "sem hit; vizinho declarado, aura grande"
+ },
+ {
+  "pose": "so14_super_volta",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_MAX_SOMBRA",
+  "quadro": 2,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_max_prep",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_MAX_SOMBRA",
+  "quadro": 1,
+  "ressalva": "sem hit; aura grande nos pes"
+ },
+ {
+  "pose": "so14_max_volta",
+  "slot_antigo": "s2_b_vitoria_idle67",
+  "clip": "CLIP_VITORIA_SOMBRA",
+  "quadro": 9,
+  "ressalva": "sem hit; max esgotado, vizinho vitoria declarado"
+ },
+ {
+  "pose": "so14_empurrao_prep",
+  "slot_antigo": "s2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_SOMBRA",
+  "quadro": 1,
+  "ressalva": "sem hit; vizinho declarado, le guarda"
+ },
+ {
+  "pose": "so14_empurrao_volta",
+  "slot_antigo": "s2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_SOMBRA",
+  "quadro": 8,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_aereo_prep",
+  "slot_antigo": "s2_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_AEREO_SOMBRA",
+  "quadro": 2,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_aereo_volta",
+  "slot_antigo": "s2_b_pular_pular233",
+  "clip": "CLIP_REC_AEREA_SOMBRA",
+  "quadro": 15,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_recuo_prep",
+  "slot_antigo": "s2_b_pular_pular267",
+  "clip": "CLIP_ROLAMENTO_SOMBRA",
+  "quadro": 3,
+  "ressalva": "sem hit; vizinho declarado"
+ },
+ {
+  "pose": "so14_recuo_volta",
+  "slot_antigo": "s2_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_SOMBRA",
+  "quadro": 8,
+  "ressalva": "sem hit; vizinho declarado, volta ereto"
+ }
+]
