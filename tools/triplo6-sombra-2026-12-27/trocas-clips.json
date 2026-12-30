@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "so6_bloquear_agachado_manto",
+  "slot_antigo": "s2_b_idle2_agachar33",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_SOMBRA",
+  "quadro": 3,
+  "ressalva": "manto escudo sem garras"
+ },
+ {
+  "pose": "so6_impacto_guarda_agachado_recuo",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_SOMBRA",
+  "quadro": 9,
+  "ressalva": "le guarda"
+ },
+ {
+  "pose": "so6_virar_agachado_manto",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_VIRAR_AGACHADO_SOMBRA",
+  "quadro": 5,
+  "ressalva": "manto espiral"
+ },
+ {
+  "pose": "so6_pouso_agachado_manto",
+  "slot_antigo": "s2_b_pular_pular267",
+  "clip": "CLIP_POUSO_AGACHADO_SOMBRA",
+  "quadro": 2,
+  "ressalva": ""
+ },
+ {
+  "pose": "so6_entrar_guarda_garras",
+  "slot_antigo": "s2_b_idle_defender67",
+  "clip": "CLIP_ENTRAR_GUARDA_SOMBRA",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "so6_sair_guarda_recuo",
+  "slot_antigo": "s2_b_idle_idle233",
+  "clip": "CLIP_SAIR_GUARDA_SOMBRA",
+  "quadro": 5,
+  "ressalva": "relaxado"
+ },
+ {
+  "pose": "so6_subir_manto_levantando",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_SUBIR_SOMBRA",
+  "quadro": 1,
+  "ressalva": "vizinho descer"
+ },
+ {
+  "pose": "so6_descer_manto_agachando",
+  "slot_antigo": "s2_b_idle_idle233",
+  "clip": "CLIP_DESCER_SOMBRA",
+  "quadro": 2,
+  "ressalva": "vizinho subir"
+ },
+ {
+  "pose": "so6_dash_frente_manto",
+  "slot_antigo": "s2_b_correr_pular33",
+  "clip": "CLIP_DASH_FRENTE_SOMBRA",
+  "quadro": 3,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "so6_pre_pulo_agachado",
+  "slot_antigo": "s2_b_correr_pular33",
+  "clip": "CLIP_PRE_PULO_SOMBRA",
+  "quadro": 4,
+  "ressalva": ""
+ },
+ {
+  "pose": "so6_andar_inicio_passo",
+  "slot_antigo": "s2_b_idle_idle233",
+  "clip": "CLIP_ANDAR_INICIO_SOMBRA",
+  "quadro": 1,
+  "ressalva": ""
+ },
+ {
+  "pose": "so6_andar_fim_passo",
+  "slot_antigo": "s2_b_idle_idle233",
+  "clip": "CLIP_ANDAR_FIM_SOMBRA",
+  "quadro": 5,
+  "ressalva": "le guarda"
+ },
+ {
+  "pose": "so6_virar_defesa_manto",
+  "slot_antigo": "s2_b_idle_defender67",
+  "clip": "CLIP_VIRAR_DEFESA_SOMBRA",
+  "quadro": 3,
+  "ressalva": "costas garras altas"
+ },
+ {
+  "pose": "so6_descer_defesa_agachado",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_DESCER_DEFESA_SOMBRA",
+  "quadro": 4,
+  "ressalva": ""
+ },
+ {
+  "pose": "so6_subir_defesa_garras",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_SUBIR_DEFESA_SOMBRA",
+  "quadro": 4,
+  "ressalva": ""
+ },
+ {
+  "pose": "so6_entrar_guarda_agachado",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_ENTRAR_GUARDA_AGACHADO_SOMBRA",
+  "quadro": 2,
+  "ressalva": ""
+ },
+ {
+  "pose": "so6_sair_guarda_agachado",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_SOMBRA",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "so6_pouso_andar_passo",
+  "slot_antigo": "s2_b_pular_pular233",
+  "clip": "CLIP_POUSO_ANDAR_SOMBRA",
+  "quadro": 5,
+  "ressalva": "aereo"
+ },
+ {
+  "pose": "so6_pouso_corrida_passo",
+  "slot_antigo": "s2_b_pular_pular233",
+  "clip": "CLIP_POUSO_CORRIDA_SOMBRA",
+  "quadro": 4,
+  "ressalva": "agachado aereo"
+ },
+ {
+  "pose": "so6_corrida_inicio_passada",
+  "slot_antigo": "s2_b_correr_pular33",
+  "clip": "CLIP_CORRIDA_INICIO_SOMBRA",
+  "quadro": 6,
+  "ressalva": ""
+ },
+ {
+  "pose": "so6_corrida_inicio_parado",
+  "slot_antigo": "s2_b_idle_idle233",
+  "clip": "CLIP_CORRIDA_INICIO_PARADO_SOMBRA",
+  "quadro": 1,
+  "ressalva": ""
+ },
+ {
+  "pose": "so6_sair_guarda_passo_lateral",
+  "slot_antigo": "s2_b_andar_andar267",
+  "clip": "CLIP_SAIR_GUARDA_PASSO_SOMBRA",
+  "quadro": 7,
+  "ressalva": ""
+ },
+ {
+  "pose": "so6_virar_corrida_manto",
+  "slot_antigo": "s2_b_correr_pular33",
+  "clip": "CLIP_VIRAR_CORRIDA_SOMBRA",
+  "quadro": 7,
+  "ressalva": "manto espiral"
+ },
+ {
+  "pose": "so6_tonto_capuz_caido",
+  "slot_antigo": "s2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_SOMBRA",
+  "quadro": 13,
+  "ressalva": "rosto parcial"
+ }
+]

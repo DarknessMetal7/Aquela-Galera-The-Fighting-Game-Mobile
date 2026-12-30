@@ -1,0 +1,490 @@
+{
+ "data": "2026-12-27",
+ "canvas_h": 520,
+ "fator_pose_a6": 1.1818,
+ "referencia_conteudo_px": 435,
+ "lutador": "alex",
+ "pasta": "alex",
+ "poses": [
+  {
+   "pose": "idle_quicando_guarda",
+   "folha": "folha1-idle-bloquear-agachar-impacto.webp",
+   "referencia_escala": "idle_quicando_guarda",
+   "alvo_referencia_px": 435,
+   "escala": 1.1569,
+   "arquivo": "sprites/alex/skin1/a6_idle_quicando_guarda.png",
+   "crua": [
+    196,
+    376
+   ],
+   "conteudo": [
+    227,
+    435
+   ],
+   "canvas": [
+    227,
+    520
+   ]
+  },
+  {
+   "pose": "bloquear_antebracos_cruzados",
+   "folha": "folha1-idle-bloquear-agachar-impacto.webp",
+   "referencia_escala": "idle_quicando_guarda",
+   "alvo_referencia_px": 435,
+   "escala": 1.1569,
+   "arquivo": "sprites/alex/skin1/a6_bloquear_antebracos_cruzados.png",
+   "crua": [
+    234,
+    381
+   ],
+   "conteudo": [
+    271,
+    441
+   ],
+   "canvas": [
+    271,
+    520
+   ]
+  },
+  {
+   "pose": "bloquear_agachado_guarda_baixa",
+   "folha": "folha1-idle-bloquear-agachar-impacto.webp",
+   "referencia_escala": "idle_quicando_guarda",
+   "alvo_referencia_px": 435,
+   "escala": 1.1569,
+   "arquivo": "sprites/alex/skin1/a6_bloquear_agachado_guarda_baixa.png",
+   "crua": [
+    252,
+    279
+   ],
+   "conteudo": [
+    292,
+    323
+   ],
+   "canvas": [
+    292,
+    520
+   ]
+  },
+  {
+   "pose": "agachar_descendo_maos",
+   "folha": "folha1-idle-bloquear-agachar-impacto.webp",
+   "referencia_escala": "idle_quicando_guarda",
+   "alvo_referencia_px": 435,
+   "escala": 1.1569,
+   "arquivo": "sprites/alex/skin1/a6_agachar_descendo_maos.png",
+   "crua": [
+    288,
+    290
+   ],
+   "conteudo": [
+    333,
+    336
+   ],
+   "canvas": [
+    333,
+    520
+   ]
+  },
+  {
+   "pose": "impacto_guarda_recuo_faisca",
+   "folha": "folha1-idle-bloquear-agachar-impacto.webp",
+   "referencia_escala": "idle_quicando_guarda",
+   "alvo_referencia_px": 435,
+   "escala": 1.1569,
+   "arquivo": "sprites/alex/skin1/a6_impacto_guarda_recuo_faisca.png",
+   "crua": [
+    268,
+    372
+   ],
+   "conteudo": [
+    310,
+    430
+   ],
+   "canvas": [
+    310,
+    520
+   ]
+  },
+  {
+   "pose": "impacto_guarda_agachado_cabeca",
+   "folha": "folha1-idle-bloquear-agachar-impacto.webp",
+   "referencia_escala": "idle_quicando_guarda",
+   "alvo_referencia_px": 435,
+   "escala": 1.1569,
+   "arquivo": "sprites/alex/skin1/a6_impacto_guarda_agachado_cabeca.png",
+   "crua": [
+    288,
+    291
+   ],
+   "conteudo": [
+    333,
+    337
+   ],
+   "canvas": [
+    333,
+    520
+   ]
+  },
+  {
+   "pose": "apanhar_barriga_recuo",
+   "folha": "folha2-apanhar-socos-chute-dash.webp",
+   "referencia_escala": "apanhar_barriga_recuo",
+   "alvo_referencia_px": 435,
+   "escala": 1.2358,
+   "arquivo": "sprites/alex/skin1/a6_apanhar_barriga_recuo.png",
+   "crua": [
+    324,
+    352
+   ],
+   "conteudo": [
+    400,
+    435
+   ],
+   "canvas": [
+    400,
+    520
+   ]
+  },
+  {
+   "pose": "apanhar_aereo_arqueado_costas",
+   "folha": "folha2-apanhar-socos-chute-dash.webp",
+   "referencia_escala": "apanhar_barriga_recuo",
+   "alvo_referencia_px": 435,
+   "escala": 1.2358,
+   "arquivo": "sprites/alex/skin1/a6_apanhar_aereo_arqueado_costas.png",
+   "crua": [
+    306,
+    375
+   ],
+   "conteudo": [
+    378,
+    463
+   ],
+   "canvas": [
+    378,
+    520
+   ]
+  },
+  {
+   "pose": "soco_baixo_esticado",
+   "folha": "folha2-apanhar-socos-chute-dash.webp",
+   "referencia_escala": "apanhar_barriga_recuo",
+   "alvo_referencia_px": 435,
+   "escala": 1.2358,
+   "arquivo": "sprites/alex/skin1/a6_soco_baixo_esticado.png",
+   "crua": [
+    408,
+    298
+   ],
+   "conteudo": [
+    504,
+    368
+   ],
+   "canvas": [
+    504,
+    520
+   ]
+  },
+  {
+   "pose": "soco_aereo_descendo",
+   "folha": "folha2-apanhar-socos-chute-dash.webp",
+   "referencia_escala": "apanhar_barriga_recuo",
+   "alvo_referencia_px": 435,
+   "escala": 1.2358,
+   "arquivo": "sprites/alex/skin1/a6_soco_aereo_descendo.png",
+   "crua": [
+    320,
+    314
+   ],
+   "conteudo": [
+    395,
+    388
+   ],
+   "canvas": [
+    395,
+    520
+   ]
+  },
+  {
+   "pose": "chute_aereo_esticado",
+   "folha": "folha2-apanhar-socos-chute-dash.webp",
+   "referencia_escala": "apanhar_barriga_recuo",
+   "alvo_referencia_px": 435,
+   "escala": 1.2358,
+   "arquivo": "sprites/alex/skin1/a6_chute_aereo_esticado.png",
+   "crua": [
+    438,
+    307
+   ],
+   "conteudo": [
+    541,
+    379
+   ],
+   "canvas": [
+    541,
+    520
+   ]
+  },
+  {
+   "pose": "dash_tras_passo_rapido",
+   "folha": "folha2-apanhar-socos-chute-dash.webp",
+   "referencia_escala": "apanhar_barriga_recuo",
+   "alvo_referencia_px": 435,
+   "escala": 1.2358,
+   "arquivo": "sprites/alex/skin1/a6_dash_tras_passo_rapido.png",
+   "crua": [
+    398,
+    271
+   ],
+   "conteudo": [
+    492,
+    335
+   ],
+   "canvas": [
+    492,
+    520
+   ]
+  },
+  {
+   "pose": "virar_passo_costas",
+   "folha": "folha3-virar-pouso-guarda.webp",
+   "referencia_escala": "entrar_guarda_passo",
+   "alvo_referencia_px": 435,
+   "escala": 1.205,
+   "arquivo": "sprites/alex/skin1/a6_virar_passo_costas.png",
+   "crua": [
+    200,
+    390
+   ],
+   "conteudo": [
+    241,
+    470
+   ],
+   "canvas": [
+    241,
+    520
+   ]
+  },
+  {
+   "pose": "virar_agachado_passo",
+   "folha": "folha3-virar-pouso-guarda.webp",
+   "referencia_escala": "entrar_guarda_passo",
+   "alvo_referencia_px": 435,
+   "escala": 1.205,
+   "arquivo": "sprites/alex/skin1/a6_virar_agachado_passo.png",
+   "crua": [
+    232,
+    318
+   ],
+   "conteudo": [
+    280,
+    383
+   ],
+   "canvas": [
+    280,
+    520
+   ]
+  },
+  {
+   "pose": "pouso_joelhos_dobrados",
+   "folha": "folha3-virar-pouso-guarda.webp",
+   "referencia_escala": "entrar_guarda_passo",
+   "alvo_referencia_px": 435,
+   "escala": 1.205,
+   "arquivo": "sprites/alex/skin1/a6_pouso_joelhos_dobrados.png",
+   "crua": [
+    229,
+    365
+   ],
+   "conteudo": [
+    276,
+    440
+   ],
+   "canvas": [
+    276,
+    520
+   ]
+  },
+  {
+   "pose": "pouso_agachado_mao_chao",
+   "folha": "folha3-virar-pouso-guarda.webp",
+   "referencia_escala": "entrar_guarda_passo",
+   "alvo_referencia_px": 435,
+   "escala": 1.205,
+   "arquivo": "sprites/alex/skin1/a6_pouso_agachado_mao_chao.png",
+   "crua": [
+    252,
+    291
+   ],
+   "conteudo": [
+    304,
+    351
+   ],
+   "canvas": [
+    304,
+    520
+   ]
+  },
+  {
+   "pose": "entrar_guarda_passo",
+   "folha": "folha3-virar-pouso-guarda.webp",
+   "referencia_escala": "entrar_guarda_passo",
+   "alvo_referencia_px": 435,
+   "escala": 1.205,
+   "arquivo": "sprites/alex/skin1/a6_entrar_guarda_passo.png",
+   "crua": [
+    237,
+    361
+   ],
+   "conteudo": [
+    286,
+    435
+   ],
+   "canvas": [
+    286,
+    520
+   ]
+  },
+  {
+   "pose": "sair_guarda_relaxado",
+   "folha": "folha3-virar-pouso-guarda.webp",
+   "referencia_escala": "entrar_guarda_passo",
+   "alvo_referencia_px": 435,
+   "escala": 1.205,
+   "arquivo": "sprites/alex/skin1/a6_sair_guarda_relaxado.png",
+   "crua": [
+    215,
+    380
+   ],
+   "conteudo": [
+    259,
+    458
+   ],
+   "canvas": [
+    259,
+    520
+   ]
+  },
+  {
+   "pose": "subir_agachar_joelho",
+   "folha": "folha4-subir-descer-dash-corte.webp",
+   "referencia_escala": "soco_preciso_prep_torcao",
+   "alvo_referencia_px": 435,
+   "escala": 1.1821,
+   "arquivo": "sprites/alex/skin1/a6_subir_agachar_joelho.png",
+   "crua": [
+    298,
+    359
+   ],
+   "conteudo": [
+    352,
+    424
+   ],
+   "canvas": [
+    352,
+    520
+   ]
+  },
+  {
+   "pose": "descer_agachar_inclinado",
+   "folha": "folha4-subir-descer-dash-corte.webp",
+   "referencia_escala": "soco_preciso_prep_torcao",
+   "alvo_referencia_px": 435,
+   "escala": 1.1821,
+   "arquivo": "sprites/alex/skin1/a6_descer_agachar_inclinado.png",
+   "crua": [
+    291,
+    356
+   ],
+   "conteudo": [
+    344,
+    421
+   ],
+   "canvas": [
+    344,
+    520
+   ]
+  },
+  {
+   "pose": "dash_frente_avanco",
+   "folha": "folha4-subir-descer-dash-corte.webp",
+   "referencia_escala": "soco_preciso_prep_torcao",
+   "alvo_referencia_px": 435,
+   "escala": 1.1821,
+   "arquivo": "sprites/alex/skin1/a6_dash_frente_avanco.png",
+   "crua": [
+    469,
+    356
+   ],
+   "conteudo": [
+    554,
+    421
+   ],
+   "canvas": [
+    554,
+    520
+   ]
+  },
+  {
+   "pose": "freada_derrapagem_recuo",
+   "folha": "folha4-subir-descer-dash-corte.webp",
+   "referencia_escala": "soco_preciso_prep_torcao",
+   "alvo_referencia_px": 435,
+   "escala": 1.1821,
+   "arquivo": "sprites/alex/skin1/a6_freada_derrapagem_recuo.png",
+   "crua": [
+    415,
+    358
+   ],
+   "conteudo": [
+    491,
+    423
+   ],
+   "canvas": [
+    491,
+    520
+   ]
+  },
+  {
+   "pose": "corte_costas_prep_torcao",
+   "folha": "folha4-subir-descer-dash-corte.webp",
+   "referencia_escala": "soco_preciso_prep_torcao",
+   "alvo_referencia_px": 435,
+   "escala": 1.1821,
+   "arquivo": "sprites/alex/skin1/a6_corte_costas_prep_torcao.png",
+   "crua": [
+    383,
+    365
+   ],
+   "conteudo": [
+    453,
+    431
+   ],
+   "canvas": [
+    453,
+    520
+   ]
+  },
+  {
+   "pose": "soco_preciso_prep_torcao",
+   "folha": "folha4-subir-descer-dash-corte.webp",
+   "referencia_escala": "soco_preciso_prep_torcao",
+   "alvo_referencia_px": 435,
+   "escala": 1.1821,
+   "arquivo": "sprites/alex/skin1/a6_soco_preciso_prep_torcao.png",
+   "crua": [
+    334,
+    368
+   ],
+   "conteudo": [
+    395,
+    435
+   ],
+   "canvas": [
+    395,
+    520
+   ]
+  }
+ ]
+}

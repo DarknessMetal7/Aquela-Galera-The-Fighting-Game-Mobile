@@ -1,0 +1,314 @@
+[
+ {
+  "pose": "entrada_ajusta_bandana",
+  "slot_3ds": null,
+  "slot_r36s": "andar15_b.png",
+  "molde_r36s": [
+   267,
+   422
+  ],
+  "conteudo_r36s": [
+   241,
+   422
+  ]
+ },
+ {
+  "pose": "taunt_chamando_aponta",
+  "slot_3ds": null,
+  "slot_r36s": "soco_b.png",
+  "molde_r36s": [
+   327,
+   381
+  ],
+  "conteudo_r36s": [
+   247,
+   381
+  ]
+ },
+ {
+  "pose": "vitoria_chifres_rock",
+  "slot_3ds": null,
+  "slot_r36s": "soco_c.png",
+  "molde_r36s": [
+   327,
+   381
+  ],
+  "conteudo_r36s": [
+   236,
+   381
+  ]
+ },
+ {
+  "pose": "tonto_balanco_tras",
+  "slot_3ds": null,
+  "slot_r36s": "hit25_b.png",
+  "molde_r36s": [
+   332,
+   440
+  ],
+  "conteudo_r36s": [
+   332,
+   375
+  ]
+ },
+ {
+  "pose": "derrota_joelhos_cabeca",
+  "slot_3ds": null,
+  "slot_r36s": "cair15_b.png",
+  "molde_r36s": [
+   503,
+   300
+  ],
+  "conteudo_r36s": [
+   286,
+   300
+  ]
+ },
+ {
+  "pose": "andar_passo_guarda",
+  "slot_3ds": null,
+  "slot_r36s": "andar25_b.png",
+  "molde_r36s": [
+   288,
+   440
+  ],
+  "conteudo_r36s": [
+   284,
+   440
+  ]
+ },
+ {
+  "pose": "andar_tras_guarda_passo",
+  "slot_3ds": null,
+  "slot_r36s": "agachar2_b.png",
+  "molde_r36s": [
+   259,
+   360
+  ],
+  "conteudo_r36s": [
+   182,
+   360
+  ]
+ },
+ {
+  "pose": "correr_inclinado_frente",
+  "slot_3ds": null,
+  "slot_r36s": "correr15_b.png",
+  "molde_r36s": [
+   340,
+   360
+  ],
+  "conteudo_r36s": [
+   320,
+   360
+  ]
+ },
+ {
+  "pose": "pular_subindo_guarda",
+  "slot_3ds": null,
+  "slot_r36s": "pular15_b.png",
+  "molde_r36s": [
+   200,
+   307
+  ],
+  "conteudo_r36s": [
+   144,
+   307
+  ]
+ },
+ {
+  "pose": "rolamento_ombro_bola",
+  "slot_3ds": null,
+  "slot_r36s": "esquiva2_c.png",
+  "molde_r36s": [
+   184,
+   260
+  ],
+  "conteudo_r36s": [
+   184,
+   155
+  ]
+ },
+ {
+  "pose": "esquiva_saida_bracos",
+  "slot_3ds": null,
+  "slot_r36s": "dash2_b.png",
+  "molde_r36s": [
+   417,
+   300
+  ],
+  "conteudo_r36s": [
+   401,
+   300
+  ]
+ },
+ {
+  "pose": "cair_costas_arqueado",
+  "slot_3ds": null,
+  "slot_r36s": "hit15_b.png",
+  "molde_r36s": [
+   294,
+   440
+  ],
+  "conteudo_r36s": [
+   294,
+   256
+  ]
+ },
+ {
+  "pose": "levantar_apoio_mao",
+  "slot_3ds": null,
+  "slot_r36s": "levantar15_b.png",
+  "molde_r36s": [
+   305,
+   171
+  ],
+  "conteudo_r36s": [
+   156,
+   171
+  ]
+ },
+ {
+  "pose": "rec_aerea_torcendo_giro",
+  "slot_3ds": null,
+  "slot_r36s": "pular25_b.png",
+  "molde_r36s": [
+   218,
+   380
+  ],
+  "conteudo_r36s": [
+   218,
+   262
+  ]
+ },
+ {
+  "pose": "max_carga_azul",
+  "slot_3ds": null,
+  "slot_r36s": "especial15_b.png",
+  "molde_r36s": [
+   577,
+   440
+  ],
+  "conteudo_r36s": [
+   440,
+   440
+  ]
+ },
+ {
+  "pose": "dash_frente_lanco_baixo",
+  "slot_3ds": null,
+  "slot_r36s": "dash3_b.png",
+  "molde_r36s": [
+   363,
+   360
+  ],
+  "conteudo_r36s": [
+   363,
+   341
+  ]
+ },
+ {
+  "pose": "virar_passo_costas_olhar",
+  "slot_3ds": null,
+  "slot_r36s": "idle15_b.png",
+  "molde_r36s": [
+   389,
+   440
+  ],
+  "conteudo_r36s": [
+   228,
+   440
+  ]
+ },
+ {
+  "pose": "freada_derrapagem_tras",
+  "slot_3ds": null,
+  "slot_r36s": "agachar15_c.png",
+  "molde_r36s": [
+   148,
+   204
+  ],
+  "conteudo_r36s": [
+   148,
+   137
+  ]
+ },
+ {
+  "pose": "rasteira_prep_mao_chao",
+  "slot_3ds": null,
+  "slot_r36s": "chute_b.png",
+  "molde_r36s": [
+   442,
+   435
+  ],
+  "conteudo_r36s": [
+   442,
+   342
+  ]
+ },
+ {
+  "pose": "avanco_rapido_prep_lanco",
+  "slot_3ds": null,
+  "slot_r36s": "chute25_b.png",
+  "molde_r36s": [
+   402,
+   440
+  ],
+  "conteudo_r36s": [
+   402,
+   394
+  ]
+ },
+ {
+  "pose": "sumico_curto_prep_agachado",
+  "slot_3ds": null,
+  "slot_r36s": "bloquear15_b.png",
+  "molde_r36s": [
+   175,
+   244
+  ],
+  "conteudo_r36s": [
+   172,
+   244
+  ]
+ },
+ {
+  "pose": "sumico_costas_prep_cruzado",
+  "slot_3ds": null,
+  "slot_r36s": "soco2_b.png",
+  "molde_r36s": [
+   377,
+   440
+  ],
+  "conteudo_r36s": [
+   283,
+   440
+  ]
+ },
+ {
+  "pose": "empurrao_cd_prep_palmas",
+  "slot_3ds": null,
+  "slot_r36s": "soco15_b.png",
+  "molde_r36s": [
+   389,
+   440
+  ],
+  "conteudo_r36s": [
+   389,
+   383
+  ]
+ },
+ {
+  "pose": "avanco_baixo_prep_lanco",
+  "slot_3ds": null,
+  "slot_r36s": "chute15_b.png",
+  "molde_r36s": [
+   577,
+   440
+  ],
+  "conteudo_r36s": [
+   577,
+   392
+  ]
+ }
+]
