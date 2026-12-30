@@ -9339,7 +9339,7 @@ val CLIP_AGACHAR_DARKNESS by lazy { ClipAnim("agacharDarkness", listOf(
 // Cair dele: queda tombada com fantasma no
 // comeco, assentando igual (caixa identica).
 val CLIP_CAIR_DARKNESS by lazy { ClipAnim("cairDarkness", listOf(
-    QuadroAnim("dk30_cair_volta_garras", 1, dx = -10f, escY = 0.970f, rot = -8.000f, ghost = 0.230f,
+    QuadroAnim("dk18_cair_prep_garras", 1, dx = -10f, escY = 0.970f, rot = -8.000f, ghost = 0.230f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
     QuadroAnim("dk18_cair_prep_garras", 1, dx = -12.5f, escY = 0.966f, rot = -9.670f, ghost = 0.220f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
@@ -9363,7 +9363,7 @@ val CLIP_CAIR_DARKNESS by lazy { ClipAnim("cairDarkness", listOf(
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("r_cair_costas_garras", 1, dx = -27f, escY = 0.970f, rot = -11.000f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
-    QuadroAnim("dk29_derrota_volta_garras", 1, dx = -27.625f, escY = 0.976f, rot = -10.168f,
+    QuadroAnim("dk10_cair_rolando_garras", 1, dx = -27.625f, escY = 0.976f, rot = -10.168f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("w_cair", 1, dx = -29.5f, escY = 0.995f, rot = -7.670f,
         hurt = HURT_CAIDO.copy(h = 66f)),
@@ -9383,21 +9383,21 @@ val CLIP_CAIR_DARKNESS by lazy { ClipAnim("cairDarkness", listOf(
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("x_cair_costas", 1, dx = -31.5f, rot = -4.500f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("dk22_cair_volta_garras", 1, dx = -31.875f, dy = 0.247f, rot = -3.248f,
+    QuadroAnim("dk10_cair_rolando_garras", 1, dx = -31.875f, dy = 0.247f, rot = -3.248f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("t_cair_descida", 1, dx = -31.875f, dy = 0.247f, rot = -3.248f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("dk21_cair_volta_garras", 1, dx = -32f, dy = 0.330f, rot = -2.830f,
+    QuadroAnim("x_ko_deitado", 1, dx = -32f, dy = 0.330f, rot = -2.830f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("k_cair_girando_lado", 1, dx = -32f, dy = 0.330f, rot = -2.830f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("dk19_cair_volta_garras", 1, dx = -32f, dy = 0.705f, rot = -1.892f,
+    QuadroAnim("x_ko_deitado", 1, dx = -32f, dy = 0.705f, rot = -1.892f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("dk10_cair_rolando_garras", 1, dx = -32f, dy = 0.705f, rot = -1.892f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("dk15_cair_volta_garras", 2, dx = -32f, dy = 0.830f, rot = -1.580f,
+    QuadroAnim("x_ko_deitado", 2, dx = -32f, dy = 0.830f, rot = -1.580f,
         hurt = HURT_CAIDO),
-    QuadroAnim("dk28_cair_volta_garras", 2, dx = -32f, dy = 0.208f, rot = -1.895f,
+    QuadroAnim("x_ko_deitado", 2, dx = -32f, dy = 0.208f, rot = -1.895f,
         hurt = HURT_CAIDO),
     QuadroAnim("x_ko_deitado", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO),
     QuadroAnim("x_ko_deitado", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO)), loop = false) }
@@ -9416,7 +9416,7 @@ val CLIP_LEVANTAR_DARKNESS by lazy { ClipAnim("levantarDarkness", listOf(
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("dk20_levantar_prep_garras", 1, dy = -1.288f, escY = 0.935f, rot = -0.490f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("w_cair", 1, dy = -1.546f, escY = 0.938f, rot = -0.390f,
+    QuadroAnim("k_levantar_apoio_garra", 1, dy = -1.546f, escY = 0.938f, rot = -0.390f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("k_levantar_apoio_garra", 1, dy = -1.803f, escY = 0.941f, rot = -0.285f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
@@ -9884,7 +9884,7 @@ val CLIP_IMPACTO_GUARDA_AGACHADO_DARKNESS by lazy { ClipAnim("impactoGuardaAgach
 val CLIP_DERROTA_DARKNESS by lazy { ClipAnim("derrotaDarkness", listOf(
     QuadroAnim("dk29_derrota_prep_garras", 1, dx = -10f, escY = 0.970f, rot = -8.000f, ghost = 0.230f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
-    QuadroAnim("dk21_derrota_volta_garras", 1, dx = -12.5f, escY = 0.966f, rot = -9.670f, ghost = 0.220f,
+    QuadroAnim("dk21_derrota_prep_garras", 1, dx = -12.5f, escY = 0.966f, rot = -9.670f, ghost = 0.220f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
     QuadroAnim("dk29_gancho_prep_garras", 1, dx = -15f, escY = 0.962f, rot = -11.330f, ghost = 0.200f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
@@ -9894,7 +9894,7 @@ val CLIP_DERROTA_DARKNESS by lazy { ClipAnim("derrotaDarkness", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("dk12_rasteira_prep_garras", 1, dx = -18.125f, escY = 0.957f, rot = -13.062f, ghost = 0.188f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("dk15_derrota_volta_garras", 1, dx = -20f, escY = 0.953f, rot = -14.000f, ghost = 0.180f,
+    QuadroAnim("dk15_derrota_prep_garras", 1, dx = -20f, escY = 0.953f, rot = -14.000f, ghost = 0.180f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("dk10_derrota_caido_garras", 1, dx = -20.707f, escY = 0.953f, rot = -14.082f, ghost = 0.172f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
@@ -10251,8 +10251,8 @@ val CLIP_TONTO_SOMBRA by lazy { ClipAnim("tontoSombra", listOf(
     QuadroAnim("so4_tonto_manto_bambaleando", 1, dx = 1.844f, dy = -1.844f, escY = 1.012f, rot = 2.944f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("so2_tonto_cambaleio", 1, dx = 1.5f, dy = -1.500f, escY = 1.011f, rot = 2.094f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("so7_vitoria_manto_aponta", 1, dx = 1.156f, dy = -1.156f, escY = 1.010f, rot = 1.212f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("so11_cair_recuperacao", 1, dx = 1f, dy = -1.000f, escY = 1.010f, rot = 0.500f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("so5_cair_manto_espalhado", 1, dx = 0.584f, dy = -0.792f, escY = 1.007f, rot = -0.264f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("so7_vitoria_manto_aponta", 1, dx = 1f, dy = -1.000f, escY = 1.010f, rot = 0.500f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("so7_vitoria_manto_aponta", 1, dx = 0.584f, dy = -0.792f, escY = 1.007f, rot = -0.264f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("so7_correr_inclinado_manto", 1, dx = -0.408f, dy = -0.296f, escY = 1.001f, rot = -1.298f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("t_apanhar_pesado", 1, dx = -1.592f, dy = 0.296f, escY = 0.994f, rot = -2.396f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("so5_rolamento_manto_bola", 1, dx = -2.584f, dy = 0.792f, escY = 0.988f, rot = -3.349f, hurt = HURT_PE.copy(h=309f)),
@@ -10338,53 +10338,53 @@ val CLIP_CAIR_SOMBRA by lazy { ClipAnim("cairSombra", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("so18_cair_prep", 1, dx = -18.125f, escY = 0.957f, rot = -13.062f, ghost = 0.188f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("so15_derrota_volta", 1, dx = -20f, escY = 0.953f, rot = -14.000f, ghost = 0.180f,
+    QuadroAnim("so27_cair_prep", 1, dx = -20f, escY = 0.953f, rot = -14.000f, ghost = 0.180f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("so11_cair_meio", 1, dx = -20.707f, escY = 0.953f, rot = -14.082f, ghost = 0.172f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("so27_cair_volta", 1, dx = -22.83f, escY = 0.954f, rot = -14.330f, ghost = 0.150f,
+    QuadroAnim("so8_cair_rolando_manto", 1, dx = -22.83f, escY = 0.954f, rot = -14.330f, ghost = 0.150f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("so21_cair_prep", 1, dx = -23.293f, escY = 0.955f, rot = -13.960f, ghost = 0.139f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("so28_cair_prep", 1, dx = -24.683f, escY = 0.961f, rot = -12.850f, ghost = 0.056f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("so28_cair_volta", 1, dx = -27f, escY = 0.970f, rot = -11.000f,
+    QuadroAnim("so8_cair_rolando_manto", 1, dx = -27f, escY = 0.970f, rot = -11.000f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("so30_cair_prep", 1, dx = -27.625f, escY = 0.976f, rot = -10.168f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("so22_cair_prep", 1, dx = -29.5f, escY = 0.995f, rot = -7.670f,
         hurt = HURT_CAIDO.copy(h = 66f)),
-    QuadroAnim("so30_cair_volta", 1, dx = -29.63f, escY = 0.996f, rot = -7.484f,
+    QuadroAnim("so8_cair_rolando_manto", 1, dx = -29.63f, escY = 0.996f, rot = -7.484f,
         hurt = HURT_CAIDO.copy(h = 66f)),
     QuadroAnim("so25_derrota_meio", 1, dx = -30.02f, escY = 0.997f, rot = -6.928f,
         hurt = HURT_CAIDO.copy(h = 66f)),
-    QuadroAnim("so11_cair_saida", 1, dx = -30.67f, rot = -6.000f,
+    QuadroAnim("so8_cair_rolando_manto", 1, dx = -30.67f, rot = -6.000f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("so2_cair_costas", 1, dx = -30.67f, rot = -6.000f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("so15_cair_volta", 1, dx = -31.293f, rot = -4.875f,
+    QuadroAnim("so8_cair_rolando_manto", 1, dx = -31.293f, rot = -4.875f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("so7_cair_costas_manto", 1, dx = -31.293f, rot = -4.875f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("so27_derrota_volta", 1, dx = -31.5f, rot = -4.500f,
+    QuadroAnim("so8_cair_rolando_manto", 1, dx = -31.5f, rot = -4.500f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("so5_cair_manto_espalhado", 1, dx = -31.5f, rot = -4.500f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("so29_derrota_prep", 1, dx = -31.875f, dy = 0.247f, rot = -3.248f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("so11_cair_recuperacao", 1, dx = -31.875f, dy = 0.247f, rot = -3.248f,
+    QuadroAnim("so8_cair_rolando_manto", 1, dx = -31.875f, dy = 0.247f, rot = -3.248f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("so22_cair_volta", 1, dx = -32f, dy = 0.330f, rot = -2.830f,
+    QuadroAnim("so8_derrota_manto_chao", 1, dx = -32f, dy = 0.330f, rot = -2.830f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("so3_cair_rolando_manto", 1, dx = -32f, dy = 0.330f, rot = -2.830f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("so21_cair_volta", 1, dx = -32f, dy = 0.705f, rot = -1.892f,
+    QuadroAnim("so8_derrota_manto_chao", 1, dx = -32f, dy = 0.705f, rot = -1.892f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("so8_cair_rolando_manto", 1, dx = -32f, dy = 0.705f, rot = -1.892f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("so18_cair_volta", 2, dx = -32f, dy = 0.830f, rot = -1.580f,
+    QuadroAnim("so8_derrota_manto_chao", 2, dx = -32f, dy = 0.830f, rot = -1.580f,
         hurt = HURT_CAIDO),
-    QuadroAnim("so19_cair_volta", 2, dx = -32f, dy = 0.208f, rot = -1.895f,
+    QuadroAnim("so8_derrota_manto_chao", 2, dx = -32f, dy = 0.208f, rot = -1.895f,
         hurt = HURT_CAIDO),
     QuadroAnim("so8_derrota_manto_chao", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO),
     QuadroAnim("so8_derrota_manto_chao", 2, dx = -32f, rot = -2.000f, hurt = HURT_CAIDO)), loop = false) }
@@ -10425,7 +10425,7 @@ val CLIP_LEVANTAR_SOMBRA by lazy { ClipAnim("levantarSombra", listOf(
         hurt = CaixaAnim(-50f, 4f, 100f, 172f)),
     QuadroAnim("so11_levantar_recuperacao", 1, dy = -2.535f, escY = 0.984f, rot = 1.680f,
         hurt = CaixaAnim(-50f, 4f, 100f, 172f)),
-    QuadroAnim("s2_b_pular_pular267", 1, dy = -1.767f, escY = 0.992f,
+    QuadroAnim("so15_levantar_volta", 1, dy = -1.767f, escY = 0.992f,
         hurt = HURT_AGACHADO, rot = 2.000f),
     QuadroAnim("so29_garra_baixa_volta", 1, dy = -1.000f, rot = 2.000f, hurt = HURT_PE)), loop = false) }
 val CLIP_ROLAMENTO_SOMBRA by lazy { ClipAnim("rolamentoSombra", listOf(
@@ -10835,9 +10835,9 @@ val CLIP_DERROTA_SOMBRA by lazy { ClipAnim("derrotaSombra", listOf(
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
     QuadroAnim("s2_cair", 1, dx = -15f, escY = 0.962f, rot = -11.330f, ghost = 0.200f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("s2_b_cair_levantar33", 1, dx = -15.625f, escY = 0.961f, rot = -11.685f, ghost = 0.197f,
+    QuadroAnim("so27_derrota_prep", 1, dx = -15.625f, escY = 0.961f, rot = -11.685f, ghost = 0.197f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("s2_b_cair_levantar33", 1, dx = -17.5f, escY = 0.959f, rot = -12.750f, ghost = 0.190f,
+    QuadroAnim("so15_derrota_prep", 1, dx = -17.5f, escY = 0.959f, rot = -12.750f, ghost = 0.190f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("so21_derrota_prep", 1, dx = -18.125f, escY = 0.957f, rot = -13.062f, ghost = 0.188f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
@@ -10845,7 +10845,7 @@ val CLIP_DERROTA_SOMBRA by lazy { ClipAnim("derrotaSombra", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("so6_andar_inicio_passo", 1, dx = -20.707f, escY = 0.953f, rot = -14.082f, ghost = 0.172f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("s2_b_cair_levantar33", 1, dx = -22.83f, escY = 0.954f, rot = -14.330f, ghost = 0.150f,
+    QuadroAnim("so21_derrota_prep", 1, dx = -22.83f, escY = 0.954f, rot = -14.330f, ghost = 0.150f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("s2_cair", 1, dx = -23.293f, escY = 0.955f, rot = -13.960f, ghost = 0.139f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
@@ -10855,7 +10855,7 @@ val CLIP_DERROTA_SOMBRA by lazy { ClipAnim("derrotaSombra", listOf(
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("so7_derrota_joelhos_manto", 1, dx = -27.625f, escY = 0.976f, rot = -10.168f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
-    QuadroAnim("so5_pular_subindo_garra", 1, dx = -29.5f, escY = 0.998f, rot = -7.321f,
+    QuadroAnim("so27_derrota_prep", 1, dx = -29.5f, escY = 0.998f, rot = -7.321f,
         dy = 0.013f, hurt = HURT_CAIDO.copy(h = 66f)),
     QuadroAnim("s2_cair", 1, dx = -29.63f, escY = 1.001f, rot = -6.809f,
         dy = 0.046f, hurt = HURT_CAIDO.copy(h = 66f)),
@@ -10863,7 +10863,7 @@ val CLIP_DERROTA_SOMBRA by lazy { ClipAnim("derrotaSombra", listOf(
         dy = 0.079f, hurt = HURT_CAIDO.copy(h = 66f)),
     QuadroAnim("s2_cair", 1, dx = -30.67f, rot = -5.015f,
         dy = 0.092f, escY = 1.006f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("so3_derrota_ajoelhado_manto", 1, dx = -30.67f, rot = -5.015f,
+    QuadroAnim("so15_derrota_prep", 1, dx = -30.67f, rot = -5.015f,
         dy = 0.092f, escY = 1.006f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("so8_correr_manto_baixo", 1, dx = -31.293f, rot = -3.99f,
         dy = 0.074f, escY = 1.004f, hurt = HURT_CAIDO.copy(h = 58f)),
@@ -10881,11 +10881,11 @@ val CLIP_DERROTA_SOMBRA by lazy { ClipAnim("derrotaSombra", listOf(
         escY = 0.996f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("so8_derrota_manto_chao", 1, dx = -32f, dy = 0.083f, rot = -2.421f,
         escY = 0.996f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("so3_derrota_ajoelhado_manto", 2, dx = -32f, dy = 0.198f, rot = -1.952f,
+    QuadroAnim("so5_derrota_manto_chao", 2, dx = -32f, dy = 0.198f, rot = -1.952f,
         escY = 0.994f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("s2_cair", 2, dx = -32f, dy = 0.208f, rot = -1.838f,
         escY = 0.994f, hurt = HURT_CAIDO),
-    QuadroAnim("so21_derrota_volta", 2, dx = -32f, dy = 0.013f, rot = -1.966f,
+    QuadroAnim("so8_derrota_manto_chao", 2, dx = -32f, dy = 0.013f, rot = -1.966f,
         escY = 0.995f, hurt = HURT_CAIDO),
     QuadroAnim("so8_derrota_manto_chao", 2, dx = -32f, rot = -2f, dy = -0.013f, escY = 0.997f, hurt = HURT_CAIDO),
     QuadroAnim("so8_derrota_manto_chao", 2, dx = -32f, rot = -2f, dy = 0f, escY = 1f, hurt = HURT_CAIDO)), loop = false) }
@@ -11378,7 +11378,7 @@ val CLIP_APANHAR_BATUTA by lazy { ClipAnim("apanharBatuta", listOf(
     QuadroAnim("bt6_apanhar_cabeca_tras", 1, dx = -5.4f, escY = 0.9243f, rot = -1.291f, dy = 1.386f, ghost = 0.04f, hurt = HURT_PE.copy(x = -50f, w = 92f, h = 304f)),
     QuadroAnim("bt27_apanhar_volta", 1, dx = -5.2f, escY = 0.974f, rot = -1.332f, dy = 1.247f, ghost = 0.02f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
     QuadroAnim("bt8_apanhar_tronco", 1, dx = -4.375f, escY = 0.976f, rot = -1.141f, dy = 1.061f, ghost = 0.005f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
-    QuadroAnim("v_b_apanhar_idle33", 1, dx = -4.1f, escY = 0.977f, rot = -1.041f, dy = 0.833f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
+    QuadroAnim("bt8_apanhar_tronco", 1, dx = -4.1f, escY = 0.977f, rot = -1.041f, dy = 0.833f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("bt13_apanhar_volta", 1, dx = -2.9f, escY = 0.98f, rot = -0.679f, dy = 0.574f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("bt18_apanhar_volta", 1, dx = -1.8f, escY = 0.984f, rot = -0.383f, dy = 0.293f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("v_idle2", 1, dx = -1f, rot = -0.325f, escY = 0.99f, hurt = HURT_PE.copy(x = -47f))), loop = false) }
@@ -11464,7 +11464,7 @@ val CLIP_BLOQUEAR_AGACHADO_BATUTA by lazy { ClipAnim("bloquearAgachadoBatuta", l
     QuadroAnim("v_agachar", 1, dx = -4.81f, dy = 2.16f, escY = 0.964f, rot = -0.319f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.09f),
     QuadroAnim("t_idle_baixo", 1, dx = -4.952f, dy = 1.991f, escY = 0.964f, rot = -0.494f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.098f),
     QuadroAnim("bt16_bloquear_agachado_volta", 1, dx = -5.38f, dy = 1.919f, escY = 0.962f, rot = -0.929f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.12f),
-    QuadroAnim("v_b_idle2_agachar33", 1, dy = 2f, escY = 0.96f, rot = -1.5f, hurt = HURT_GUARDA.copy(h = 308f), dx = -6f, escX = 1f, ghost = 0.15f))) }
+    QuadroAnim("bt16_bloquear_agachado_volta", 1, dy = 2f, escY = 0.96f, rot = -1.5f, hurt = HURT_GUARDA.copy(h = 308f), dx = -6f, escX = 1f, ghost = 0.15f))) }
 val CLIP_AGACHAR_BATUTA by lazy { ClipAnim("agacharBatuta", listOf(
     QuadroAnim("bt24_agachar_prep", 5, escY = 0.99f, rot = 1f, hurt = HURT_AGACHADO),
     QuadroAnim("bt6_dash_tras_passo", 5, dy = -0.03f, escY = 0.989f, rot = 1.285f, hurt = HURT_AGACHADO),
@@ -11492,24 +11492,24 @@ val CLIP_CAIR_BATUTA by lazy { ClipAnim("cairBatuta", listOf(
     QuadroAnim("bt18_cair_prep", 1, dx = -20.707f, escY = 0.9947f, rot = -9.86f, dy = 1.926f, ghost = 0.122f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("bt22_cair_prep", 1, dx = -22.83f, escY = 1.0818f, rot = -10.079f, dy = 2.111f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("v_cair", 1, dx = -23.293f, escY = 0.945f, rot = -9.807f, dy = 2.262f, ghost = 0.089f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("v_b_cair_levantar33", 1, dx = -24.683f, escY = 0.951f, rot = -8.939f, dy = 2.378f, ghost = 0.056f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
+    QuadroAnim("bt9_cair_costas", 1, dx = -24.683f, escY = 0.951f, rot = -8.939f, dy = 2.378f, ghost = 0.056f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("z_cair_girando", 1, dx = -27f, escY = 0.96f, rot = -7.468f, dy = 2.456f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("bt7_cair_costas", 1, dx = -27.625f, escY = 0.966f, rot = -6.88f, dy = 2.495f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("v_cair", 1, dx = -29.5f, escY = 0.985f, rot = -4.882f, dy = 2.495f, hurt = HURT_CAIDO.copy(h = 66f)),
     QuadroAnim("bt9_cair_costas", 1, dx = -29.63f, escY = 0.986f, rot = -4.843f, dy = 2.456f, hurt = HURT_CAIDO.copy(h = 66f)),
-    QuadroAnim("bt23_apanhar_aereo_volta", 1, dx = -30.02f, escY = 0.987f, rot = -4.473f, dy = 2.378f, hurt = HURT_CAIDO.copy(h = 66f)),
-    QuadroAnim("bt22_cair_volta", 1, dx = -30.67f, rot = -3.759f, dy = 2.262f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("q_cair_impacto_chao", 1, dx = -30.02f, escY = 0.987f, rot = -4.473f, dy = 2.378f, hurt = HURT_CAIDO.copy(h = 66f)),
+    QuadroAnim("bt9_cair_costas", 1, dx = -30.67f, rot = -3.759f, dy = 2.262f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("bt7_cair_costas", 1, dx = -30.67f, rot = -3.759f, dy = 2.262f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("q_cair_impacto_chao", 1, dx = -31.293f, rot = -2.846f, dy = 2.111f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("bt9_cair_costas", 1, dx = -31.293f, rot = -2.846f, dy = 2.111f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("bt21_derrota_volta", 1, dx = -31.5f, rot = -2.534f, dy = 1.926f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("q_cair_impacto_chao", 1, dx = -31.5f, rot = -2.534f, dy = 1.926f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("z_cair_girando", 1, dx = -31.5f, rot = -2.534f, dy = 1.926f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("bt10_cair_saida", 1, dx = -31.875f, dy = 1.958f, rot = -1.444f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("bt9_cair_costas", 1, dx = -31.875f, dy = 1.958f, rot = -1.444f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("q_cair_impacto_chao", 1, dx = -31.875f, dy = 1.958f, rot = -1.444f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("bt21_cair_volta", 2, dx = -32f, dy = 1.799f, rot = -1.033f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("bt27_cair_volta", 2, dx = -32f, dy = 1.909f, rot = -0.161f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("bt15_cair_volta", 2, dx = -32f, dy = 1.75f, rot = 0.187f, escY = 0.99f, hurt = HURT_CAIDO),
-    QuadroAnim("bt18_cair_volta", 2, dx = -32f, dy = 0.83f, rot = -0.002f, escY = 0.99f, hurt = HURT_CAIDO),
+    QuadroAnim("k_ko_deitado_lado", 2, dx = -32f, dy = 1.799f, rot = -1.033f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("q_cair_impacto_chao", 2, dx = -32f, dy = 1.909f, rot = -0.161f, escY = 0.99f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("k_ko_deitado_lado", 2, dx = -32f, dy = 1.75f, rot = 0.187f, escY = 0.99f, hurt = HURT_CAIDO),
+    QuadroAnim("q_cair_impacto_chao", 2, dx = -32f, dy = 0.83f, rot = -0.002f, escY = 0.99f, hurt = HURT_CAIDO),
     QuadroAnim("k_ko_deitado_lado", 2, dx = -32f, dy = 0.313f, escY = 0.99f, rot = -0.029f, hurt = HURT_CAIDO),
     QuadroAnim("k_ko_deitado_lado", 2, dx = -32f, escY = 0.99f, hurt = HURT_CAIDO)), loop = false) }
 val CLIP_LEVANTAR_BATUTA by lazy { ClipAnim("levantarBatuta", listOf(
@@ -11519,12 +11519,12 @@ val CLIP_LEVANTAR_BATUTA by lazy { ClipAnim("levantarBatuta", listOf(
     QuadroAnim("bt13_levantar_prep", 1, dy = 0.337f, escY = 0.92f, rot = -0.703f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("bt18_levantar_prep", 1, dy = 0.408f, escY = 0.923f, rot = -0.228f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("bt22_levantar_prep", 1, dy = 0.446f, escY = 0.926f, rot = 0.14f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("v_cair", 1, dy = 0.444f, escY = 0.929f, rot = 0.381f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("t_levantar_ajoelhado", 1, dy = 0.444f, escY = 0.929f, rot = 0.381f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("z_levantar_apoiando_mao", 1, dy = 0.397f, escY = 0.932f, rot = 0.492f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("t_levantar_ajoelhado", 1, dy = 0.299f, escY = 0.935f, rot = 0.477f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("bt9_levantar_apoio", 1, dy = 0.148f, escY = 0.939f, rot = 0.359f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("bt7_levantar_mao_chao", 1, dy = -0.057f, escY = 0.941f, rot = 0.181f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
-    QuadroAnim("v_cair", 1, dy = -0.311f, escY = 0.944f, rot = -0.009f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
+    QuadroAnim("bt9_levantar_apoio", 1, dy = -0.311f, escY = 0.944f, rot = -0.009f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("q_levantar_giro_guarda", 1, dy = -0.618f, escY = 0.947f, rot = -0.177f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("bt22_levantar_volta", 1, dy = -0.981f, escY = 0.95f, rot = -0.3f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("bt10_levantar_saida", 1, dy = -1.389f, escY = 0.953f, rot = -0.364f, hurt = CaixaAnim(-52f, 5f, 100f, 140f)),
@@ -11927,7 +11927,7 @@ val CLIP_DERROTA_BATUTA by lazy { ClipAnim("derrotaBatuta", listOf(
     QuadroAnim("v_apanhar", 1, dx = -10f, escY = 0.96f, rot = -5.1f, ghost = 0.18f, hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
     QuadroAnim("bt21_derrota_prep", 1, dx = -12.5f, escY = 0.956f, rot = -6.49f, dy = 0.313f, ghost = 0.17f, hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
     QuadroAnim("v_cair", 1, dx = -15f, escY = 0.952f, rot = -7.84f, dy = 0.622f, ghost = 0.15f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("bt15_derrota_volta", 1, dx = -15.625f, escY = 0.951f, rot = -8.062f, dy = 0.92f, ghost = 0.147f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
+    QuadroAnim("bt21_derrota_prep", 1, dx = -15.625f, escY = 0.951f, rot = -8.062f, dy = 0.92f, ghost = 0.147f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("bt15_derrota_prep", 1, dx = -17.5f, escY = 0.948f, rot = -8.884f, dy = 1.204f, ghost = 0.14f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("v_cair", 1, dx = -18.125f, escY = 0.947f, rot = -9.075f, dy = 1.469f, ghost = 0.138f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("bt10_derrota_saida", 1, dx = -20f, escY = 0.943f, rot = -9.817f, dy = 1.711f, ghost = 0.13f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
@@ -12524,7 +12524,7 @@ val CLIP_APANHAR_NUSCAS by lazy { ClipAnim("apanharNuscas", listOf(
     QuadroAnim("n24_apanhar_prep", 1, dx = -5.4f, dy = -0.846f, escY = 0.9366f, rot = -4.894f, ghost = 0.04f, hurt = HURT_PE.copy(x = -50f, w = 92f, h = 304f)),
     QuadroAnim("n27_apanhar_volta", 1, dx = -5.2f, dy = -0.738f, escY = 0.987f, rot = -4.889f, ghost = 0.02f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
     QuadroAnim("n24_apanhar_volta", 1, dx = -4.375f, dy = -0.7f, escY = 0.989f, rot = -4.469f, ghost = 0.005f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
-    QuadroAnim("u_b_apanhar_idle33", 1, dx = -4.1f, dy = -0.738f, escY = 0.99f, rot = -4.268f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
+    QuadroAnim("n24_apanhar_volta", 1, dx = -4.1f, dy = -0.738f, escY = 0.99f, rot = -4.268f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("n13_apanhar_volta", 1, dx = -2.9f, dy = -0.846f, escY = 0.993f, rot = -3.49f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("n18_apanhar_volta", 1, dx = -1.8f, dy = -1.009f, escY = 0.997f, rot = -2.729f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("u_idle2", 1, dx = -1f, dy = -1.2f, escY = 1.003f, rot = -2.175f, hurt = HURT_PE.copy(x = -47f))), loop = false) }
@@ -12649,21 +12649,21 @@ val CLIP_CAIR_NUSCAS by lazy { ClipAnim("cairNuscas", listOf(
     QuadroAnim("n2_cair_girando_costas", 1, dx = -27.625f, dy = -0.85f, escY = 0.979f, rot = -9.91f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("u_cair", 1, dx = -29.5f, dy = -0.75f, escY = 0.998f, rot = -7.312f, hurt = HURT_CAIDO.copy(h = 66f)),
     QuadroAnim("n5_cair_costas_arqueado", 1, dx = -29.63f, dy = -0.653f, escY = 0.999f, rot = -7.253f, hurt = HURT_CAIDO.copy(h = 66f)),
-    QuadroAnim("u_b_cair_levantar33", 1, dx = -30.02f, dy = -0.565f, rot = -6.773f, hurt = HURT_CAIDO.copy(h = 66f)),
+    QuadroAnim("n8_cair_rolando_chao", 1, dx = -30.02f, dy = -0.565f, rot = -6.773f, hurt = HURT_CAIDO.copy(h = 66f)),
     QuadroAnim("n7_cair_costas_arqueado", 1, dx = -30.67f, dy = -0.492f, escY = 1.003f, rot = -5.862f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("n5_cair_costas_arqueado", 1, dx = -30.67f, dy = -0.492f, escY = 1.003f, rot = -5.862f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("n23_apanhar_aereo_volta", 1, dx = -31.293f, dy = -0.438f, escY = 1.003f, rot = -4.705f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("n7_cair_costas_arqueado", 1, dx = -31.293f, dy = -0.438f, escY = 1.003f, rot = -4.705f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("n22_cair_volta", 1, dx = -31.5f, dy = -0.407f, escY = 1.003f, rot = -4.339f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("n7_cair_costas_arqueado", 1, dx = -31.293f, dy = -0.438f, escY = 1.003f, rot = -4.705f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("n8_cair_rolando_chao", 1, dx = -31.5f, dy = -0.407f, escY = 1.003f, rot = -4.339f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("n2_cair_girando_costas", 1, dx = -31.5f, dy = -0.407f, escY = 1.003f, rot = -4.339f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("n21_cair_volta", 1, dx = -31.875f, dy = -0.154f, escY = 1.003f, rot = -2.972f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("n7_cair_costas_arqueado", 1, dx = -31.875f, dy = -0.154f, escY = 1.003f, rot = -2.972f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("n3_cair_impacto_costas", 1, dx = -31.875f, dy = -0.154f, escY = 1.003f, rot = -2.972f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("n3_cair_quique_lado", 1, dx = -32f, dy = -0.09f, escY = 1.003f, rot = -2.484f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("n3_cair_quique_lado", 1, dx = -32f, dy = -0.09f, escY = 1.003f, rot = -2.484f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("n27_cair_volta", 1, dx = -32f, dy = 0.243f, escY = 1.003f, rot = -1.388f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("n8_cair_rolando_chao", 1, dx = -32f, dy = 0.243f, escY = 1.003f, rot = -1.388f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("n15_cair_volta", 2, dx = -32f, dy = 0.304f, escY = 1.003f, rot = -0.949f, hurt = HURT_CAIDO),
-    QuadroAnim("n18_cair_volta", 2, dx = -32f, dy = -0.399f, escY = 1.003f, rot = -1.174f, hurt = HURT_CAIDO),
+    QuadroAnim("n8_cair_rolando_chao", 1, dx = -32f, dy = 0.243f, escY = 1.003f, rot = -1.388f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("n8_derrota_caido_lado", 2, dx = -32f, dy = 0.304f, escY = 1.003f, rot = -0.949f, hurt = HURT_CAIDO),
+    QuadroAnim("n8_cair_rolando_chao", 2, dx = -32f, dy = -0.399f, escY = 1.003f, rot = -1.174f, hurt = HURT_CAIDO),
     QuadroAnim("n8_derrota_caido_lado", 2, dx = -32f, dy = -0.701f, escY = 1.003f, rot = -1.149f, hurt = HURT_CAIDO),
     QuadroAnim("n8_derrota_caido_lado", 2, dx = -32f, dy = -0.8f, escY = 1.003f, rot = -1f, hurt = HURT_CAIDO)), loop = false) }
 // levantarNuscas: sobe girando e fecha na guarda dele
@@ -12679,7 +12679,7 @@ val CLIP_LEVANTAR_NUSCAS by lazy { ClipAnim("levantarNuscas", listOf(
     QuadroAnim("t_levantar_ajoelhado", 1, dy = -2.926f, escY = 0.948f, rot = -0.235f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("n3_levantar_apoio_mao", 1, dy = -2.944f, escY = 0.952f, rot = -0.364f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("n5_levantar_mao_chao", 1, dy = -2.951f, escY = 0.955f, rot = -0.508f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
-    QuadroAnim("u_cair", 1, dy = -2.964f, escY = 0.958f, rot = -0.631f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
+    QuadroAnim("n7_levantar_apoio_mao", 1, dy = -2.964f, escY = 0.958f, rot = -0.631f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("n2_levantar_giro_guarda", 1, dy = -3.009f, escY = 0.961f, rot = -0.713f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("n8_levantar_joelho_guarda", 1, dy = -3.106f, escY = 0.964f, rot = -0.737f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("n22_levantar_volta", 1, dy = -3.262f, escY = 0.967f, rot = -0.681f, hurt = CaixaAnim(-52f, 5f, 100f, 140f)),
@@ -13108,18 +13108,18 @@ val CLIP_IMPACTO_GUARDA_AGACHADO_NUSCAS by lazy { ClipAnim("impactoGuardaAgachad
 // e segura o cair final; espelho do cair por
 // indice (ticks/hurt/dx iguais).
 val CLIP_DERROTA_NUSCAS by lazy { ClipAnim("derrotaNuscas", listOf(
-    QuadroAnim("n30_cair_volta", 1, dx = -10f, dy = -0.8f, escY = 0.973f, rot = -7.6f, ghost = 0.18f, hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
+    QuadroAnim("n21_derrota_prep", 1, dx = -10f, dy = -0.8f, escY = 0.973f, rot = -7.6f, ghost = 0.18f, hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
     QuadroAnim("n25_derrota_meio", 1, dx = -12.5f, dy = -0.899f, escY = 0.969f, rot = -9.288f, ghost = 0.17f, hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
     QuadroAnim("u_cair", 1, dx = -15f, dy = -0.993f, escY = 0.965f, rot = -10.974f, ghost = 0.15f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("n21_derrota_prep", 1, dx = -15.625f, dy = -1.074f, escY = 0.964f, rot = -11.243f, ghost = 0.147f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("n15_derrota_prep", 1, dx = -17.5f, dy = -1.138f, escY = 0.961f, rot = -12.318f, ghost = 0.14f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("n27_derrota_prep", 1, dx = -18.125f, dy = -1.18f, escY = 0.96f, rot = -12.598f, ghost = 0.138f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("u_b_cair_levantar33", 1, dx = -20f, dy = -1.199f, escY = 0.956f, rot = -13.601f, ghost = 0.13f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
+    QuadroAnim("n15_derrota_prep", 1, dx = -20f, dy = -1.199f, escY = 0.956f, rot = -13.601f, ghost = 0.13f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("n5_esquiva_bracos_abertos", 1, dx = -20.707f, dy = -1.193f, escY = 0.956f, rot = -13.701f, ghost = 0.122f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("n25_derrota_saida", 1, dx = -22.83f, dy = -1.162f, escY = 0.957f, rot = -14.02f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("n29_derrota_prep", 1, dx = -23.293f, dy = -1.108f, escY = 0.958f, rot = -13.694f, ghost = 0.089f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("n21_derrota_volta", 1, dx = -24.683f, dy = -1.035f, escY = 0.964f, rot = -12.582f, ghost = 0.056f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("n15_derrota_volta", 1, dx = -27f, dy = -0.947f, escY = 0.973f, rot = -10.679f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
+    QuadroAnim("n21_derrota_prep", 1, dx = -24.683f, dy = -1.035f, escY = 0.964f, rot = -12.582f, ghost = 0.056f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
+    QuadroAnim("n15_derrota_prep", 1, dx = -27f, dy = -0.947f, escY = 0.973f, rot = -10.679f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("n7_derrota_joelhos_cabeca", 1, dx = -27.625f, dy = -0.85f, escY = 0.979f, rot = -9.91f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("u_cair", 1, dx = -29.5f, dy = -0.74f, escY = 1.001f, rot = -6.924f, hurt = HURT_CAIDO.copy(h = 66f)),
     QuadroAnim("u_cair", 1, dx = -29.63f, dy = -0.626f, escY = 1.004f, rot = -6.483f, hurt = HURT_CAIDO.copy(h = 66f)),
@@ -13132,11 +13132,11 @@ val CLIP_DERROTA_NUSCAS by lazy { ClipAnim("derrotaNuscas", listOf(
     QuadroAnim("n7_derrota_joelhos_cabeca", 1, dx = -31.5f, dy = -0.533f, escY = 1.004f, rot = -3.106f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("u_cair", 1, dx = -31.875f, dy = -0.478f, escY = 1.002f, rot = -2.123f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("n3_derrota_joelhos_cabeca_baixa", 1, dx = -31.875f, dy = -0.478f, escY = 1.002f, rot = -2.123f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("n29_derrota_volta", 1, dx = -32f, dy = -0.536f, escY = 0.999f, rot = -1.753f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("n8_derrota_caido_lado", 1, dx = -32f, dy = -0.536f, escY = 0.999f, rot = -1.753f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("n2_derrota_joelhos_caindo", 1, dx = -32f, dy = -0.536f, escY = 0.999f, rot = -1.753f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("n5_derrota_joelhos", 2, dx = -32f, dy = -0.463f, escY = 0.997f, rot = -1.173f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("u_cair", 2, dx = -32f, dy = -0.497f, escY = 0.997f, rot = -0.98f, hurt = HURT_CAIDO),
-    QuadroAnim("n27_derrota_volta", 2, dx = -32f, dy = -0.733f, escY = 0.998f, rot = -1.056f, hurt = HURT_CAIDO),
+    QuadroAnim("n8_derrota_caido_lado", 2, dx = -32f, dy = -0.733f, escY = 0.998f, rot = -1.056f, hurt = HURT_CAIDO),
     QuadroAnim("n8_derrota_caido_lado", 2, dx = -32f, dy = -0.792f, escY = 1f, rot = -1.039f, hurt = HURT_CAIDO),
     QuadroAnim("n8_derrota_caido_lado", 2, dx = -32f, dy = -0.8f, escY = 1.003f, rot = -1f, hurt = HURT_CAIDO)), loop = false) }
 
@@ -13194,7 +13194,7 @@ val CLIP_ALEX_SOCO_PRECISO by lazy { ClipAnim("alexSocoPreciso", listOf(
     QuadroAnim("a6_soco_preciso_prep_torcao", 1, dx = 12.12f, dy = 1f, escX = 1.028f, escY = 1.016f, rot = 2.5f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 307f), hit = HIT_SOCO2),
     QuadroAnim("a25_soco_aereo_subida", 1, dx = 11f, escX = 1.02f, escY = 1.022f, rot = 2f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 308f), hit = HIT_SOCO2),
     QuadroAnim("a14_soco_volta", 1, dx = 7f, escX = 1.015f, escY = 1.023f, rot = 1.75f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
-    QuadroAnim("a11_soco_preciso_saida", 1, dx = 5.88f, escX = 1.013f, escY = 1.024f, rot = 1.5f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
+    QuadroAnim("a12_soco_volta", 1, dx = 5.88f, escX = 1.013f, escY = 1.024f, rot = 1.5f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
     QuadroAnim("a_soco_prep", 1, dx = 4.25f, escX = 1.01f, escY = 1.026f, rot = 1.25f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("a12_soco_volta", 1, dx = 2.5f, escX = 1.006f, escY = 1.027f, rot = 1f, smear = 0.09f, ghost = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("t_soco_meio", 1, dx = 1f, escY = 0.96f, rot = 0.5f)), loop = false) }
@@ -13211,7 +13211,7 @@ val CLIP_ALEX_SOCO_BAIXO by lazy { ClipAnim("alexSocoBaixo", listOf(
     QuadroAnim("a6_soco_baixo_esticado", 1, dx = 13.5f, dy = 5f, escX = 1.036f, escY = 1.075f, rot = 7f, smear = 0.76f, ghost = 0.26f, hurt = HURT_PE.copy(x = -47f, h = 307f), hit = HIT_SOCO2),
     QuadroAnim("a_idle2", 1, dx = 12.12f, dy = 5f, escX = 1.028f, escY = 1.081f, rot = 6f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 307f), hit = HIT_SOCO2),
     QuadroAnim("agachar3", 1, dx = 11f, dy = 4f, escX = 1.02f, escY = 1.087f, rot = 5f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 308f), hit = HIT_SOCO2),
-    QuadroAnim("a11_soco_baixo_saida", 1, dx = 7f, dy = 3.5f, escX = 1.015f, escY = 1.095f, rot = 4.25f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
+    QuadroAnim("a12_soco_baixo_volta", 1, dx = 7f, dy = 3.5f, escX = 1.015f, escY = 1.095f, rot = 4.25f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
     QuadroAnim("a27_soco_baixo_prep", 1, dx = 5.88f, dy = 3f, escX = 1.013f, escY = 1.1548f, rot = 3.5f, smear = 0.2f, ghost = 0.11f, hurt = HURT_PE.copy(x = -47f, h = 307f)),
     QuadroAnim("a12_soco_baixo_volta", 1, dx = 4.25f, dy = 2.5f, escX = 1.01f, escY = 1.1632f, rot = 2.75f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
     QuadroAnim("a27_soco_baixo_volta", 1, dx = 2.5f, dy = 2f, escX = 1.006f, escY = 1.119f, rot = 2f, smear = 0.09f, ghost = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 312f)),
@@ -13249,7 +13249,7 @@ val CLIP_ALEX_CHUTE_BAIXO by lazy { ClipAnim("alexChuteBaixo", listOf(
     QuadroAnim("a3_chute_baixo_extensao", 1, dx = 10.12f, dy = 5f, escX = 1.026f, escY = 0.943f, rot = 3.5f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 305f), hit = HIT_CHUTE2),
     QuadroAnim("a_idle2", 1, dx = 9f, dy = 4f, escX = 1.02f, escY = 0.948f, rot = 3f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 306f), hit = HIT_CHUTE2),
     QuadroAnim("a24_chute_baixo_volta", 1, dx = 6f, dy = 3.4f, escX = 1.015f, escY = 0.955f, rot = 2.6f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
-    QuadroAnim("a11_chute_baixo_saida", 1, dx = 5.104f, dy = 2.8f, escX = 1.013f, escY = 0.963f, rot = 2.2f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
+    QuadroAnim("a12_chute_baixo_volta", 1, dx = 5.104f, dy = 2.8f, escX = 1.013f, escY = 0.963f, rot = 2.2f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
     QuadroAnim("a27_chute_baixo_volta", 1, dx = 4.052f, dy = 2.2f, escX = 1.011f, escY = 0.97f, rot = 1.8f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("a12_chute_baixo_volta", 1, dx = 2.948f, dy = 1.6f, escX = 1.008f, escY = 0.977f, rot = 1.4f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("a14_chute_pesado_volta", 1, dx = 1.896f, dy = 1f, escX = 1.005f, escY = 0.9643f, rot = 1f, smear = 0.072f, ghost = 0.04f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
@@ -13268,7 +13268,7 @@ val CLIP_ALEX_RASTEIRA by lazy { ClipAnim("alexRasteira", listOf(
     QuadroAnim("a2_rasteira_giro_baixo", 1, dx = 11.25f, dy = 9f, escX = 1.031f, escY = 0.901f, rot = 7f, smear = 0.76f, ghost = 0.26f, hurt = HURT_PE.copy(x = -47f, h = 305f), hit = HIT_CHUTE2),
     QuadroAnim("a3_rasteira_varrida", 1, dx = 10.12f, dy = 8f, escX = 1.026f, escY = 0.906f, rot = 6f, smear = 0.62f, ghost = 0.21f, hurt = HURT_PE.copy(x = -47f, h = 305f), hit = HIT_CHUTE2),
     QuadroAnim("a_agachar", 1, dx = 9f, dy = 7f, escX = 1.02f, escY = 0.911f, rot = 5f, smear = 0.55f, ghost = 0.18f, hurt = HURT_PE.copy(x = -48f, h = 306f), hit = HIT_CHUTE2),
-    QuadroAnim("a11_rasteira_saida", 1, dx = 6f, dy = 6.2f, escX = 1.015f, escY = 1.099f, rot = 4.4f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
+    QuadroAnim("a12_rasteira_volta", 1, dx = 6f, dy = 6.2f, escX = 1.015f, escY = 1.099f, rot = 4.4f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
     QuadroAnim("a25_rasteira_saida", 1, dx = 5.104f, dy = 5.4f, escX = 1.013f, escY = 1.1558f, rot = 3.8f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
     QuadroAnim("a14_rasteira_volta", 1, dx = 4.052f, dy = 4.6f, escX = 1.011f, escY = 1.1611f, rot = 3.2f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("a8_rasteira_saida", 1, dx = 2.948f, dy = 3.8f, escX = 1.008f, escY = 1.114f, rot = 2.6f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
@@ -13291,7 +13291,7 @@ val CLIP_ALEX_CHUTE_AEREO by lazy { ClipAnim("alexChuteAereo", listOf(
     QuadroAnim("a14_aereo_volta", 1, dx = 6f, dy = 0.8f, escX = 1.015f, escY = 1.09f, rot = 4.2f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
     QuadroAnim("a8_chute_aereo_saida", 1, dx = 5.104f, dy = 0.6f, escX = 1.013f, escY = 1.083f, rot = 3.4f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
     QuadroAnim("a23_chute_aereo_prep", 1, dx = 4.052f, dy = 0.4f, escX = 1.011f, escY = 1.0904f, rot = 2.6f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
-    QuadroAnim("a11_chute_aereo_saida", 1, dx = 2.948f, dy = 0.2f, escX = 1.008f, escY = 1.0823f, rot = 1.8f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("a12_aereo_volta", 1, dx = 2.948f, dy = 0.2f, escX = 1.008f, escY = 1.0823f, rot = 1.8f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("a23_chute_aereo_volta", 1, dx = 1.896f, escX = 1.005f, escY = 1.061f, rot = 1f, smear = 0.072f, ghost = 0.04f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("a12_aereo_volta", 1, dx = 1f, escY = 1.049f)), loop = false) }
 // Empurrao CD: entra correndo de ombro/punho e empurra seco
@@ -13311,7 +13311,7 @@ val CLIP_ALEX_EMPURRAO_CD by lazy { ClipAnim("alexEmpurraoCD", listOf(
     QuadroAnim("a_soco_prep", 1, dx = 6f, dy = 0.8f, escX = 1.015f, escY = 1.023f, rot = 2.6f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
     QuadroAnim("a26_empurrao_cd_prep", 1, dx = 5.104f, dy = 0.6f, escX = 1.013f, escY = 1.024f, rot = 2.2f, smear = 0.21f, ghost = 0.116f, hurt = HURT_PE.copy(x = -47f, h = 306f)),
     QuadroAnim("a8_empurrao_cd_saida", 1, dx = 4.052f, dy = 0.4f, escX = 1.011f, escY = 1.025f, rot = 1.8f, smear = 0.17f, ghost = 0.098f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
-    QuadroAnim("a11_empurrao_cd_saida", 1, dx = 2.948f, dy = 0.2f, escX = 1.008f, escY = 1.026f, rot = 1.4f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
+    QuadroAnim("a12_empurrao_volta", 1, dx = 2.948f, dy = 0.2f, escX = 1.008f, escY = 1.026f, rot = 1.4f, smear = 0.126f, ghost = 0.074f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("a12_agarrao_volta", 1, dx = 1.896f, escX = 1.005f, escY = 1.027f, rot = 1f, smear = 0.072f, ghost = 0.04f, hurt = HURT_PE.copy(x = -46f, h = 311f)),
     QuadroAnim("a17_empurrao_volta", 1, dx = 1f, escY = 0.96f, rot = 0.5f)), loop = false) }
 // 0.145.0 DESENHO NOVO D DO ALEX: avanco/
@@ -13336,7 +13336,7 @@ val CLIP_ALEX_AVANCO_BAIXO by lazy { ClipAnim("alexAvancoBaixo", listOf(
     QuadroAnim("a5_avanco_baixo_passo", 1, dx = 13.5f, dy = 6f, escX = 1.038f, escY = 0.902f, rot = 5f, smear = 0.62f, ghost = 0.23f, hurt = HURT_PE.copy(x = -46f, h = 309f), hit = HIT_ESP2),
     QuadroAnim("t_corte_subindo", 1, dx = 12f, dy = 5f, escX = 1.03f, escY = 0.9077f, rot = 4f, smear = 0.55f, ghost = 0.2f, hurt = HURT_PE.copy(x = -47f, h = 310f), hit = HIT_ESP2),
     QuadroAnim("a_idle2", 1, dx = 8f, dy = 4.5f, escX = 1.02f, escY = 0.8824f, rot = 3.667f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -46f, h = 309f)),
-    QuadroAnim("a11_avanco_baixo_saida", 1, dx = 7f, dy = 4f, escX = 1.017f, escY = 0.8848f, rot = 3.333f, smear = 0.217f, ghost = 0.12f, hurt = HURT_PE.copy(x = -46f, h = 309f)),
+    QuadroAnim("a12_avanco_volta", 1, dx = 7f, dy = 4f, escX = 1.017f, escY = 0.8848f, rot = 3.333f, smear = 0.217f, ghost = 0.12f, hurt = HURT_PE.copy(x = -46f, h = 309f)),
     QuadroAnim("a3_avanco_baixo_saida", 1, dx = 5.917f, dy = 3.5f, escX = 1.015f, escY = 0.8872f, rot = 3f, smear = 0.183f, ghost = 0.103f, hurt = HURT_PE.copy(x = -46f, h = 309f)),
     QuadroAnim("a8_avanco_baixo_saida", 1, dx = 4.75f, dy = 3f, escX = 1.012f, escY = 0.8904f, rot = 2.667f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -45f, h = 314f)),
     QuadroAnim("a29_avanco_volta", 1, dx = 3.503f, dy = 2.5f, escX = 1.009f, escY = 0.8928f, rot = 2.333f, smear = 0.11f, ghost = 0.063f, hurt = HURT_PE.copy(x = -45f, h = 314f)),
@@ -13361,7 +13361,7 @@ val CLIP_ALEX_AVANCO_BAIXO_FORTE by lazy { ClipAnim("alexAvancoBaixoForte", list
     QuadroAnim("a27_avanco_baixo_forte_volta", 1, dx = 8f, dy = 7.167f, escX = 1.02f, escY = 0.8744f, rot = 5.5f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -46f, h = 309f)),
     QuadroAnim("a24_avanco_baixo_forte_volta", 1, dx = 7f, dy = 6.333f, escX = 1.017f, escY = 0.8784f, rot = 5f, smear = 0.217f, ghost = 0.12f, hurt = HURT_PE.copy(x = -46f, h = 309f)),
     QuadroAnim("a3_avanco_baixo_forte_saida", 1, dx = 5.917f, dy = 5.5f, escX = 1.015f, escY = 0.8824f, rot = 4.5f, smear = 0.183f, ghost = 0.103f, hurt = HURT_PE.copy(x = -46f, h = 309f)),
-    QuadroAnim("a11_avanco_baixo_forte_saida", 1, dx = 4.75f, dy = 4.667f, escX = 1.012f, escY = 0.8864f, rot = 4f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -45f, h = 314f)),
+    QuadroAnim("a12_avanco_volta", 1, dx = 4.75f, dy = 4.667f, escX = 1.012f, escY = 0.8864f, rot = 4f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -45f, h = 314f)),
     QuadroAnim("a14_ombro_volta", 1, dx = 3.503f, dy = 3.833f, escX = 1.009f, escY = 0.8912f, rot = 3.5f, smear = 0.11f, ghost = 0.063f, hurt = HURT_PE.copy(x = -45f, h = 314f)),
     QuadroAnim("a23_avanco_baixo_forte_volta", 1, dx = 2.253f, dy = 3f, escX = 1.005f, escY = 0.8952f, rot = 3f, smear = 0.06f, ghost = 0.033f, hurt = HURT_PE.copy(x = -45f, h = 314f)),
     QuadroAnim("t_corte_prep", 1, dx = 1f, escY = 0.939f, rot = 0.5f)), loop = false) }
@@ -13405,7 +13405,7 @@ val CLIP_ALEX_AVANCO_RAPIDO by lazy { ClipAnim("alexAvancoRapido", listOf(
     QuadroAnim("a_idle2", 1, dx = 13.5f, dy = 5f, escX = 1.038f, escY = 0.9228f, rot = 5f, smear = 0.62f, ghost = 0.23f, hurt = HURT_PE.copy(x = -46f, h = 309f), hit = HIT_ESP2),
     QuadroAnim("t_corte_subindo", 1, dx = 12f, dy = 4f, escX = 1.03f, escY = 0.9276f, rot = 4f, smear = 0.55f, ghost = 0.2f, hurt = HURT_PE.copy(x = -47f, h = 310f), hit = HIT_ESP2),
     QuadroAnim("a14_avanco_volta", 1, dx = 8f, dy = 3.5f, escX = 1.02f, escY = 0.9071f, rot = 3.667f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -46f, h = 309f)),
-    QuadroAnim("a11_avanco_rapido_saida", 1, dx = 7f, dy = 3f, escX = 1.017f, escY = 0.9137f, rot = 3.333f, smear = 0.217f, ghost = 0.12f, hurt = HURT_PE.copy(x = -46f, h = 309f)),
+    QuadroAnim("a12_avanco_volta", 1, dx = 7f, dy = 3f, escX = 1.017f, escY = 0.9137f, rot = 3.333f, smear = 0.217f, ghost = 0.12f, hurt = HURT_PE.copy(x = -46f, h = 309f)),
     QuadroAnim("a_idle2", 1, dx = 5.917f, dy = 2.5f, escX = 1.015f, escY = 0.9203f, rot = 3f, smear = 0.183f, ghost = 0.103f, hurt = HURT_PE.copy(x = -46f, h = 309f)),
     QuadroAnim("a8_avanco_rapido_saida", 1, dx = 4.75f, dy = 2f, escX = 1.012f, escY = 0.9268f, rot = 2.667f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -45f, h = 314f)),
     QuadroAnim("a_idle2", 1, dx = 3.503f, dy = 1.5f, escX = 1.009f, escY = 0.9334f, rot = 2.333f, smear = 0.11f, ghost = 0.063f, hurt = HURT_PE.copy(x = -45f, h = 314f)),
@@ -13453,7 +13453,7 @@ val CLIP_ALEX_CORTE_COSTAS by lazy { ClipAnim("alexCorteCostas", listOf(
     QuadroAnim("a29_super_volta", 1, dx = 8f, escX = 1.02f, escY = 0.9513f, rot = 7.167f, smear = 0.25f, ghost = 0.14f, hurt = HURT_PE.copy(x = -46f, h = 309f)),
     QuadroAnim("a6_corte_costas_prep_torcao", 1, dx = 7f, escX = 1.017f, escY = 0.9513f, rot = 6.333f, smear = 0.217f, ghost = 0.12f, hurt = HURT_PE.copy(x = -46f, h = 309f)),
     QuadroAnim("a8_corte_costas_saida", 1, dx = 5.917f, escX = 1.015f, escY = 0.9522f, rot = 5.5f, smear = 0.183f, ghost = 0.103f, hurt = HURT_PE.copy(x = -46f, h = 309f)),
-    QuadroAnim("a11_corte_costas_saida", 1, dx = 4.75f, escX = 1.012f, escY = 0.9531f, rot = 4.667f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -45f, h = 314f)),
+    QuadroAnim("a12_corte_volta", 1, dx = 4.75f, escX = 1.012f, escY = 0.9531f, rot = 4.667f, smear = 0.15f, ghost = 0.09f, hurt = HURT_PE.copy(x = -45f, h = 314f)),
     QuadroAnim("a26_corte_costas_volta", 1, dx = 3.503f, escX = 1.009f, escY = 0.954f, rot = 3.833f, smear = 0.11f, ghost = 0.063f, hurt = HURT_PE.copy(x = -45f, h = 314f)),
     QuadroAnim("a12_corte_volta", 1, dx = 2.253f, escX = 1.005f, escY = 0.955f, rot = 3f, smear = 0.06f, ghost = 0.033f, hurt = HURT_PE.copy(x = -45f, h = 314f)),
     QuadroAnim("a_idle", 1, dx = 1f, escY = 0.96f, rot = 0.5f)), loop = false) }
@@ -13846,7 +13846,7 @@ val CLIP_BLOQUEAR_AGACHADO_ALEX by lazy { ClipAnim("bloquearAgachadoAlex", listO
     QuadroAnim("a_agachar", 1, dx = -4.81f, dy = 3.458f, escY = 0.945f, rot = -1.233f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.09f),
     QuadroAnim("a8_esquiva_recua_baixo", 1, dx = -4.952f, dy = 3.799f, escY = 0.945f, rot = -1.333f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.098f),
     QuadroAnim("a16_bloquear_agachado_volta", 1, dx = -5.38f, dy = 4.141f, escY = 0.943f, rot = -1.512f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.12f),
-    QuadroAnim("a_b_idle2_agachar33", 1, rot = -1.702f, escY = 0.941f, dy = 4.439f, hurt = HURT_GUARDA.copy(h = 308f), dx = -6f, escX = 1f, ghost = 0.15f))) }
+    QuadroAnim("a16_bloquear_agachado_volta", 1, rot = -1.702f, escY = 0.941f, dy = 4.439f, hurt = HURT_GUARDA.copy(h = 308f), dx = -6f, escX = 1f, ghost = 0.15f))) }
 // agacharAlex: agacha baixo e inclinado, ameaca o avanco
 val CLIP_AGACHAR_ALEX by lazy { ClipAnim("agacharAlex", listOf(
     QuadroAnim("a27_agachar_prep", 5, rot = 2.357f, escY = 0.97f, dy = 2.122f, hurt = HURT_AGACHADO),
@@ -13892,7 +13892,7 @@ val CLIP_CAIR_ALEX by lazy { ClipAnim("cairAlex", listOf(
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("a2_cair_girando_costas", 1, dx = -27.625f, dy = 1.166f, escY = 0.966f, rot = -9.848f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
-    QuadroAnim("a28_cair_volta", 1, dx = -29.5f, dy = 1.248f, escY = 0.985f, rot = -7.362f,
+    QuadroAnim("a3_cair_impacto_chao", 1, dx = -29.5f, dy = 1.248f, escY = 0.985f, rot = -7.362f,
         hurt = HURT_CAIDO.copy(h = 66f)),
     QuadroAnim("a5_cair_costas_arqueado", 1, dx = -29.63f, dy = 1.319f, escY = 0.986f, rot = -7.215f,
         hurt = HURT_CAIDO.copy(h = 66f)),
@@ -13902,27 +13902,27 @@ val CLIP_CAIR_ALEX by lazy { ClipAnim("cairAlex", listOf(
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("a5_cair_costas_arqueado", 1, dx = -30.67f, escY = 0.99f, dy = 1.413f, rot = -5.881f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("a_b_cair_levantar67", 1, dx = -31.293f, escY = 0.99f, dy = 1.429f, rot = -4.857f,
+    QuadroAnim("a8_cair_rolando_chao", 1, dx = -31.293f, escY = 0.99f, dy = 1.429f, rot = -4.857f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("a7_cair_costas_arqueado", 1, dx = -31.293f, escY = 0.99f, dy = 1.429f, rot = -4.857f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("a23_apanhar_aereo_volta", 1, dx = -31.5f, escY = 0.99f, dy = 1.424f, rot = -4.592f,
+    QuadroAnim("a3_cair_impacto_chao", 1, dx = -31.5f, escY = 0.99f, dy = 1.424f, rot = -4.592f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("a2_cair_girando_costas", 1, dx = -31.5f, escY = 0.99f, dy = 1.424f, rot = -4.592f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("a_b_cair_levantar33", 1, dx = -31.875f, escY = 0.99f, dy = 1.644f, rot = -3.453f,
+    QuadroAnim("a8_cair_rolando_chao", 1, dx = -31.875f, escY = 0.99f, dy = 1.644f, rot = -3.453f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("a3_cair_impacto_chao", 1, dx = -31.875f, escY = 0.99f, dy = 1.644f, rot = -3.453f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("a22_cair_volta", 1, dx = -32f, escY = 0.99f, dy = 1.68f, rot = -3.143f,
+    QuadroAnim("a8_cair_rolando_chao", 1, dx = -32f, escY = 0.99f, dy = 1.68f, rot = -3.143f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("a8_cair_rolando_chao", 1, dx = -32f, escY = 0.99f, dy = 1.68f, rot = -3.143f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("a21_cair_volta", 2, dx = -32f, escY = 0.99f, dy = 1.991f, rot = -2.301f,
+    QuadroAnim("a8_derrota_caido_lado", 2, dx = -32f, escY = 0.99f, dy = 1.991f, rot = -2.301f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("a15_cair_volta", 2, dx = -32f, escY = 0.99f, dy = 2.039f, rot = -2.068f,
+    QuadroAnim("a3_cair_impacto_chao", 2, dx = -32f, escY = 0.99f, dy = 2.039f, rot = -2.068f,
         hurt = HURT_CAIDO),
-    QuadroAnim("a18_cair_volta", 2, dx = -32f, escY = 0.99f, dy = 1.332f, rot = -2.44f,
+    QuadroAnim("a8_cair_rolando_chao", 2, dx = -32f, escY = 0.99f, dy = 1.332f, rot = -2.44f,
         hurt = HURT_CAIDO),
     QuadroAnim("a8_derrota_caido_lado", 2, dx = -32f, rot = -2.575f, escY = 0.99f, dy = 1.037f, hurt = HURT_CAIDO),
     QuadroAnim("a8_derrota_caido_lado", 2, dx = -32f, rot = -2.578f, escY = 0.99f, dy = 0.952f, hurt = HURT_CAIDO)), loop = false) }
@@ -13940,7 +13940,7 @@ val CLIP_LEVANTAR_ALEX by lazy { ClipAnim("levantarAlex", listOf(
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("a22_levantar_prep", 1, dy = 0.235f, escY = 0.916f, rot = 0.239f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("a_cair", 1, dy = 0.141f, escY = 0.919f, rot = 0.412f,
+    QuadroAnim("a7_levantar_apoio_mao", 1, dy = 0.141f, escY = 0.919f, rot = 0.412f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("a7_levantar_apoio_mao", 1, dy = 0.051f, escY = 0.922f, rot = 0.545f,
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
@@ -13950,7 +13950,7 @@ val CLIP_LEVANTAR_ALEX by lazy { ClipAnim("levantarAlex", listOf(
         hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("a3_levantar_apoio_joelho", 1, dy = -0.319f, escY = 0.932f, rot = 0.654f,
         hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
-    QuadroAnim("a_cair", 1, dy = -0.5f, escY = 0.935f, rot = 0.625f,
+    QuadroAnim("t_levantar_ajoelhado", 1, dy = -0.5f, escY = 0.935f, rot = 0.625f,
         hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("a2_levantar_giro_guarda", 1, dy = -0.719f, escY = 0.938f, rot = 0.583f,
         hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
@@ -14356,7 +14356,7 @@ val CLIP_IMPACTO_GUARDA_ALEX by lazy { ClipAnim("impactoGuardaAlex", listOf(
         escX = 1.024f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("a19_impacto_guarda_prep", 1, dx = -4.952f, dy = 3.7f, escY = 0.929f, rot = -4.188f, ghost = 0.155f,
         escX = 1.021f, hurt = HURT_GUARDA.copy(x = -50f)),
-    QuadroAnim("a_b_idle_defender67", 1, dx = -4.81f, dy = 3.442f, escY = 0.932f, rot = -3.974f, ghost = 0.14f,
+    QuadroAnim("a19_impacto_guarda_prep", 1, dx = -4.81f, dy = 3.442f, escY = 0.932f, rot = -3.974f, ghost = 0.14f,
         escX = 1.019f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("a30_apanhar_prep", 1, dx = -4.375f, dy = 3.171f, escY = 0.936f, rot = -3.46f, ghost = 0.119f,
         escX = 1.016f, hurt = HURT_GUARDA.copy(x = -46f)),
@@ -14374,7 +14374,7 @@ val CLIP_IMPACTO_GUARDA_ALEX by lazy { ClipAnim("impactoGuardaAlex", listOf(
         escX = 1.003f, ghost = 0.009f, hurt = HURT_GUARDA.copy(h = 312f)),
     QuadroAnim("a19_impacto_guarda_volta", 1, dx = -0.78f, dy = 3f, escY = 0.973f, rot = 1.372f,
         escX = 1.001f, ghost = 0.004f, hurt = HURT_GUARDA.copy(h = 312f)),
-    QuadroAnim("a_b_idle_defender33", 1, rot = 1.895f, escY = 0.98f, dy = 3.016f, escX = 1f, ghost = 0f, hurt = HURT_GUARDA.copy(h = 308f))), loop = false) }
+    QuadroAnim("a19_impacto_guarda_volta", 1, rot = 1.895f, escY = 0.98f, dy = 3.016f, escX = 1f, ghost = 0f, hurt = HURT_GUARDA.copy(h = 308f))), loop = false) }
 
 // 0.175.0 IMPACTO NA GUARDA BAIXA dele:
 // idem em pe, espelho do bloquear agachado
@@ -14399,9 +14399,9 @@ val CLIP_IMPACTO_GUARDA_AGACHADO_ALEX by lazy { ClipAnim("impactoGuardaAgachadoA
 // e segura o cair final; espelho do cair por
 // indice (ticks/hurt/dx iguais).
 val CLIP_DERROTA_ALEX by lazy { ClipAnim("derrotaAlex", listOf(
-    QuadroAnim("a30_cair_volta", 1, dx = -10f, dy = 0.952f, escY = 0.903f, rot = -8.578f, ghost = 0.18f,
+    QuadroAnim("a15_derrota_prep", 1, dx = -10f, dy = 0.952f, escY = 0.903f, rot = -8.578f, ghost = 0.18f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
-    QuadroAnim("a_b_apanhar_idle33", 1, dx = -12.5f, dy = 0.875f, escY = 0.899f, rot = -10.222f, ghost = 0.17f,
+    QuadroAnim("a24_derrota_prep", 1, dx = -12.5f, dy = 0.875f, escY = 0.899f, rot = -10.222f, ghost = 0.17f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
     QuadroAnim("a29_derrota_prep", 1, dx = -15f, dy = 0.811f, escY = 0.952f, rot = -11.83f, ghost = 0.15f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
@@ -14413,15 +14413,15 @@ val CLIP_DERROTA_ALEX by lazy { ClipAnim("derrotaAlex", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("a24_derrota_prep", 1, dx = -20f, dy = 0.747f, escY = 0.943f, rot = -14.111f, ghost = 0.13f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("a24_derrota_volta", 1, dx = -20.707f, dy = 0.784f, escY = 0.943f, rot = -14.082f, ghost = 0.122f,
+    QuadroAnim("a15_derrota_prep", 1, dx = -20.707f, dy = 0.784f, escY = 0.943f, rot = -14.082f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("a_b_cair_levantar33", 1, dx = -22.83f, dy = 0.84f, escY = 0.944f, rot = -14.227f, ghost = 0.1f,
+    QuadroAnim("a24_derrota_prep", 1, dx = -22.83f, dy = 0.84f, escY = 0.944f, rot = -14.227f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("a_cair", 1, dx = -23.293f, dy = 0.911f, escY = 0.945f, rot = -13.769f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("a21_derrota_volta", 1, dx = -24.683f, dy = 0.992f, escY = 0.951f, rot = -12.59f, ghost = 0.056f,
+    QuadroAnim("a15_derrota_prep", 1, dx = -24.683f, dy = 0.992f, escY = 0.951f, rot = -12.59f, ghost = 0.056f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("a15_derrota_volta", 1, dx = -27f, dy = 1.079f, escY = 0.96f, rot = -10.697f,
+    QuadroAnim("a24_derrota_prep", 1, dx = -27f, dy = 1.079f, escY = 0.96f, rot = -10.697f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("a7_derrota_joelhos_cabeca", 1, dx = -27.625f, dy = 1.166f, escY = 0.966f, rot = -9.848f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
@@ -14453,9 +14453,9 @@ val CLIP_DERROTA_ALEX by lazy { ClipAnim("derrotaAlex", listOf(
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("a3_derrota_sentado", 2, dx = -32f, escY = 0.984f, dy = 1.287f, rot = -2.454f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("a29_derrota_volta", 2, dx = -32f, escY = 0.984f, dy = 1.249f, rot = -2.382f,
+    QuadroAnim("a8_derrota_caido_lado", 2, dx = -32f, escY = 0.984f, dy = 1.249f, rot = -2.382f,
         hurt = HURT_CAIDO),
-    QuadroAnim("a27_derrota_volta", 2, dx = -32f, escY = 0.985f, dy = 1.013f, rot = -2.533f,
+    QuadroAnim("a8_derrota_caido_lado", 2, dx = -32f, escY = 0.985f, dy = 1.013f, rot = -2.533f,
         hurt = HURT_CAIDO),
     QuadroAnim("a8_derrota_caido_lado", 2, dx = -32f, rot = -2.577f, escY = 0.987f, dy = 0.957f, hurt = HURT_CAIDO),
     QuadroAnim("a8_derrota_caido_lado", 2, dx = -32f, rot = -2.578f, escY = 0.99f, dy = 0.952f, hurt = HURT_CAIDO)), loop = false) }
@@ -15021,8 +15021,8 @@ val CLIP_APANHAR_PIU by lazy { ClipAnim("apanharPiu", listOf(
     QuadroAnim("p3_apanhar_tronco", 1, dx = -6f, dy = -0.459f, escY = 0.984f, rot = -6.517f, ghost = 0.1f, hurt = HURT_PE.copy(x = -50f, w = 92f, h = 304f)),
     QuadroAnim("p5_apanhar_arqueado", 1, dx = -5.4f, dy = 0.081f, escY = 0.987f, rot = -4.301f, ghost = 0.04f, hurt = HURT_PE.copy(x = -50f, w = 92f, h = 304f)),
     QuadroAnim("p24_apanhar_volta", 1, dx = -5.2f, dy = 1.165f, escY = 0.987f, rot = -3.005f, ghost = 0.02f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
-    QuadroAnim("p_b_apanhar_idle67", 1, dx = -4.375f, dy = 1.973f, escY = 0.988f, rot = -3.009f, ghost = 0.005f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
-    QuadroAnim("p_b_apanhar_idle67", 1, dx = -4.1f, dy = 1.893f, escY = 0.987f, rot = -4.417f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
+    QuadroAnim("p24_apanhar_volta", 1, dx = -4.375f, dy = 1.973f, escY = 0.988f, rot = -3.009f, ghost = 0.005f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
+    QuadroAnim("p24_apanhar_volta", 1, dx = -4.1f, dy = 1.893f, escY = 0.987f, rot = -4.417f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("p13_apanhar_volta", 1, dx = -2.9f, dy = 0.986f, escY = 0.988f, rot = -5.351f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("p18_apanhar_volta", 1, dx = -1.8f, dy = -0.062f, escY = 0.991f, rot = -5.017f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("p30_apanhar_volta", 1, dx = -1f, dy = -0.458f, escY = 0.996f, rot = -3.307f, hurt = HURT_PE.copy(x = -47f))), loop = false) }
@@ -15082,7 +15082,7 @@ val CLIP_TONTO_PIU by lazy { ClipAnim("tontoPiu", listOf(
     QuadroAnim("p27_tonto_volta", 1, dx = -4.5f, dy = 1.027f, escY = 0.977f, rot = -5.836f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
     QuadroAnim("p_apanhar", 1, dx = -4.734f, dy = -0.222f, escX = 1.0031f, escY = 0.974f, rot = -7.261f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
     QuadroAnim("p_apanhar", 1, dx = -5.25f, dy = -1.018f, escX = 1.01f, escY = 0.97f, rot = -6.44f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
-    QuadroAnim("p_b_apanhar_idle67", 1, dx = -5.766f, dy = -0.924f, escX = 1.0169f, escY = 0.967f, rot = -3.915f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)))) }
+    QuadroAnim("p_apanhar", 1, dx = -5.766f, dy = -0.924f, escX = 1.0169f, escY = 0.967f, rot = -3.915f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)))) }
 // bloquearPiu: guarda quicando no beat, recuando preguicoso
 val CLIP_BLOQUEAR_PIU by lazy { ClipAnim("bloquearPiu", listOf(
     QuadroAnim("p13_defender_volta", 1, dx = -6f, dy = -0.79f, escY = 0.966f, rot = -6.977f, ghost = 0.15f, hurt = HURT_GUARDA.copy(x = -50f)),
@@ -15110,7 +15110,7 @@ val CLIP_BLOQUEAR_AGACHADO_PIU by lazy { ClipAnim("bloquearAgachadoPiu", listOf(
     QuadroAnim("p_agachar", 1, dx = -4.23f, dy = 0.784f, escY = 0.98f, rot = -5.909f, ghost = 0.07f, hurt = HURT_GUARDA.copy(x = -46f), escX = 1f),
     QuadroAnim("p20_bloquear_agachado_volta", 1, dx = -4.375f, dy = 2.611f, escY = 0.98f, rot = -5.055f, hurt = HURT_GUARDA, escX = 1f, ghost = 0.075f),
     QuadroAnim("p23_bloquear_agachado_volta", 1, dx = -4.81f, dy = 3.48f, escY = 0.976f, rot = -3.382f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.09f),
-    QuadroAnim("p_b_especial_prep_especial67", 1, dx = -4.952f, dy = 2.622f, escY = 0.973f, rot = -2.649f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.098f),
+    QuadroAnim("p23_bloquear_agachado_volta", 1, dx = -4.952f, dy = 2.622f, escY = 0.973f, rot = -2.649f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.098f),
     QuadroAnim("p16_bloquear_agachado_volta", 1, dx = -5.38f, dy = 1.157f, escY = 0.969f, rot = -4.153f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.12f),
     QuadroAnim("p4_dash_tras_passo", 1, dy = 0.869f, escY = 0.966f, rot = -6.473f, hurt = HURT_GUARDA.copy(h = 308f), dx = -6f, escX = 1f, ghost = 0.15f))) }
 // agacharPiu: agacha elastico e assenta quicando
@@ -15142,7 +15142,7 @@ val CLIP_CAIR_PIU by lazy { ClipAnim("cairPiu", listOf(
     QuadroAnim("p21_cair_prep", 1, dx = -20.707f, dy = -0.32f, escY = 0.955f, rot = -14.022f, ghost = 0.122f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("p22_cair_prep", 1, dx = -22.83f, dy = -0.185f, escY = 0.954f, rot = -12.101f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("p30_cair_prep", 1, dx = -23.293f, dy = 0.426f, escY = 0.955f, rot = -9.774f, ghost = 0.089f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("p22_cair_volta", 1, dx = -24.683f, dy = 1.142f, escY = 0.96f, rot = -8.042f, ghost = 0.056f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
+    QuadroAnim("p8_cair_rolando_lado", 1, dx = -24.683f, dy = 1.142f, escY = 0.96f, rot = -8.042f, ghost = 0.056f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("p7_cair_costas_arqueado", 1, dx = -27f, dy = 1.53f, escY = 0.968f, rot = -7.231f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("p2_cair_girando", 1, dx = -27.625f, dy = 1.354f, escY = 0.973f, rot = -8.438f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("p25_cair_meio", 1, dx = -29.5f, dy = 0.72f, escY = 0.992f, rot = -7.724f, hurt = HURT_CAIDO.copy(h = 66f)),
@@ -15152,15 +15152,15 @@ val CLIP_CAIR_PIU by lazy { ClipAnim("cairPiu", listOf(
     QuadroAnim("p5_cair_costas_arqueado", 1, dx = -30.67f, dy = -0.119f, escY = 0.999f, rot = -3.349f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("p_cair", 1, dx = -31.293f, dy = 0.535f, escY = 1f, rot = -0.619f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("p7_cair_costas_arqueado", 1, dx = -31.293f, dy = 0.535f, escY = 1f, rot = -0.619f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("p21_cair_volta", 1, dx = -31.5f, dy = 1.228f, escY = 1.001f, rot = -0.08f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("p8_cair_rolando_lado", 1, dx = -31.5f, dy = 1.228f, escY = 1.001f, rot = -0.08f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("p2_cair_girando", 1, dx = -31.5f, dy = 1.228f, escY = 1.001f, rot = -0.08f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("p_cair", 1, dx = -31.875f, dy = 1.788f, escY = 1.003f, rot = -0.283f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("p8_cair_rolando_lado", 1, dx = -31.875f, dy = 1.788f, escY = 1.003f, rot = -0.283f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("p19_cair_volta", 1, dx = -32f, dy = 1.613f, escY = 1.003f, rot = -2.148f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("p3_derrota_deitado_lado", 1, dx = -32f, dy = 1.613f, escY = 1.003f, rot = -2.148f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("p3_cair_rolando_ombro", 1, dx = -32f, dy = 1.613f, escY = 1.003f, rot = -2.148f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("p28_cair_volta", 2, dx = -32f, dy = 1.315f, escY = 1.003f, rot = -3.039f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("p15_cair_volta", 2, dx = -32f, dy = 0.762f, escY = 1.003f, rot = -3.105f, hurt = HURT_CAIDO),
-    QuadroAnim("p27_cair_volta", 2, dx = -32f, dy = -0.134f, escY = 1.002f, rot = -2.239f, hurt = HURT_CAIDO),
+    QuadroAnim("p3_derrota_deitado_lado", 2, dx = -32f, dy = 1.315f, escY = 1.003f, rot = -3.039f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("p3_derrota_deitado_lado", 2, dx = -32f, dy = 0.762f, escY = 1.003f, rot = -3.105f, hurt = HURT_CAIDO),
+    QuadroAnim("p3_derrota_deitado_lado", 2, dx = -32f, dy = -0.134f, escY = 1.002f, rot = -2.239f, hurt = HURT_CAIDO),
     QuadroAnim("p3_derrota_deitado_lado", 2, dx = -32f, dy = -0.044f, escY = 1.001f, rot = -0.447f, hurt = HURT_CAIDO),
     QuadroAnim("p3_derrota_deitado_lado", 2, dx = -32f, dy = 0.644f, escY = 1f, rot = 0.884f, hurt = HURT_CAIDO)), loop = false) }
 // levantarPiu: levanta preguicoso, com esforco e tropeco no fim
@@ -15171,7 +15171,7 @@ val CLIP_LEVANTAR_PIU by lazy { ClipAnim("levantarPiu", listOf(
     QuadroAnim("p13_levantar_prep", 1, dy = 1.299f, escY = 0.934f, rot = -2.435f, hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("p_cair", 1, dy = 0.096f, escY = 0.937f, rot = -4.286f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("p22_levantar_prep", 1, dy = -1.422f, escY = 0.939f, rot = -4.657f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
-    QuadroAnim("p_cair", 1, dy = -2.261f, escY = 0.941f, rot = -3.028f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
+    QuadroAnim("p7_levantar_apoio_mao", 1, dy = -2.261f, escY = 0.941f, rot = -3.028f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("p20_levantar_prep", 1, dy = -1.941f, escY = 0.942f, rot = -0.417f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("p8_levantar_joelho_guarda", 1, dy = -0.86f, escY = 0.942f, rot = 1.378f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
     QuadroAnim("p5_levantar_mao_chao", 1, dy = 0.009f, escY = 0.944f, rot = 1.142f, hurt = CaixaAnim(-56f, 3f, 110f, 96f)),
@@ -15568,7 +15568,7 @@ val CLIP_ANDAR_TRAS_PIU by lazy { ClipAnim("andarTrasPiu", listOf(
 // 13 poses distintas derivadas declaradas.
 val CLIP_IMPACTO_GUARDA_PIU by lazy { ClipAnim("impactoGuardaPiu", listOf(
     QuadroAnim("p30_apanhar_prep", 1, dx = -6f, dy = 0.51f, escY = 0.934f, rot = -9.707f, ghost = 0.22f, escX = 1.026f, hurt = HURT_GUARDA.copy(x = -50f)),
-    QuadroAnim("p_b_idle_defender67", 1, dx = -5.38f, dy = 0.242f, escY = 0.939f, rot = -7.306f, ghost = 0.183f, escX = 1.024f, hurt = HURT_GUARDA.copy(x = -50f)),
+    QuadroAnim("p30_apanhar_prep", 1, dx = -5.38f, dy = 0.242f, escY = 0.939f, rot = -7.306f, ghost = 0.183f, escX = 1.024f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("p19_impacto_guarda_prep", 1, dx = -4.952f, dy = 1.434f, escY = 0.946f, rot = -4.978f, ghost = 0.155f, escX = 1.021f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("p21_impacto_guarda_prep", 1, dx = -4.81f, dy = 2.65f, escY = 0.951f, rot = -4.765f, ghost = 0.14f, escX = 1.019f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("p28_apanhar_prep", 1, dx = -4.375f, dy = 2.429f, escY = 0.958f, rot = -6.128f, ghost = 0.119f, escX = 1.016f, hurt = HURT_GUARDA.copy(x = -46f)),
@@ -15577,7 +15577,7 @@ val CLIP_IMPACTO_GUARDA_PIU by lazy { ClipAnim("impactoGuardaPiu", listOf(
     QuadroAnim("p28_apanhar_volta", 1, dx = -3.215f, dy = -0.188f, escY = 0.972f, rot = -3.761f, ghost = 0.036f, escX = 1.01f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("p6_impacto_guarda_recuo_bracos_altos", 1, dx = -3.08f, dy = 1.211f, escY = 0.973f, rot = -2.079f, escX = 1.007f, ghost = 0.02f, hurt = HURT_GUARDA),
     QuadroAnim("p8_impacto_guarda_recuo", 1, dx = -2.47f, dy = 2.13f, escY = 0.976f, rot = -2.244f, escX = 1.005f, ghost = 0.014f, hurt = HURT_GUARDA.copy(h = 312f)),
-    QuadroAnim("p_b_idle_defender67", 1, dx = -1.67f, dy = 1.451f, escY = 0.982f, rot = -3.571f, escX = 1.003f, ghost = 0.009f, hurt = HURT_GUARDA.copy(h = 312f)),
+    QuadroAnim("p8_impacto_guarda_recuo", 1, dx = -1.67f, dy = 1.451f, escY = 0.982f, rot = -3.571f, escX = 1.003f, ghost = 0.009f, hurt = HURT_GUARDA.copy(h = 312f)),
     QuadroAnim("p19_impacto_guarda_volta", 1, dx = -0.78f, dy = -0.188f, escY = 0.989f, rot = -3.877f, escX = 1.001f, ghost = 0.004f, hurt = HURT_GUARDA.copy(h = 312f)),
     QuadroAnim("p21_impacto_guarda_volta", 1, dy = -1.087f, escY = 0.996f, rot = -2.114f, escX = 1f, ghost = 0f, hurt = HURT_GUARDA.copy(h = 308f))), loop = false) }
 
@@ -15589,12 +15589,12 @@ val CLIP_IMPACTO_GUARDA_AGACHADO_PIU by lazy { ClipAnim("impactoGuardaAgachadoPi
     QuadroAnim("p21_impacto_guarda_agachado_prep", 1, dx = -5.38f, dy = 2.333f, escY = 0.94f, rot = -6.623f, ghost = 0.183f, escX = 1.024f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("p19_impacto_guarda_agachado_prep", 1, dx = -4.952f, dy = 3.676f, escY = 0.947f, rot = -4.863f, ghost = 0.155f, escX = 1.021f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("p23_impacto_guarda_agachado_prep", 1, dx = -4.81f, dy = 4.414f, escY = 0.953f, rot = -5.343f, ghost = 0.14f, escX = 1.019f, hurt = HURT_GUARDA.copy(x = -46f)),
-    QuadroAnim("p_b_idle2_agachar33", 1, dx = -4.375f, dy = 3.427f, escY = 0.96f, rot = -6.768f, ghost = 0.119f, escX = 1.016f, hurt = HURT_GUARDA.copy(x = -46f)),
+    QuadroAnim("p23_impacto_guarda_agachado_prep", 1, dx = -4.375f, dy = 3.427f, escY = 0.96f, rot = -6.768f, ghost = 0.119f, escX = 1.016f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("p6_impacto_guarda_agachado_cabeca", 1, dx = -4.23f, dy = 1.483f, escY = 0.963f, rot = -7.378f, ghost = 0.108f, escX = 1.014f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("p25_impacto_guarda_agachado_meio", 1, dx = -3.62f, dy = 0.398f, escY = 0.968f, rot = -5.648f, ghost = 0.072f, escX = 1.012f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("p4_impacto_guarda_agachado_recua", 1, dx = -3.215f, dy = 1.05f, escY = 0.97f, rot = -3.18f, ghost = 0.036f, escX = 1.01f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("p23_impacto_guarda_agachado_volta", 1, dx = -3.08f, dy = 2.426f, escY = 0.971f, rot = -2.19f, escX = 1.007f, ghost = 0.02f, hurt = HURT_GUARDA),
-    QuadroAnim("p_b_idle2_agachar67", 1, dx = -2.47f, dy = 2.721f, escY = 0.975f, rot = -2.926f, escX = 1.005f, ghost = 0.014f, hurt = HURT_GUARDA.copy(h = 312f)),
+    QuadroAnim("p23_impacto_guarda_agachado_volta", 1, dx = -2.47f, dy = 2.721f, escY = 0.975f, rot = -2.926f, escX = 1.005f, ghost = 0.014f, hurt = HURT_GUARDA.copy(h = 312f)),
     QuadroAnim("p_agachar", 1, dx = -1.67f, dy = 1.32f, escY = 0.981f, rot = -4.078f, escX = 1.003f, ghost = 0.009f, hurt = HURT_GUARDA.copy(h = 312f)),
     QuadroAnim("p19_impacto_guarda_agachado_volta", 1, dx = -0.78f, dy = -0.533f, escY = 0.988f, rot = -3.656f, escX = 1.001f, ghost = 0.004f, hurt = HURT_GUARDA.copy(h = 312f)),
     QuadroAnim("p21_impacto_guarda_agachado_volta", 1, dy = -1.087f, escY = 0.996f, rot = -1.406f, escX = 1f, ghost = 0f, hurt = HURT_GUARDA.copy(h = 308f))), loop = false) }
@@ -15605,16 +15605,16 @@ val CLIP_IMPACTO_GUARDA_AGACHADO_PIU by lazy { ClipAnim("impactoGuardaAgachadoPi
 // indice (ticks/hurt/dx iguais).
 val CLIP_DERROTA_PIU by lazy { ClipAnim("derrotaPiu", listOf(
     QuadroAnim("p_apanhar", 1, dx = -10f, dy = -0.241f, escY = 0.968f, rot = -7.609f, ghost = 0.18f, hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
-    QuadroAnim("p_b_apanhar_idle33", 1, dx = -12.5f, dy = 0.319f, escY = 0.966f, rot = -7.096f, ghost = 0.17f, hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
+    QuadroAnim("p27_derrota_prep", 1, dx = -12.5f, dy = 0.319f, escY = 0.966f, rot = -7.096f, ghost = 0.17f, hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
     QuadroAnim("p27_derrota_prep", 1, dx = -15f, dy = 1.049f, escY = 0.963f, rot = -7.759f, ghost = 0.15f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("p21_derrota_prep", 1, dx = -15.625f, dy = 1.507f, escY = 0.963f, rot = -8.776f, ghost = 0.147f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("p15_derrota_prep", 1, dx = -17.5f, dy = 1.414f, escY = 0.961f, rot = -11.633f, ghost = 0.14f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("p23_derrota_prep", 1, dx = -18.125f, dy = 0.828f, escY = 0.96f, rot = -13.66f, ghost = 0.138f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("p_b_cair_levantar33", 1, dx = -20f, dy = 0.104f, escY = 0.956f, rot = -15.082f, ghost = 0.13f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("p_b_cair_levantar33", 1, dx = -20.707f, dy = -0.32f, escY = 0.955f, rot = -14.022f, ghost = 0.122f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("p_b_cair_levantar33", 1, dx = -22.83f, dy = -0.185f, escY = 0.954f, rot = -12.101f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
+    QuadroAnim("p21_derrota_prep", 1, dx = -20f, dy = 0.104f, escY = 0.956f, rot = -15.082f, ghost = 0.13f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
+    QuadroAnim("p15_derrota_prep", 1, dx = -20.707f, dy = -0.32f, escY = 0.955f, rot = -14.022f, ghost = 0.122f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
+    QuadroAnim("p23_derrota_prep", 1, dx = -22.83f, dy = -0.185f, escY = 0.954f, rot = -12.101f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("p29_derrota_prep", 1, dx = -23.293f, dy = 0.426f, escY = 0.955f, rot = -9.774f, ghost = 0.089f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("p21_derrota_volta", 1, dx = -24.683f, dy = 1.142f, escY = 0.96f, rot = -8.042f, ghost = 0.056f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
+    QuadroAnim("p27_derrota_prep", 1, dx = -24.683f, dy = 1.142f, escY = 0.96f, rot = -8.042f, ghost = 0.056f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("p8_derrota_caido_lado", 1, dx = -27f, dy = 1.53f, escY = 0.968f, rot = -7.231f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("p5_derrota_joelhos", 1, dx = -27.625f, dy = 1.354f, escY = 0.973f, rot = -8.438f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("p_cair", 1, dx = -29.5f, dy = 0.728f, escY = 0.995f, rot = -7.194f, hurt = HURT_CAIDO.copy(h = 66f)),
@@ -15631,8 +15631,8 @@ val CLIP_DERROTA_PIU by lazy { ClipAnim("derrotaPiu", listOf(
     QuadroAnim("p_cair", 1, dx = -32f, dy = 1.032f, escY = 0.999f, rot = -0.655f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("p7_derrota_joelhos_cabeca", 1, dx = -32f, dy = 1.032f, escY = 0.999f, rot = -0.655f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("p3_derrota_deitado_lado", 2, dx = -32f, dy = 0.828f, escY = 0.997f, rot = -0.866f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("p23_derrota_volta", 2, dx = -32f, dy = 0.606f, escY = 0.997f, rot = -0.65f, hurt = HURT_CAIDO),
-    QuadroAnim("p27_derrota_volta", 2, dx = -32f, dy = 0.38f, escY = 0.997f, rot = -0.125f, hurt = HURT_CAIDO),
+    QuadroAnim("p8_derrota_caido_lado", 2, dx = -32f, dy = 0.606f, escY = 0.997f, rot = -0.65f, hurt = HURT_CAIDO),
+    QuadroAnim("p3_derrota_deitado_lado", 2, dx = -32f, dy = 0.38f, escY = 0.997f, rot = -0.125f, hurt = HURT_CAIDO),
     QuadroAnim("p3_derrota_deitado_lado", 2, dx = -32f, dy = 0.482f, escY = 0.998f, rot = 0.536f, hurt = HURT_CAIDO),
     QuadroAnim("p3_derrota_deitado_lado", 2, dx = -32f, dy = 0.644f, escY = 1f, rot = 0.884f, hurt = HURT_CAIDO)), loop = false) }
 
@@ -16221,7 +16221,7 @@ val CLIP_TONTO_MUSHI by lazy { ClipAnim("tontoMushi", listOf(
     QuadroAnim("t_agarrao_fechando", 1, dx = -0.688f, dy = -0.897f, escY = 1.005f, rot = 1.835f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("mu17_super_prep", 1, dx = 0.056f, dy = -1.226f, escY = 1.006f, rot = 2.523f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("mu19_tonto_prep", 1, dx = 0.944f, dy = -1.582f, escY = 1.007f, rot = 3.194f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("m2_b_apanhar_idle33", 1, dx = 1.688f, dy = -1.878f, escY = 1.007f, rot = 3.652f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("mu19_tonto_prep", 1, dx = 1.688f, dy = -1.878f, escY = 1.007f, rot = 3.652f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("mu19_tonto_volta", 1, dx = 2f, dy = -2.029f, escY = 1.008f, rot = 3.707f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("mu8_tonto_cambaleia", 1, dx = 1.844f, dy = -1.936f, escY = 1.008f, rot = 3.292f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("mu7_tonto_balanco", 1, dx = 1.5f, dy = -1.656f, escY = 1.007f, rot = 2.6f, hurt = HURT_PE.copy(h=316f)),
@@ -16230,7 +16230,7 @@ val CLIP_TONTO_MUSHI by lazy { ClipAnim("tontoMushi", listOf(
     QuadroAnim("mu5_tonto_cabeca_torta", 1, dx = 0.584f, dy = -0.939f, escY = 1.003f, rot = 0.545f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("m2_apanhar", 1, dx = -0.408f, dy = -0.433f, escY = 0.997f, rot = -0.409f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("m2_apanhar", 1, dx = -1.592f, dy = 0.174f, escY = 0.989f, rot = -1.414f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("m2_b_apanhar_idle33", 1, dx = -2.584f, dy = 0.715f, escY = 0.982f, rot = -2.255f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("m2_apanhar", 1, dx = -2.584f, dy = 0.715f, escY = 0.982f, rot = -2.255f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("mu3_tonto_passos_lentos", 1, dx = -3f, dy = 1.021f, escY = 0.98f, rot = -2.717f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
     QuadroAnim("m2_apanhar", 1, dx = -3.469f, dy = 1.155f, escX = 1.0031f, escY = 0.977f, rot = -3.177f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
     QuadroAnim("m2_apanhar", 1, dx = -4.5f, dy = 1.29f, escX = 1.01f, escY = 0.971f, rot = -3.897f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
@@ -16262,7 +16262,7 @@ val CLIP_BLOQUEAR_MUSHI by lazy { ClipAnim("bloquearMushi", listOf(
 // bloquearAgachadoMushi: guarda baixa pesada, joelhos firmes de judoca
 val CLIP_BLOQUEAR_AGACHADO_MUSHI by lazy { ClipAnim("bloquearAgachadoMushi", listOf(
     QuadroAnim("mu23_bloquear_agachado_prep", 1, dx = -6f, dy = 3.199f, escY = 0.964f, rot = -3.915f, ghost = 0.15f, hurt = HURT_GUARDA.copy(x = -50f)),
-    QuadroAnim("m2_b_idle2_agachar33", 1, dx = -5.38f, dy = 3.203f, escY = 0.964f, rot = -3.364f, ghost = 0.12f, hurt = HURT_GUARDA.copy(x = -50f)),
+    QuadroAnim("mu23_bloquear_agachado_prep", 1, dx = -5.38f, dy = 3.203f, escY = 0.964f, rot = -3.364f, ghost = 0.12f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("mu14_soco_baixo_prep", 1, dx = -4.952f, dy = 3.235f, escY = 0.965f, rot = -3.082f, ghost = 0.098f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("mu20_bloquear_agachado_prep", 1, dx = -4.81f, dy = 3.257f, escY = 0.963f, rot = -3.166f, ghost = 0.09f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("mu4_bloquear_agachado_baixo", 1, dx = -4.375f, dy = 3.234f, escY = 0.964f, rot = -3.209f, ghost = 0.075f, hurt = HURT_GUARDA.copy(x = -46f)),
@@ -16273,7 +16273,7 @@ val CLIP_BLOQUEAR_AGACHADO_MUSHI by lazy { ClipAnim("bloquearAgachadoMushi", lis
     QuadroAnim("mu6_bloquear_agachado_baixo", 1, dx = -4.81f, dy = 3.257f, escY = 0.963f, rot = -3.166f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.09f),
     QuadroAnim("mu20_bloquear_agachado_volta", 1, dx = -4.952f, dy = 3.235f, escY = 0.965f, rot = -3.082f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.098f),
     QuadroAnim("mu14_soco_baixo_volta", 1, dx = -5.38f, dy = 3.203f, escY = 0.964f, rot = -3.364f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.12f),
-    QuadroAnim("m2_b_idle2_agachar33", 1, dy = 3.199f, escY = 0.964f, rot = -3.915f, hurt = HURT_GUARDA.copy(h = 308f), dx = -6f, escX = 1f, ghost = 0.15f))) }
+    QuadroAnim("mu14_soco_baixo_volta", 1, dy = 3.199f, escY = 0.964f, rot = -3.915f, hurt = HURT_GUARDA.copy(h = 308f), dx = -6f, escX = 1f, ghost = 0.15f))) }
 // agacharMushi: agacha fundo e firme, base larga de judo sem quicar
 val CLIP_AGACHAR_MUSHI by lazy { ClipAnim("agacharMushi", listOf(
     QuadroAnim("mu27_agachar_prep", 5, dy = 1.102f, escY = 0.993f, rot = -0.929f, hurt = HURT_AGACHADO),
@@ -16294,34 +16294,34 @@ val CLIP_AGACHAR_MUSHI by lazy { ClipAnim("agacharMushi", listOf(
 // cairMushi: queda pesada controlada: bate no chao e assenta, sem quicar de volta
 val CLIP_CAIR_MUSHI by lazy { ClipAnim("cairMushi", listOf(
     QuadroAnim("m2_apanhar", 1, dx = -10f, dy = 1.131f, escY = 0.963f, rot = -4.166f, ghost = 0.18f, hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
-    QuadroAnim("m2_b_cair_levantar33", 1, dx = -12.5f, dy = 1.073f, escY = 0.959f, rot = -5.734f, ghost = 0.17f, hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
+    QuadroAnim("mu21_cair_prep", 1, dx = -12.5f, dy = 1.073f, escY = 0.959f, rot = -5.734f, ghost = 0.17f, hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
     QuadroAnim("mu21_cair_prep", 1, dx = -15f, dy = 1.018f, escY = 0.956f, rot = -7.337f, ghost = 0.15f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("mu15_cair_prep", 1, dx = -15.625f, dy = 0.971f, escY = 0.955f, rot = -7.797f, ghost = 0.147f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("mu13_cair_prep", 1, dx = -17.5f, dy = 0.936f, escY = 0.953f, rot = -8.909f, ghost = 0.14f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("m2_b_cair_levantar33", 1, dx = -18.125f, dy = 0.914f, escY = 0.952f, rot = -9.34f, ghost = 0.138f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
+    QuadroAnim("mu15_cair_prep", 1, dx = -18.125f, dy = 0.914f, escY = 0.952f, rot = -9.34f, ghost = 0.138f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("mu22_cair_prep", 1, dx = -20f, dy = 0.907f, escY = 0.948f, rot = -10.312f, ghost = 0.13f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("mu12_contra_prep", 1, dx = -20.707f, dy = 0.916f, escY = 0.948f, rot = -10.477f, ghost = 0.122f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("m2_cair", 1, dx = -22.83f, dy = 0.94f, escY = 0.948f, rot = -10.744f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("m2_b_cair_levantar67", 1, dx = -23.293f, dy = 0.977f, escY = 0.949f, rot = -10.402f, ghost = 0.089f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
+    QuadroAnim("mu3_cair_rolando_costas", 1, dx = -23.293f, dy = 0.977f, escY = 0.949f, rot = -10.402f, ghost = 0.089f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("mu27_cair_prep", 1, dx = -24.683f, dy = 1.026f, escY = 0.955f, rot = -9.342f, ghost = 0.056f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("mu7_cair_costas", 1, dx = -27f, dy = 1.081f, escY = 0.963f, rot = -7.572f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("mu2_cair_girando", 1, dx = -27.625f, dy = 1.14f, escY = 0.969f, rot = -6.686f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("mu25_cair_meio", 1, dx = -29.5f, dy = 1.198f, escY = 0.987f, rot = -4.284f, hurt = HURT_CAIDO.copy(h = 66f)),
     QuadroAnim("mu5_cair_costas_ar", 1, dx = -29.63f, dy = 1.25f, escY = 0.987f, rot = -3.966f, hurt = HURT_CAIDO.copy(h = 66f)),
-    QuadroAnim("mu27_cair_volta", 1, dx = -30.02f, dy = 1.294f, escY = 0.988f, rot = -3.335f, hurt = HURT_CAIDO.copy(h = 66f)),
+    QuadroAnim("mu8_cair_rolando", 1, dx = -30.02f, dy = 1.294f, escY = 0.988f, rot = -3.335f, hurt = HURT_CAIDO.copy(h = 66f)),
     QuadroAnim("mu3_cair_rolando_costas", 1, dx = -30.67f, dy = 1.326f, escY = 0.99f, rot = -2.404f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("mu7_cair_costas", 1, dx = -30.67f, dy = 1.326f, escY = 0.99f, rot = -2.404f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("mu8_cair_rolando", 1, dx = -31.293f, dy = 1.344f, escY = 0.99f, rot = -1.342f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("mu5_cair_costas_ar", 1, dx = -31.293f, dy = 1.344f, escY = 0.99f, rot = -1.342f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("m2_b_cair_levantar67", 1, dx = -31.5f, dy = 1.346f, escY = 0.99f, rot = -1.009f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("mu3_cair_rolando_costas", 1, dx = -31.5f, dy = 1.346f, escY = 0.99f, rot = -1.009f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("mu2_cair_girando", 1, dx = -31.5f, dy = 1.346f, escY = 0.99f, rot = -1.009f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("mu3_entrada_ajusta_gola", 1, dx = -31.875f, dy = 1.505f, escY = 0.99f, rot = 0.062f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("mu8_cair_rolando", 1, dx = -31.875f, dy = 1.505f, escY = 0.99f, rot = 0.062f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("mu22_cair_volta", 1, dx = -32f, dy = 1.535f, escY = 0.99f, rot = 0.337f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("mu8_derrota_deitado", 1, dx = -32f, dy = 1.535f, escY = 0.99f, rot = 0.337f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("mu3_cair_rolando_costas", 1, dx = -32f, dy = 1.535f, escY = 0.99f, rot = 0.337f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("m2_b_cair_levantar33", 2, dx = -32f, dy = 1.756f, escY = 0.991f, rot = 1.047f, hurt = HURT_CAIDO.copy(h = 58f)),
+    QuadroAnim("mu8_derrota_deitado", 2, dx = -32f, dy = 1.756f, escY = 0.991f, rot = 1.047f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("mu12_queda_volta", 2, dx = -32f, dy = 1.793f, escY = 0.992f, rot = 1.175f, hurt = HURT_CAIDO),
-    QuadroAnim("mu15_cair_volta", 2, dx = -32f, dy = 1.301f, escY = 0.992f, rot = 0.739f, hurt = HURT_CAIDO),
+    QuadroAnim("mu8_derrota_deitado", 2, dx = -32f, dy = 1.301f, escY = 0.992f, rot = 0.739f, hurt = HURT_CAIDO),
     QuadroAnim("mu8_derrota_deitado", 2, dx = -32f, dy = 1.096f, escY = 0.993f, rot = 0.511f, hurt = HURT_CAIDO),
     QuadroAnim("mu8_derrota_deitado", 2, dx = -32f, dy = 1.039f, escY = 0.993f, rot = 0.411f, hurt = HURT_CAIDO)), loop = false) }
 // levantarMushi: levanta firme falando, mao no chao e guarda de volta sem pressa
@@ -16340,8 +16340,8 @@ val CLIP_LEVANTAR_MUSHI by lazy { ClipAnim("levantarMushi", listOf(
     QuadroAnim("mu8_levantar_giro", 1, dy = -0.187f, escY = 0.946f, rot = -2.206f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("mu20_levantar_volta", 1, dy = -0.368f, escY = 0.95f, rot = -2.311f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
     QuadroAnim("mu2_levantar_apoio", 1, dy = -0.58f, escY = 0.953f, rot = -2.379f, hurt = CaixaAnim(-54f, 4f, 104f, 118f)),
-    QuadroAnim("m2_b_cair_levantar67", 1, dy = -0.81f, escY = 0.957f, rot = -2.376f, hurt = CaixaAnim(-52f, 5f, 100f, 140f)),
-    QuadroAnim("m2_b_cair_levantar33", 1, dy = -0.781f, escY = 0.962f, rot = -2.107f, hurt = CaixaAnim(-52f, 5f, 100f, 140f)),
+    QuadroAnim("mu7_levantar_apoio", 1, dy = -0.81f, escY = 0.957f, rot = -2.376f, hurt = CaixaAnim(-52f, 5f, 100f, 140f)),
+    QuadroAnim("mu5_levantar_apoio_mao", 1, dy = -0.781f, escY = 0.962f, rot = -2.107f, hurt = CaixaAnim(-52f, 5f, 100f, 140f)),
     QuadroAnim("mu4_bloquear_bracos_cruzados", 1, dy = -0.746f, escY = 0.968f, rot = -1.751f, hurt = CaixaAnim(-50f, 4f, 100f, 172f)),
     QuadroAnim("m2_pular2", 1, dy = -0.301f, escY = 0.98f, rot = -1.056f, hurt = CaixaAnim(-50f, 4f, 100f, 172f)),
     QuadroAnim("mu15_levantar_volta", 1, dy = 0.178f, escY = 0.988f, rot = -0.588f, hurt = HURT_AGACHADO),
@@ -16740,7 +16740,7 @@ val CLIP_IMPACTO_GUARDA_MUSHI by lazy { ClipAnim("impactoGuardaMushi", listOf(
     QuadroAnim("mu21_impacto_guarda_volta", 1, dx = -2.47f, dy = 2.016f, escY = 0.969f, rot = -2.625f, escX = 1.005f, ghost = 0.014f, hurt = HURT_GUARDA.copy(h = 312f)),
     QuadroAnim("mu8_impacto_guarda_recua", 1, dx = -1.67f, dy = 1.833f, escY = 0.978f, rot = -1.759f, escX = 1.003f, ghost = 0.009f, hurt = HURT_GUARDA.copy(h = 312f)),
     QuadroAnim("mu12_contra_volta", 1, dx = -0.78f, dy = 1.709f, escY = 0.987f, rot = -0.859f, escX = 1.001f, ghost = 0.004f, hurt = HURT_GUARDA.copy(h = 312f)),
-    QuadroAnim("m2_b_idle_defender33", 1, dy = 1.665f, escY = 0.994f, rot = -0.152f, escX = 1f, ghost = 0f, hurt = HURT_GUARDA.copy(h = 308f))), loop = false) }
+    QuadroAnim("mu12_contra_volta", 1, dy = 1.665f, escY = 0.994f, rot = -0.152f, escX = 1f, ghost = 0f, hurt = HURT_GUARDA.copy(h = 308f))), loop = false) }
 
 // 0.177.0 IMPACTO NA GUARDA BAIXA dele:
 // idem em pe, espelho do bloquear agachado
@@ -16749,7 +16749,7 @@ val CLIP_IMPACTO_GUARDA_AGACHADO_MUSHI by lazy { ClipAnim("impactoGuardaAgachado
     QuadroAnim("mu23_impacto_guarda_agachado_prep", 1, dx = -6f, dy = 4.149f, escY = 0.932f, rot = -6.385f, ghost = 0.22f, escX = 1.026f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("t_apanhar_pesado", 1, dx = -5.38f, dy = 4.063f, escY = 0.935f, rot = -5.599f, ghost = 0.183f, escX = 1.024f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("mu21_impacto_guarda_agachado_prep", 1, dx = -4.952f, dy = 4.005f, escY = 0.939f, rot = -5.085f, ghost = 0.155f, escX = 1.021f, hurt = HURT_GUARDA.copy(x = -50f)),
-    QuadroAnim("m2_b_idle2_agachar67", 1, dx = -4.81f, dy = 3.939f, escY = 0.94f, rot = -4.94f, ghost = 0.14f, escX = 1.019f, hurt = HURT_GUARDA.copy(x = -46f)),
+    QuadroAnim("mu21_impacto_guarda_agachado_prep", 1, dx = -4.81f, dy = 3.939f, escY = 0.94f, rot = -4.94f, ghost = 0.14f, escX = 1.019f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("mu6_impacto_guarda_agachado", 1, dx = -4.375f, dy = 3.83f, escY = 0.944f, rot = -4.759f, ghost = 0.119f, escX = 1.016f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("m2_agachar", 1, dx = -4.23f, dy = 3.657f, escY = 0.947f, rot = -4.736f, ghost = 0.108f, escX = 1.014f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("mu25_impacto_guarda_agachado_meio", 1, dx = -3.62f, dy = 3.416f, escY = 0.953f, rot = -4.332f, ghost = 0.072f, escX = 1.012f, hurt = HURT_GUARDA.copy(x = -46f)),
@@ -16772,14 +16772,14 @@ val CLIP_DERROTA_MUSHI by lazy { ClipAnim("derrotaMushi", listOf(
     QuadroAnim("mu15_derrota_prep", 1, dx = -17.5f, dy = 0.936f, escY = 0.953f, rot = -8.909f, ghost = 0.14f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("mu27_derrota_prep", 1, dx = -18.125f, dy = 0.914f, escY = 0.952f, rot = -9.34f, ghost = 0.138f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("m2_cair", 1, dx = -20f, dy = 0.907f, escY = 0.948f, rot = -10.312f, ghost = 0.13f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("m2_b_cair_levantar33", 1, dx = -20.707f, dy = 0.916f, escY = 0.948f, rot = -10.477f, ghost = 0.122f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
+    QuadroAnim("mu21_derrota_prep", 1, dx = -20.707f, dy = 0.916f, escY = 0.948f, rot = -10.477f, ghost = 0.122f, hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("m2_cair", 1, dx = -22.83f, dy = 0.94f, escY = 0.948f, rot = -10.744f, ghost = 0.1f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("mu29_derrota_prep", 1, dx = -23.293f, dy = 0.977f, escY = 0.949f, rot = -10.402f, ghost = 0.089f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("m2_cair", 1, dx = -24.683f, dy = 1.026f, escY = 0.955f, rot = -9.342f, ghost = 0.056f, hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("mu15_derrota_volta", 1, dx = -27f, dy = 1.081f, escY = 0.963f, rot = -7.572f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
+    QuadroAnim("mu15_derrota_prep", 1, dx = -27f, dy = 1.081f, escY = 0.963f, rot = -7.572f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("mu5_derrota_caido_joelhos", 1, dx = -27.625f, dy = 1.14f, escY = 0.969f, rot = -6.686f, hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("mu25_derrota_meio", 1, dx = -29.5f, dy = 1.201f, escY = 0.99f, rot = -3.995f, hurt = HURT_CAIDO.copy(h = 66f)),
-    QuadroAnim("mu29_derrota_volta", 1, dx = -29.63f, dy = 1.268f, escY = 0.992f, rot = -3.427f, hurt = HURT_CAIDO.copy(h = 66f)),
+    QuadroAnim("mu29_derrota_prep", 1, dx = -29.63f, dy = 1.268f, escY = 0.992f, rot = -3.427f, hurt = HURT_CAIDO.copy(h = 66f)),
     QuadroAnim("mu7_derrota_joelhos", 1, dx = -30.02f, dy = 1.323f, escY = 0.994f, rot = -2.643f, hurt = HURT_CAIDO.copy(h = 66f)),
     QuadroAnim("m2_cair", 1, dx = -30.67f, dy = 1.343f, escY = 0.996f, rot = -1.711f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("mu5_derrota_caido_joelhos", 1, dx = -30.67f, dy = 1.343f, escY = 0.996f, rot = -1.711f, hurt = HURT_CAIDO.copy(h = 58f)),
@@ -16792,8 +16792,8 @@ val CLIP_DERROTA_MUSHI by lazy { ClipAnim("derrotaMushi", listOf(
     QuadroAnim("mu29_palma_volta", 1, dx = -32f, dy = 1.201f, escY = 0.986f, rot = 0.373f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("mu3_derrota_sentado", 1, dx = -32f, dy = 1.201f, escY = 0.986f, rot = 0.373f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("mu3_derrota_sentado", 2, dx = -32f, dy = 1.242f, escY = 0.985f, rot = 0.695f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("mu27_derrota_volta", 2, dx = -32f, dy = 1.221f, escY = 0.986f, rot = 0.705f, hurt = HURT_CAIDO),
-    QuadroAnim("mu21_derrota_volta", 2, dx = -32f, dy = 1.067f, escY = 0.987f, rot = 0.517f, hurt = HURT_CAIDO),
+    QuadroAnim("mu8_derrota_deitado", 2, dx = -32f, dy = 1.221f, escY = 0.986f, rot = 0.705f, hurt = HURT_CAIDO),
+    QuadroAnim("mu8_derrota_deitado", 2, dx = -32f, dy = 1.067f, escY = 0.987f, rot = 0.517f, hurt = HURT_CAIDO),
     QuadroAnim("mu8_derrota_deitado", 2, dx = -32f, dy = 1.038f, escY = 0.99f, rot = 0.437f, hurt = HURT_CAIDO),
     QuadroAnim("mu8_derrota_deitado", 2, dx = -32f, dy = 1.039f, escY = 0.993f, rot = 0.411f, hurt = HURT_CAIDO)), loop = false) }
 
@@ -16883,7 +16883,7 @@ val CLIP_TONTO_RAFAEL by lazy { ClipAnim("tontoRafael", listOf(
     QuadroAnim("r2_apanhar", 1, dx = -6.000f, escX = 1.02f, escY = 0.970f, rot = -3.500f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("r2_apanhar", 1, dx = -3.215f, escX = 1.0179f, escY = 0.971f, rot = -0.837f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = 1.175f),
     QuadroAnim("r2_apanhar", 1, dx = -1.354f, escX = 1.013f, escY = 0.974f, rot = 0.144f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = 1.461f),
-    QuadroAnim("r2_b_apanhar_idle33", 1, dx = -1.251f, escX = 1.007f, escY = 0.977f, rot = -1.160f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = 0.641f),
+    QuadroAnim("r2_apanhar", 1, dx = -1.251f, escX = 1.007f, escY = 0.977f, rot = -1.160f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = 0.641f),
     QuadroAnim("rf29_tonto_prep", 1, dx = -2.868f, escX = 1.0021f, escY = 0.979f, rot = -3.572f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = 0.664f),
     QuadroAnim("r2_apanhar", 1, dx = -5.403f, escY = 0.980f, rot = -5.128f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f), dy = 1.466f),
     QuadroAnim("r2_apanhar", 1, dx = -7.017f, dy = 0.847f, escY = 0.985f, rot = -4.239f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
@@ -16894,7 +16894,7 @@ val CLIP_TONTO_RAFAEL by lazy { ClipAnim("tontoRafael", listOf(
     QuadroAnim("rf17_tonto_prep", 1, dx = 4.009f, dy = -1.666f, escY = 1.011f, rot = -1.260f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("r2_apanhar", 1, dx = 4.362f, dy = -1.177f, escY = 1.011f, rot = -2.343f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("rf3_idle_bebado_balancando", 1, dx = 2.964f, dy = -1.753f, escY = 1.012f, rot = -1.146f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("r2_b_apanhar_idle67", 1, dx = 0.534f, dy = -2.950f, escY = 1.012f, rot = 1.608f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("rf3_idle_bebado_balancando", 1, dx = 0.534f, dy = -2.950f, escY = 1.012f, rot = 1.608f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("rf8_tonto_giro_cambaleio", 1, dx = -1.675f, dy = -1.638f, escY = 1.012f, rot = 3.916f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("r2_apanhar", 1, dx = -2.417f, dy = -1.052f, escY = 1.011f, rot = 4.090f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("rf4_tonto_olhos_girando", 1, dx = -1.317f, dy = -1.561f, escY = 1.010f, rot = 1.926f, hurt = HURT_PE.copy(h=316f)),
@@ -16903,11 +16903,11 @@ val CLIP_TONTO_RAFAEL by lazy { ClipAnim("tontoRafael", listOf(
     QuadroAnim("r2_apanhar", 1, dx = 3.554f, dy = -0.170f, escY = 1.001f, rot = -2.607f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("r2_apanhar", 1, dx = 1.791f, dy = -0.628f, escY = 0.994f, rot = -0.635f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("r2_apanhar", 1, dx = -1.372f, dy = 1.013f, escY = 0.988f, rot = 1.312f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("r2_b_apanhar_idle33", 1, dx = -4.528f, escY = 0.985f, rot = 1.576f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f), dy = 1.442f),
+    QuadroAnim("r2_apanhar", 1, dx = -4.528f, escY = 0.985f, rot = 1.576f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f), dy = 1.442f),
     QuadroAnim("r2_apanhar", 1, dx = -7.019f, escX = 1.0031f, escY = 0.983f, rot = -0.592f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f), dy = 0.572f),
     QuadroAnim("r2_apanhar", 1, dx = -8.403f, escX = 1.01f, escY = 0.978f, rot = -4.059f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f), dy = 0.731f),
     QuadroAnim("r2_apanhar", 1, dx = -7.950f, escX = 1.0169f, escY = 0.972f, rot = -6.346f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f), dy = 1.480f),
-    QuadroAnim("r2_b_apanhar_idle33", 1, dx = -5.798f, escX = 1.02f, escY = 0.970f, rot = -5.867f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = 1.110f),
+    QuadroAnim("r2_apanhar", 1, dx = -5.798f, escX = 1.02f, escY = 0.970f, rot = -5.867f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = 1.110f),
     QuadroAnim("r2_apanhar", 1, dx = -3.116f, escX = 1.0179f, escY = 0.971f, rot = -3.181f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = 0.101f),
     QuadroAnim("r2_apanhar", 1, dx = -1.501f, escX = 1.013f, escY = 0.974f, rot = -0.513f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = 1.235f),
     QuadroAnim("r2_apanhar", 1, dx = -1.681f, escX = 1.007f, escY = 0.977f, rot = 0.208f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = 1.435f),
@@ -16915,7 +16915,7 @@ val CLIP_TONTO_RAFAEL by lazy { ClipAnim("tontoRafael", listOf(
     QuadroAnim("rf29_tonto_volta", 1, dx = -6.090f, escY = 0.980f, rot = -4.106f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f), dy = 0.753f),
     QuadroAnim("r2_apanhar", 1, dx = -8.315f, escX = 1.0031f, escY = 0.978f, rot = -5.822f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f), dy = 1.484f),
     QuadroAnim("r2_apanhar", 1, dx = -9.137f, escX = 1.01f, escY = 0.975f, rot = -5.331f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f), dy = 1.093f),
-    QuadroAnim("r2_b_apanhar_idle33", 1, dx = -8.131f, escX = 1.0169f, escY = 0.972f, rot = -3.075f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f), dy = 0.126f))) }
+    QuadroAnim("r2_apanhar", 1, dx = -8.131f, escX = 1.0169f, escY = 0.972f, rot = -3.075f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f), dy = 0.126f))) }
 val CLIP_DERROTA_RAFAEL by lazy { ClipAnim("derrotaRafael", listOf(
     QuadroAnim("r2_apanhar", 1, dx = -10.000f, escY = 0.970f, rot = -6.000f, ghost = 0.18f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
@@ -16925,21 +16925,21 @@ val CLIP_DERROTA_RAFAEL by lazy { ClipAnim("derrotaRafael", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = 0.438f),
     QuadroAnim("rf15_derrota_prep", 1, dx = -14.589f, escY = 0.961f, rot = -9.275f, ghost = 0.147f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = 0.192f),
-    QuadroAnim("r2_b_cair_levantar33", 1, dx = -17.098f, escY = 0.958f, rot = -11.175f, ghost = 0.14f,
+    QuadroAnim("rf21_derrota_prep", 1, dx = -17.098f, escY = 0.958f, rot = -11.175f, ghost = 0.14f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = 0.199f),
     QuadroAnim("rf29_derrota_prep", 1, dx = -18.546f, escY = 0.957f, rot = -12.000f, ghost = 0.138f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = 0.440f),
-    QuadroAnim("r2_b_cair_levantar33", 1, dx = -21.046f, escY = 0.953f, rot = -12.742f, ghost = 0.13f,
+    QuadroAnim("rf15_derrota_prep", 1, dx = -21.046f, escY = 0.953f, rot = -12.742f, ghost = 0.13f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = 0.348f),
-    QuadroAnim("r2_b_cair_levantar67", 1, dx = -21.886f, escY = 0.953f, rot = -12.066f, ghost = 0.122f,
+    QuadroAnim("rf21_derrota_prep", 1, dx = -21.886f, escY = 0.953f, rot = -12.066f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = 0.008f),
-    QuadroAnim("r2_b_cair_levantar33", 1, dx = -23.588f, escY = 0.953f, rot = -11.568f, ghost = 0.1f,
+    QuadroAnim("rf15_derrota_prep", 1, dx = -23.588f, escY = 0.953f, rot = -11.568f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = 0.357f),
     QuadroAnim("r2_cair", 1, dx = -23.273f, escY = 0.955f, rot = -11.029f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = 0.436f),
-    QuadroAnim("r2_b_cair_levantar33", 1, dx = -23.895f, escY = 0.961f, rot = -10.454f, ghost = 0.056f,
+    QuadroAnim("rf21_derrota_prep", 1, dx = -23.895f, escY = 0.961f, rot = -10.454f, ghost = 0.056f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = 0.185f),
-    QuadroAnim("rf21_derrota_volta", 1, dx = -25.814f, escY = 0.970f, rot = -9.439f,
+    QuadroAnim("rf15_derrota_prep", 1, dx = -25.814f, escY = 0.970f, rot = -9.439f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f), dy = 0.206f),
     QuadroAnim("rf4_derrota_joelhos", 1, dx = -26.599f, escY = 0.976f, rot = -9.110f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f), dy = 0.441f),
@@ -16969,9 +16969,9 @@ val CLIP_DERROTA_RAFAEL by lazy { ClipAnim("derrotaRafael", listOf(
         escY = 0.996f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -30.985f, dy = 0.336f, rot = -0.19f,
         escY = 0.994f, hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("rf29_derrota_volta", 2, dx = -31.636f, dy = 0.478f, rot = 0.174f,
+    QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -31.636f, dy = 0.478f, rot = 0.174f,
         escY = 0.994f, hurt = HURT_CAIDO),
-    QuadroAnim("rf26_derrota_volta", 2, dx = -32.458f, dy = 0.292f, rot = 0.015f,
+    QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -32.458f, dy = 0.292f, rot = 0.015f,
         escY = 0.995f, hurt = HURT_CAIDO),
     QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -33.065f, escY = 0.997f, hurt = HURT_CAIDO, dy = 0.196f, rot = -0.25f),
     QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -33.171f, escY = 1f, hurt = HURT_CAIDO, dy = 0.219f, rot = -0.468f)), loop = false) }
@@ -17213,7 +17213,7 @@ val CLIP_TONTO_GIL by lazy { ClipAnim("tontoGil", listOf(
     QuadroAnim("g2_apanhar", 1, dx = -6.000f, escX = 1.02f, escY = 0.970f, rot = -1.817f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("g2_apanhar", 1, dx = -3.118f, escX = 1.0179f, escY = 0.971f, rot = -1.618f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("g2_apanhar", 1, dx = -2.871f, escX = 1.013f, escY = 0.974f, rot = -3.089f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
-    QuadroAnim("g2_b_apanhar_idle33", 1, dx = -5.177f, escX = 1.007f, escY = 0.977f, rot = -4.360f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
+    QuadroAnim("g2_apanhar", 1, dx = -5.177f, escX = 1.007f, escY = 0.977f, rot = -4.360f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("gl29_tonto_prep", 1, dx = -7.063f, escX = 1.0021f, escY = 0.979f, rot = -3.702f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("g2_apanhar", 1, dx = -6.117f, escY = 0.980f, rot = -1.570f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
     QuadroAnim("g2_apanhar", 1, dx = -2.596f, dy = -0.312f, escY = 0.985f, rot = 0.170f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
@@ -17221,10 +17221,10 @@ val CLIP_TONTO_GIL by lazy { ClipAnim("tontoGil", listOf(
     QuadroAnim("g2_apanhar", 1, dx = 0.286f, dy = -1.688f, escY = 1.005f, rot = -1.467f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
     QuadroAnim("g2_apanhar", 1, dx = -2.373f, dy = -2.000f, escY = 1.010f, rot = -2.491f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("g2_apanhar", 1, dx = -3.688f, dy = -2.104f, escY = 1.010f, rot = -1.365f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("g2_b_apanhar_idle33", 1, dx = -1.293f, dy = -2.352f, escY = 1.011f, rot = 1.221f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("g2_apanhar", 1, dx = -1.293f, dy = -2.352f, escY = 1.011f, rot = 1.221f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("g2_apanhar", 1, dx = 2.720f, dy = -2.648f, escY = 1.011f, rot = 2.792f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("g2_b_apanhar_idle33", 1, dx = 4.648f, dy = -2.896f, escY = 1.012f, rot = 2.085f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("g2_b_apanhar_idle67", 1, dx = 2.909f, dy = -3.000f, escY = 1.012f, rot = 0.224f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("g2_apanhar", 1, dx = 4.648f, dy = -2.896f, escY = 1.012f, rot = 2.085f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("g2_apanhar", 1, dx = 2.909f, dy = -3.000f, escY = 1.012f, rot = 0.224f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("gl8_tonto_giro", 1, dx = -0.291f, dy = -2.844f, escY = 1.012f, rot = -0.607f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("g2_apanhar", 1, dx = -1.347f, dy = -2.500f, escY = 1.011f, rot = 0.506f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("gl4_tonto_maos_cabeca", 1, dx = 0.709f, dy = -2.156f, escY = 1.010f, rot = 2.159f, hurt = HURT_PE.copy(h=316f)),
@@ -17233,11 +17233,11 @@ val CLIP_TONTO_GIL by lazy { ClipAnim("tontoGil", listOf(
     QuadroAnim("g2_apanhar", 1, dx = -0.435f, dy = -1.296f, escY = 1.001f, rot = -1.896f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("g2_apanhar", 1, dx = -4.278f, dy = -0.704f, escY = 0.994f, rot = -2.513f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("g2_apanhar", 1, dx = -4.994f, dy = -0.208f, escY = 0.988f, rot = -1.158f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("g2_b_apanhar_idle33", 1, dx = -2.501f, escY = 0.985f, rot = 0.339f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
+    QuadroAnim("g2_apanhar", 1, dx = -2.501f, escY = 0.985f, rot = 0.339f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
     QuadroAnim("g2_apanhar", 1, dx = -0.606f, escX = 1.0031f, escY = 0.983f, rot = -0.278f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
     QuadroAnim("g2_apanhar", 1, dx = -2.402f, escX = 1.01f, escY = 0.978f, rot = -2.948f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
     QuadroAnim("g2_apanhar", 1, dx = -6.491f, escX = 1.0169f, escY = 0.972f, rot = -5.128f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
-    QuadroAnim("g2_b_apanhar_idle33", 1, dx = -8.968f, escX = 1.02f, escY = 0.970f, rot = -4.813f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
+    QuadroAnim("g2_apanhar", 1, dx = -8.968f, escX = 1.02f, escY = 0.970f, rot = -4.813f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("g2_apanhar", 1, dx = -7.577f, escX = 1.0179f, escY = 0.971f, rot = -2.647f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("g2_apanhar", 1, dx = -4.076f, escX = 1.013f, escY = 0.974f, rot = -1.156f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("g2_apanhar", 1, dx = -2.028f, escX = 1.007f, escY = 0.977f, rot = -1.794f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
@@ -17245,7 +17245,7 @@ val CLIP_TONTO_GIL by lazy { ClipAnim("tontoGil", listOf(
     QuadroAnim("gl29_tonto_volta", 1, dx = -6.298f, escY = 0.980f, rot = -4.495f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
     QuadroAnim("g2_apanhar", 1, dx = -7.690f, escX = 1.0031f, escY = 0.978f, rot = -3.433f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
     QuadroAnim("g2_apanhar", 1, dx = -6.134f, escX = 1.01f, escY = 0.975f, rot = -1.710f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
-    QuadroAnim("g2_b_apanhar_idle33", 1, dx = -3.612f, escX = 1.0169f, escY = 0.972f, rot = -1.397f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)))) }
+    QuadroAnim("g2_apanhar", 1, dx = -3.612f, escX = 1.0169f, escY = 0.972f, rot = -1.397f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)))) }
 val CLIP_DERROTA_GIL by lazy { ClipAnim("derrotaGil", listOf(
     QuadroAnim("g2_apanhar", 1, dx = -10.000f, escY = 0.970f, rot = -5.495f, ghost = 0.18f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
@@ -17259,17 +17259,17 @@ val CLIP_DERROTA_GIL by lazy { ClipAnim("derrotaGil", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("g2_cair", 1, dx = -18.760f, escY = 0.957f, rot = -10.933f, ghost = 0.138f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("g2_b_cair_levantar33", 1, dx = -19.720f, escY = 0.953f, rot = -11.419f, ghost = 0.13f,
+    QuadroAnim("gl22_cair_prep", 1, dx = -19.720f, escY = 0.953f, rot = -11.419f, ghost = 0.13f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("g2_b_cair_levantar67", 1, dx = -19.818f, escY = 0.953f, rot = -11.684f, ghost = 0.122f,
+    QuadroAnim("gl15_derrota_prep", 1, dx = -19.818f, escY = 0.953f, rot = -11.684f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("gl22_cair_volta", 1, dx = -22.304f, escY = 0.953f, rot = -12.550f, ghost = 0.1f,
+    QuadroAnim("gl22_cair_prep", 1, dx = -22.304f, escY = 0.953f, rot = -12.550f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("g2_cair", 1, dx = -23.705f, escY = 0.955f, rot = -12.557f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("g2_b_cair_levantar33", 1, dx = -25.583f, escY = 0.961f, rot = -11.172f, ghost = 0.056f,
+    QuadroAnim("gl15_derrota_prep", 1, dx = -25.583f, escY = 0.961f, rot = -11.172f, ghost = 0.056f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("gl21_derrota_volta", 1, dx = -27.405f, escY = 0.970f, rot = -8.695f,
+    QuadroAnim("gl22_cair_prep", 1, dx = -27.405f, escY = 0.970f, rot = -8.695f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
     QuadroAnim("gl4_derrota_joelhos", 1, dx = -27.092f, escY = 0.976f, rot = -7.569f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
@@ -17301,7 +17301,7 @@ val CLIP_DERROTA_GIL by lazy { ClipAnim("derrotaGil", listOf(
         escY = 0.994f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("g2_cair", 2, dx = -32.723f, dy = 0.208f, rot = 0.094f,
         escY = 0.994f, hurt = HURT_CAIDO),
-    QuadroAnim("gl29_derrota_volta", 2, dx = -31.850f, dy = 0.013f, rot = 0.122f,
+    QuadroAnim("gl8_derrota_chao", 2, dx = -31.850f, dy = 0.013f, rot = 0.122f,
         escY = 0.995f, hurt = HURT_CAIDO),
     QuadroAnim("gl8_derrota_chao", 2, dx = -31.141f, dy = -0.013f, escY = 0.997f, hurt = HURT_CAIDO, rot = 0.021f),
     QuadroAnim("gl8_derrota_chao", 2, dx = -31.371f, dy = 0f, escY = 1f, hurt = HURT_CAIDO, rot = -0.134f)), loop = false) }
@@ -17382,7 +17382,7 @@ val CLIP_TONTO_JAO by lazy { ClipAnim("tontoJao", listOf(
     QuadroAnim("j2_apanhar", 1, dx = -6.000f, escX = 1.02f, escY = 0.965f, rot = -3.500f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("j2_apanhar", 1, dx = -5.408f, escX = 1.0179f, escY = 0.966f, rot = -3.056f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("j2_apanhar", 1, dx = -4.623f, escX = 1.013f, escY = 0.969f, rot = -2.467f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
-    QuadroAnim("j2_b_apanhar_idle33", 1, dx = -3.906f, escX = 1.007f, escY = 0.972f, rot = -1.930f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
+    QuadroAnim("j2_apanhar", 1, dx = -3.906f, escX = 1.007f, escY = 0.972f, rot = -1.930f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("j29_tonto_prep", 1, dx = -3.481f, escX = 1.0021f, escY = 0.974f, rot = -1.610f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("j2_apanhar", 1, dx = -3.521f, escY = 0.975f, rot = -1.641f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
     QuadroAnim("j2_apanhar", 1, dx = -3.418f, dy = -0.312f, escY = 0.980f, rot = -1.681f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
@@ -17390,10 +17390,10 @@ val CLIP_TONTO_JAO by lazy { ClipAnim("tontoJao", listOf(
     QuadroAnim("j2_apanhar", 1, dx = -2.074f, dy = -1.688f, escY = 1.000f, rot = -1.188f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
     QuadroAnim("j2_apanhar", 1, dx = -1.782f, dy = -2.000f, escY = 1.005f, rot = -1.087f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("j2_apanhar", 1, dx = -1.455f, dy = -2.104f, escY = 1.005f, rot = -0.867f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("j2_b_apanhar_idle33", 1, dx = -0.508f, dy = -2.352f, escY = 1.006f, rot = -0.219f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("j2_apanhar", 1, dx = -0.508f, dy = -2.352f, escY = 1.006f, rot = -0.219f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("j2_apanhar", 1, dx = 0.720f, dy = -2.648f, escY = 1.006f, rot = 0.628f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("j2_b_apanhar_idle33", 1, dx = 1.860f, dy = -2.896f, escY = 1.007f, rot = 1.421f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("j2_b_apanhar_idle67", 1, dx = 2.526f, dy = -3.000f, escY = 1.007f, rot = 1.894f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("j2_apanhar", 1, dx = 1.860f, dy = -2.896f, escY = 1.007f, rot = 1.421f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("j2_apanhar", 1, dx = 2.526f, dy = -3.000f, escY = 1.007f, rot = 1.894f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("j8_tonto_giro", 1, dx = 2.594f, dy = -2.844f, escY = 1.007f, rot = 1.907f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("j2_apanhar", 1, dx = 2.291f, dy = -2.500f, escY = 1.006f, rot = 1.594f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("j4_tonto_maos_cabeca", 1, dx = 1.795f, dy = -2.156f, escY = 1.005f, rot = 1.135f, hurt = HURT_PE.copy(h=316f)),
@@ -17402,11 +17402,11 @@ val CLIP_TONTO_JAO by lazy { ClipAnim("tontoJao", listOf(
     QuadroAnim("j2_apanhar", 1, dx = -0.843f, dy = -1.296f, escY = 0.996f, rot = -0.530f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("j2_apanhar", 1, dx = -2.296f, dy = -0.704f, escY = 0.989f, rot = -1.324f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("j2_apanhar", 1, dx = -3.384f, dy = -0.208f, escY = 0.983f, rot = -1.892f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("j2_b_apanhar_idle33", 1, dx = -3.700f, escY = 0.980f, rot = -2.025f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
+    QuadroAnim("j2_apanhar", 1, dx = -3.700f, escY = 0.980f, rot = -2.025f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
     QuadroAnim("j2_apanhar", 1, dx = -3.898f, escX = 1.0031f, escY = 0.978f, rot = -2.134f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
     QuadroAnim("j2_apanhar", 1, dx = -4.553f, escX = 1.01f, escY = 0.973f, rot = -2.540f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
     QuadroAnim("j2_apanhar", 1, dx = -5.195f, escX = 1.0169f, escY = 0.967f, rot = -2.936f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f)),
-    QuadroAnim("j2_b_apanhar_idle33", 1, dx = -5.357f, escX = 1.02f, escY = 0.965f, rot = -3.018f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
+    QuadroAnim("j2_apanhar", 1, dx = -5.357f, escX = 1.02f, escY = 0.965f, rot = -3.018f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("j2_apanhar", 1, dx = -5.052f, escX = 1.0179f, escY = 0.966f, rot = -2.802f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("j2_apanhar", 1, dx = -4.724f, escX = 1.013f, escY = 0.969f, rot = -2.587f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
     QuadroAnim("j2_apanhar", 1, dx = -4.508f, escX = 1.007f, escY = 0.972f, rot = -2.462f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f)),
@@ -17414,7 +17414,7 @@ val CLIP_TONTO_JAO by lazy { ClipAnim("tontoJao", listOf(
     QuadroAnim("j29_tonto_volta", 1, dx = -4.730f, escY = 0.975f, rot = -2.673f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
     QuadroAnim("j2_apanhar", 1, dx = -5.303f, escX = 1.0031f, escY = 0.974f, rot = -3.083f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
     QuadroAnim("j2_apanhar", 1, dx = -6.019f, escX = 1.01f, escY = 0.970f, rot = -3.577f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
-    QuadroAnim("j2_b_apanhar_idle33", 1, dx = -6.547f, escX = 1.0169f, escY = 0.967f, rot = -3.929f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)))) }
+    QuadroAnim("j2_apanhar", 1, dx = -6.547f, escX = 1.0169f, escY = 0.967f, rot = -3.929f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)))) }
 val CLIP_DERROTA_JAO by lazy { ClipAnim("derrotaJao", listOf(
     QuadroAnim("j2_apanhar", 1, dx = -10.000f, escY = 0.965f, rot = -6.000f, ghost = 0.18f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
@@ -17428,15 +17428,15 @@ val CLIP_DERROTA_JAO by lazy { ClipAnim("derrotaJao", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("j2_cair", 1, dx = -17.981f, escY = 0.952f, rot = -10.954f, ghost = 0.138f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("j2_b_cair_levantar33", 1, dx = -19.966f, escY = 0.948f, rot = -11.975f, ghost = 0.13f,
+    QuadroAnim("j15_derrota_prep", 1, dx = -19.966f, escY = 0.948f, rot = -11.975f, ghost = 0.13f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("j2_b_cair_levantar67", 1, dx = -20.791f, escY = 0.948f, rot = -12.145f, ghost = 0.122f,
+    QuadroAnim("j15_derrota_prep", 1, dx = -20.791f, escY = 0.948f, rot = -12.145f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("j22_cair_volta", 1, dx = -23.012f, escY = 0.948f, rot = -12.466f, ghost = 0.1f,
+    QuadroAnim("j15_derrota_prep", 1, dx = -23.012f, escY = 0.948f, rot = -12.466f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("j2_cair", 1, dx = -23.528f, escY = 0.950f, rot = -12.136f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("j2_b_cair_levantar33", 1, dx = -24.913f, escY = 0.956f, rot = -11.023f, ghost = 0.056f,
+    QuadroAnim("j15_derrota_prep", 1, dx = -24.913f, escY = 0.956f, rot = -11.023f, ghost = 0.056f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("j7_derrota_joelhos", 1, dx = -27.169f, escY = 0.965f, rot = -9.127f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
@@ -17456,7 +17456,7 @@ val CLIP_DERROTA_JAO by lazy { ClipAnim("derrotaJao", listOf(
         dy = 0.074f, hurt = HURT_CAIDO.copy(h = 58f), escY = 0.999f),
     QuadroAnim("j4_derrota_joelhos", 1, dx = -31.101f, rot = -1.894f,
         dy = 0.074f, hurt = HURT_CAIDO.copy(h = 58f), escY = 0.999f),
-    QuadroAnim("j21_derrota_volta", 1, dx = -31.401f, rot = -1.535f,
+    QuadroAnim("j15_derrota_prep", 1, dx = -31.401f, rot = -1.535f,
         dy = 0.029f, hurt = HURT_CAIDO.copy(h = 58f), escY = 0.996f),
     QuadroAnim("j7_derrota_joelhos", 1, dx = -31.401f, rot = -1.535f,
         dy = 0.029f, hurt = HURT_CAIDO.copy(h = 58f), escY = 0.996f),
@@ -17470,7 +17470,7 @@ val CLIP_DERROTA_JAO by lazy { ClipAnim("derrotaJao", listOf(
         hurt = HURT_CAIDO.copy(h = 58f), escY = 0.989f),
     QuadroAnim("j2_cair", 2, dx = -32.240f, dy = 0.208f, rot = 0.085f,
         hurt = HURT_CAIDO, escY = 0.989f),
-    QuadroAnim("j29_derrota_volta", 2, dx = -32.210f, dy = 0.013f, rot = -0.025f,
+    QuadroAnim("j8_derrota_chao", 2, dx = -32.210f, dy = 0.013f, rot = -0.025f,
         hurt = HURT_CAIDO, escY = 0.99f),
     QuadroAnim("j8_derrota_chao", 2, dx = -32.129f, dy = -0.013f, hurt = HURT_CAIDO, rot = -0.034f, escY = 0.992f),
     QuadroAnim("j8_derrota_chao", 2, dx = -32.016f, dy = 0f, hurt = HURT_CAIDO, rot = -0.012f, escY = 0.995f)), loop = false) }
@@ -17559,10 +17559,10 @@ val CLIP_TONTO_PV by lazy { ClipAnim("tontoPv", listOf(
     QuadroAnim("pv2_apanhar", 1, dx = -3.539f, dy = -4.171f, escY = 1.005f, rot = 0.938f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f)),
     QuadroAnim("pv2_apanhar", 1, dx = -2.905f, dy = -4.286f, escY = 1.010f, rot = -2.276f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("pv2_apanhar", 1, dx = 0.362f, dy = -3.365f, escY = 1.010f, rot = 1.081f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("pv2_b_apanhar_idle33", 1, dx = 2.523f, dy = -5.312f, escY = 1.011f, rot = -0.372f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("pv2_apanhar", 1, dx = 2.523f, dy = -5.312f, escY = 1.011f, rot = -0.372f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("pv2_apanhar", 1, dx = 1.213f, dy = -2.971f, escY = 1.011f, rot = 0.410f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("pv2_b_apanhar_idle33", 1, dx = -0.635f, dy = -5.683f, escY = 1.012f, rot = 2.529f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("pv2_b_apanhar_idle67", 1, dx = 0.488f, dy = -4.814f, escY = 1.012f, rot = -0.234f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("pv2_apanhar", 1, dx = -0.635f, dy = -5.683f, escY = 1.012f, rot = 2.529f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("pv2_apanhar", 1, dx = 0.488f, dy = -4.814f, escY = 1.012f, rot = -0.234f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("pv9_tonto_balanco", 1, dx = 3.358f, dy = -4.661f, escY = 1.012f, rot = 3.079f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("pv2_apanhar", 1, dx = 3.822f, dy = -5.286f, escY = 1.011f, rot = -0.239f, hurt = HURT_PE.copy(h=316f)),
     QuadroAnim("pv5_tonto_maos_cabeca", 1, dx = 0.884f, dy = -2.482f, escY = 1.010f, rot = 1.045f, hurt = HURT_PE.copy(h=316f)),
@@ -17571,11 +17571,11 @@ val CLIP_TONTO_PV by lazy { ClipAnim("tontoPv", listOf(
     QuadroAnim("pv2_apanhar", 1, dx = 1.498f, dy = -3.584f, escY = 1.001f, rot = 1.572f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("pv2_apanhar", 1, dx = 0.476f, dy = -3.186f, escY = 0.994f, rot = -2.469f, hurt = HURT_PE.copy(h=309f)),
     QuadroAnim("pv2_apanhar", 1, dx = -3.384f, dy = -1.168f, escY = 0.988f, rot = -0.201f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("pv2_b_apanhar_idle33", 1, dx = -5.496f, escY = 0.985f, rot = -1.697f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f), dy = -2.995f),
+    QuadroAnim("pv2_apanhar", 1, dx = -5.496f, escY = 0.985f, rot = -1.697f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f), dy = -2.995f),
     QuadroAnim("pv2_apanhar", 1, dx = -4.005f, escX = 1.0031f, escY = 0.983f, rot = -2.565f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f), dy = -0.643f),
     QuadroAnim("pv2_apanhar", 1, dx = -2.290f, escX = 1.01f, escY = 0.978f, rot = -1.012f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f), dy = -2.652f),
     QuadroAnim("pv2_apanhar", 1, dx = -3.813f, escX = 1.0169f, escY = 0.972f, rot = -4.985f, hurt = HURT_PE.copy(x=-49f,w=91f,h=305f), dy = -2.061f),
-    QuadroAnim("pv2_b_apanhar_idle33", 1, dx = -7.291f, escX = 1.02f, escY = 0.970f, rot = -1.908f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = -1.549f),
+    QuadroAnim("pv2_apanhar", 1, dx = -7.291f, escX = 1.02f, escY = 0.970f, rot = -1.908f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = -1.549f),
     QuadroAnim("pv2_apanhar", 1, dx = -8.252f, escX = 1.0179f, escY = 0.971f, rot = -4.327f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = -2.890f),
     QuadroAnim("pv2_apanhar", 1, dx = -5.470f, escX = 1.013f, escY = 0.974f, rot = -3.145f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = -0.003f),
     QuadroAnim("pv2_apanhar", 1, dx = -2.619f, escX = 1.007f, escY = 0.977f, rot = -1.927f, hurt = HURT_PE.copy(x=-52f,w=92f,h=302f), dy = -2.891f),
@@ -17583,11 +17583,11 @@ val CLIP_TONTO_PV by lazy { ClipAnim("tontoPv", listOf(
     QuadroAnim("pv29_tonto_volta", 1, dx = -6.221f, escY = 0.980f, rot = -0.702f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f), dy = -2.065f),
     QuadroAnim("pv2_apanhar", 1, dx = -6.942f, escX = 1.0031f, escY = 0.978f, rot = -4.148f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f), dy = -2.649f),
     QuadroAnim("pv2_apanhar", 1, dx = -4.710f, escX = 1.01f, escY = 0.975f, rot = -2.241f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f), dy = -0.648f),
-    QuadroAnim("pv2_b_apanhar_idle33", 1, dx = -3.270f, escX = 1.0169f, escY = 0.972f, rot = -3.153f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f), dy = -2.996f))) }
+    QuadroAnim("pv2_apanhar", 1, dx = -3.270f, escX = 1.0169f, escY = 0.972f, rot = -3.153f, hurt = HURT_PE.copy(x=-50f,w=92f,h=304f), dy = -2.996f))) }
 val CLIP_DERROTA_PV by lazy { ClipAnim("derrotaPv", listOf(
     QuadroAnim("pv2_apanhar", 1, dx = -10.000f, escY = 0.970f, rot = -6.000f, ghost = 0.18f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
-    QuadroAnim("pv2_b_apanhar_idle33", 1, dx = -11.777f, escY = 0.966f, rot = -7.392f, ghost = 0.17f,
+    QuadroAnim("pv15_derrota_prep", 1, dx = -11.777f, escY = 0.966f, rot = -7.392f, ghost = 0.17f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f), dy = -0.867f),
     QuadroAnim("pv29_derrota_prep", 1, dx = -14.613f, escY = 0.962f, rot = -9.807f, ghost = 0.15f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.464f),
@@ -17599,15 +17599,15 @@ val CLIP_DERROTA_PV by lazy { ClipAnim("derrotaPv", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.194f),
     QuadroAnim("pv22_cair_prep", 1, dx = -19.251f, escY = 0.953f, rot = -11.942f, ghost = 0.13f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.899f),
-    QuadroAnim("pv2_b_cair_levantar67", 1, dx = -20.468f, escY = 0.953f, rot = -12.409f, ghost = 0.122f,
+    QuadroAnim("pv15_derrota_prep", 1, dx = -20.468f, escY = 0.953f, rot = -12.409f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.287f),
-    QuadroAnim("pv22_cair_volta", 1, dx = -23.451f, escY = 0.953f, rot = -11.828f, ghost = 0.1f,
+    QuadroAnim("pv15_derrota_prep", 1, dx = -23.451f, escY = 0.953f, rot = -11.828f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = -0.745f),
     QuadroAnim("pv2_cair", 1, dx = -23.864f, escY = 0.955f, rot = -12.493f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = -0.686f),
-    QuadroAnim("pv2_b_cair_levantar33", 1, dx = -24.368f, escY = 0.961f, rot = -10.438f, ghost = 0.056f,
+    QuadroAnim("pv15_derrota_prep", 1, dx = -24.368f, escY = 0.961f, rot = -10.438f, ghost = 0.056f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = -0.378f),
-    QuadroAnim("pv21_derrota_volta", 1, dx = -26.260f, escY = 0.970f, rot = -9.173f,
+    QuadroAnim("pv15_derrota_prep", 1, dx = -26.260f, escY = 0.970f, rot = -9.173f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f), dy = -0.888f),
     QuadroAnim("pv5_derrota_joelhos", 1, dx = -27.544f, escY = 0.976f, rot = -8.284f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f), dy = -0.097f),
@@ -17639,7 +17639,7 @@ val CLIP_DERROTA_PV by lazy { ClipAnim("derrotaPv", listOf(
         escY = 0.994f, hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("pv2_cair", 2, dx = -32.240f, dy = -0.411f, rot = 0.562f,
         escY = 0.994f, hurt = HURT_CAIDO),
-    QuadroAnim("pv29_derrota_volta", 2, dx = -32.749f, dy = -0.812f, rot = 0.317f,
+    QuadroAnim("pv9_derrota_chao", 2, dx = -32.749f, dy = -0.812f, rot = 0.317f,
         escY = 0.995f, hurt = HURT_CAIDO),
     QuadroAnim("pv9_derrota_chao", 2, dx = -32.161f, escY = 0.997f, hurt = HURT_CAIDO, dy = -0.679f, rot = 0.27f),
     QuadroAnim("pv9_derrota_chao", 2, dx = -31.337f, escY = 1f, hurt = HURT_CAIDO, dy = -0.795f, rot = 0.446f)), loop = false) }
@@ -17986,7 +17986,7 @@ val CLIP_CAIR_RAFAEL by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = 0.325f),
     QuadroAnim("rf3_soco_cambaleando", 1, dx = -21.911f, escY = 0.953f, rot = -12.066f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = 0.007f),
-    QuadroAnim("r2_b_cair_levantar33", 1, dx = -23.603f, escY = 0.954f, rot = -11.552f, ghost = 0.1f,
+    QuadroAnim("rf8_cair_rolando_cambaleio", 1, dx = -23.603f, escY = 0.954f, rot = -11.552f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = 0.333f),
     QuadroAnim("r2_cair", 1, dx = -23.272f, escY = 0.955f, rot = -11.010f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = 0.407f),
@@ -18002,7 +18002,7 @@ val CLIP_CAIR_RAFAEL by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO.copy(h = 66f), dy = 0.014f),
     QuadroAnim("rf4_cair_de_costas", 1, dx = -31.098f, escY = 0.997f, rot = -4.140f,
         hurt = HURT_CAIDO.copy(h = 66f), dy = 0.338f),
-    QuadroAnim("rf19_cair_volta", 1, dx = -31.869f, rot = -3.054f,
+    QuadroAnim("rf7_cair_costas", 1, dx = -31.869f, rot = -3.054f,
         hurt = HURT_CAIDO.copy(h = 58f), dy = 0.406f),
     QuadroAnim("rf7_cair_costas", 1, dx = -31.869f, rot = -3.054f,
         hurt = HURT_CAIDO.copy(h = 58f), dy = 0.406f),
@@ -18010,7 +18010,7 @@ val CLIP_CAIR_RAFAEL by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO.copy(h = 58f), dy = 0.167f),
     QuadroAnim("rf4_cair_de_costas", 1, dx = -32.050f, rot = -2.486f,
         hurt = HURT_CAIDO.copy(h = 58f), dy = 0.167f),
-    QuadroAnim("rf18_cair_volta", 1, dx = -31.459f, rot = -2.963f,
+    QuadroAnim("rf8_cair_rolando_cambaleio", 1, dx = -31.459f, rot = -2.963f,
         hurt = HURT_CAIDO.copy(h = 58f), dy = 0.198f),
     QuadroAnim("rf8_cair_rolando_cambaleio", 1, dx = -31.459f, rot = -2.963f,
         hurt = HURT_CAIDO.copy(h = 58f), dy = 0.198f),
@@ -18018,13 +18018,13 @@ val CLIP_CAIR_RAFAEL by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("rf2_cair_sentado", 1, dx = -31.055f, dy = 0.660f, rot = -2.212f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("r2_b_cair_levantar67", 2, dx = -30.787f, dy = 0.645f, rot = -1.566f,
+    QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -30.787f, dy = 0.645f, rot = -1.566f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("rf30_cair_volta", 2, dx = -30.964f, dy = 0.726f, rot = 0.157f,
+    QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -30.964f, dy = 0.726f, rot = 0.157f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("rf15_cair_volta", 2, dx = -31.629f, dy = 1.172f, rot = 1.217f,
+    QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -31.629f, dy = 1.172f, rot = 1.217f,
         hurt = HURT_CAIDO),
-    QuadroAnim("rf28_cair_volta", 2, dx = -32.468f, dy = 0.612f, rot = 1.047f,
+    QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -32.468f, dy = 0.612f, rot = 1.047f,
         hurt = HURT_CAIDO),
     QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -33.087f, hurt = HURT_CAIDO, dy = 0.160f, rot = 0.374f),
     QuadroAnim("rf8_derrota_chao_cambaleio", 2, dx = -33.195f, hurt = HURT_CAIDO, dy = 0.205f, rot = -0.477f)), loop = false) }
@@ -18033,7 +18033,7 @@ val CLIP_LEVANTAR_RAFAEL by lazy { ClipAnim("levantar", listOf(
         hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
     QuadroAnim("rf15_levantar_prep", 1, dy = 0.265f, escY = 0.923f, rot = -1.803f,
         hurt = CaixaAnim(-58f, 2f, 116f, 74f), dx = 1.127f),
-    QuadroAnim("r2_b_cair_levantar33", 1, dy = 0.174f, escY = 0.927f, rot = -1.437f,
+    QuadroAnim("t_levantar_ajoelhado", 1, dy = 0.174f, escY = 0.927f, rot = -1.437f,
         hurt = CaixaAnim(-58f, 2f, 116f, 74f), dx = 1.725f),
     QuadroAnim("rf13_levantar_prep", 1, dy = -0.359f, escY = 0.929f, rot = -2.097f,
         hurt = CaixaAnim(-58f, 2f, 116f, 74f), dx = 1.511f),
@@ -18140,7 +18140,7 @@ val CLIP_BLOQUEAR_AGACHADO_RAFAEL by lazy { ClipAnim("bloquearAgachado", listOf(
     QuadroAnim("rf23_bloquear_agachado_prep", 1, dx = -6.000f, dy = 2.000f, escY = 0.970f, rot = -4.000f, ghost = 0.15f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("rf20_bloquear_agachado_prep", 1, dx = -4.478f, dy = 2.209f, escY = 0.972f, rot = -2.733f, ghost = 0.12f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("rf16_bloquear_agachado_prep", 1, dx = -3.572f, dy = 2.134f, escY = 0.974f, rot = -2.226f, ghost = 0.098f, hurt = HURT_GUARDA.copy(x = -50f)),
-    QuadroAnim("r2_b_idle2_agachar67", 1, dx = -3.602f, dy = 1.705f, escY = 0.974f, rot = -2.741f, ghost = 0.09f, hurt = HURT_GUARDA.copy(x = -46f)),
+    QuadroAnim("rf16_bloquear_agachado_prep", 1, dx = -3.602f, dy = 1.705f, escY = 0.974f, rot = -2.741f, ghost = 0.09f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("r2_agachar", 1, dx = -3.906f, dy = 1.545f, escY = 0.976f, rot = -3.424f, ghost = 0.075f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("rf5_bloquear_agachado", 1, dx = -4.721f, dy = 1.636f, escY = 0.976f, rot = -3.925f, ghost = 0.07f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("rf3_bloquear_agachado_baixo", 1, dx = -4.840f, dy = 1.371f, escY = 0.978f, rot = -3.305f, ghost = 0.04f, hurt = HURT_GUARDA.copy(x = -46f)),
@@ -18149,7 +18149,7 @@ val CLIP_BLOQUEAR_AGACHADO_RAFAEL by lazy { ClipAnim("bloquearAgachado", listOf(
     QuadroAnim("rf23_bloquear_agachado_volta", 1, dx = -3.602f, dy = 1.705f, escY = 0.974f, rot = -2.741f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.09f),
     QuadroAnim("rf20_bloquear_agachado_volta", 1, dx = -3.572f, dy = 2.134f, escY = 0.974f, rot = -2.226f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.098f),
     QuadroAnim("rf16_bloquear_agachado_volta", 1, dx = -4.478f, dy = 2.209f, escY = 0.972f, rot = -2.733f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.12f),
-    QuadroAnim("r2_b_idle2_agachar67", 1, hurt = HURT_GUARDA.copy(h = 308f), dx = -6f, dy = 2f, rot = -4f, escX = 1f, escY = 0.97f, ghost = 0.15f))) }
+    QuadroAnim("rf16_bloquear_agachado_volta", 1, hurt = HURT_GUARDA.copy(h = 308f), dx = -6f, dy = 2f, rot = -4f, escX = 1f, escY = 0.97f, ghost = 0.15f))) }
 val CLIP_IMPACTO_GUARDA_RAFAEL by lazy { ClipAnim("bloquear", listOf(
     QuadroAnim("rf19_impacto_guarda_prep", 1, dx = -6.000f, dy = 0.9f, escX = 1.03f, escY = 0.935f, rot = -6.6f, ghost = 0.23f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("rf13_guarda_prep", 1, dx = -4.704f, dy = 1.282f, escX = 1.028f, escY = 0.945f, rot = -5.252f, ghost = 0.19f, hurt = HURT_GUARDA.copy(x = -50f)),
@@ -18179,7 +18179,7 @@ val CLIP_IMPACTO_GUARDA_AGACHADO_RAFAEL by lazy { ClipAnim("bloquearAgachado", l
     QuadroAnim("rf19_impacto_guarda_agachado_volta", 1, dx = 0.258f, dy = 0.382f, escX = 1.002f, escY = 0.993f, rot = -1.224f, ghost = 0f, hurt = HURT_GUARDA.copy(h = 312f)),
     QuadroAnim("rf23_impacto_guarda_agachado_volta", 1, dx = 0.897f, dy = 0.353f, escX = 1f, escY = 1f, rot = -0.974f, ghost = 0f, hurt = HURT_GUARDA.copy(h = 308f)))) }
 val CLIP_APANHAR_RAFAEL by lazy { ClipAnim("apanhar", listOf(
-    QuadroAnim("r2_b_apanhar_idle33", 1, dx = -7.000f, escX = 1.02f, escY = 0.970f, rot = -3.500f, ghost = 0.16f,
+    QuadroAnim("rf18_apanhar_prep", 1, dx = -7.000f, escX = 1.02f, escY = 0.970f, rot = -3.500f, ghost = 0.16f,
         hurt = HURT_PE.copy(x = -52f, w = 92f, h = 302f)),
     QuadroAnim("rf18_apanhar_prep", 1, dx = -6.051f, escX = 1.016f, escY = 0.972f, rot = -2.572f, ghost = 0.15f,
         hurt = HURT_PE.copy(x = -52f, w = 92f, h = 302f), dy = 0.329f),
@@ -18218,10 +18218,10 @@ val CLIP_APANHAR_AEREO_RAFAEL by lazy { ClipAnim("apanharAereo", listOf(
     QuadroAnim("rf19_apanhar_aereo_prep", 1, dx = -6.051f, dy = -1.552f, escX = 1.016f, escY = 0.972f, rot = -4.933f, ghost = 0.15f, hurt = HURT_PE.copy(x = -52f, w = 92f, h = 302f)),
     QuadroAnim("rf15_apanhar_aereo_prep", 1, dx = -5.468f, dy = -3.285f, escX = 1.013f, escY = 0.974f, rot = -6.891f, ghost = 0.143f, hurt = HURT_PE.copy(x = -52f, w = 92f, h = 302f)),
     QuadroAnim("rf23_apanhar_aereo_prep", 1, dx = -5.563f, dy = -5.196f, escX = 1.012f, escY = 0.974f, rot = -9.544f, ghost = 0.14f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
-    QuadroAnim("r2_b_cair_levantar33", 1, dx = -6.030f, dy = -6.678f, escX = 1.009f, escY = 1.052f, rot = -12.187f, ghost = 0.125f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
+    QuadroAnim("rf23_apanhar_aereo_prep", 1, dx = -6.030f, dy = -6.678f, escX = 1.009f, escY = 1.052f, rot = -12.187f, ghost = 0.125f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
     QuadroAnim("r2_cair", 1, dx = -6.810f, dy = -7.697f, escX = 1.008f, escY = 0.976f, rot = -14.324f, ghost = 0.12f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
     QuadroAnim("rf6_apanhar_aereo_caindo", 1, dx = -7.283f, dy = -8.740f, escX = 1.005f, escY = 0.978f, rot = -15.297f, ghost = 0.113f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
-    QuadroAnim("r2_b_cair_levantar33", 1, dx = -7.364f, dy = -9.695f, escX = 1.004f, escY = 1.122f, rot = -15.410f, ghost = 0.11f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
+    QuadroAnim("rf6_apanhar_aereo_caindo", 1, dx = -7.364f, dy = -9.695f, escX = 1.004f, escY = 1.122f, rot = -15.410f, ghost = 0.11f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
     QuadroAnim("r2_cair", 1, dx = -6.813f, dy = -9.667f, escX = 1.001f, escY = 0.980f, rot = -15.022f, ghost = 0.103f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
     QuadroAnim("rf5_apanhar_aereo", 1, dx = -5.979f, dy = -9.545f, escY = 0.980f, rot = -14.901f, ghost = 0.1f, hurt = HURT_PE.copy(x = -50f, w = 92f, h = 304f)),
     QuadroAnim("r2_pular2", 1, dx = -4.595f, dy = -9.392f, escY = 0.983f, rot = -14.836f, ghost = 0.04f, hurt = HURT_PE.copy(x = -50f, w = 92f, h = 304f)),
@@ -20587,7 +20587,7 @@ val CLIP_FREDA_GIL by lazy { ClipAnim("freada", listOf(
 val CLIP_CAIR_GIL by lazy { ClipAnim("cair", listOf(
     QuadroAnim("g2_apanhar", 1, dx = -9.264f, escY = 0.970f, rot = -6.037f, ghost = 0.18f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
-    QuadroAnim("g2_b_apanhar_idle33", 1, dx = -12.644f, escY = 0.966f, rot = -8.247f, ghost = 0.17f,
+    QuadroAnim("gl28_cair_prep", 1, dx = -12.644f, escY = 0.966f, rot = -8.247f, ghost = 0.17f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
     QuadroAnim("gl28_cair_prep", 1, dx = -15.866f, escY = 0.962f, rot = -9.817f, ghost = 0.15f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
@@ -20601,11 +20601,11 @@ val CLIP_CAIR_GIL by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("gl19_cair_prep", 1, dx = -21.123f, escY = 0.953f, rot = -12.709f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("g2_b_cair_levantar33", 1, dx = -23.740f, escY = 0.954f, rot = -12.668f, ghost = 0.1f,
+    QuadroAnim("gl7_cair_costas", 1, dx = -23.740f, escY = 0.954f, rot = -12.668f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("g2_cair", 1, dx = -23.702f, escY = 0.955f, rot = -11.640f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("gl19_cair_volta", 1, dx = -24.144f, escY = 0.961f, rot = -10.221f, ghost = 0.056f,
+    QuadroAnim("gl7_cair_costas", 1, dx = -24.144f, escY = 0.961f, rot = -10.221f, ghost = 0.056f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("gl8_cair_rolando", 1, dx = -26.102f, escY = 0.970f, rot = -8.750f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
@@ -20617,7 +20617,7 @@ val CLIP_CAIR_GIL by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO.copy(h = 66f)),
     QuadroAnim("gl4_cair_de_costas", 1, dx = -30.156f, escY = 0.997f, rot = -4.455f,
         hurt = HURT_CAIDO.copy(h = 66f)),
-    QuadroAnim("g2_b_cair_levantar33", 1, dx = -29.930f, rot = -3.415f,
+    QuadroAnim("gl7_cair_costas", 1, dx = -29.930f, rot = -3.415f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("gl2_cair_costas", 1, dx = -29.930f, rot = -3.415f,
         hurt = HURT_CAIDO.copy(h = 58f)),
@@ -20625,7 +20625,7 @@ val CLIP_CAIR_GIL by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("gl7_cair_costas", 1, dx = -30.486f, rot = -2.818f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("gl18_cair_volta", 1, dx = -31.508f, rot = -3.033f,
+    QuadroAnim("gl7_cair_costas", 1, dx = -31.508f, rot = -3.033f,
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("gl4_cair_de_costas", 1, dx = -31.508f, rot = -3.033f,
         hurt = HURT_CAIDO.copy(h = 58f)),
@@ -20633,13 +20633,13 @@ val CLIP_CAIR_GIL by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("gl8_cair_rolando", 1, dx = -32.690f, dy = 0.247f, rot = -1.789f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("g2_b_cair_levantar33", 2, dx = -32.731f, dy = 0.330f, rot = -0.788f,
+    QuadroAnim("gl8_derrota_chao", 2, dx = -32.731f, dy = 0.330f, rot = -0.788f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("gl30_cair_volta", 2, dx = -31.849f, dy = 0.705f, rot = 0.687f,
+    QuadroAnim("gl8_derrota_chao", 2, dx = -31.849f, dy = 0.705f, rot = 0.687f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("gl15_cair_volta", 2, dx = -31.132f, dy = 0.830f, rot = 0.903f,
+    QuadroAnim("gl8_derrota_chao", 2, dx = -31.132f, dy = 0.830f, rot = 0.903f,
         hurt = HURT_CAIDO),
-    QuadroAnim("gl28_cair_volta", 2, dx = -31.364f, dy = 0.208f, rot = -0.036f,
+    QuadroAnim("gl8_derrota_chao", 2, dx = -31.364f, dy = 0.208f, rot = -0.036f,
         hurt = HURT_CAIDO),
     QuadroAnim("gl8_derrota_chao", 2, dx = -32.291f, hurt = HURT_CAIDO, rot = -0.611f),
     QuadroAnim("gl8_derrota_chao", 2, dx = -32.900f, hurt = HURT_CAIDO, rot = -0.413f)), loop = false) }
@@ -20755,7 +20755,7 @@ val CLIP_BLOQUEAR_AGACHADO_GIL by lazy { ClipAnim("bloquearAgachado", listOf(
     QuadroAnim("gl23_bloquear_agachado_prep", 1, dx = -5.159f, dy = 2.000f, escY = 0.970f, rot = -4.042f, ghost = 0.15f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("gl20_bloquear_agachado_prep", 1, dx = -5.544f, dy = 1.833f, escY = 0.972f, rot = -4.270f, ghost = 0.12f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("gl16_bloquear_agachado_prep", 1, dx = -5.942f, dy = 1.667f, escY = 0.974f, rot = -3.873f, ghost = 0.098f, hurt = HURT_GUARDA.copy(x = -50f)),
-    QuadroAnim("g2_b_idle2_agachar67", 1, dx = -5.544f, dy = 1.500f, escY = 0.974f, rot = -3.065f, ghost = 0.09f, hurt = HURT_GUARDA.copy(x = -46f)),
+    QuadroAnim("gl16_bloquear_agachado_prep", 1, dx = -5.544f, dy = 1.500f, escY = 0.974f, rot = -3.065f, ghost = 0.09f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("g2_agachar", 1, dx = -4.051f, dy = 1.333f, escY = 0.976f, rot = -2.231f, ghost = 0.075f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("gl5_bloquear_agachado", 1, dx = -3.202f, dy = 1.167f, escY = 0.976f, rot = -2.353f, ghost = 0.07f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("gl2_bloquear_agachado_impacto", 1, dx = -3.012f, dy = 1.000f, escY = 0.978f, rot = -2.704f, ghost = 0.04f, hurt = HURT_GUARDA.copy(x = -46f)),
@@ -20764,7 +20764,7 @@ val CLIP_BLOQUEAR_AGACHADO_GIL by lazy { ClipAnim("bloquearAgachado", listOf(
     QuadroAnim("gl23_bloquear_agachado_volta", 1, dx = -5.544f, dy = 1.5f, escY = 0.974f, rot = -3.065f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.09f),
     QuadroAnim("gl20_bloquear_agachado_volta", 1, dx = -5.942f, dy = 1.667f, escY = 0.974f, rot = -3.873f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.098f),
     QuadroAnim("gl16_bloquear_agachado_volta", 1, dx = -5.544f, dy = 1.833f, escY = 0.972f, rot = -4.27f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.12f),
-    QuadroAnim("g2_b_idle2_agachar67", 1, hurt = HURT_GUARDA.copy(h = 308f), dx = -5.159f, rot = -4.042f, dy = 2f, escX = 1f, escY = 0.97f, ghost = 0.15f))) }
+    QuadroAnim("gl16_bloquear_agachado_volta", 1, hurt = HURT_GUARDA.copy(h = 308f), dx = -5.159f, rot = -4.042f, dy = 2f, escX = 1f, escY = 0.97f, ghost = 0.15f))) }
 val CLIP_IMPACTO_GUARDA_GIL by lazy { ClipAnim("bloquear", listOf(
     QuadroAnim("g2_defender", 1, dx = -5.369f, dy = 0.8f, escX = 1.024f, escY = 0.942f, rot = -5.932f, ghost = 0.21f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("gl13_guarda_prep", 1, dx = -5.503f, dy = 0.9f, escX = 1.023f, escY = 0.951f, rot = -6.105f, ghost = 0.175f, hurt = HURT_GUARDA.copy(x = -50f)),
@@ -20820,7 +20820,7 @@ val CLIP_APANHAR_GIL by lazy { ClipAnim("apanhar", listOf(
         hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
     QuadroAnim("gl6_apanhar_tronco_gira", 1, dx = -4.099f, escY = 0.986f, rot = -2.157f, ghost = 0.005f,
         hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
-    QuadroAnim("g2_b_apanhar_idle67", 1, dx = -4.748f, escY = 0.987f, rot = -2.255f,
+    QuadroAnim("gl6_apanhar_tronco_gira", 1, dx = -4.748f, escY = 0.987f, rot = -2.255f,
         hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("gl18_apanhar_volta", 1, dx = -3.763f, escY = 0.990f, rot = -1.316f,
         hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
@@ -20843,7 +20843,7 @@ val CLIP_APANHAR_AEREO_GIL by lazy { ClipAnim("apanharAereo", listOf(
     QuadroAnim("gl3_apanhar_aereo_curvado", 1, dx = -4.302f, dy = -8.858f, escY = 0.984f, rot = -14.191f, ghost = 0.02f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
     QuadroAnim("gl15_apanhar_aereo_volta", 1, dx = -4.099f, dy = -7.864f, escY = 0.986f, rot = -13.455f, ghost = 0.005f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
     QuadroAnim("g2_pular2", 1, dx = -4.748f, dy = -6.625f, escY = 0.987f, rot = -12.223f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
-    QuadroAnim("g2_b_pular_pular267", 1, dx = -3.763f, dy = -5.194f, escY = 0.990f, rot = -9.736f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
+    QuadroAnim("g2_pular2", 1, dx = -3.763f, dy = -5.194f, escY = 0.990f, rot = -9.736f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("gl23_apanhar_aereo_volta", 1, dx = -1.936f, dy = -3.631f, escY = 0.994f, rot = -7.003f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("gl19_apanhar_aereo_volta", 1, dx = -0.260f, dy = -2.000f, rot = -4.915f, hurt = HURT_PE.copy(x = -47f))), loop = false) }
 val CLIP_VIRAR_AGACHADO_GIL by lazy { ClipAnim("virarAgachado", listOf(
@@ -21902,7 +21902,7 @@ val CLIP_FREDA_JAO by lazy { ClipAnim("freada", listOf(
 val CLIP_CAIR_JAO by lazy { ClipAnim("cair", listOf(
     QuadroAnim("j2_apanhar", 1, dx = -9.756f, escY = 0.965f, rot = -5.825f, ghost = 0.18f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
-    QuadroAnim("j2_b_apanhar_idle33", 1, dx = -12.277f, escY = 0.961f, rot = -7.511f, ghost = 0.17f,
+    QuadroAnim("j28_cair_prep", 1, dx = -12.277f, escY = 0.961f, rot = -7.511f, ghost = 0.17f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f)),
     QuadroAnim("j28_cair_prep", 1, dx = -14.853f, escY = 0.957f, rot = -9.225f, ghost = 0.15f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
@@ -21916,11 +21916,11 @@ val CLIP_CAIR_JAO by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
     QuadroAnim("j19_cair_prep", 1, dx = -20.942f, escY = 0.948f, rot = -12.250f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f)),
-    QuadroAnim("j2_b_cair_levantar33", 1, dx = -23.003f, escY = 0.949f, rot = -12.453f, ghost = 0.1f,
+    QuadroAnim("j4_cair_de_costas", 1, dx = -23.003f, escY = 0.949f, rot = -12.453f, ghost = 0.1f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("j2_cair", 1, dx = -23.361f, escY = 0.950f, rot = -12.009f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
-    QuadroAnim("j2_b_cair_levantar33", 1, dx = -24.630f, escY = 0.956f, rot = -10.812f, ghost = 0.056f,
+    QuadroAnim("j4_cair_de_costas", 1, dx = -24.630f, escY = 0.956f, rot = -10.812f, ghost = 0.056f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f)),
     QuadroAnim("j8_cair_rolando", 1, dx = -26.839f, escY = 0.965f, rot = -8.885f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f)),
@@ -21932,7 +21932,7 @@ val CLIP_CAIR_JAO by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO.copy(h = 66f)),
     QuadroAnim("j4_cair_de_costas", 1, dx = -29.919f, escY = 0.992f, rot = -4.856f,
         hurt = HURT_CAIDO.copy(h = 66f)),
-    QuadroAnim("j19_cair_volta", 1, dx = -30.688f, rot = -4.013f,
+    QuadroAnim("j4_cair_de_costas", 1, dx = -30.688f, rot = -4.013f,
         hurt = HURT_CAIDO.copy(h = 58f), escY = 0.995f),
     QuadroAnim("j7_cair_costas", 1, dx = -30.688f, rot = -4.013f,
         hurt = HURT_CAIDO.copy(h = 58f), escY = 0.995f),
@@ -21940,7 +21940,7 @@ val CLIP_CAIR_JAO by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO.copy(h = 58f), escY = 0.995f),
     QuadroAnim("ja2_cair_costas", 1, dx = -31.426f, rot = -2.970f,
         hurt = HURT_CAIDO.copy(h = 58f), escY = 0.995f),
-    QuadroAnim("j2_b_cair_levantar67", 1, dx = -31.716f, rot = -2.654f,
+    QuadroAnim("j4_cair_de_costas", 1, dx = -31.716f, rot = -2.654f,
         hurt = HURT_CAIDO.copy(h = 58f), escY = 0.995f),
     QuadroAnim("j4_cair_de_costas", 1, dx = -31.716f, rot = -2.654f,
         hurt = HURT_CAIDO.copy(h = 58f), escY = 0.995f),
@@ -21948,13 +21948,13 @@ val CLIP_CAIR_JAO by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO.copy(h = 58f), escY = 0.995f),
     QuadroAnim("j8_cair_rolando", 1, dx = -32.120f, dy = 0.247f, rot = -1.423f,
         hurt = HURT_CAIDO.copy(h = 58f), escY = 0.995f),
-    QuadroAnim("j18_cair_volta", 2, dx = -32.214f, dy = 0.330f, rot = -0.983f,
+    QuadroAnim("j8_derrota_chao", 2, dx = -32.214f, dy = 0.330f, rot = -0.983f,
         hurt = HURT_CAIDO.copy(h = 58f), escY = 0.995f),
-    QuadroAnim("j2_b_cair_levantar67", 2, dx = -32.131f, dy = 0.705f, rot = 0.014f,
+    QuadroAnim("j8_derrota_chao", 2, dx = -32.131f, dy = 0.705f, rot = 0.014f,
         hurt = HURT_CAIDO.copy(h = 58f), escY = 0.995f),
-    QuadroAnim("j15_cair_volta", 2, dx = -32.016f, dy = 0.830f, rot = 0.408f,
+    QuadroAnim("j8_derrota_chao", 2, dx = -32.016f, dy = 0.830f, rot = 0.408f,
         hurt = HURT_CAIDO, escY = 0.995f),
-    QuadroAnim("j28_cair_volta", 2, dx = -31.897f, dy = 0.208f, rot = 0.179f,
+    QuadroAnim("j8_derrota_chao", 2, dx = -31.897f, dy = 0.208f, rot = 0.179f,
         hurt = HURT_CAIDO, escY = 0.995f),
     QuadroAnim("j8_derrota_chao", 2, dx = -31.803f, hurt = HURT_CAIDO, rot = 0.141f, escY = 0.995f),
     QuadroAnim("j8_derrota_chao", 2, dx = -31.757f, hurt = HURT_CAIDO, rot = 0.173f, escY = 0.995f)), loop = false) }
@@ -22070,7 +22070,7 @@ val CLIP_BLOQUEAR_AGACHADO_JAO by lazy { ClipAnim("bloquearAgachado", listOf(
     QuadroAnim("j23_bloquear_agachado_prep", 1, dx = -5.721f, dy = 2.000f, escY = 0.965f, rot = -3.801f, ghost = 0.15f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("j20_bloquear_agachado_prep", 1, dx = -5.125f, dy = 1.833f, escY = 0.967f, rot = -3.428f, ghost = 0.12f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("j16_bloquear_agachado_prep", 1, dx = -4.784f, dy = 1.667f, escY = 0.969f, rot = -3.197f, ghost = 0.098f, hurt = HURT_GUARDA.copy(x = -50f)),
-    QuadroAnim("j2_b_idle2_agachar67", 1, dx = -4.770f, dy = 1.500f, escY = 0.969f, rot = -3.192f, ghost = 0.09f, hurt = HURT_GUARDA.copy(x = -46f)),
+    QuadroAnim("j16_bloquear_agachado_prep", 1, dx = -4.770f, dy = 1.500f, escY = 0.969f, rot = -3.192f, ghost = 0.09f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("j2_agachar", 1, dx = -4.473f, dy = 1.333f, escY = 0.971f, rot = -2.998f, ghost = 0.075f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("j5_bloquear_agachado", 1, dx = -4.442f, dy = 1.167f, escY = 0.971f, rot = -2.981f, ghost = 0.07f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("j3_bloquear_agachado_baixo", 1, dx = -3.894f, dy = 1.000f, escY = 0.973f, rot = -2.636f, ghost = 0.04f, hurt = HURT_GUARDA.copy(x = -46f)),
@@ -22079,7 +22079,7 @@ val CLIP_BLOQUEAR_AGACHADO_JAO by lazy { ClipAnim("bloquearAgachado", listOf(
     QuadroAnim("j23_bloquear_agachado_volta", 1, dx = -4.77f, dy = 1.5f, escY = 0.969f, rot = -3.192f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.09f),
     QuadroAnim("j20_bloquear_agachado_volta", 1, dx = -4.784f, dy = 1.667f, escY = 0.969f, rot = -3.197f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.098f),
     QuadroAnim("j16_bloquear_agachado_volta", 1, dx = -5.125f, dy = 1.833f, escY = 0.967f, rot = -3.428f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.12f),
-    QuadroAnim("j2_b_idle2_agachar67", 1, hurt = HURT_GUARDA.copy(h = 308f), dx = -5.721f, rot = -3.801f, escY = 0.965f, dy = 2f, escX = 1f, ghost = 0.15f))) }
+    QuadroAnim("j16_bloquear_agachado_volta", 1, hurt = HURT_GUARDA.copy(h = 308f), dx = -5.721f, rot = -3.801f, escY = 0.965f, dy = 2f, escX = 1f, ghost = 0.15f))) }
 val CLIP_IMPACTO_GUARDA_JAO by lazy { ClipAnim("bloquear", listOf(
     QuadroAnim("j2_defender", 1, dx = -5.791f, dy = 1f, escX = 1.044f, escY = 0.913f, rot = -6.2f, ghost = 0.21f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("j13_guarda_prep", 1, dx = -5.189f, dy = 0.876f, escX = 1.04f, escY = 0.926f, rot = -5.572f, ghost = 0.174f, hurt = HURT_GUARDA.copy(x = -50f)),
@@ -22135,7 +22135,7 @@ val CLIP_APANHAR_JAO by lazy { ClipAnim("apanhar", listOf(
         hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
     QuadroAnim("j6_apanhar_tronco_gira", 1, dx = -4.145f, escY = 0.981f, rot = -1.591f, ghost = 0.005f,
         hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
-    QuadroAnim("j2_b_apanhar_idle67", 1, dx = -3.858f, escY = 0.982f, rot = -1.467f,
+    QuadroAnim("j6_apanhar_tronco_gira", 1, dx = -3.858f, escY = 0.982f, rot = -1.467f,
         hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("j18_apanhar_volta", 1, dx = -2.704f, escY = 0.985f, rot = -1.020f,
         hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
@@ -22158,7 +22158,7 @@ val CLIP_APANHAR_AEREO_JAO by lazy { ClipAnim("apanharAereo", listOf(
     QuadroAnim("j3_apanhar_aereo_curvado", 1, dx = -5.039f, dy = -8.858f, escY = 0.979f, rot = -14.326f, ghost = 0.02f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
     QuadroAnim("j6_apanhar_aereo_caindo", 1, dx = -4.145f, dy = -7.864f, escY = 0.981f, rot = -12.889f, ghost = 0.005f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
     QuadroAnim("j15_apanhar_aereo_volta", 1, dx = -3.858f, dy = -6.625f, escY = 0.982f, rot = -11.435f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
-    QuadroAnim("j2_b_pular_pular267", 1, dx = -2.704f, dy = -5.194f, escY = 0.985f, rot = -9.440f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
+    QuadroAnim("j15_apanhar_aereo_volta", 1, dx = -2.704f, dy = -5.194f, escY = 0.985f, rot = -9.440f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("j23_apanhar_aereo_volta", 1, dx = -1.699f, dy = -3.631f, escY = 0.989f, rot = -7.404f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("j19_apanhar_aereo_volta", 1, dx = -1.018f, dy = -2.000f, rot = -5.513f, hurt = HURT_PE.copy(x = -47f), escY = 0.995f)), loop = false) }
 val CLIP_VIRAR_AGACHADO_JAO by lazy { ClipAnim("virarAgachado", listOf(
@@ -23219,7 +23219,7 @@ val CLIP_FREDA_PV by lazy { ClipAnim("freada", listOf(
 val CLIP_CAIR_PV by lazy { ClipAnim("cair", listOf(
     QuadroAnim("pv2_apanhar", 1, dx = -10.680f, escY = 0.970f, rot = -6.464f, ghost = 0.18f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f), dy = -0.804f),
-    QuadroAnim("pv6_idle_quicando", 1, dx = -12.334f, escY = 0.966f, rot = -7.435f, ghost = 0.17f,
+    QuadroAnim("pv28_cair_prep", 1, dx = -12.334f, escY = 0.966f, rot = -7.435f, ghost = 0.17f,
         hurt = HURT_PE.copy(x = -54f, w = 94f, h = 190f), dy = -0.196f),
     QuadroAnim("pv28_cair_prep", 1, dx = -14.231f, escY = 0.962f, rot = -9.270f, ghost = 0.15f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.909f),
@@ -23229,7 +23229,7 @@ val CLIP_CAIR_PV by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.753f),
     QuadroAnim("pv30_cair_prep", 1, dx = -18.712f, escY = 0.957f, rot = -11.615f, ghost = 0.138f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.693f),
-    QuadroAnim("pv2_b_cair_levantar33", 1, dx = -19.676f, escY = 0.953f, rot = -11.573f, ghost = 0.13f,
+    QuadroAnim("pv15_cair_prep", 1, dx = -19.676f, escY = 0.953f, rot = -11.573f, ghost = 0.13f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.382f),
     QuadroAnim("pv18_cair_prep", 1, dx = -19.947f, escY = 0.953f, rot = -12.261f, ghost = 0.122f,
         hurt = CaixaAnim(-68f, 6f, 132f, 150f), dy = -0.898f),
@@ -23237,9 +23237,9 @@ val CLIP_CAIR_PV by lazy { ClipAnim("cair", listOf(
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = -0.098f),
     QuadroAnim("pv2_cair", 1, dx = -24.008f, escY = 0.955f, rot = -11.575f, ghost = 0.089f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = -0.846f),
-    QuadroAnim("pv2_b_cair_levantar33", 1, dx = -25.149f, escY = 0.961f, rot = -11.389f, ghost = 0.056f,
+    QuadroAnim("pv13_cair_prep", 1, dx = -25.149f, escY = 0.961f, rot = -11.389f, ghost = 0.056f,
         hurt = CaixaAnim(-78f, 8f, 150f, 128f), dy = -0.550f),
-    QuadroAnim("pv18_cair_volta", 1, dx = -26.534f, escY = 0.970f, rot = -8.460f,
+    QuadroAnim("pv30_cair_prep", 1, dx = -26.534f, escY = 0.970f, rot = -8.460f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f), dy = -0.551f),
     QuadroAnim("pv3_cair_joelho", 1, dx = -26.910f, escY = 0.976f, rot = -8.554f,
         hurt = CaixaAnim(-88f, 4f, 172f, 92f), dy = -0.845f),
@@ -23249,7 +23249,7 @@ val CLIP_CAIR_PV by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO.copy(h = 66f), dy = -0.898f),
     QuadroAnim("pv5_cair_de_costas", 1, dx = -30.343f, escY = 0.997f, rot = -5.354f,
         hurt = HURT_CAIDO.copy(h = 66f), dy = -0.382f),
-    QuadroAnim("pv2_b_cair_levantar33", 1, dx = -30.083f, rot = -3.447f,
+    QuadroAnim("pv18_cair_prep", 1, dx = -30.083f, rot = -3.447f,
         hurt = HURT_CAIDO.copy(h = 58f), dy = -0.694f),
     QuadroAnim("pv9_cair_chao", 1, dx = -30.083f, rot = -3.447f,
         hurt = HURT_CAIDO.copy(h = 58f), dy = -0.694f),
@@ -23265,13 +23265,13 @@ val CLIP_CAIR_PV by lazy { ClipAnim("cair", listOf(
         hurt = HURT_CAIDO.copy(h = 58f)),
     QuadroAnim("pv3_cair_joelho", 1, dx = -32.644f, dy = -0.662f, rot = -1.309f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("pv4_idle_quicando", 2, dx = -32.165f, dy = 0.135f, rot = -1.064f,
+    QuadroAnim("pv9_derrota_chao", 2, dx = -32.165f, dy = 0.135f, rot = -1.064f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("pv30_cair_volta", 2, dx = -31.319f, dy = -0.099f, rot = 0.571f,
+    QuadroAnim("pv9_cair_chao", 2, dx = -31.319f, dy = -0.099f, rot = 0.571f,
         hurt = HURT_CAIDO.copy(h = 58f)),
-    QuadroAnim("pv13_cair_volta", 2, dx = -31.471f, dy = 0.205f, rot = -0.139f,
+    QuadroAnim("pv9_derrota_chao", 2, dx = -31.471f, dy = 0.205f, rot = -0.139f,
         hurt = HURT_CAIDO),
-    QuadroAnim("pv28_cair_volta", 2, dx = -32.398f, dy = -0.262f, rot = 0.600f,
+    QuadroAnim("pv9_cair_chao", 2, dx = -32.398f, dy = -0.262f, rot = 0.600f,
         hurt = HURT_CAIDO),
     QuadroAnim("pv9_derrota_chao", 2, dx = -32.742f, hurt = HURT_CAIDO, dy = -0.877f, rot = -0.290f),
     QuadroAnim("pv9_derrota_chao", 2, dx = -31.999f, hurt = HURT_CAIDO, dy = -0.001f, rot = 0.001f)), loop = false) }
@@ -23387,7 +23387,7 @@ val CLIP_BLOQUEAR_AGACHADO_PV by lazy { ClipAnim("bloquearAgachado", listOf(
     QuadroAnim("pv23_bloquear_agachado_prep", 1, dx = -6.777f, dy = 1.081f, escY = 0.970f, rot = -4.530f, ghost = 0.15f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("pv20_bloquear_agachado_prep", 1, dx = -5.191f, dy = 1.609f, escY = 0.972f, rot = -3.341f, ghost = 0.12f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("pv16_bloquear_agachado_prep", 1, dx = -4.073f, dy = 0.629f, escY = 0.974f, rot = -3.248f, ghost = 0.098f, hurt = HURT_GUARDA.copy(x = -50f)),
-    QuadroAnim("pv2_b_idle2_agachar67", 1, dx = -4.529f, dy = 1.168f, escY = 0.974f, rot = -3.607f, ghost = 0.09f, hurt = HURT_GUARDA.copy(x = -46f)),
+    QuadroAnim("pv16_bloquear_agachado_prep", 1, dx = -4.529f, dy = 1.168f, escY = 0.974f, rot = -3.607f, ghost = 0.09f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("pv2_agachar", 1, dx = -5.103f, dy = 0.472f, escY = 0.976f, rot = -2.334f, ghost = 0.075f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("pv6_bloquear_agachado", 1, dx = -4.901f, dy = 0.375f, escY = 0.976f, rot = -3.462f, ghost = 0.07f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("pv4_bloquear_agachado_baixo", 1, dx = -3.250f, dy = 0.563f, escY = 0.978f, rot = -1.952f, ghost = 0.04f, hurt = HURT_GUARDA.copy(x = -46f)),
@@ -23396,7 +23396,7 @@ val CLIP_BLOQUEAR_AGACHADO_PV by lazy { ClipAnim("bloquearAgachado", listOf(
     QuadroAnim("pv23_bloquear_agachado_volta", 1, dx = -4.529f, dy = 1.168f, escY = 0.974f, rot = -3.607f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.09f),
     QuadroAnim("pv20_bloquear_agachado_volta", 1, dx = -4.073f, dy = 0.629f, escY = 0.974f, rot = -3.248f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.098f),
     QuadroAnim("pv16_bloquear_agachado_volta", 1, dx = -5.191f, dy = 1.609f, escY = 0.972f, rot = -3.341f, hurt = HURT_GUARDA.copy(h = 312f), escX = 1f, ghost = 0.12f),
-    QuadroAnim("pv2_b_idle2_agachar67", 1, hurt = HURT_GUARDA.copy(h = 308f), dx = -6.777f, dy = 1.081f, rot = -4.53f, escX = 1f, escY = 0.97f, ghost = 0.15f))) }
+    QuadroAnim("pv16_bloquear_agachado_volta", 1, hurt = HURT_GUARDA.copy(h = 308f), dx = -6.777f, dy = 1.081f, rot = -4.53f, escX = 1f, escY = 0.97f, ghost = 0.15f))) }
 val CLIP_IMPACTO_GUARDA_PV by lazy { ClipAnim("bloquear", listOf(
     QuadroAnim("pv2_defender", 1, dx = -6.583f, dy = -0.489f, escX = 1.026f, escY = 0.94f, rot = -6.397f, ghost = 0.22f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("pv19_impacto_guarda_prep", 1, dx = -5.238f, dy = -0.768f, escX = 1.021f, escY = 0.953f, rot = -5.308f, ghost = 0.185f, hurt = HURT_GUARDA.copy(x = -50f)),
@@ -23413,7 +23413,7 @@ val CLIP_IMPACTO_GUARDA_PV by lazy { ClipAnim("bloquear", listOf(
     QuadroAnim("pv21_impacto_guarda_prep", 1, dx = 0.613f, dy = -0.724f, escX = 1f, escY = 1f, rot = -0.33f, ghost = 0f, hurt = HURT_GUARDA.copy(h = 308f)))) }
 val CLIP_IMPACTO_GUARDA_AGACHADO_PV by lazy { ClipAnim("bloquearAgachado", listOf(
     QuadroAnim("pv2_agachar", 1, dx = -6.583f, dy = 1.511f, escX = 1.026f, escY = 0.94f, rot = -6.397f, ghost = 0.22f, hurt = HURT_GUARDA.copy(x = -50f)),
-    QuadroAnim("pv2_b_idle2_agachar67", 1, dx = -5.238f, dy = 1.065f, escX = 1.021f, escY = 0.947f, rot = -5.308f, ghost = 0.185f, hurt = HURT_GUARDA.copy(x = -50f)),
+    QuadroAnim("pv2_agachar", 1, dx = -5.238f, dy = 1.065f, escX = 1.021f, escY = 0.947f, rot = -5.308f, ghost = 0.185f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("pv19_impacto_guarda_agachado_prep", 1, dx = -4.293f, dy = -0.112f, escX = 1.008f, escY = 0.964f, rot = -4.965f, ghost = 0.153f, hurt = HURT_GUARDA.copy(x = -50f)),
     QuadroAnim("pv21_impacto_guarda_agachado_prep", 1, dx = -4.599f, dy = 0.651f, escX = 1f, escY = 0.984f, rot = -5.01f, ghost = 0.135f, hurt = HURT_GUARDA.copy(x = -46f)),
     QuadroAnim("pv23_impacto_guarda_agachado_prep", 1, dx = -4.921f, dy = 0.887f, escX = 1f, escY = 0.996f, rot = -3.782f, ghost = 0.115f, hurt = HURT_GUARDA.copy(x = -46f)),
@@ -23424,7 +23424,7 @@ val CLIP_IMPACTO_GUARDA_AGACHADO_PV by lazy { ClipAnim("bloquearAgachado", listO
     QuadroAnim("pv23_impacto_guarda_agachado_volta", 1, dx = -3.083f, dy = -0.425f, escX = 1f, escY = 0.983f, rot = -1.69f, ghost = 0.006f, hurt = HURT_GUARDA.copy(h = 312f)),
     QuadroAnim("pv21_impacto_guarda_agachado_volta", 1, dx = -2.069f, dy = -0.339f, escX = 1f, escY = 0.989f, rot = -1.802f, ghost = 0f, hurt = HURT_GUARDA.copy(h = 312f)),
     QuadroAnim("pv19_impacto_guarda_agachado_volta", 1, dx = -0.380f, dy = -0.355f, escX = 1f, escY = 0.995f, rot = -0.177f, ghost = 0f, hurt = HURT_GUARDA.copy(h = 312f)),
-    QuadroAnim("pv2_b_idle2_agachar67", 1, dx = 0.613f, dy = -0.724f, escX = 1f, escY = 1f, rot = -0.33f, ghost = 0f, hurt = HURT_GUARDA.copy(h = 308f)))) }
+    QuadroAnim("pv19_impacto_guarda_agachado_volta", 1, dx = 0.613f, dy = -0.724f, escX = 1f, escY = 1f, rot = -0.33f, ghost = 0f, hurt = HURT_GUARDA.copy(h = 308f)))) }
 val CLIP_APANHAR_PV by lazy { ClipAnim("apanhar", listOf(
     QuadroAnim("pv28_apanhar_prep", 1, dx = -7.680f, escX = 1.02f, escY = 0.970f, rot = -3.964f, ghost = 0.16f,
         hurt = HURT_PE.copy(x = -52f, w = 92f, h = 302f), dy = -0.804f),
@@ -23452,7 +23452,7 @@ val CLIP_APANHAR_PV by lazy { ClipAnim("apanhar", listOf(
         hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f), dy = -0.551f),
     QuadroAnim("pv7_apanhar_tronco_gira", 1, dx = -3.660f, escY = 0.986f, rot = -2.141f, ghost = 0.005f,
         hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f), dy = -0.845f),
-    QuadroAnim("pv2_b_apanhar_idle67", 1, dx = -4.184f, escY = 0.987f, rot = -1.519f,
+    QuadroAnim("pv7_apanhar_tronco_gira", 1, dx = -4.184f, escY = 0.987f, rot = -1.519f,
         hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f), dy = -0.099f),
     QuadroAnim("pv18_apanhar_volta", 1, dx = -3.660f, escY = 0.990f, rot = -0.982f,
         hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f), dy = -0.898f),
@@ -23468,14 +23468,14 @@ val CLIP_APANHAR_AEREO_PV by lazy { ClipAnim("apanharAereo", listOf(
     QuadroAnim("pv21_apanhar_aereo_prep", 1, dx = -7.077f, dy = -7.617f, escX = 1.009f, escY = 1.052f, rot = -11.233f, ghost = 0.125f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
     QuadroAnim("pv2_cair", 1, dx = -6.967f, dy = -8.801f, escX = 1.008f, escY = 0.976f, rot = -13.919f, ghost = 0.12f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
     QuadroAnim("pv7_apanhar_aereo_caindo", 1, dx = -5.891f, dy = -9.447f, escX = 1.005f, escY = 0.978f, rot = -14.113f, ghost = 0.113f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
-    QuadroAnim("pv2_b_cair_levantar33", 1, dx = -5.400f, dy = -10.600f, escX = 1.004f, escY = 1.122f, rot = -15.605f, ghost = 0.11f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
+    QuadroAnim("pv7_apanhar_aereo_caindo", 1, dx = -5.400f, dy = -10.600f, escX = 1.004f, escY = 1.122f, rot = -15.605f, ghost = 0.11f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
     QuadroAnim("pv2_cair", 1, dx = -5.957f, dy = -10.098f, escX = 1.001f, escY = 0.980f, rot = -15.920f, ghost = 0.103f, hurt = HURT_PE.copy(x = -51f, w = 92f, h = 303f)),
     QuadroAnim("pv6_apanhar_aereo", 1, dx = -6.715f, dy = -10.798f, escY = 0.980f, rot = -15.466f, ghost = 0.1f, hurt = HURT_PE.copy(x = -50f, w = 92f, h = 304f)),
     QuadroAnim("pv2_pular2", 1, dx = -5.866f, dy = -10.115f, escY = 0.983f, rot = -15.779f, ghost = 0.04f, hurt = HURT_PE.copy(x = -50f, w = 92f, h = 304f)),
     QuadroAnim("pv4_apanhar_aereo_curvado", 1, dx = -4.734f, dy = -9.409f, escY = 0.984f, rot = -13.901f, ghost = 0.02f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
     QuadroAnim("pv15_apanhar_aereo_volta", 1, dx = -3.660f, dy = -8.709f, escY = 0.986f, rot = -13.439f, ghost = 0.005f, hurt = HURT_PE.copy(x = -49f, w = 91f, h = 305f)),
     QuadroAnim("pv2_pular2", 1, dx = -4.184f, dy = -6.724f, escY = 0.987f, rot = -11.487f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
-    QuadroAnim("pv2_b_pular_pular267", 1, dx = -3.660f, dy = -6.092f, escY = 0.990f, rot = -9.402f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
+    QuadroAnim("pv2_pular2", 1, dx = -3.660f, dy = -6.092f, escY = 0.990f, rot = -9.402f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("pv23_apanhar_aereo_volta", 1, dx = -2.123f, dy = -4.013f, escY = 0.994f, rot = -7.902f, hurt = HURT_PE.copy(x = -48f, w = 90f, h = 306f)),
     QuadroAnim("pv19_apanhar_aereo_volta", 1, dx = -0.413f, dy = -2.694f, rot = -4.947f, hurt = HURT_PE.copy(x = -47f))), loop = false) }
 val CLIP_VIRAR_AGACHADO_PV by lazy { ClipAnim("virarAgachado", listOf(
@@ -27033,6 +27033,37 @@ class JogoView(context: Context) : View(context) {
         "Cantos baixos", "Invertido")
     // Tamanho do direcional: 0 pequeno 1 normal 2 grande
     private var tamanhoDirecionalOpcao = 1
+    // 2026-12-30 DIRECIONAL FLUTUANTE (pesquisa de
+    // joysticks virtuais): tocar na metade do
+    // direcional fora da cruz ancora o centro sob o
+    // polegar (limitado a area segura); desenho e
+    // leitura seguem a ancora enquanto segura e
+    // voltam ao preset ao soltar. Sem cacar a cruz.
+    private val ancoraDirecional =
+        mutableMapOf<Int, Pair<Float, Float>>()
+    private fun centroDirecionalAtivoX(): Float =
+        ancoraDirecional.values.firstOrNull()?.first
+            ?: centroDirecionalX()
+    private fun centroDirecionalAtivoY(): Float =
+        ancoraDirecional.values.firstOrNull()?.second
+            ?: centroDirecionalY()
+    private fun ancorarDirecional(id: Int,
+            x: Float, y: Float): Boolean {
+        if (tela != Tela.LUTA || pausado) return false
+        val invertido = layoutToqueOpcao == 4
+        val naMetade = if (invertido) x > 490f else x < 470f
+        if (!naMetade || y < 185f) return false
+        val cx = centroDirecionalX(); val cy = centroDirecionalY()
+        val esc = escalaDirecional()
+        // dentro da cruz/area expandida: preset manda
+        if (abs(x - cx) <= 132f * esc &&
+                abs(y - cy) <= 126f * esc) return true
+        ancoraDirecional[id] = Pair(
+            x.coerceIn(if (invertido) 545f else 125f,
+                if (invertido) 835f else 415f),
+            y.coerceIn(250f, 442f))
+        return true
+    }
     /** Centro/escala do direcional pelo preset+tamanho.
      *  Escala 1 = geometria antiga (toque 198px); o
      *  padrao novo e 1,22 (desenho e toque maiores). */
@@ -29415,19 +29446,34 @@ class JogoView(context: Context) : View(context) {
             if (dtNs > 100_000_000L)
                 dtNs = 100_000_000L // teto anti-espiral
             acumuladorNs += dtNs
-            // TATICO_DEVAGAR_2026_12_30: luta ~0,69x
-            // (era 0,78x; Guigo no spoiler Mushi x Alex:
-            // ainda um pouquinho rapido -- 0,69 e o meio
-            // do pedido, ~11,5% mais devagar que 0,78 sem
-            // virar camera lenta). Passo de parede maior
-            // so em LUTA/ATTRACT; menus/intro/logo no
-            // 60Hz de sempre. O tick continua 1/60: frame
-            // data, hitbox, cancel, buffer e o tick do
-            // PvP nao mudam -- so o relogio de parede anda
-            // devagarzinho, pra perceber o botao fazendo
-            // a acao natural.
-            val passoNs = if (tela == Tela.LUTA ||
-                    tela == Tela.ATTRACT) 24_154_590L
+            // RITMO_UNICO_050_2026_12_30: luta a 0,5x nas
+            // TRES versoes (30 ticks/s; era 0,69x aqui e
+            // no R36S, 0,5x no 3DS -- divergente). Motivo:
+            // (1) Guigo achou 0,69x ainda rapido e aprovou
+            // o spoiler Gil x Piu devagar (golpe ~1,38s;
+            // a 0,5x o golpe de ~25 ticks dura ~0,83s,
+            // a 0,69x so ~0,60s); (2) 0,5x e multiplo
+            // EXATO do vsync (2 vsync por tick a 60Hz,
+            // 4 a 120Hz): pose segurada igual, sem o
+            // judder 16/16/33ms do 0,69x. Escopo igual
+            // ao 3DS: so fase lutando (1) e fim de round
+            // (2) desaceleram; VS/intro/fim de partida/
+            // menus/logo a 60Hz. O tick continua 1/60:
+            // frame data, hitbox, cancel, buffer, PvP e
+            // replay nao mudam. Hitstop e congelada do
+            // super e relogio do round contam em TICKS
+            // (segura/round proporcionais ao ritmo
+            // tatico, igual nas tres; so o passo muda).
+            val emFaseLenta = (tela == Tela.LUTA ||
+                tela == Tela.ATTRACT) &&
+                (fase == 1 || fase == 2)
+            // RITMO_065_2026_12_30 (Guigo: pouco mais rapido; era
+            // embacado): 0,65x = 39 ticks/s
+            // nas tres versoes (golpe de 25 ticks ~0,64s;
+            // era 0,83s no 0,5x, 0,60s no 0,69x frenetico,
+            // 0,42s no 1x). Padrao regular 2-2-1 vsync por
+            // tick a 60Hz. Tick/frame data/hitbox intactos.
+            val passoNs = if (emFaseLenta) 25_641_026L
                 else 16_666_667L // 60Hz exato
             val passo = 1f / 60f
             var passos = 0
@@ -29446,24 +29492,28 @@ class JogoView(context: Context) : View(context) {
             }
             if (passos == 4) acumuladorNs = 0L
             acumulador = acumuladorNs / 1_000_000_000f
-            // AUDITORIA_LEITURA_2026_12_30 (tremedeira
-            // eletrica): o passo da luta (24,15ms = 0,69x)
-            // nao e multiplo do vsync de 60Hz (16,67ms):
-            // sem interpolacao os ticks caiam em intervalos
-            // de parede desiguais (16/16/33ms...) e a tela
-            // de 60Hz nem redesenhava no quadro sem passo
-            // -- corpo andando aos trancos mesmo devagar.
-            // Na luta/attract a posicao/camera interpolam
-            // SEMPRE entre o tick anterior e o atual e a
-            // tela redesenha em todo vsync; tick, frame
-            // data, hitbox, cancel, PvP e replay intactos
-            // (so o desenho entre ticks muda, com ate 1
-            // tick de atraso visual). Fora da luta segue
-            // a histerese de tela rapida de sempre.
+            // AUDITORIA_LEITURA_2026_12_30 +
+            // RITMO_UNICO_050: a 0,5x o passo (33,33ms)
+            // e multiplo exato do vsync, entao nao ha
+            // judder; a interpolacao posicao/camera
+            // SEMPRE na luta vira o inbetween do vsync
+            // intermediario (alpha 0,5: meio caminho
+            // entre o tick anterior e o atual, sem
+            // inventar desenho nem mudar tamanho) e a
+            // tela redesenha em todo vsync. Tick, frame
+            // data, hitbox, cancel, PvP e replay
+            // intactos. Fora da luta segue a histerese
+            // de tela rapida de sempre.
             val emLuta = tela == Tela.LUTA ||
                 tela == Tela.ATTRACT
-            if (emLuta) interpolacaoAtiva = true
-            alphaVisual = if (interpolacaoAtiva)
+            // RITMO_NITIDO_060: na luta SEM interpolacao de
+            // posicao/camera entre ticks (o alpha 0,5 do
+            // vsync intermediario desenhava o corpo em
+            // subpixel/meio caminho = embacado). Pose
+            // segurada nitida ate o proximo tick; fora da
+            // luta a histerese de tela rapida segue igual.
+            alphaVisual = if (emLuta) 1f
+                else if (interpolacaoAtiva)
                 (acumuladorNs.toFloat() / passoNs.toFloat())
                     .coerceIn(0f, 1f) else 1f
             if (passos > 0 || emLuta) invalidate()
@@ -33774,6 +33824,11 @@ class JogoView(context: Context) : View(context) {
         }
         if (fase != 1 && fase != 0) return
         if (fase == 1 && !tempoInfinito()) { // PvP: host conta o tempo
+            // RITMO_UNICO_050: relogio do round em TICKS
+            // igual a tudo (so o passo de parede muda);
+            // timer em tempo real cortava as acoes do
+            // round pela metade (simulacao R36S: timeout
+            // 35 -> 804 de 1100 lutas)
             timer -= dt
             if (timer <= 0f) { timer = 0f; fimDoRound(tempoEsgotado = true); return }
         }
@@ -49308,23 +49363,31 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // imagem (y=452) ancorado em CHAO=468 igual:
             // topo = 468-452*1,04 = -2. Outros cenarios
             // mantem o zoom de sempre. So desenho.
-            if (cenario != 3) {
-                // CENARIOS_2026_12_26 Praca/Pratica no mesmo
-                // zoom 1,04 da Usina (Terror mantem o dele)
-                val dxU = dx.coerceIn(-18f, 18f)
-                retTemp.set(-19f + dxU, -2f,
-                    VW + 19f + dxU, VH + 20f)
-            } else retTemp.set(-58f + dx, -38f,
-                VW + 58f + dx, VH + 27f)
-            // PSEUDO3D_2026_12_29 camada distante: mesma arte
-            // ampliada, escurecida e com parallax menor atras
-            // da camada principal -- profundidade sem arte nova
-            p.colorFilter = ColorMatrixColorFilter(ColorMatrix(floatArrayOf(
-                0.42f,0f,0f,0f,2f, 0f,0.40f,0f,0f,2f,
-                0f,0f,0.58f,0f,14f, 0f,0f,0f,1f,0f)))
-            c.drawBitmap(bmp, null, RectF(retTemp.left - 86f - dx * 0.55f,
-                retTemp.top - 34f, retTemp.right + 86f - dx * 0.55f,
-                retTemp.bottom + 18f), p)
+            // ENQUADRAMENTO_2026_12_30 MEDICAO A (Guigo:
+            // cenario pequeno/lutadores grandes; lutador
+            // visivel 331-335px, CHAO=474 intactos): zoom
+            // POR CENARIO medido no asset 960x540 --
+            // praca 1,28 / bar 1,14 / amarelinho 1,16 /
+            // garage 1,14 / terror 1,22 (era 1,04/1,12).
+            // Retangulos da folha de medicao; contato do
+            // fundo sobe (profundidade), pes seguem em
+            // 474 com sombra de contato. Parallax dx
+            // +-18 (terror +-34) somado ao left/right.
+            // Sem PNG atras: camada pseudo-3D duplicada
+            // removida (fantasma de borda + custo).
+            val dxU = dx.coerceIn(-18f, 18f)
+            when (cenario) {
+                2 -> retTemp.set(-67f + dxU, -42f,
+                    1027f + dxU, 574f) // bar 1,14
+                3 -> retTemp.set(-130f + dx, -64f,
+                    1041f + dx, 595f) // terror 1,22
+                5 -> retTemp.set(-77f + dxU, -54f,
+                    1037f + dxU, 572f) // amarelinho 1,16
+                6 -> retTemp.set(-67f + dxU, -52f,
+                    1027f + dxU, 564f) // garage 1,14
+                else -> retTemp.set(-134f + dxU, -85f,
+                    1095f + dxU, 606f) // pracas 1,28
+            }
             p.colorFilter = null
             c.drawBitmap(bmp, null, retTemp, p)
             // Veu do palco (0.21.0): escurece o miolo atras dos
@@ -49483,7 +49546,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // AUDITORIA_LEITURA_2026_12_30: plateia visivel
         // de verdade (pulo/balanco maiores, ritmo lento
         // de sempre -- o tempoGlobal da luta anda a
-        // 0,69x, entao ela lia quase parada)
+        // 0,5x, entao ela lia quase parada)
         val pulo = abs(sin(t * ritmo + fase * 1.71f)) *
             (5f + agit * 7f)
         val balanco = sin(t * ritmo * 0.5f + fase) * 3.6f
@@ -49873,8 +49936,16 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 sin(i * 4.7f) * 14f
             // FUNDO_INTEGRADO: pes no horizonte atras do
             // palco (nao miniatura em pe no chao da luta)
-            desenharEspectadorFundo(c, px, CHAO - 34f,
-                78f + (i % 3) * 12f, i * 1.37f + cenario,
+            // ENQUADRAMENTO: base/altura do publico de
+            // fundo na escala do zoom de cada cenario
+            // (contato do fundo sobe com a arte)
+            val (basePub, escPub) = when (cenario) {
+                2 -> 443f to 1.10f; 3 -> 457f to 1.09f
+                5 -> 439f to 1.12f; 6 -> 433f to 1.10f
+                else -> 459f to 1.23f }
+            desenharEspectadorFundo(c, px, basePub,
+                (78f + (i % 3) * 12f) * escPub,
+                i * 1.37f + cenario,
                 corPub, lr, lg, lb)
         }
         // Particulas no ar (poeira/vagalume/faisca da fase)
@@ -50010,19 +50081,21 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // Barris so nas bordas, menores e escuros: detalhe
         // de usina sem competir com quem luta no miolo
         for (lado in 0..1) {
-            val bx = (if (lado == 0) 56f else VW - 56f) + dx * 1.8f
-            desenharBarrilUsina(c, bx, CHAO, 36f, 52f, t, lado * 2.9f)
+            // ENQUADRAMENTO bar 1,14: barris remapeados
+            // (56->15, 904->945) e na escala nova
+            val bx = (if (lado == 0) 15f else 945f) + dx * 1.8f
+            desenharBarrilUsina(c, bx, CHAO, 40f, 57f, t, lado * 2.9f)
         }
         // Faiscas do gancho do guindaste e do tubo neon esquerdo
         desenharFaiscasUsina(c, ganchoUsinaX, ganchoUsinaY + 8f,
             t, 0.31f, 9)
         // Reflexos segmentados das luzes no piso
         for (lado in 0..1) {
-            val bx = (if (lado == 0) 84f else VW - 84f) + dx * 1.8f
+            val bx = (if (lado == 0) 46f else 914f) + dx * 1.8f // ENQUADRAMENTO 1,14
             desenharReflexoUsina(c, bx, 34f, 250, 204, 21, t,
                 lado * 3.1f + 1f)
         }
-        desenharReflexoUsina(c, 600f + dx * 1.3f, 220f, 190, 110, 255,
+        desenharReflexoUsina(c, 612f + dx * 1.3f, 240f, 190, 110, 255,
             t, 0.6f)
         // PLATEIA_VISIVEL_2026_12_30: clientes animados
         // nas mesas laterais sobre o bar pintado, atras
@@ -50144,13 +50217,16 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val t = tempoGlobal
         val agit = plateiaAgitacao
         for (i in 0..7) {
+            // ENQUADRAMENTO bar 1,14: ancoras das mesas
+            // remapeadas x'=-67+x_fonte*1,14 / y'=-42+
+            // y_fonte*1,14 (laterais viram moldura cortada)
             val px = when (i) {
-                0 -> 32f; 1 -> 76f; 2 -> 124f; 3 -> 166f
-                4 -> 794f; 5 -> 844f; 6 -> 888f; else -> 928f
+                0 -> -11f; 1 -> 37f; 2 -> 90f; 3 -> 136f
+                4 -> 824f; 5 -> 879f; 6 -> 927f; else -> 971f
             } + dx * 0.9f
             val baseY = when (i) {
-                0 -> 356f; 1 -> 336f; 2 -> 366f; 3 -> 344f
-                4 -> 344f; 5 -> 366f; 6 -> 336f; else -> 356f
+                0 -> 350f; 1 -> 328f; 2 -> 361f; 3 -> 337f
+                4 -> 337f; 5 -> 361f; 6 -> 328f; else -> 350f
             }
             val fase = i * 1.73f
             // FUNDO_VISIVEL_2026_12_30: cliente ~1,45x
@@ -50158,8 +50234,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // era pequeno/escuro e o gesto, frenetico
             val bob = sin(t * (1.05f + (i % 3) * 0.2f) +
                 fase) * (2.8f + agit * 2.6f)
-            val r = 15.5f + (i % 3) * 1.8f
-            val cy = baseY - 60f + bob
+            val r = 17f + (i % 3) * 2f // escala 1,14 do bar
+            val cy = baseY - 66f + bob
             // FUNDO_INTEGRADO: camisa/pele dessaturadas
             // na luz quente do bar, alfa menor pra foto
             val corCamisa = when (i % 4) {
@@ -52200,20 +52276,24 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         for (trecho in 0 until 2) {
             // CENARIOS_2026_12_26 ancoras do fundo pintado:
             // postes x~232/752, topo do coreto x=480
-            val x0 = (if (trecho == 0) 232f else 480f) + dx * 1.6f
-            val x1 = (if (trecho == 0) 480f else 752f) + dx * 1.6f
-            val y0 = 258f; val y1 = if (trecho == 0) 218f else 258f
-            val yMeio = if (trecho == 0) 258f else 218f
+            // ENQUADRAMENTO: ancoras remapeadas pro zoom
+            // 1,28 da praca (x'=-134+x_fonte*1,28,
+            // y'=-85+y_fonte*1,28): postes 232/752->175/815,
+            // topo 258->235, coreto 218->186
+            val x0 = (if (trecho == 0) 175f else 480f) + dx * 1.6f
+            val x1 = (if (trecho == 0) 815f else 480f) + dx * 1.6f
+            val y0 = 235f; val y1 = if (trecho == 0) 186f else 235f
+            val yMeio = if (trecho == 0) 235f else 186f
             for (i in 0..14) {
                 val u = i / 14f
                 val x = x0 + (x1 - x0) * u
                 val y = (1 - u) * (1 - u) * y0 +
-                    2 * (1 - u) * u * (yMeio + 56f) + u * u * y1
+                    2 * (1 - u) * u * (yMeio + 69f) + u * u * y1
                 if (i < 14) {
                     val u2 = (i + 1) / 14f
                     val x2 = x0 + (x1 - x0) * u2
                     val y2 = (1 - u2) * (1 - u2) * y0 +
-                        2 * (1 - u2) * u2 * (yMeio + 56f) +
+                        2 * (1 - u2) * u2 * (yMeio + 69f) +
                         u2 * u2 * y1
                     p.style = Paint.Style.STROKE
                     p.strokeWidth = 1.6f
@@ -58504,8 +58584,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // (padrao MAIOR que o desenho menor do video, a
         // pedido do Guigo); desenho E area de toque
         // andam juntos na mesma geometria
-        val cxDir = centroDirecionalX()
-        val cyDir = centroDirecionalY()
+        val cxDir = centroDirecionalAtivoX()
+        val cyDir = centroDirecionalAtivoY()
         val escDir = escalaDirecional()
         botoes["direcional"] = RectF(
             cxDir - 99f * escDir, cyDir - 99f * escDir,
@@ -58619,7 +58699,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
 
     /** Ponto dentro da cruz do direcional (cantos vazios nao contam). */
     private fun pontoNoDirecional(x: Float, y: Float): Boolean {
-        val cx = centroDirecionalX(); val cy = centroDirecionalY()
+        val cx = centroDirecionalAtivoX()
+        val cy = centroDirecionalAtivoY()
         val esc = escalaDirecional()
         val dx = abs(x - cx); val dy = abs(y - cy)
         return (dx <= 33f * esc && dy <= 99f * esc) ||
@@ -58642,7 +58723,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
      *  mirando no canto da cruz. */
     private fun atualizarDirecional(id: Int, x: Float, y: Float) {
         val dirs = mutableSetOf<String>()
-        val cx = centroDirecionalX(); val cy = centroDirecionalY()
+        val ancora = ancoraDirecional[id]
+        val cx = ancora?.first ?: centroDirecionalX()
+        val cy = ancora?.second ?: centroDirecionalY()
         val esc = escalaDirecional()
         // Fora da area expandida da manete, solta a direcao
         if (abs(x - cx) <= 132f * esc &&
@@ -58650,7 +58733,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             val dx = x - cx
             val dy = y - cy
             val adx = abs(dx); val ady = abs(dy)
-            val zonaMorta = 30f * esc
+            val zonaMorta = 21f * esc
             if (adx > zonaMorta || ady > zonaMorta) {
                 val antes = direcoesPorPonteiro[id]
                     ?: emptySet()
@@ -58690,6 +58773,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     }
 
     private fun soltarDirecional(id: Int) {
+        ancoraDirecional.remove(id)
         if (direcoesPorPonteiro.remove(id) != null)
             recalcularDirecoes()
     }
@@ -72241,7 +72325,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         var smearAtual = interp(quadro.smear, proxQuadro?.smear ?: 0f)
         var ghostAtual = interp(quadro.ghost, proxQuadro?.ghost ?: 0f)
         if (ehGolpe) {
-            smearAtual = min(smearAtual, 0.35f)
+            smearAtual = min(smearAtual, 0.18f) // RITMO_NITIDO_060 arco discreto
             ghostAtual = min(ghostAtual, 0.08f)
         }
         if (l.caido) ghostAtual = min(ghostAtual, 0.08f)
@@ -72399,6 +72483,12 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         if (clipAtual.nome.startsWith("cair") ||
             clipAtual.nome.startsWith("derrota"))
             alfaMaxPose = 0.08f
+        // RITMO_NITIDO_060: inbetween de pose (proxima
+        // pose atras em alfa) DESLIGADO na luta -- somado
+        // a transicao/ghost/smear lia como corpo borrado.
+        // Pose atual opaca segurada; a troca vem do clip
+        // (quadros de verdade), sem segunda silhueta.
+        alfaMaxPose = 0f
         val antQuadro = when {
             clipAtual.loop -> clipAtual.quadros[
                 (idxQuadro - 1 + clipAtual.quadros.size) %
@@ -72627,9 +72717,11 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 // mesma pose dos dois lados (cancel na pose
                 // de preparo): so o assentamento da
                 // transformacao, sem fantasma duplicado
-                alfaTransicao = if (l.animPoseTransicao ==
-                    quadro.pose) 0f
-                    else l.animAlfaTransicaoMax * resto * resto
+                // RITMO_NITIDO_060: crossfade da pose do
+                // estado anterior desligado (fantasma
+                // borrando a troca); o assentamento da
+                // transformacao abaixo fica (sem copia).
+                alfaTransicao = 0f
                 poseTransicao = l.animPoseTransicao
                 dxTransicao = l.animDxTransicao
                 dyTransicao = l.animDyTransicao
@@ -72852,6 +72944,21 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // (sv) e escala do sprite encolhem juntos
         val fatorQ = if (idleForcado) 1f else fatorQueda(l)
         val sv = s * FATOR_TAMANHO * fatorQ
+        // ANCORA_CHAO_2026_12_30: apanhar/impacto/tonto/
+        // bloquear/cair/deitado/levantar com o pe no chao
+        // nunca sobem pelo dy do clip (dy negativo era o
+        // flutuar do Jao e dos demais ao levantar/apanhar);
+        // a subida vem da pose, pe ancorado na base.
+        // So desenho: ticks/caixas/ritmo intactos.
+        if (!idleForcado && l.y <= 0.5f && dyAnim < 0f &&
+                (clipAtual.nome.startsWith("cair") ||
+                 clipAtual.nome.startsWith("derrota") ||
+                 clipAtual.nome.startsWith("levantar") ||
+                 clipAtual.nome.startsWith("apanhar") ||
+                 clipAtual.nome.startsWith("impactoGuarda") ||
+                 clipAtual.nome.startsWith("tonto") ||
+                 clipAtual.nome.startsWith("bloquear")))
+            dyAnim = 0f
         var bob = dyAnim * sv
         // Transformacao fluida estilo KOF (0.9.24): squash no
         // agachamento do pulo e no pouso, stretch na subida,
@@ -74244,6 +74351,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // solta tudo pra nenhum botao ficar preso
             try {
                 ponteiros.clear()
+                ancoraDirecional.clear()
                 direcoesPorPonteiro.clear()
                 apertados.clear()
                 recalcularDirecoes()
@@ -74279,7 +74387,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     }
                 var nome = if (overlay != null) {
                     overlay
-                } else if (tela == Tela.LUTA && !pausado && pontoNoDirecional(vx, vy)) {
+                } else if (tela == Tela.LUTA && !pausado &&
+                        (pontoNoDirecional(vx, vy) ||
+                         (botoes.entries.none {
+                              it.key != "direcional" &&
+                              it.value.contains(vx, vy) } &&
+                          ancorarDirecional(
+                              event.getPointerId(idx),
+                              vx, vy)))) {
                     "direcional"
                 } else {
                     botoes.entries.firstOrNull {
@@ -74329,7 +74444,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 if (event.actionMasked == MotionEvent.ACTION_CANCEL) {
                     // 0.58.0 cancelar o toque nao solta o que o
                     // controle fisico esta segurando
-                    ponteiros.clear(); direcoesPorPonteiro.clear()
+                    ponteiros.clear(); ancoraDirecional.clear()
+                    direcoesPorPonteiro.clear()
                     apertados.clear()
                     recalcularDirecoes()
                     if (emLutaAtiva())
