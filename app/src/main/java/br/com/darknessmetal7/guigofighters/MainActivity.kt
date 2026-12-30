@@ -39116,7 +39116,7 @@ class JogoView(context: Context) : View(context) {
                 // distinta por direcao (cima teleporte, tras
                 // recuo, baixo especial, frente avanco).
                 garraSolo && l.ataque == 7 &&
-                    l.garraEtapa == 1 -> CLIP_GARRAS_REKKA1
+                    l.garraEtapa == 1 -> CLIP_GARRA_REKKA1
                 garraSolo && l.ataque in
                     listOf(3, 5) &&
                     l.garraEtapa == 1 ->
