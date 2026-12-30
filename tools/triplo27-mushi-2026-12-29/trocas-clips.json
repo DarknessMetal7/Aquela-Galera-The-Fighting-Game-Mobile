@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu27_palma_judo_prep",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_MUSHI_PALMA_JUDO",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_palma_judo_volta",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_MUSHI_PALMA_JUDO",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_chute_judo_prep",
+  "slot_antigo": "m2_vitoria",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_VITORIA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu27_chute_judo_volta",
+  "slot_antigo": "m2_vitoria",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 22,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_VITORIA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu27_vitoria_prep",
+  "slot_antigo": "m2_vitoria",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_vitoria_volta",
+  "slot_antigo": "m2_vitoria",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 25,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_derrota_prep",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_derrota_volta",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 22,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_bloquear_prep",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_BLOQUEAR_MUSHI",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_bloquear_volta",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_BLOQUEAR_MUSHI",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_agachar_prep",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_AGACHAR_MUSHI",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_agachar_volta",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_AGACHAR_MUSHI",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_apanhar_prep",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_APANHAR_MUSHI",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_apanhar_volta",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_APANHAR_MUSHI",
+  "quadro": 13,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_esquiva_prep",
+  "slot_antigo": "m2_pular2",
+  "clip": "CLIP_ESQUIVA_MUSHI",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_esquiva_volta",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_ESQUIVA_MUSHI",
+  "quadro": 18,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_palma_baixa_prep",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_MUSHI_PALMA_BAIXA",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_palma_baixa_volta",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_MUSHI_PALMA_BAIXA",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_tonto_prep",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_tonto_volta",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 29,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_rolamento_prep",
+  "slot_antigo": "m2_pular2",
+  "clip": "CLIP_ROLAMENTO_MUSHI",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_rolamento_volta",
+  "slot_antigo": "m2_levantar",
+  "clip": "CLIP_ROLAMENTO_MUSHI",
+  "quadro": 20,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_cair_prep",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 10,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu27_cair_volta",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 15,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ }
+]

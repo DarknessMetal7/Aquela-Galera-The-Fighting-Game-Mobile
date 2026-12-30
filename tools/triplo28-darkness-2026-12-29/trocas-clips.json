@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "dk28_entrada_prep_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk28_entrada_volta_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 23,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk28_idle_prep_garras",
+  "slot_antigo": "w_idle",
+  "clip": "CLIP_IDLE_DARKNESS",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_idle_volta_garras",
+  "slot_antigo": "w_idle",
+  "clip": "CLIP_IDLE_DARKNESS",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_andar_prep_garras",
+  "slot_antigo": "w_andar2",
+  "clip": "CLIP_ANDAR_DARKNESS",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_andar_volta_garras",
+  "slot_antigo": "w_andar2",
+  "clip": "CLIP_ANDAR_DARKNESS",
+  "quadro": 15,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_correr_prep_garras",
+  "slot_antigo": "w_correr",
+  "clip": "CLIP_CORRER_DARKNESS",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_correr_volta_garras",
+  "slot_antigo": "w_correr",
+  "clip": "CLIP_CORRER_DARKNESS",
+  "quadro": 15,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_pular_prep_garras",
+  "slot_antigo": "w_pular",
+  "clip": "CLIP_PULAR_DARKNESS",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_pular_volta_garras",
+  "slot_antigo": "w_pular2",
+  "clip": "CLIP_PULAR_DARKNESS",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_dash_frente_prep_garras",
+  "slot_antigo": "w_correr",
+  "clip": "CLIP_DASH_FRENTE_DARKNESS",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_dash_frente_volta_garras",
+  "slot_antigo": "w_correr",
+  "clip": "CLIP_DASH_FRENTE_DARKNESS",
+  "quadro": 7,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_dash_tras_prep_garras",
+  "slot_antigo": "w_agachar",
+  "clip": "CLIP_DASH_TRAS_DARKNESS",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_dash_tras_volta_garras",
+  "slot_antigo": "w_correr",
+  "clip": "CLIP_DASH_TRAS_DARKNESS",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_esquiva_prep_garras",
+  "slot_antigo": "w_pular2",
+  "clip": "CLIP_ESQUIVA_DARKNESS",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_esquiva_volta_garras",
+  "slot_antigo": "w_agachar",
+  "clip": "CLIP_ESQUIVA_DARKNESS",
+  "quadro": 18,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_rolamento_prep_garras",
+  "slot_antigo": "w_pular2",
+  "clip": "CLIP_ROLAMENTO_DARKNESS",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_rolamento_volta_garras",
+  "slot_antigo": "w_agachar",
+  "clip": "CLIP_ROLAMENTO_DARKNESS",
+  "quadro": 18,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_agachar_prep_garras",
+  "slot_antigo": "w_agachar",
+  "clip": "CLIP_AGACHAR_DARKNESS",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_agachar_volta_garras",
+  "slot_antigo": "w_agachar",
+  "clip": "CLIP_AGACHAR_DARKNESS",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_apanhar_prep_garras",
+  "slot_antigo": "w_apanhar",
+  "clip": "CLIP_APANHAR_DARKNESS",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_apanhar_volta_garras",
+  "slot_antigo": "w_apanhar",
+  "clip": "CLIP_APANHAR_DARKNESS",
+  "quadro": 11,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_cair_prep_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_CAIR_DARKNESS",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk28_cair_volta_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_CAIR_DARKNESS",
+  "quadro": 23,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ }
+]

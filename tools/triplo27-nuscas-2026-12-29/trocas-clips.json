@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "n27_samambaia_prep",
+  "slot_antigo": "u_giro",
+  "clip": "CLIP_NUSCAS_GIRO_SAMAMBAIA_TOTAL",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_samambaia_volta",
+  "slot_antigo": "u_idle2",
+  "clip": "CLIP_NUSCAS_GIRO_SAMAMBAIA_TOTAL",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_chute_rodado_forte_prep",
+  "slot_antigo": "u_giro",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO_FORTE",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_chute_rodado_forte_volta",
+  "slot_antigo": "u_idle2",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO_FORTE",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_vitoria_prep",
+  "slot_antigo": "u_especial",
+  "clip": "CLIP_VITORIA_NUSCAS",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_vitoria_volta",
+  "slot_antigo": "u_especial",
+  "clip": "CLIP_VITORIA_NUSCAS",
+  "quadro": 24,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_derrota_prep",
+  "slot_antigo": "u_cair",
+  "clip": "CLIP_DERROTA_NUSCAS",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_derrota_volta",
+  "slot_antigo": "u_cair",
+  "clip": "CLIP_DERROTA_NUSCAS",
+  "quadro": 23,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_bloquear_prep",
+  "slot_antigo": "u_defender",
+  "clip": "CLIP_BLOQUEAR_NUSCAS",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_bloquear_volta",
+  "slot_antigo": "u_defender",
+  "clip": "CLIP_BLOQUEAR_NUSCAS",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_agachar_prep",
+  "slot_antigo": "u_agachar",
+  "clip": "CLIP_AGACHAR_NUSCAS",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_agachar_volta",
+  "slot_antigo": "u_agachar",
+  "clip": "CLIP_AGACHAR_NUSCAS",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_apanhar_prep",
+  "slot_antigo": "u_apanhar",
+  "clip": "CLIP_APANHAR_NUSCAS",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_apanhar_volta",
+  "slot_antigo": "u_apanhar",
+  "clip": "CLIP_APANHAR_NUSCAS",
+  "quadro": 11,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_esquiva_prep",
+  "slot_antigo": "u_pular2",
+  "clip": "CLIP_ESQUIVA_NUSCAS",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_esquiva_volta",
+  "slot_antigo": "u_pular2",
+  "clip": "CLIP_ESQUIVA_NUSCAS",
+  "quadro": 15,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_soco_baixo_prep",
+  "slot_antigo": "u_agachar",
+  "clip": "CLIP_NUSCAS_SOCO_BAIXO",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_soco_baixo_volta",
+  "slot_antigo": "u_agachar",
+  "clip": "CLIP_NUSCAS_SOCO_BAIXO",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_tonto_prep",
+  "slot_antigo": "u_apanhar",
+  "clip": "CLIP_TONTO_NUSCAS",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_tonto_volta",
+  "slot_antigo": "u_apanhar",
+  "clip": "CLIP_TONTO_NUSCAS",
+  "quadro": 32,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_rolamento_prep",
+  "slot_antigo": "u_pular2",
+  "clip": "CLIP_ROLAMENTO_NUSCAS",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_rolamento_volta",
+  "slot_antigo": "u_pular2",
+  "clip": "CLIP_ROLAMENTO_NUSCAS",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_cair_prep",
+  "slot_antigo": "u_cair",
+  "clip": "CLIP_CAIR_NUSCAS",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "n27_cair_volta",
+  "slot_antigo": "u_cair",
+  "clip": "CLIP_CAIR_NUSCAS",
+  "quadro": 21,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ }
+]
