@@ -1,0 +1,290 @@
+[
+ {
+  "pose": "esquiva_saida",
+  "slot_r36s": "esquiva_c.png",
+  "molde_r36s": [
+   210,
+   300
+  ],
+  "conteudo_r36s": [
+   210,
+   284
+  ]
+ },
+ {
+  "pose": "tonto_giro",
+  "slot_r36s": "tonto3_c.png",
+  "molde_r36s": [
+   251,
+   400
+  ],
+  "conteudo_r36s": [
+   229,
+   400
+  ]
+ },
+ {
+  "pose": "cair_rolando",
+  "slot_r36s": "cair25_c.png",
+  "molde_r36s": [
+   283,
+   300
+  ],
+  "conteudo_r36s": [
+   283,
+   198
+  ]
+ },
+ {
+  "pose": "rolamento_saida",
+  "slot_r36s": "esquiva3_c.png",
+  "molde_r36s": [
+   398,
+   340
+  ],
+  "conteudo_r36s": [
+   398,
+   307
+  ]
+ },
+ {
+  "pose": "andar_tras",
+  "slot_r36s": "andar2_b.png",
+  "molde_r36s": [
+   277,
+   440
+  ],
+  "conteudo_r36s": [
+   242,
+   440
+  ]
+ },
+ {
+  "pose": "taunt_saida",
+  "slot_r36s": "taunt_c.png",
+  "molde_r36s": [
+   392,
+   440
+  ],
+  "conteudo_r36s": [
+   345,
+   440
+  ]
+ },
+ {
+  "pose": "entrada_saida",
+  "slot_r36s": "idle25_c.png",
+  "molde_r36s": [
+   402,
+   440
+  ],
+  "conteudo_r36s": [
+   270,
+   440
+  ]
+ },
+ {
+  "pose": "max_saida",
+  "slot_r36s": "taunt25_c.png",
+  "molde_r36s": [
+   389,
+   440
+  ],
+  "conteudo_r36s": [
+   314,
+   440
+  ]
+ },
+ {
+  "pose": "vitoria_saida",
+  "slot_r36s": "vitoria2_b.png",
+  "molde_r36s": [
+   391,
+   440
+  ],
+  "conteudo_r36s": [
+   229,
+   440
+  ]
+ },
+ {
+  "pose": "rasteira_saida",
+  "slot_r36s": "chute2_c.png",
+  "molde_r36s": [
+   470,
+   440
+  ],
+  "conteudo_r36s": [
+   407,
+   440
+  ]
+ },
+ {
+  "pose": "soco_saida",
+  "slot_r36s": "soco25_c.png",
+  "molde_r36s": [
+   389,
+   440
+  ],
+  "conteudo_r36s": [
+   288,
+   440
+  ]
+ },
+ {
+  "pose": "chute_saida",
+  "slot_r36s": "chute15_c.png",
+  "molde_r36s": [
+   577,
+   440
+  ],
+  "conteudo_r36s": [
+   246,
+   440
+  ]
+ },
+ {
+  "pose": "empurrao_cd_saida",
+  "slot_r36s": "dash2_c.png",
+  "molde_r36s": [
+   417,
+   300
+  ],
+  "conteudo_r36s": [
+   236,
+   300
+  ]
+ },
+ {
+  "pose": "recuo_saida",
+  "slot_r36s": "bloquear25_c.png",
+  "molde_r36s": [
+   166,
+   244
+  ],
+  "conteudo_r36s": [
+   133,
+   244
+  ]
+ },
+ {
+  "pose": "forte_saida",
+  "slot_r36s": "dash3_c.png",
+  "molde_r36s": [
+   363,
+   360
+  ],
+  "conteudo_r36s": [
+   299,
+   360
+  ]
+ },
+ {
+  "pose": "levantar",
+  "slot_r36s": "levantar_b.png",
+  "molde_r36s": [
+   240,
+   171
+  ],
+  "conteudo_r36s": [
+   211,
+   171
+  ]
+ },
+ {
+  "pose": "rec_aerea_saida",
+  "slot_r36s": "hit2_c.png",
+  "molde_r36s": [
+   343,
+   440
+  ],
+  "conteudo_r36s": [
+   231,
+   440
+  ]
+ },
+ {
+  "pose": "derrota_chao",
+  "slot_r36s": "cair_c.png",
+  "molde_r36s": [
+   193,
+   78
+  ],
+  "conteudo_r36s": [
+   193,
+   44
+  ]
+ },
+ {
+  "pose": "soco_aereo_saida",
+  "slot_r36s": "pular2_c.png",
+  "molde_r36s": [
+   268,
+   380
+  ],
+  "conteudo_r36s": [
+   234,
+   380
+  ]
+ },
+ {
+  "pose": "impacto_guarda",
+  "slot_r36s": "bloquear15_c.png",
+  "molde_r36s": [
+   175,
+   244
+  ],
+  "conteudo_r36s": [
+   137,
+   244
+  ]
+ },
+ {
+  "pose": "bloquear",
+  "slot_r36s": "bloquear_c.png",
+  "molde_r36s": [
+   157,
+   244
+  ],
+  "conteudo_r36s": [
+   106,
+   244
+  ]
+ },
+ {
+  "pose": "agachar",
+  "slot_r36s": "agachar25_c.png",
+  "molde_r36s": [
+   317,
+   360
+  ],
+  "conteudo_r36s": [
+   317,
+   291
+  ]
+ },
+ {
+  "pose": "especial_prep",
+  "slot_r36s": "especial15_c.png",
+  "molde_r36s": [
+   577,
+   440
+  ],
+  "conteudo_r36s": [
+   342,
+   440
+  ]
+ },
+ {
+  "pose": "super_prep",
+  "slot_r36s": "especial_c.png",
+  "molde_r36s": [
+   505,
+   418
+  ],
+  "conteudo_r36s": [
+   322,
+   418
+  ]
+ }
+]

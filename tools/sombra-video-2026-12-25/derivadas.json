@@ -1,0 +1,242 @@
+{
+ "s2_b_idle_idle233": [
+  "s2_idle",
+  "s2_idle2",
+  0.3333333333333333
+ ],
+ "s2_b_idle_idle267": [
+  "s2_idle",
+  "s2_idle2",
+  0.6666666666666666
+ ],
+ "s2_b_andar_andar233": [
+  "s2_andar",
+  "s2_andar2",
+  0.3333333333333333
+ ],
+ "s2_b_andar_andar267": [
+  "s2_andar",
+  "s2_andar2",
+  0.6666666666666666
+ ],
+ "s2_b_correr_pular33": [
+  "s2_correr",
+  "s2_pular",
+  0.3333333333333333
+ ],
+ "s2_b_correr_pular67": [
+  "s2_correr",
+  "s2_pular",
+  0.6666666666666666
+ ],
+ "s2_b_pular_pular233": [
+  "s2_pular",
+  "s2_pular2",
+  0.3333333333333333
+ ],
+ "s2_b_pular_pular267": [
+  "s2_pular",
+  "s2_pular2",
+  0.6666666666666666
+ ],
+ "s2_b_idle2_agachar33": [
+  "s2_idle2",
+  "s2_agachar",
+  0.3333333333333333
+ ],
+ "s2_b_idle2_agachar67": [
+  "s2_idle2",
+  "s2_agachar",
+  0.6666666666666666
+ ],
+ "s2_b_idle_defender33": [
+  "s2_idle",
+  "s2_defender",
+  0.3333333333333333
+ ],
+ "s2_b_idle_defender67": [
+  "s2_idle",
+  "s2_defender",
+  0.6666666666666666
+ ],
+ "s2_b_garra_prep_garra33": [
+  "s2_garra_prep",
+  "s2_garra",
+  0.3333333333333333
+ ],
+ "s2_b_garra_prep_garra67": [
+  "s2_garra_prep",
+  "s2_garra",
+  0.6666666666666666
+ ],
+ "s2_b_idle_garra33": [
+  "s2_idle",
+  "s2_garra",
+  0.3333333333333333
+ ],
+ "s2_b_idle_garra67": [
+  "s2_idle",
+  "s2_garra",
+  0.6666666666666666
+ ],
+ "s2_b_chute_prep_chute33": [
+  "s2_chute_prep",
+  "s2_chute",
+  0.3333333333333333
+ ],
+ "s2_b_chute_prep_chute67": [
+  "s2_chute_prep",
+  "s2_chute",
+  0.6666666666666666
+ ],
+ "s2_b_especial_prep_especial33": [
+  "s2_especial_prep",
+  "s2_especial",
+  0.3333333333333333
+ ],
+ "s2_b_especial_prep_especial67": [
+  "s2_especial_prep",
+  "s2_especial",
+  0.6666666666666666
+ ],
+ "s2_b_super_prep_super33": [
+  "s2_super_prep",
+  "s2_super",
+  0.3333333333333333
+ ],
+ "s2_b_super_prep_super67": [
+  "s2_super_prep",
+  "s2_super",
+  0.6666666666666666
+ ],
+ "s2_b_apanhar_idle33": [
+  "s2_apanhar",
+  "s2_idle",
+  0.3333333333333333
+ ],
+ "s2_b_apanhar_idle67": [
+  "s2_apanhar",
+  "s2_idle",
+  0.6666666666666666
+ ],
+ "s2_b_cair_levantar33": [
+  "s2_cair",
+  "s2_levantar",
+  0.3333333333333333
+ ],
+ "s2_b_cair_levantar67": [
+  "s2_cair",
+  "s2_levantar",
+  0.6666666666666666
+ ],
+ "s2_b_levantar_idle33": [
+  "s2_levantar",
+  "s2_idle",
+  0.3333333333333333
+ ],
+ "s2_b_levantar_idle67": [
+  "s2_levantar",
+  "s2_idle",
+  0.6666666666666666
+ ],
+ "s2_b_entrada_idle33": [
+  "s2_entrada",
+  "s2_idle",
+  0.3333333333333333
+ ],
+ "s2_b_entrada_idle67": [
+  "s2_entrada",
+  "s2_idle",
+  0.6666666666666666
+ ],
+ "s2_b_taunt_idle33": [
+  "s2_taunt",
+  "s2_idle",
+  0.3333333333333333
+ ],
+ "s2_b_taunt_idle67": [
+  "s2_taunt",
+  "s2_idle",
+  0.6666666666666666
+ ],
+ "s2_b_vitoria_idle33": [
+  "s2_vitoria",
+  "s2_idle",
+  0.3333333333333333
+ ],
+ "s2_b_vitoria_idle67": [
+  "s2_vitoria",
+  "s2_idle",
+  0.6666666666666666
+ ],
+ "s2_b_andar_correr33": [
+  "s2_andar",
+  "s2_correr",
+  0.3333333333333333
+ ],
+ "s2_b_andar_correr67": [
+  "s2_andar",
+  "s2_correr",
+  0.6666666666666666
+ ],
+ "s2_b_agachar_defender33": [
+  "s2_agachar",
+  "s2_defender",
+  0.3333333333333333
+ ],
+ "s2_b_agachar_defender67": [
+  "s2_agachar",
+  "s2_defender",
+  0.6666666666666666
+ ],
+ "s2_b_idle_garra_prep33": [
+  "s2_idle",
+  "s2_garra_prep",
+  0.3333333333333333
+ ],
+ "s2_b_idle_garra_prep67": [
+  "s2_idle",
+  "s2_garra_prep",
+  0.6666666666666666
+ ],
+ "s2_b_soco_garra33": [
+  "s2_soco",
+  "s2_garra",
+  0.3333333333333333
+ ],
+ "s2_b_soco_garra67": [
+  "s2_soco",
+  "s2_garra",
+  0.6666666666666666
+ ],
+ "s2_b_garra_especial33": [
+  "s2_garra",
+  "s2_especial",
+  0.3333333333333333
+ ],
+ "s2_b_garra_especial67": [
+  "s2_garra",
+  "s2_especial",
+  0.6666666666666666
+ ],
+ "s2_b_taunt_vitoria33": [
+  "s2_taunt",
+  "s2_vitoria",
+  0.3333333333333333
+ ],
+ "s2_b_taunt_vitoria67": [
+  "s2_taunt",
+  "s2_vitoria",
+  0.6666666666666666
+ ],
+ "s2_b_idle2_entrada33": [
+  "s2_idle2",
+  "s2_entrada",
+  0.3333333333333333
+ ],
+ "s2_b_idle2_entrada67": [
+  "s2_idle2",
+  "s2_entrada",
+  0.6666666666666666
+ ]
+}

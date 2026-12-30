@@ -1,0 +1,362 @@
+{
+ "pv2_idle": {
+  "w": 248,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_idle2": {
+  "w": 155,
+  "h": 432,
+  "fator": 0.9818
+ },
+ "pv2_andar": {
+  "w": 218,
+  "h": 442,
+  "fator": 1.0045
+ },
+ "pv2_andar2": {
+  "w": 211,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_correr": {
+  "w": 233,
+  "h": 410,
+  "fator": 0.9318
+ },
+ "pv2_pular": {
+  "w": 185,
+  "h": 330,
+  "fator": 0.75
+ },
+ "pv2_pular2": {
+  "w": 264,
+  "h": 444,
+  "fator": 1.0091
+ },
+ "pv2_agachar": {
+  "w": 267,
+  "h": 310,
+  "fator": 0.7045
+ },
+ "pv2_defender": {
+  "w": 266,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_soco_prep": {
+  "w": 216,
+  "h": 439,
+  "fator": 0.9977
+ },
+ "pv2_soco": {
+  "w": 347,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_palma": {
+  "w": 370,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_chute_prep": {
+  "w": 160,
+  "h": 456,
+  "fator": 1.0364
+ },
+ "pv2_chute": {
+  "w": 410,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_especial_prep": {
+  "w": 285,
+  "h": 341,
+  "fator": 0.775
+ },
+ "pv2_especial": {
+  "w": 296,
+  "h": 491,
+  "fator": 1.1159
+ },
+ "pv2_super_prep": {
+  "w": 262,
+  "h": 394,
+  "fator": 0.8955
+ },
+ "pv2_super": {
+  "w": 434,
+  "h": 396,
+  "fator": 0.9
+ },
+ "pv2_apanhar": {
+  "w": 280,
+  "h": 415,
+  "fator": 0.9432
+ },
+ "pv2_cair": {
+  "w": 355,
+  "h": 291,
+  "fator": 0.6614
+ },
+ "pv2_levantar": {
+  "w": 288,
+  "h": 271,
+  "fator": 0.6159
+ },
+ "pv2_taunt": {
+  "w": 242,
+  "h": 442,
+  "fator": 1.0045
+ },
+ "pv2_vitoria": {
+  "w": 209,
+  "h": 515,
+  "fator": 1.1705
+ },
+ "pv2_entrada": {
+  "w": 235,
+  "h": 438,
+  "fator": 0.9955
+ },
+ "pv2_b_idle_idle233": {
+  "w": 248,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_idle_idle267": {
+  "w": 248,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_andar_andar233": {
+  "w": 218,
+  "h": 442,
+  "fator": 1.0045
+ },
+ "pv2_b_andar_andar267": {
+  "w": 218,
+  "h": 442,
+  "fator": 1.0045
+ },
+ "pv2_b_correr_pular33": {
+  "w": 233,
+  "h": 410,
+  "fator": 0.9318
+ },
+ "pv2_b_correr_pular67": {
+  "w": 233,
+  "h": 410,
+  "fator": 0.9318
+ },
+ "pv2_b_pular_pular233": {
+  "w": 264,
+  "h": 444,
+  "fator": 1.0091
+ },
+ "pv2_b_pular_pular267": {
+  "w": 264,
+  "h": 444,
+  "fator": 1.0091
+ },
+ "pv2_b_idle2_agachar33": {
+  "w": 267,
+  "h": 432,
+  "fator": 0.9818
+ },
+ "pv2_b_idle2_agachar67": {
+  "w": 267,
+  "h": 432,
+  "fator": 0.9818
+ },
+ "pv2_b_idle_defender33": {
+  "w": 266,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_idle_defender67": {
+  "w": 266,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_soco_prep_soco33": {
+  "w": 347,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_soco_prep_soco67": {
+  "w": 347,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_idle_soco33": {
+  "w": 347,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_idle_soco67": {
+  "w": 347,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_chute_prep_chute33": {
+  "w": 410,
+  "h": 456,
+  "fator": 1.0364
+ },
+ "pv2_b_chute_prep_chute67": {
+  "w": 410,
+  "h": 456,
+  "fator": 1.0364
+ },
+ "pv2_b_especial_prep_especial33": {
+  "w": 296,
+  "h": 491,
+  "fator": 1.1159
+ },
+ "pv2_b_especial_prep_especial67": {
+  "w": 296,
+  "h": 491,
+  "fator": 1.1159
+ },
+ "pv2_b_super_prep_super33": {
+  "w": 434,
+  "h": 396,
+  "fator": 0.9
+ },
+ "pv2_b_super_prep_super67": {
+  "w": 434,
+  "h": 396,
+  "fator": 0.9
+ },
+ "pv2_b_apanhar_idle33": {
+  "w": 280,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_apanhar_idle67": {
+  "w": 280,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_cair_levantar33": {
+  "w": 355,
+  "h": 291,
+  "fator": 0.6614
+ },
+ "pv2_b_cair_levantar67": {
+  "w": 355,
+  "h": 291,
+  "fator": 0.6614
+ },
+ "pv2_b_levantar_idle33": {
+  "w": 288,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_levantar_idle67": {
+  "w": 288,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_entrada_idle33": {
+  "w": 248,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_entrada_idle67": {
+  "w": 248,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_taunt_idle33": {
+  "w": 248,
+  "h": 442,
+  "fator": 1.0045
+ },
+ "pv2_b_taunt_idle67": {
+  "w": 248,
+  "h": 442,
+  "fator": 1.0045
+ },
+ "pv2_b_vitoria_idle33": {
+  "w": 248,
+  "h": 515,
+  "fator": 1.1705
+ },
+ "pv2_b_vitoria_idle67": {
+  "w": 248,
+  "h": 515,
+  "fator": 1.1705
+ },
+ "pv2_b_andar_correr33": {
+  "w": 233,
+  "h": 442,
+  "fator": 1.0045
+ },
+ "pv2_b_andar_correr67": {
+  "w": 233,
+  "h": 442,
+  "fator": 1.0045
+ },
+ "pv2_b_agachar_defender33": {
+  "w": 267,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_agachar_defender67": {
+  "w": 267,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_idle_soco_prep33": {
+  "w": 248,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_idle_soco_prep67": {
+  "w": 248,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_soco_palma33": {
+  "w": 370,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_soco_palma67": {
+  "w": 370,
+  "h": 440,
+  "fator": 1.0
+ },
+ "pv2_b_palma_especial33": {
+  "w": 370,
+  "h": 491,
+  "fator": 1.1159
+ },
+ "pv2_b_palma_especial67": {
+  "w": 370,
+  "h": 491,
+  "fator": 1.1159
+ },
+ "pv2_b_taunt_vitoria33": {
+  "w": 242,
+  "h": 515,
+  "fator": 1.1705
+ },
+ "pv2_b_taunt_vitoria67": {
+  "w": 242,
+  "h": 515,
+  "fator": 1.1705
+ },
+ "pv2_b_idle2_entrada33": {
+  "w": 235,
+  "h": 438,
+  "fator": 0.9955
+ },
+ "pv2_b_idle2_entrada67": {
+  "w": 235,
+  "h": 438,
+  "fator": 0.9955
+ }
+}

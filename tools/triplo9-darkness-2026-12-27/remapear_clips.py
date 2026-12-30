@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Remapeia clips: 24 dk9_* Darkness substituem slot blend w_b_* sem hit
+do clip semantico, ticks/caixas intactos. Blend 414->390/952.
+Versao 0.335.0/398 -> 0.336.0/399. Idempotente pelo marcador."""
+import json, re
+from pathlib import Path
+BASE = Path(__file__).resolve().parents[3]
+KT = BASE/"mobile/app/src/main/java/br/com/darknessmetal7/guigofighters/MainActivity.kt"
+GRADLE = BASE/"mobile/app/build.gradle.kts"
+MAN = json.loads((Path(__file__).parent/"manifesto-assets.json").read_text())
+MAPA = {
+ "entrada_passo_garras": (["CLIP_ENTRADA_DARKNESS"], .5, ""),
+ "taunt_chamando_garra": (["CLIP_TAUNT_DARKNESS"], .5, "mao no quadril"),
+ "vitoria_bracos_cruzados_garras": (["CLIP_VITORIA_DARKNESS"], .5, "garras pouco visiveis"),
+ "tonto_cambaleando_garras": (["CLIP_TONTO_DARKNESS"], .5, ""),
+ "derrota_joelhos_garras": (["CLIP_DERROTA_DARKNESS"], .75, "rosto escondido"),
+ "andar_passo_garras": (["CLIP_ANDAR_DARKNESS"], .5, ""),
+ "andar_tras_guarda_garras": (["CLIP_ANDAR_TRAS_DARKNESS"], .5, ""),
+ "correr_passada_garras": (["CLIP_CORRER_DARKNESS"], .5, ""),
+ "pular_joelhos_garras": (["CLIP_PULAR_DARKNESS"], .5, ""),
+ "rolamento_ombro_garras": (["CLIP_ROLAMENTO_DARKNESS"], .5, "bola rosto parcial"),
+ "esquiva_recuo_garras": (["CLIP_ESQUIVA_DARKNESS"], .5, "le apanhar"),
+ "cair_costas_garras": (["CLIP_CAIR_DARKNESS"], .5, "horizontal"),
+ "levantar_apoio_garras": (["CLIP_LEVANTAR_DARKNESS"], .5, ""),
+ "rec_aerea_giro_garras": (["CLIP_REC_AEREA_DARKNESS"], .5, ""),
+ "max_carga_garras": (["CLIP_MAX_DARKNESS"], .5, "aura roxa nos pes"),
+ "virar_defesa_garras": (["CLIP_VIRAR_DEFESA_DARKNESS"], .5, "costas parciais"),
+ "freada_derrapagem_garras": (["CLIP_FREDA_DARKNESS"], .5, "poeira esverdeada"),
+ "garra_cruzada_prep": (["CLIP_GARRA_CRUZADA"], .25, "ativa sem hit"),
+ "garra_gancho_prep": (["CLIP_GARRA_GANCHO"], .25, "ativa sem hit"),
+ "rekka2_prep_garra": (["CLIP_GARRAS_REKKA2"], .25, "ativa sem hit"),
+ "rekka3_prep_garra": (["CLIP_GARRAS_REKKA3"], .25, "ativa sem hit"),
+ "garra_recuo_prep": (["CLIP_GARRA_RECUO"], .25, "ativa sem hit"),
+ "garra_aerea_prep": (["CLIP_GARRA_AEREA"], .25, "ativa sem hit"),
+ "especial_prep_garras": (["CLIP_GARRA_ESPECIAL_DARKNESS"], .25, "esfera roxa, ativa sem hit"),
+}
+def main():
+    kt = KT.read_text()
+    if "TRIPLO9_DARKNESS_2026_12_27" in kt:
+        print("ja aplicado"); return
+    clip_re = re.compile(r'val (CLIP_\w+) by lazy \{ ClipAnim\("[^"]+", listOf\((.*?)\)(?:, loop = \w+)?\) \}', re.S)
+    clips = {m.group(1): (m.start(2), m.end(2)) for m in clip_re.finditer(kt)}
+    frame_re = re.compile(r'QuadroAnim\("([^"]+)", (\d+)([^)]*)\)')
+    usados, trocas = set(), []
+    for item in MAN["poses"]:
+        pose = item["pose"]; alvo = f"dk9_{pose}"
+        candidatos, frac_alvo, ressalva = MAPA[pose]; achou = None
+        for cname in candidatos:
+            if cname not in clips: continue
+            ini, fim = clips[cname]
+            frames = list(frame_re.finditer(kt[ini:fim])); cand = []
+            for i, fm in enumerate(frames):
+                token, params = fm.group(1), fm.group(3)
+                if not token.startswith("w_b_") or "hit" in params: continue
+                pos = ini + fm.start(1)
+                if pos in usados: continue
+                esc = re.search(r'escY = ([\d.]+)f', params)
+                dist = abs(float(esc.group(1))-1) if esc else .05
+                cand.append((dist+abs(i/max(1,len(frames)-1)-frac_alvo)*.5, pos, token, cname, i))
+            if cand:
+                cand.sort(); achou = cand[0]; break
+        if not achou: raise SystemExit(f"SEM SLOT {pose}")
+        _, pos, token, cname, idx = achou; usados.add(pos)
+        trocas.append((pos, token, alvo, cname, idx, ressalva))
+    for pos, token, alvo, *_ in sorted(trocas, reverse=True):
+        assert kt[pos:pos+len(token)] == token
+        kt = kt[:pos]+alvo+kt[pos+len(token):]
+    poses = [i["pose"] for i in MAN["poses"]]
+    linhas = "\n".join(f'        "dk9_{p}" -> 1.1818f' for p in sorted(poses))
+    fun = ("\n    // 0.336.0 triplo9 Darkness: canvas 520 pes na base\n"
+           "    private fun fatorPoseDk920261227(pose: String): Float? = when (pose) {\n"
+           + linhas + "\n        else -> null\n    }\n")
+    ancora = "        fatorPoseS20261227(pose) ?:"
+    assert kt.count(ancora) == 1
+    kt = kt.replace(ancora, "        fatorPoseDk920261227(pose) ?:\n        fatorPoseS20261227(pose) ?:", 1)
+    ancora_fun = "    private fun fatorPosePvVideo(pose: String): Float? = when (pose) {"
+    assert kt.count(ancora_fun) == 1
+    kt = kt.replace(ancora_fun, fun+"\n"+ancora_fun, 1)
+    lista = ", ".join(f'"dk9_{p}"' for p in sorted(poses))
+    ancora_pre = "    private val POSES_PRELOAD_TRIPLO7_PV = listOf("
+    assert kt.count(ancora_pre) == 1
+    kt = kt.replace(ancora_pre, "    // 0.336.0 triplo9 Darkness (so guigo; Sombra copia le a pasta dele)\n"
+                    f"    private val POSES_PRELOAD_TRIPLO9 = listOf({lista})\n\n"+ancora_pre, 1)
+    ramo = "                        POSES_PRELOAD_TRIPLO8 +\n"
+    assert kt.count(ramo) == 1
+    kt = kt.replace(ramo, "                        POSES_PRELOAD_TRIPLO9 +\n" + ramo, 1)
+    velho = 'private val VERSAO_JOGO = "0.335.0" /* TRIPLO7_PV_2026_12_27:'
+    assert kt.count(velho) == 1
+    novo = ('private val VERSAO_JOGO = "0.336.0" /* TRIPLO9_DARKNESS_2026_12_27: '
+            '24 poses novas dk9_* do Darkness (folhas chroma verde da opcao D + contato triplo8, '
+            'conferidas uma a uma, nenhuma descartada, sem aprovacao do Guigo) canvas 520, '
+            'cada uma substituindo slot blend w_b_* sem hit do clip semantico, ticks/caixas '
+            'intactos (blend 414->390/952, Darkness 240->264 poses novas); '
+            'fatorPoseDk920261227 1.1818f, preload so guigo, Sombra sem duplicar; '
+            'ressalvas taunt mao quadril, derrota rosto escondido, rolamento bola, '
+            'esquiva le apanhar, MAX aura pes, freada poeira esverdeada, especial esfera roxa, ativas sem hit; Jhonatan fora; local sem subir, nao pronto */ '
+            '// 0.335.0 /* TRIPLO7_PV_2026_12_27:')
+    kt = kt.replace(velho, novo, 1)
+    KT.write_text(kt)
+    g = GRADLE.read_text()
+    assert "versionCode = 398" in g and 'versionName = "0.335.0"' in g
+    GRADLE.write_text(g.replace("versionCode = 398","versionCode = 399").replace('versionName = "0.335.0"','versionName = "0.336.0"'))
+    (Path(__file__).parent/"trocas-clips.json").write_text(json.dumps(
+        [{"pose":a,"slot_antigo":t,"clip":c,"quadro":i,"ressalva":r} for _p,t,a,c,i,r in trocas],
+        ensure_ascii=False, indent=1), encoding="utf-8")
+    for _p,t,a,c,i,r in trocas: print(a,"<-",t,c,i,r)
+    print("versao 0.336.0/399 trocas",len(trocas))
+if __name__ == "__main__": main()

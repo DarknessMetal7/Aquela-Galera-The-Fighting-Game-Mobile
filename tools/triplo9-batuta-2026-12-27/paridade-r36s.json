@@ -1,0 +1,290 @@
+[
+ {
+  "pose": "entrada_passo",
+  "slot_r36s": "idle25_c.png",
+  "molde": [
+   464,
+   440
+  ],
+  "conteudo": [
+   300,
+   440
+  ]
+ },
+ {
+  "pose": "taunt_chamando",
+  "slot_r36s": "taunt15_b.png",
+  "molde": [
+   317,
+   440
+  ],
+  "conteudo": [
+   286,
+   440
+  ]
+ },
+ {
+  "pose": "vitoria_punho_alto",
+  "slot_r36s": "vitoria15_b.png",
+  "molde": [
+   298,
+   440
+  ],
+  "conteudo": [
+   221,
+   440
+  ]
+ },
+ {
+  "pose": "tonto_cambaleia",
+  "slot_r36s": "tonto2_b.png",
+  "molde": [
+   247,
+   400
+  ],
+  "conteudo": [
+   207,
+   400
+  ]
+ },
+ {
+  "pose": "derrota_joelhos",
+  "slot_r36s": "cair15_c.png",
+  "molde": [
+   374,
+   300
+  ],
+  "conteudo": [
+   310,
+   300
+  ]
+ },
+ {
+  "pose": "andar_passo",
+  "slot_r36s": "andar_b.png",
+  "molde": [
+   291,
+   422
+  ],
+  "conteudo": [
+   291,
+   393
+  ]
+ },
+ {
+  "pose": "andar_tras_passo",
+  "slot_r36s": "andar25.png",
+  "molde": [
+   280,
+   440
+  ],
+  "conteudo": [
+   280,
+   390
+  ]
+ },
+ {
+  "pose": "correr_passada",
+  "slot_r36s": "correr25_b.png",
+  "molde": [
+   341,
+   440
+  ],
+  "conteudo": [
+   341,
+   335
+  ]
+ },
+ {
+  "pose": "pular_subindo",
+  "slot_r36s": "pular2_b.png",
+  "molde": [
+   291,
+   380
+  ],
+  "conteudo": [
+   224,
+   380
+  ]
+ },
+ {
+  "pose": "rolamento_bola",
+  "slot_r36s": "esquiva3_b.png",
+  "molde": [
+   226,
+   340
+  ],
+  "conteudo": [
+   226,
+   133
+  ]
+ },
+ {
+  "pose": "esquiva_passo",
+  "slot_r36s": "esquiva_b.png",
+  "molde": [
+   274,
+   300
+  ],
+  "conteudo": [
+   274,
+   249
+  ]
+ },
+ {
+  "pose": "cair_costas",
+  "slot_r36s": "cair2_b.png",
+  "molde": [
+   330,
+   300
+  ],
+  "conteudo": [
+   330,
+   188
+  ]
+ },
+ {
+  "pose": "levantar_apoio",
+  "slot_r36s": "levantar_b.png",
+  "molde": [
+   200,
+   171
+  ],
+  "conteudo": [
+   183,
+   171
+  ]
+ },
+ {
+  "pose": "rec_aerea_giro",
+  "slot_r36s": "hit2_c.png",
+  "molde": [
+   322,
+   440
+  ],
+  "conteudo": [
+   322,
+   422
+  ]
+ },
+ {
+  "pose": "max_aura",
+  "slot_r36s": "especial15_c.png",
+  "molde": [
+   434,
+   440
+  ],
+  "conteudo": [
+   390,
+   440
+  ]
+ },
+ {
+  "pose": "virar_defesa",
+  "slot_r36s": "virar_b.png",
+  "molde": [
+   210,
+   440
+  ],
+  "conteudo": [
+   210,
+   322
+  ]
+ },
+ {
+  "pose": "freada_poeira",
+  "slot_r36s": "dash3_c.png",
+  "molde": [
+   304,
+   360
+  ],
+  "conteudo": [
+   304,
+   262
+  ]
+ },
+ {
+  "pose": "ombrada_prep",
+  "slot_r36s": "dash4_b.png",
+  "molde": [
+   223,
+   300
+  ],
+  "conteudo": [
+   223,
+   202
+  ]
+ },
+ {
+  "pose": "onda_prep",
+  "slot_r36s": "especial2_c.png",
+  "molde": [
+   434,
+   440
+  ],
+  "conteudo": [
+   433,
+   440
+  ]
+ },
+ {
+  "pose": "sismico_prep",
+  "slot_r36s": "soco25_c.png",
+  "molde": [
+   468,
+   440
+  ],
+  "conteudo": [
+   272,
+   440
+  ]
+ },
+ {
+  "pose": "chute_pesado_prep",
+  "slot_r36s": "chute2_b.png",
+  "molde": [
+   221,
+   440
+  ],
+  "conteudo": [
+   171,
+   440
+  ]
+ },
+ {
+  "pose": "soco_pesado_prep",
+  "slot_r36s": "soco_c.png",
+  "molde": [
+   479,
+   416
+  ],
+  "conteudo": [
+   412,
+   416
+  ]
+ },
+ {
+  "pose": "especial_prep",
+  "slot_r36s": "especial25.png",
+  "molde": [
+   468,
+   440
+  ],
+  "conteudo": [
+   375,
+   440
+  ]
+ },
+ {
+  "pose": "recuo_saida",
+  "slot_r36s": "bloquear_c.png",
+  "molde": [
+   171,
+   244
+  ],
+  "conteudo": [
+   167,
+   244
+  ]
+ }
+]

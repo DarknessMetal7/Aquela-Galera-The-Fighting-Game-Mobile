@@ -1,0 +1,290 @@
+[
+ {
+  "pose": "esquiva_manto_saida",
+  "slot_r36s": "esquiva_c.png",
+  "molde_r36s": [
+   254,
+   300
+  ],
+  "conteudo_r36s": [
+   254,
+   248
+  ]
+ },
+ {
+  "pose": "taunt_garras_cruzadas",
+  "slot_r36s": "taunt_c.png",
+  "molde_r36s": [
+   374,
+   440
+  ],
+  "conteudo_r36s": [
+   341,
+   440
+  ]
+ },
+ {
+  "pose": "vitoria_manto_aberto",
+  "slot_r36s": "vitoria_b.png",
+  "molde_r36s": [
+   344,
+   440
+  ],
+  "conteudo_r36s": [
+   344,
+   328
+  ]
+ },
+ {
+  "pose": "max_trevas_saida",
+  "slot_r36s": "especial_c.png",
+  "molde_r36s": [
+   554,
+   440
+  ],
+  "conteudo_r36s": [
+   516,
+   440
+  ]
+ },
+ {
+  "pose": "entrada_manto_erguendo",
+  "slot_r36s": "idle_b.png",
+  "molde_r36s": [
+   373,
+   440
+  ],
+  "conteudo_r36s": [
+   373,
+   273
+  ]
+ },
+ {
+  "pose": "andar_manto_arrastando",
+  "slot_r36s": "andar_b.png",
+  "molde_r36s": [
+   314,
+   422
+  ],
+  "conteudo_r36s": [
+   314,
+   295
+  ]
+ },
+ {
+  "pose": "correr_manto_baixo",
+  "slot_r36s": "correr_b.png",
+  "molde_r36s": [
+   342,
+   360
+  ],
+  "conteudo_r36s": [
+   342,
+   268
+  ]
+ },
+ {
+  "pose": "pular_descendo_manto",
+  "slot_r36s": "pular_b.png",
+  "molde_r36s": [
+   296,
+   307
+  ],
+  "conteudo_r36s": [
+   296,
+   283
+  ]
+ },
+ {
+  "pose": "apanhar_giro_manto",
+  "slot_r36s": "hit_b.png",
+  "molde_r36s": [
+   503,
+   480
+  ],
+  "conteudo_r36s": [
+   459,
+   480
+  ]
+ },
+ {
+  "pose": "apanhar_aereo_costas",
+  "slot_r36s": "hit2_b.png",
+  "molde_r36s": [
+   390,
+   440
+  ],
+  "conteudo_r36s": [
+   390,
+   315
+  ]
+ },
+ {
+  "pose": "bloquear_garras_cruzadas",
+  "slot_r36s": "bloquear_b.png",
+  "molde_r36s": [
+   194,
+   244
+  ],
+  "conteudo_r36s": [
+   194,
+   224
+  ]
+ },
+ {
+  "pose": "bloquear_agachado_manto",
+  "slot_r36s": "bloquear2_b.png",
+  "molde_r36s": [
+   369,
+   440
+  ],
+  "conteudo_r36s": [
+   369,
+   221
+  ]
+ },
+ {
+  "pose": "cair_rolando_manto",
+  "slot_r36s": "cair15_c.png",
+  "molde_r36s": [
+   372,
+   300
+  ],
+  "conteudo_r36s": [
+   372,
+   220
+  ]
+ },
+ {
+  "pose": "levantar_garras_chao",
+  "slot_r36s": "levantar25_b.png",
+  "molde_r36s": [
+   157,
+   171
+  ],
+  "conteudo_r36s": [
+   157,
+   112
+  ]
+ },
+ {
+  "pose": "rolamento_saida_manto",
+  "slot_r36s": "esquiva3_b.png",
+  "molde_r36s": [
+   270,
+   340
+  ],
+  "conteudo_r36s": [
+   270,
+   246
+  ]
+ },
+ {
+  "pose": "rec_aerea_manto_aberto",
+  "slot_r36s": "pular2_b.png",
+  "molde_r36s": [
+   361,
+   380
+  ],
+  "conteudo_r36s": [
+   361,
+   319
+  ]
+ },
+ {
+  "pose": "virar_defesa_manto",
+  "slot_r36s": "virar_b.png",
+  "molde_r36s": [
+   372,
+   440
+  ],
+  "conteudo_r36s": [
+   372,
+   394
+  ]
+ },
+ {
+  "pose": "freada_manto_chao",
+  "slot_r36s": "dash_b.png",
+  "molde_r36s": [
+   393,
+   360
+  ],
+  "conteudo_r36s": [
+   393,
+   188
+  ]
+ },
+ {
+  "pose": "pouso_corrida_manto",
+  "slot_r36s": "agachar2_c.png",
+  "molde_r36s": [
+   426,
+   360
+  ],
+  "conteudo_r36s": [
+   326,
+   360
+  ]
+ },
+ {
+  "pose": "pouso_agachado_manto",
+  "slot_r36s": "agachar_c.png",
+  "molde_r36s": [
+   201,
+   204
+  ],
+  "conteudo_r36s": [
+   201,
+   144
+  ]
+ },
+ {
+  "pose": "impacto_guarda_manto",
+  "slot_r36s": "bloquear15_c.png",
+  "molde_r36s": [
+   185,
+   244
+  ],
+  "conteudo_r36s": [
+   185,
+   170
+  ]
+ },
+ {
+  "pose": "derrota_manto_chao",
+  "slot_r36s": "cair25_b.png",
+  "molde_r36s": [
+   288,
+   300
+  ],
+  "conteudo_r36s": [
+   288,
+   99
+  ]
+ },
+ {
+  "pose": "sair_guarda_passo_manto",
+  "slot_r36s": "bloquear2_c.png",
+  "molde_r36s": [
+   369,
+   440
+  ],
+  "conteudo_r36s": [
+   369,
+   437
+  ]
+ },
+ {
+  "pose": "entrar_guarda_agachado_manto",
+  "slot_r36s": "agachar25_c.png",
+  "molde_r36s": [
+   364,
+   360
+  ],
+  "conteudo_r36s": [
+   364,
+   307
+  ]
+ }
+]

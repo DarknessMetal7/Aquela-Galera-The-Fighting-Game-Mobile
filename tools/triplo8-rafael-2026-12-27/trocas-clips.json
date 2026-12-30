@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "rf8_esquiva_cambaleio_saida",
+  "slot_antigo": "r2_b_cair_levantar67",
+  "clip": "CLIP_ESQUIVA_RAFAEL",
+  "quadro": 21,
+  "ressalva": "saida"
+ },
+ {
+  "pose": "rf8_tonto_giro_cambaleio",
+  "slot_antigo": "r2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_RAFAEL",
+  "quadro": 15,
+  "ressalva": "giro"
+ },
+ {
+  "pose": "rf8_cair_rolando_cambaleio",
+  "slot_antigo": "r2_b_cair_levantar67",
+  "clip": "CLIP_CAIR_RAFAEL",
+  "quadro": 11,
+  "ressalva": "rolando"
+ },
+ {
+  "pose": "rf8_rolamento_saida_cambaleio",
+  "slot_antigo": "r2_b_cair_levantar67",
+  "clip": "CLIP_ROLAMENTO_RAFAEL",
+  "quadro": 19,
+  "ressalva": "saida"
+ },
+ {
+  "pose": "rf8_andar_tras_cambaleio",
+  "slot_antigo": "r2_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_RAFAEL",
+  "quadro": 6,
+  "ressalva": ""
+ },
+ {
+  "pose": "rf8_taunt_cambaleio_saida",
+  "slot_antigo": "r2_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_RAFAEL",
+  "quadro": 17,
+  "ressalva": "aponta dedo"
+ },
+ {
+  "pose": "rf8_entrada_cambaleio_saida",
+  "slot_antigo": "r2_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_RAFAEL",
+  "quadro": 17,
+  "ressalva": "saida"
+ },
+ {
+  "pose": "rf8_max_cambaleio_saida",
+  "slot_antigo": "r2_b_super_prep_super33",
+  "clip": "CLIP_MAX_RAFAEL",
+  "quadro": 18,
+  "ressalva": "aura vermelha pes"
+ },
+ {
+  "pose": "rf8_vitoria_cambaleio_saida",
+  "slot_antigo": "r2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_RAFAEL",
+  "quadro": 20,
+  "ressalva": "saida"
+ },
+ {
+  "pose": "rf8_rasteira_cambaleio_saida",
+  "slot_antigo": "r2_b_idle2_agachar67",
+  "clip": "CLIP_RASTEIRA_RAFAEL",
+  "quadro": 13,
+  "ressalva": "saida"
+ },
+ {
+  "pose": "rf8_soco_cambaleio_saida",
+  "slot_antigo": "r2_b_soco_prep_soco33",
+  "clip": "CLIP_SOCO_RAFAEL",
+  "quadro": 12,
+  "ressalva": "saida"
+ },
+ {
+  "pose": "rf8_chute_cambaleio_saida",
+  "slot_antigo": "r2_b_chute_prep_chute67",
+  "clip": "CLIP_CHUTE_RAFAEL",
+  "quadro": 15,
+  "ressalva": "saida"
+ },
+ {
+  "pose": "rf8_empurrao_cd_cambaleio_saida",
+  "slot_antigo": "r2_b_idle_defender67",
+  "clip": "CLIP_EMPURRAO_CD_RAFAEL",
+  "quadro": 13,
+  "ressalva": "palmas abertas"
+ },
+ {
+  "pose": "rf8_recuo_cambaleio_saida",
+  "slot_antigo": "r2_b_idle_defender67",
+  "clip": "CLIP_RECUO_RAFAEL",
+  "quadro": 17,
+  "ressalva": "saida"
+ },
+ {
+  "pose": "rf8_forte_cambaleio_saida",
+  "slot_antigo": "r2_b_soco_prep_soco33",
+  "clip": "CLIP_FORTE_RAFAEL",
+  "quadro": 17,
+  "ressalva": "saida"
+ },
+ {
+  "pose": "rf8_levantar_cambaleio",
+  "slot_antigo": "r2_b_cair_levantar67",
+  "clip": "CLIP_LEVANTAR_RAFAEL",
+  "quadro": 7,
+  "ressalva": ""
+ },
+ {
+  "pose": "rf8_rec_aerea_cambaleio_saida",
+  "slot_antigo": "r2_b_pular_pular233",
+  "clip": "CLIP_REC_AEREA_RAFAEL",
+  "quadro": 14,
+  "ressalva": "saida"
+ },
+ {
+  "pose": "rf8_derrota_chao_cambaleio",
+  "slot_antigo": "r2_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_RAFAEL",
+  "quadro": 21,
+  "ressalva": "horizontal chao"
+ },
+ {
+  "pose": "rf8_soco_aereo_cambaleio_saida",
+  "slot_antigo": "r2_b_idle_idle267",
+  "clip": "CLIP_SOCO_AEREO_RAFAEL",
+  "quadro": 15,
+  "ressalva": "saida"
+ },
+ {
+  "pose": "rf8_impacto_guarda_cambaleio",
+  "slot_antigo": "r2_b_idle_defender33",
+  "clip": "CLIP_IMPACTO_GUARDA_RAFAEL",
+  "quadro": 9,
+  "ressalva": "bracos altos"
+ },
+ {
+  "pose": "rf8_bloquear_cambaleio",
+  "slot_antigo": "r2_b_idle_defender67",
+  "clip": "CLIP_BLOQUEAR_RAFAEL",
+  "quadro": 4,
+  "ressalva": ""
+ },
+ {
+  "pose": "rf8_agachar_cambaleio",
+  "slot_antigo": "r2_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_RAFAEL",
+  "quadro": 10,
+  "ressalva": ""
+ },
+ {
+  "pose": "rf8_especial_cambaleio_prep",
+  "slot_antigo": "r2_b_especial_prep_especial67",
+  "clip": "CLIP_ESPECIAL_RAFAEL",
+  "quadro": 8,
+  "ressalva": "prep"
+ },
+ {
+  "pose": "rf8_super_cambaleio_prep",
+  "slot_antigo": "r2_b_super_prep_super33",
+  "clip": "CLIP_SUPER_RAFAEL",
+  "quadro": 7,
+  "ressalva": "aura vermelha maos"
+ }
+]

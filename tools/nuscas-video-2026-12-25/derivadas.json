@@ -1,0 +1,242 @@
+{
+ "u_b_idle_idle233": [
+  "u_idle",
+  "u_idle2",
+  0.3333333333333333
+ ],
+ "u_b_idle_idle267": [
+  "u_idle",
+  "u_idle2",
+  0.6666666666666666
+ ],
+ "u_b_andar_andar233": [
+  "u_andar",
+  "u_andar2",
+  0.3333333333333333
+ ],
+ "u_b_andar_andar267": [
+  "u_andar",
+  "u_andar2",
+  0.6666666666666666
+ ],
+ "u_b_correr_pular33": [
+  "u_correr",
+  "u_pular",
+  0.3333333333333333
+ ],
+ "u_b_correr_pular67": [
+  "u_correr",
+  "u_pular",
+  0.6666666666666666
+ ],
+ "u_b_pular_pular233": [
+  "u_pular",
+  "u_pular2",
+  0.3333333333333333
+ ],
+ "u_b_pular_pular267": [
+  "u_pular",
+  "u_pular2",
+  0.6666666666666666
+ ],
+ "u_b_idle2_agachar33": [
+  "u_idle2",
+  "u_agachar",
+  0.3333333333333333
+ ],
+ "u_b_idle2_agachar67": [
+  "u_idle2",
+  "u_agachar",
+  0.6666666666666666
+ ],
+ "u_b_idle_defender33": [
+  "u_idle",
+  "u_defender",
+  0.3333333333333333
+ ],
+ "u_b_idle_defender67": [
+  "u_idle",
+  "u_defender",
+  0.6666666666666666
+ ],
+ "u_b_soco_prep_soco33": [
+  "u_soco_prep",
+  "u_soco",
+  0.3333333333333333
+ ],
+ "u_b_soco_prep_soco67": [
+  "u_soco_prep",
+  "u_soco",
+  0.6666666666666666
+ ],
+ "u_b_idle_soco33": [
+  "u_idle",
+  "u_soco",
+  0.3333333333333333
+ ],
+ "u_b_idle_soco67": [
+  "u_idle",
+  "u_soco",
+  0.6666666666666666
+ ],
+ "u_b_chute_prep_chute33": [
+  "u_chute_prep",
+  "u_chute",
+  0.3333333333333333
+ ],
+ "u_b_chute_prep_chute67": [
+  "u_chute_prep",
+  "u_chute",
+  0.6666666666666666
+ ],
+ "u_b_especial_prep_especial33": [
+  "u_especial_prep",
+  "u_especial",
+  0.3333333333333333
+ ],
+ "u_b_especial_prep_especial67": [
+  "u_especial_prep",
+  "u_especial",
+  0.6666666666666666
+ ],
+ "u_b_super_prep_super33": [
+  "u_super_prep",
+  "u_super",
+  0.3333333333333333
+ ],
+ "u_b_super_prep_super67": [
+  "u_super_prep",
+  "u_super",
+  0.6666666666666666
+ ],
+ "u_b_apanhar_idle33": [
+  "u_apanhar",
+  "u_idle",
+  0.3333333333333333
+ ],
+ "u_b_apanhar_idle67": [
+  "u_apanhar",
+  "u_idle",
+  0.6666666666666666
+ ],
+ "u_b_cair_levantar33": [
+  "u_cair",
+  "u_levantar",
+  0.3333333333333333
+ ],
+ "u_b_cair_levantar67": [
+  "u_cair",
+  "u_levantar",
+  0.6666666666666666
+ ],
+ "u_b_levantar_idle33": [
+  "u_levantar",
+  "u_idle",
+  0.3333333333333333
+ ],
+ "u_b_levantar_idle67": [
+  "u_levantar",
+  "u_idle",
+  0.6666666666666666
+ ],
+ "u_b_entrada_idle33": [
+  "u_entrada",
+  "u_idle",
+  0.3333333333333333
+ ],
+ "u_b_entrada_idle67": [
+  "u_entrada",
+  "u_idle",
+  0.6666666666666666
+ ],
+ "u_b_taunt_idle33": [
+  "u_taunt",
+  "u_idle",
+  0.3333333333333333
+ ],
+ "u_b_taunt_idle67": [
+  "u_taunt",
+  "u_idle",
+  0.6666666666666666
+ ],
+ "u_b_vitoria_idle33": [
+  "u_vitoria",
+  "u_idle",
+  0.3333333333333333
+ ],
+ "u_b_vitoria_idle67": [
+  "u_vitoria",
+  "u_idle",
+  0.6666666666666666
+ ],
+ "u_b_andar_correr33": [
+  "u_andar",
+  "u_correr",
+  0.3333333333333333
+ ],
+ "u_b_andar_correr67": [
+  "u_andar",
+  "u_correr",
+  0.6666666666666666
+ ],
+ "u_b_agachar_defender33": [
+  "u_agachar",
+  "u_defender",
+  0.3333333333333333
+ ],
+ "u_b_agachar_defender67": [
+  "u_agachar",
+  "u_defender",
+  0.6666666666666666
+ ],
+ "u_b_idle_giro33": [
+  "u_idle",
+  "u_giro",
+  0.3333333333333333
+ ],
+ "u_b_idle_giro67": [
+  "u_idle",
+  "u_giro",
+  0.6666666666666666
+ ],
+ "u_b_soco_giro33": [
+  "u_soco",
+  "u_giro",
+  0.3333333333333333
+ ],
+ "u_b_soco_giro67": [
+  "u_soco",
+  "u_giro",
+  0.6666666666666666
+ ],
+ "u_b_correr_giro33": [
+  "u_correr",
+  "u_giro",
+  0.3333333333333333
+ ],
+ "u_b_correr_giro67": [
+  "u_correr",
+  "u_giro",
+  0.6666666666666666
+ ],
+ "u_b_giro_chute33": [
+  "u_giro",
+  "u_chute",
+  0.3333333333333333
+ ],
+ "u_b_giro_chute67": [
+  "u_giro",
+  "u_chute",
+  0.6666666666666666
+ ],
+ "u_b_chute_giro33": [
+  "u_chute",
+  "u_giro",
+  0.3333333333333333
+ ],
+ "u_b_chute_giro67": [
+  "u_chute",
+  "u_giro",
+  0.6666666666666666
+ ]
+}

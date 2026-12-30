@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "bt9_entrada_passo",
+  "slot_antigo": "v_b_especial_prep_especial33",
+  "clip": "CLIP_ENTRADA_BATUTA",
+  "quadro": 9,
+  "ressalva": ""
+ },
+ {
+  "pose": "bt9_taunt_chamando",
+  "slot_antigo": "v_b_especial_prep_especial67",
+  "clip": "CLIP_TAUNT_BATUTA",
+  "quadro": 9,
+  "ressalva": "palma aberta"
+ },
+ {
+  "pose": "bt9_vitoria_punho_alto",
+  "slot_antigo": "v_b_especial_prep_especial67",
+  "clip": "CLIP_VITORIA_BATUTA",
+  "quadro": 14,
+  "ressalva": "sorriso"
+ },
+ {
+  "pose": "bt9_tonto_cambaleia",
+  "slot_antigo": "v_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_BATUTA",
+  "quadro": 14,
+  "ressalva": "maos na cabeca"
+ },
+ {
+  "pose": "bt9_derrota_joelhos",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_BATUTA",
+  "quadro": 8,
+  "ressalva": "rosto escondido"
+ },
+ {
+  "pose": "bt9_andar_passo",
+  "slot_antigo": "v_b_andar_andar233",
+  "clip": "CLIP_ANDAR_BATUTA",
+  "quadro": 11,
+  "ressalva": ""
+ },
+ {
+  "pose": "bt9_andar_tras_passo",
+  "slot_antigo": "v_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_BATUTA",
+  "quadro": 10,
+  "ressalva": "le andar frente"
+ },
+ {
+  "pose": "bt9_correr_passada",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_CORRER_BATUTA",
+  "quadro": 5,
+  "ressalva": ""
+ },
+ {
+  "pose": "bt9_pular_subindo",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_PULAR_BATUTA",
+  "quadro": 1,
+  "ressalva": ""
+ },
+ {
+  "pose": "bt9_rolamento_bola",
+  "slot_antigo": "v_b_pular_pular267",
+  "clip": "CLIP_ROLAMENTO_BATUTA",
+  "quadro": 15,
+  "ressalva": "bola rosto escondido"
+ },
+ {
+  "pose": "bt9_esquiva_passo",
+  "slot_antigo": "v_b_idle2_agachar33",
+  "clip": "CLIP_ESQUIVA_BATUTA",
+  "quadro": 9,
+  "ressalva": "le recuo"
+ },
+ {
+  "pose": "bt9_cair_costas",
+  "slot_antigo": "v_b_cair_levantar33",
+  "clip": "CLIP_CAIR_BATUTA",
+  "quadro": 14,
+  "ressalva": "horizontal"
+ },
+ {
+  "pose": "bt9_levantar_apoio",
+  "slot_antigo": "v_b_cair_levantar67",
+  "clip": "CLIP_LEVANTAR_BATUTA",
+  "quadro": 9,
+  "ressalva": ""
+ },
+ {
+  "pose": "bt9_rec_aerea_giro",
+  "slot_antigo": "v_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_BATUTA",
+  "quadro": 10,
+  "ressalva": ""
+ },
+ {
+  "pose": "bt9_max_aura",
+  "slot_antigo": "v_b_super_prep_super67",
+  "clip": "CLIP_MAX_BATUTA",
+  "quadro": 8,
+  "ressalva": "aura roxa pes"
+ },
+ {
+  "pose": "bt9_virar_defesa",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_VIRAR_DEFESA_BATUTA",
+  "quadro": 4,
+  "ressalva": "costas parcial"
+ },
+ {
+  "pose": "bt9_freada_poeira",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_FREDA_BATUTA",
+  "quadro": 8,
+  "ressalva": "poeira marrom"
+ },
+ {
+  "pose": "bt9_ombrada_prep",
+  "slot_antigo": "v_b_idle_defender33",
+  "clip": "CLIP_BATUTA_OMBRADA",
+  "quadro": 3,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "bt9_onda_prep",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_BATUTA_ONDA_GIGANTE",
+  "quadro": 14,
+  "ressalva": "ativa sem hit slot fim"
+ },
+ {
+  "pose": "bt9_sismico_prep",
+  "slot_antigo": "v_b_especial_prep_especial67",
+  "clip": "CLIP_BATUTA_PUNHO_SISMICO_FORTE",
+  "quadro": 3,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "bt9_chute_pesado_prep",
+  "slot_antigo": "v_b_chute_prep_chute67",
+  "clip": "CLIP_BATUTA_CHUTE_PESADO",
+  "quadro": 3,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "bt9_soco_pesado_prep",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_BATUTA_SOCO_PESADO",
+  "quadro": 12,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "bt9_especial_prep",
+  "slot_antigo": "v_b_especial_prep_especial33",
+  "clip": "CLIP_BATUTA_PUNHO_ESPECIAL",
+  "quadro": 3,
+  "ressalva": "ativa sem hit brilho roxo"
+ },
+ {
+  "pose": "bt9_recuo_saida",
+  "slot_antigo": "v_b_idle_defender67",
+  "clip": "CLIP_BATUTA_RECUO_GUARDA",
+  "quadro": 11,
+  "ressalva": ""
+ }
+]
