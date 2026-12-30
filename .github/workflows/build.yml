@@ -1,4 +1,4 @@
-# Aquela Galera - The Fighting Game — Mobile 0.404.0 (code 467)
+# Aquela Galera - The Fighting Game — Mobile 0.616.0 (code 679)
 name: Build APK debug
 
 on:
@@ -27,8 +27,8 @@ jobs:
       # Sprites em zips por personagem PARTIDOS em partes de ate
       # ~11 MB (tools/sprites-<lutador>-parte<N>.zip): os zips inteiros
       # dos 7 originais passaram de 25 MB e nao sobem pela web.
-      # 12 lutadores, Darkness 682 PNGs, Batuta 819 PNGs, Nuscas 774 PNGs, Alex 780 PNGs, Piu 775 PNGs, Mushi 774 PNGs, Sombra 742 PNGs, Rafael 562 PNGs, Gil 562 PNGs, Jao 562 PNGs, PV 562 PNGs, variantes/morphs em todos,
-      # 7987 no total, uma skin so. Extrai pra app/src/main/assets/
+      # 12 lutadores, Darkness 1234 PNGs, Batuta 1251 PNGs, Nuscas 1230 PNGs, Alex 1236 PNGs, Piu 1207 PNGs, Mushi 1206 PNGs, Sombra 1174 PNGs, Rafael 1018 PNGs, Gil 994 PNGs, Jao 994 PNGs, PV 994 PNGs, variantes/morphs em todos,
+      # 12787 no total, uma skin so. Extrai pra app/src/main/assets/
       # antes de compilar e
       # confere a contagem. Cenarios e logo vao soltos no repositorio.
       # NAO usar tools/sprites-<lutador>.zip (inteiro, >25 MB, so local).
@@ -36,21 +36,21 @@ jobs:
         run: |
           mkdir -p app/src/main/assets
           partes=$(ls tools/sprites-*-parte*.zip | wc -l)
-          echo "Partes de sprites: $partes (esperado: 85)"
-          if [ "$partes" -ne 85 ]; then
-            echo "::error::Numero de partes errado: $partes, esperado 85"
+          echo "Partes de sprites: $partes (esperado: 142)"
+          if [ "$partes" -ne 142 ]; then
+            echo "::error::Numero de partes errado: $partes, esperado 142"
             exit 1
           fi
           for z in tools/sprites-*-parte*.zip; do
             unzip -o -q "$z" -d app/src/main/assets
           done
           total=$(find app/src/main/assets/sprites -name '*.png' | wc -l)
-          echo "Sprites extraidos: $total (esperado: 7987)"
-          if [ "$total" -ne 7987 ]; then
-            echo "::error::Contagem de sprites errada: $total, esperado 7987"
+          echo "Sprites extraidos: $total (esperado: 12787)"
+          if [ "$total" -ne 12787 ]; then
+            echo "::error::Contagem de sprites errada: $total, esperado 12787"
             exit 1
           fi
-          for f in cenarios/bar.png cenarios/terror.png cenarios/treino.png cenarios/praca.png logo.png; do
+          for f in cenarios/bar.png cenarios/terror.png cenarios/praca_manha.png cenarios/praca_tarde.png cenarios/praca_noite.png cenarios/amarelinho.png cenarios/garage.png logo.png; do
             if [ ! -f "app/src/main/assets/$f" ]; then
               echo "::error::Asset faltando: app/src/main/assets/$f"
               exit 1
