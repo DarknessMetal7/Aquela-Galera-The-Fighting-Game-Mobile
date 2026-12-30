@@ -1,0 +1,370 @@
+{
+ "data": "2026-12-27",
+ "plataforma": "3ds",
+ "total": 24,
+ "gfx_entradas": 2202,
+ "gfx_bytes": 29251381,
+ "gfx_sha256": "6c75c9cf160317ddc0fb03a86eefbe505f170a4e15791549a677a7e882ce618f",
+ "poses": [
+  {
+   "pose": "p7_entrada_ajusta_bone",
+   "frame": 506,
+   "arquivo": "extra_piu2_00.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_ENTRADA_TICK_Q",
+   "quadro": 12,
+   "token_antes": "FR_PC_MEIO_ASSIN_PREP",
+   "token": "FR_XP2_00",
+   "equivalente": 114
+  },
+  {
+   "pose": "p7_taunt_chamando_aponta",
+   "frame": 507,
+   "arquivo": "extra_piu2_01.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_TAUNT_TICK_Q",
+   "quadro": 9,
+   "token_antes": "FR_VAR_ASSIN5",
+   "token": "FR_XP2_01",
+   "equivalente": 216
+  },
+  {
+   "pose": "p7_vitoria_bracos_alto",
+   "frame": 508,
+   "arquivo": "extra_piu2_02.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_VITORIA_TICK_Q",
+   "quadro": 14,
+   "token_antes": "FR_PC_MEIO_ASSIN_PREP",
+   "token": "FR_XP2_02",
+   "equivalente": 114
+  },
+  {
+   "pose": "p7_tonto_balanco_tras",
+   "frame": 509,
+   "arquivo": "extra_piu2_03.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_TONTO_TICK_Q",
+   "quadro": 23,
+   "token_antes": "FR_VAR_IDLE_MEIO",
+   "token": "FR_XP2_03",
+   "equivalente": 206
+  },
+  {
+   "pose": "p7_derrota_joelhos_cabeca",
+   "frame": 510,
+   "arquivo": "extra_piu2_04.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_CAIR_KO_TICK_Q",
+   "quadro": 30,
+   "token_antes": "FR_VAR_CHAO",
+   "token": "FR_XP2_04",
+   "equivalente": 195
+  },
+  {
+   "pose": "p7_andar_passo_guarda",
+   "frame": 511,
+   "arquivo": "extra_piu2_05.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_ANDAR_TICK_Q",
+   "quadro": 4,
+   "token_antes": "FR_VAR_PASSO1",
+   "token": "FR_XP2_05",
+   "equivalente": 227
+  },
+  {
+   "pose": "p7_andar_tras_guarda_passo",
+   "frame": 512,
+   "arquivo": "extra_piu2_06.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_DASH_TRAS_TICK_Q",
+   "quadro": 5,
+   "token_antes": "FR_CAIR_MEIO",
+   "token": "FR_XP2_06",
+   "equivalente": 54
+  },
+  {
+   "pose": "p7_correr_inclinado_frente",
+   "frame": 513,
+   "arquivo": "extra_piu2_07.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_CORRER_TICK_Q",
+   "quadro": 10,
+   "token_antes": "FR_VAR_CORRER",
+   "token": "FR_XP2_07",
+   "equivalente": 230
+  },
+  {
+   "pose": "p7_pular_subindo_guarda",
+   "frame": 514,
+   "arquivo": "extra_piu2_08.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_PULAR_TICK_Q",
+   "quadro": 16,
+   "token_antes": "FR_VAR_PULO_MEIO",
+   "token": "FR_XP2_08",
+   "equivalente": 199
+  },
+  {
+   "pose": "p7_rolamento_ombro_bola",
+   "frame": 515,
+   "arquivo": "extra_piu2_09.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_ROLAMENTO_TICK_Q",
+   "quadro": 14,
+   "token_antes": "FR_CAIR_MEIO",
+   "token": "FR_XP2_09",
+   "equivalente": 54
+  },
+  {
+   "pose": "p7_esquiva_saida_bracos",
+   "frame": 516,
+   "arquivo": "extra_piu2_10.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_ESQUIVA_TICK_Q",
+   "quadro": 2,
+   "token_antes": "FR_AGACHAR_MEIO",
+   "token": "FR_XP2_10",
+   "equivalente": 56
+  },
+  {
+   "pose": "p7_cair_costas_arqueado",
+   "frame": 517,
+   "arquivo": "extra_piu2_11.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_CAIR_CHAO_TICK_Q",
+   "quadro": 12,
+   "token_antes": "FR_CAIR_MEIO",
+   "token": "FR_XP2_11",
+   "equivalente": 54
+  },
+  {
+   "pose": "p7_levantar_apoio_mao",
+   "frame": 518,
+   "arquivo": "extra_piu2_12.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_LEVANTAR_TICK_Q",
+   "quadro": 2,
+   "token_antes": "FR_CHAO",
+   "token": "FR_XP2_12",
+   "equivalente": 25
+  },
+  {
+   "pose": "p7_rec_aerea_torcendo_giro",
+   "frame": 519,
+   "arquivo": "extra_piu2_13.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_REC_AEREA_TICK_Q",
+   "quadro": 8,
+   "token_antes": "FR_VAR_PULO_MEIO",
+   "token": "FR_XP2_13",
+   "equivalente": 199
+  },
+  {
+   "pose": "p7_max_carga_azul",
+   "frame": 520,
+   "arquivo": "extra_piu2_14.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_MAX_TICK_Q",
+   "quadro": 15,
+   "token_antes": "FR_PC_MEIO_GUARDA_ASSIN",
+   "token": "FR_XP2_14",
+   "equivalente": 119
+  },
+  {
+   "pose": "p7_dash_frente_lanco_baixo",
+   "frame": 521,
+   "arquivo": "extra_piu2_15.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_DASH_FRENTE_TICK_Q",
+   "quadro": 3,
+   "token_antes": "FR_CORRER_B",
+   "token": "FR_XP2_15",
+   "equivalente": 8
+  },
+  {
+   "pose": "p7_virar_passo_costas_olhar",
+   "frame": 522,
+   "arquivo": "extra_piu2_16.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_VIRAR_TICK_Q",
+   "quadro": 1,
+   "token_antes": "FR_ANDAR_MEIO",
+   "token": "FR_XP2_16",
+   "equivalente": 47
+  },
+  {
+   "pose": "p7_freada_derrapagem_tras",
+   "frame": 523,
+   "arquivo": "extra_piu2_17.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_SKID_TICK_Q",
+   "quadro": 6,
+   "token_antes": "FR_IDLE_MEIO",
+   "token": "FR_XP2_17",
+   "equivalente": 46
+  },
+  {
+   "pose": "p7_chute_rodado_prep_perna",
+   "frame": 524,
+   "arquivo": "extra_piu2_18.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_CHUTE_TICK_Q",
+   "quadro": 13,
+   "token_antes": "FR_VAR_CHUTE_ANT",
+   "token": "FR_XP2_18",
+   "equivalente": 218
+  },
+  {
+   "pose": "p7_rodado_esforcado_prep_agachado",
+   "frame": 525,
+   "arquivo": "extra_piu2_19.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_CHUTE_TICK_Q",
+   "quadro": 16,
+   "token_antes": "FR_VAR_IDLE_MEIO",
+   "token": "FR_XP2_19",
+   "equivalente": 206
+  },
+  {
+   "pose": "p7_esforco_carga_punhos",
+   "frame": 526,
+   "arquivo": "extra_piu2_20.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_SUPER_TICK_Q",
+   "quadro": 8,
+   "token_antes": "FR_PC_MEIO_PREP_GOLPE",
+   "token": "FR_XP2_20",
+   "equivalente": 115
+  },
+  {
+   "pose": "p7_empurrao_cd_prep_palmas",
+   "frame": 527,
+   "arquivo": "extra_piu2_21.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_SOCO_TICK_Q",
+   "quadro": 3,
+   "token_antes": "FR_PC_ATIVO",
+   "token": "FR_XP2_21",
+   "equivalente": 111
+  },
+  {
+   "pose": "p7_recuo_tropecando_bracos",
+   "frame": 528,
+   "arquivo": "extra_piu2_22.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_DASH_TRAS_TICK_Q",
+   "quadro": 6,
+   "token_antes": "FR_VAR_CAIR_MEIO",
+   "token": "FR_XP2_22",
+   "equivalente": 198
+  },
+  {
+   "pose": "p7_soco_esforcado_prep_coice",
+   "frame": 529,
+   "arquivo": "extra_piu2_23.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_PIU_SOCO_TICK_Q",
+   "quadro": 10,
+   "token_antes": "FR_PC_GUARDA",
+   "token": "FR_XP2_23",
+   "equivalente": 113
+  }
+ ]
+}

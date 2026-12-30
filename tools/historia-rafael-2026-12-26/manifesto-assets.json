@@ -1,0 +1,490 @@
+{
+ "data": "2026-12-26",
+ "canvas_h": 520,
+ "fator_pose_k": 1.1818,
+ "referencia_conteudo_px": 435,
+ "lutador": "rafael",
+ "pasta": "rafael",
+ "poses": [
+  {
+   "pose": "chega_cambaleio",
+   "folha": "folha1-inicio.webp",
+   "referencia_escala": "bracos_cruzados",
+   "alvo_referencia_px": 435,
+   "escala": 1.1299,
+   "arquivo": "sprites/rafael/skin1/hr_chega_cambaleio.png",
+   "crua": [
+    235,
+    351
+   ],
+   "conteudo": [
+    266,
+    397
+   ],
+   "canvas": [
+    266,
+    520
+   ]
+  },
+  {
+   "pose": "olha_lua",
+   "folha": "folha1-inicio.webp",
+   "referencia_escala": "bracos_cruzados",
+   "alvo_referencia_px": 435,
+   "escala": 1.1299,
+   "arquivo": "sprites/rafael/skin1/hr_olha_lua.png",
+   "crua": [
+    170,
+    383
+   ],
+   "conteudo": [
+    192,
+    433
+   ],
+   "canvas": [
+    192,
+    520
+   ]
+  },
+  {
+   "pose": "bracos_cruzados",
+   "folha": "folha1-inicio.webp",
+   "referencia_escala": "bracos_cruzados",
+   "alvo_referencia_px": 435,
+   "escala": 1.1299,
+   "arquivo": "sprites/rafael/skin1/hr_bracos_cruzados.png",
+   "crua": [
+    162,
+    385
+   ],
+   "conteudo": [
+    183,
+    435
+   ],
+   "canvas": [
+    183,
+    520
+   ]
+  },
+  {
+   "pose": "ajeita_faixa",
+   "folha": "folha1-inicio.webp",
+   "referencia_escala": "bracos_cruzados",
+   "alvo_referencia_px": 435,
+   "escala": 1.1299,
+   "arquivo": "sprites/rafael/skin1/hr_ajeita_faixa.png",
+   "crua": [
+    176,
+    376
+   ],
+   "conteudo": [
+    199,
+    425
+   ],
+   "canvas": [
+    199,
+    520
+   ]
+  },
+  {
+   "pose": "mao_chamando",
+   "folha": "folha1-inicio.webp",
+   "referencia_escala": "bracos_cruzados",
+   "alvo_referencia_px": 435,
+   "escala": 1.1299,
+   "arquivo": "sprites/rafael/skin1/hr_mao_chamando.png",
+   "crua": [
+    202,
+    374
+   ],
+   "conteudo": [
+    228,
+    423
+   ],
+   "canvas": [
+    228,
+    520
+   ]
+  },
+  {
+   "pose": "vira_guarda",
+   "folha": "folha1-inicio.webp",
+   "referencia_escala": "bracos_cruzados",
+   "alvo_referencia_px": 435,
+   "escala": 1.1299,
+   "arquivo": "sprites/rafael/skin1/hr_vira_guarda.png",
+   "crua": [
+    248,
+    358
+   ],
+   "conteudo": [
+    280,
+    404
+   ],
+   "canvas": [
+    280,
+    520
+   ]
+  },
+  {
+   "pose": "aponta_rival",
+   "folha": "folha2-rival.webp",
+   "referencia_escala": "palma_peito",
+   "alvo_referencia_px": 435,
+   "escala": 1.1478,
+   "arquivo": "sprites/rafael/skin1/hr_aponta_rival.png",
+   "crua": [
+    327,
+    349
+   ],
+   "conteudo": [
+    375,
+    401
+   ],
+   "canvas": [
+    375,
+    520
+   ]
+  },
+  {
+   "pose": "cambaleio_chamando",
+   "folha": "folha2-rival.webp",
+   "referencia_escala": "palma_peito",
+   "alvo_referencia_px": 435,
+   "escala": 1.1478,
+   "arquivo": "sprites/rafael/skin1/hr_cambaleio_chamando.png",
+   "crua": [
+    221,
+    343
+   ],
+   "conteudo": [
+    254,
+    394
+   ],
+   "canvas": [
+    254,
+    520
+   ]
+  },
+  {
+   "pose": "cabeca_baixa_respira",
+   "folha": "folha2-rival.webp",
+   "referencia_escala": "palma_peito",
+   "alvo_referencia_px": 435,
+   "escala": 1.1478,
+   "arquivo": "sprites/rafael/skin1/hr_cabeca_baixa_respira.png",
+   "crua": [
+    190,
+    342
+   ],
+   "conteudo": [
+    218,
+    393
+   ],
+   "canvas": [
+    218,
+    520
+   ]
+  },
+  {
+   "pose": "palma_peito",
+   "folha": "folha2-rival.webp",
+   "referencia_escala": "palma_peito",
+   "alvo_referencia_px": 435,
+   "escala": 1.1478,
+   "arquivo": "sprites/rafael/skin1/hr_palma_peito.png",
+   "crua": [
+    165,
+    379
+   ],
+   "conteudo": [
+    189,
+    435
+   ],
+   "canvas": [
+    189,
+    520
+   ]
+  },
+  {
+   "pose": "olhar_lateral",
+   "folha": "folha2-rival.webp",
+   "referencia_escala": "palma_peito",
+   "alvo_referencia_px": 435,
+   "escala": 1.1478,
+   "arquivo": "sprites/rafael/skin1/hr_olhar_lateral.png",
+   "crua": [
+    173,
+    376
+   ],
+   "conteudo": [
+    199,
+    432
+   ],
+   "canvas": [
+    199,
+    520
+   ]
+  },
+  {
+   "pose": "guarda_rival",
+   "folha": "folha2-rival.webp",
+   "referencia_escala": "palma_peito",
+   "alvo_referencia_px": 435,
+   "escala": 1.1478,
+   "arquivo": "sprites/rafael/skin1/hr_guarda_rival.png",
+   "crua": [
+    267,
+    351
+   ],
+   "conteudo": [
+    306,
+    403
+   ],
+   "canvas": [
+    306,
+    520
+   ]
+  },
+  {
+   "pose": "cruzado_respiro",
+   "folha": "folha3-penultimo.webp",
+   "referencia_escala": "cruzado_respiro",
+   "alvo_referencia_px": 435,
+   "escala": 1.2083,
+   "arquivo": "sprites/rafael/skin1/hr_cruzado_respiro.png",
+   "crua": [
+    170,
+    360
+   ],
+   "conteudo": [
+    205,
+    435
+   ],
+   "canvas": [
+    205,
+    520
+   ]
+  },
+  {
+   "pose": "respira_fundo",
+   "folha": "folha3-penultimo.webp",
+   "referencia_escala": "cruzado_respiro",
+   "alvo_referencia_px": 435,
+   "escala": 1.2083,
+   "arquivo": "sprites/rafael/skin1/hr_respira_fundo.png",
+   "crua": [
+    298,
+    368
+   ],
+   "conteudo": [
+    360,
+    445
+   ],
+   "canvas": [
+    360,
+    520
+   ]
+  },
+  {
+   "pose": "palma_levantada",
+   "folha": "folha3-penultimo.webp",
+   "referencia_escala": "cruzado_respiro",
+   "alvo_referencia_px": 435,
+   "escala": 1.2083,
+   "arquivo": "sprites/rafael/skin1/hr_palma_levantada.png",
+   "crua": [
+    216,
+    389
+   ],
+   "conteudo": [
+    261,
+    470
+   ],
+   "canvas": [
+    261,
+    520
+   ]
+  },
+  {
+   "pose": "passo_frente",
+   "folha": "folha3-penultimo.webp",
+   "referencia_escala": "cruzado_respiro",
+   "alvo_referencia_px": 435,
+   "escala": 1.2083,
+   "arquivo": "sprites/rafael/skin1/hr_passo_frente.png",
+   "crua": [
+    210,
+    354
+   ],
+   "conteudo": [
+    254,
+    428
+   ],
+   "canvas": [
+    254,
+    520
+   ]
+  },
+  {
+   "pose": "guarda_baixa",
+   "folha": "folha3-penultimo.webp",
+   "referencia_escala": "cruzado_respiro",
+   "alvo_referencia_px": 435,
+   "escala": 1.2083,
+   "arquivo": "sprites/rafael/skin1/hr_guarda_baixa.png",
+   "crua": [
+    273,
+    324
+   ],
+   "conteudo": [
+    330,
+    392
+   ],
+   "canvas": [
+    330,
+    520
+   ]
+  },
+  {
+   "pose": "tropeco_recupera",
+   "folha": "folha3-penultimo.webp",
+   "referencia_escala": "cruzado_respiro",
+   "alvo_referencia_px": 435,
+   "escala": 1.2083,
+   "arquivo": "sprites/rafael/skin1/hr_tropeco_recupera.png",
+   "crua": [
+    261,
+    352
+   ],
+   "conteudo": [
+    315,
+    425
+   ],
+   "canvas": [
+    315,
+    520
+   ]
+  },
+  {
+   "pose": "recua_susto",
+   "folha": "folha4-chefao-final.webp",
+   "referencia_escala": "acena_turma",
+   "alvo_referencia_px": 435,
+   "escala": 1.1417,
+   "arquivo": "sprites/rafael/skin1/hr_recua_susto.png",
+   "crua": [
+    180,
+    335
+   ],
+   "conteudo": [
+    206,
+    382
+   ],
+   "canvas": [
+    206,
+    520
+   ]
+  },
+  {
+   "pose": "avanca_palma",
+   "folha": "folha4-chefao-final.webp",
+   "referencia_escala": "acena_turma",
+   "alvo_referencia_px": 435,
+   "escala": 1.1417,
+   "arquivo": "sprites/rafael/skin1/hr_avanca_palma.png",
+   "crua": [
+    268,
+    330
+   ],
+   "conteudo": [
+    306,
+    377
+   ],
+   "canvas": [
+    306,
+    520
+   ]
+  },
+  {
+   "pose": "comemora_bracos_altos",
+   "folha": "folha4-chefao-final.webp",
+   "referencia_escala": "acena_turma",
+   "alvo_referencia_px": 435,
+   "escala": 1.1417,
+   "arquivo": "sprites/rafael/skin1/hr_comemora_bracos_altos.png",
+   "crua": [
+    226,
+    396
+   ],
+   "conteudo": [
+    258,
+    452
+   ],
+   "canvas": [
+    258,
+    520
+   ]
+  },
+  {
+   "pose": "alivio_maos_joelhos",
+   "folha": "folha4-chefao-final.webp",
+   "referencia_escala": "acena_turma",
+   "alvo_referencia_px": 435,
+   "escala": 1.1417,
+   "arquivo": "sprites/rafael/skin1/hr_alivio_maos_joelhos.png",
+   "crua": [
+    178,
+    311
+   ],
+   "conteudo": [
+    203,
+    355
+   ],
+   "canvas": [
+    203,
+    520
+   ]
+  },
+  {
+   "pose": "acena_turma",
+   "folha": "folha4-chefao-final.webp",
+   "referencia_escala": "acena_turma",
+   "alvo_referencia_px": 435,
+   "escala": 1.1417,
+   "arquivo": "sprites/rafael/skin1/hr_acena_turma.png",
+   "crua": [
+    152,
+    381
+   ],
+   "conteudo": [
+    174,
+    435
+   ],
+   "canvas": [
+    174,
+    520
+   ]
+  },
+  {
+   "pose": "riso_final",
+   "folha": "folha4-chefao-final.webp",
+   "referencia_escala": "acena_turma",
+   "alvo_referencia_px": 435,
+   "escala": 1.1417,
+   "arquivo": "sprites/rafael/skin1/hr_riso_final.png",
+   "crua": [
+    179,
+    358
+   ],
+   "conteudo": [
+    204,
+    409
+   ],
+   "canvas": [
+    204,
+    520
+   ]
+  }
+ ]
+}
