@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "rf26_pouso_agachado_fim",
+  "slot_antigo": "r2_b_idle2_agachar67",
+  "clip": "CLIP_POUSO_AGACHADO_RAFAEL",
+  "quadro": 10,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "rf26_andar_inicio_prep",
+  "slot_antigo": "r2_b_idle_idle267",
+  "clip": "CLIP_ANDAR_INICIO_RAFAEL",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "rf26_unico_inicio",
+  "slot_antigo": "r2_b_chute_prep_chute33",
+  "clip": "CLIP_UNICO_RAFAEL",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "rf26_unico_giro",
+  "slot_antigo": "r2_b_chute_prep_chute33",
+  "clip": "CLIP_UNICO_RAFAEL",
+  "quadro": 7,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "rf26_entrada_prep",
+  "slot_antigo": "r2_entrada",
+  "clip": "CLIP_ENTRADA_RAFAEL",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_entrada_volta",
+  "slot_antigo": "r2_entrada",
+  "clip": "CLIP_ENTRADA_RAFAEL",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_taunt_prep",
+  "slot_antigo": "r2_taunt",
+  "clip": "CLIP_TAUNT_RAFAEL",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_taunt_volta",
+  "slot_antigo": "r2_taunt",
+  "clip": "CLIP_TAUNT_RAFAEL",
+  "quadro": 18,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_vitoria_prep",
+  "slot_antigo": "r2_vitoria",
+  "clip": "CLIP_VITORIA_RAFAEL",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_vitoria_volta",
+  "slot_antigo": "r2_vitoria",
+  "clip": "CLIP_VITORIA_RAFAEL",
+  "quadro": 23,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_derrota_prep",
+  "slot_antigo": "r2_cair",
+  "clip": "CLIP_DERROTA_RAFAEL",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_derrota_volta",
+  "slot_antigo": "r2_cair",
+  "clip": "CLIP_DERROTA_RAFAEL",
+  "quadro": 23,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_esquiva_prep",
+  "slot_antigo": "r2_pular2",
+  "clip": "CLIP_ESQUIVA_RAFAEL",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_esquiva_volta",
+  "slot_antigo": "r2_levantar",
+  "clip": "CLIP_ESQUIVA_RAFAEL",
+  "quadro": 22,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_rolamento_prep",
+  "slot_antigo": "r2_pular2",
+  "clip": "CLIP_ROLAMENTO_RAFAEL",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_rolamento_volta",
+  "slot_antigo": "r2_levantar",
+  "clip": "CLIP_ROLAMENTO_RAFAEL",
+  "quadro": 22,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_andar_tras_prep",
+  "slot_antigo": "r2_andar",
+  "clip": "CLIP_ANDAR_TRAS_RAFAEL",
+  "quadro": 11,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_andar_tras_volta",
+  "slot_antigo": "r2_andar",
+  "clip": "CLIP_ANDAR_TRAS_RAFAEL",
+  "quadro": 17,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_apanhar_prep",
+  "slot_antigo": "r2_apanhar",
+  "clip": "CLIP_APANHAR_RAFAEL",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_apanhar_volta",
+  "slot_antigo": "r2_apanhar",
+  "clip": "CLIP_APANHAR_RAFAEL",
+  "quadro": 11,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_agachar_prep",
+  "slot_antigo": "r2_agachar",
+  "clip": "CLIP_AGACHAR_RAFAEL",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_agachar_volta",
+  "slot_antigo": "r2_agachar",
+  "clip": "CLIP_AGACHAR_RAFAEL",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_bloquear_prep",
+  "slot_antigo": "r2_defender",
+  "clip": "CLIP_BLOQUEAR_RAFAEL",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "rf26_bloquear_volta",
+  "slot_antigo": "r2_defender",
+  "clip": "CLIP_BLOQUEAR_RAFAEL",
+  "quadro": 11,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ }
+]

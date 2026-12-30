@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "pv25_corrida_inicio_meio",
+  "slot_antigo": "correr2",
+  "clip": "CLIP_CORRIDA_INICIO_PV",
+  "quadro": 8,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_corrida_inicio_saida",
+  "slot_antigo": "correr3",
+  "clip": "CLIP_CORRIDA_INICIO_PV",
+  "quadro": 9,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_pouso_agachado_meio",
+  "slot_antigo": "pv2_agachar",
+  "clip": "CLIP_POUSO_AGACHADO_PV",
+  "quadro": 7,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_freda_meio",
+  "slot_antigo": "pv2_idle2",
+  "clip": "CLIP_FREDA_PV",
+  "quadro": 8,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_max_meio",
+  "slot_antigo": "pv2_super_prep",
+  "clip": "CLIP_MAX_PV",
+  "quadro": 10,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_impacto_guarda_agachado_meio",
+  "slot_antigo": "pv2_agachar",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_PV",
+  "quadro": 7,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_subir_meio",
+  "slot_antigo": "pv2_idle2",
+  "clip": "CLIP_SUBIR_PV",
+  "quadro": 5,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_subir_saida",
+  "slot_antigo": "pv2_idle2",
+  "clip": "CLIP_SUBIR_PV",
+  "quadro": 7,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_subir_defesa_meio",
+  "slot_antigo": "pv2_agachar",
+  "clip": "CLIP_SUBIR_DEFESA_PV",
+  "quadro": 3,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_andar_fim_meio",
+  "slot_antigo": "pv2_andar2",
+  "clip": "CLIP_ANDAR_FIM_PV",
+  "quadro": 2,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_entrar_guarda_agachado_meio",
+  "slot_antigo": "pv2_agachar",
+  "clip": "CLIP_ENTRAR_GUARDA_AGACHADO_PV",
+  "quadro": 3,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_sair_guarda_agachado_meio",
+  "slot_antigo": "pv2_entrada",
+  "clip": "CLIP_ENTRADA_PV",
+  "quadro": 16,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_unico_inicio",
+  "slot_antigo": "pv2_b_chute_prep_chute33",
+  "clip": "CLIP_UNICO_PV",
+  "quadro": 1,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "pv25_unico_meio",
+  "slot_antigo": "pv2_b_chute_prep_chute33",
+  "clip": "CLIP_UNICO_PV",
+  "quadro": 5,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "pv25_unico_giro",
+  "slot_antigo": "pv2_b_chute_prep_chute67",
+  "clip": "CLIP_UNICO_PV",
+  "quadro": 8,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "pv25_unico_saida",
+  "slot_antigo": "pv2_b_chute_prep_chute33",
+  "clip": "CLIP_UNICO_PV",
+  "quadro": 7,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "pv25_unico_recupera",
+  "slot_antigo": "pv2_b_chute_prep_chute33",
+  "clip": "CLIP_UNICO_PV",
+  "quadro": 15,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "pv25_unico_fim",
+  "slot_antigo": "pv2_chute_prep",
+  "clip": "CLIP_UNICO_PV",
+  "quadro": 18,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_correr_meio",
+  "slot_antigo": "pv2_correr",
+  "clip": "CLIP_CORRER_PV",
+  "quadro": 9,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_virar_defesa_meio",
+  "slot_antigo": "pv2_defender",
+  "clip": "CLIP_VIRAR_DEFESA_PV",
+  "quadro": 4,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_descer_meio",
+  "slot_antigo": "pv2_agachar",
+  "clip": "CLIP_DESCER_PV",
+  "quadro": 3,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_andar_inicio_meio",
+  "slot_antigo": "pv2_idle2",
+  "clip": "CLIP_ANDAR_INICIO_PV",
+  "quadro": 1,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_frente_meio",
+  "slot_antigo": "pv2_andar",
+  "clip": "CLIP_FRENTE_PV",
+  "quadro": 6,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv25_virar_corrida_meio",
+  "slot_antigo": "pv3_correr_passada",
+  "clip": "CLIP_VIRAR_CORRIDA_PV",
+  "quadro": 5,
+  "ressalva": "meio/saida sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ }
+]

@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "n26_giro_troca_inicio",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_TROCA_LADO",
+  "quadro": 1,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "n26_giro_troca_recupera",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_TROCA_LADO",
+  "quadro": 15,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "n26_giro_troca_fim",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_TROCA_LADO",
+  "quadro": 19,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "n26_giro_muda_inicio",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_MUDA_LADO",
+  "quadro": 1,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "n26_giro_muda_prep",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_MUDA_LADO",
+  "quadro": 2,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "n26_giro_muda_recupera",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_MUDA_LADO",
+  "quadro": 15,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "n26_giro_muda_fim",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_MUDA_LADO",
+  "quadro": 19,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "n26_rasteira_recupera",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_NUSCAS_RASTEIRA",
+  "quadro": 13,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "n26_rolamento_saida",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_ROLAMENTO_NUSCAS",
+  "quadro": 17,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "n26_entrada_prep",
+  "slot_antigo": "u_entrada",
+  "clip": "CLIP_ENTRADA_NUSCAS",
+  "quadro": 0,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "n26_entrada_volta",
+  "slot_antigo": "u_entrada",
+  "clip": "CLIP_ENTRADA_NUSCAS",
+  "quadro": 18,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "n26_taunt_prep",
+  "slot_antigo": "u_taunt",
+  "clip": "CLIP_TAUNT_NUSCAS",
+  "quadro": 0,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "n26_taunt_volta",
+  "slot_antigo": "u_taunt",
+  "clip": "CLIP_TAUNT_NUSCAS",
+  "quadro": 18,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "n26_max_prep",
+  "slot_antigo": "u_super_prep",
+  "clip": "CLIP_MAX_NUSCAS",
+  "quadro": 0,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "n26_max_volta",
+  "slot_antigo": "u_super_prep",
+  "clip": "CLIP_MAX_NUSCAS",
+  "quadro": 17,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "n26_andar_prep",
+  "slot_antigo": "u_andar2",
+  "clip": "CLIP_ANDAR_NUSCAS",
+  "quadro": 3,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "n26_correr_prep",
+  "slot_antigo": "u_correr",
+  "clip": "CLIP_CORRER_NUSCAS",
+  "quadro": 3,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "n26_pular_prep",
+  "slot_antigo": "u_pular",
+  "clip": "CLIP_PULAR_NUSCAS",
+  "quadro": 3,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "n26_apanhar_prep",
+  "slot_antigo": "u_apanhar",
+  "clip": "CLIP_APANHAR_NUSCAS",
+  "quadro": 2,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "n26_esquiva_prep",
+  "slot_antigo": "u_pular2",
+  "clip": "CLIP_ESQUIVA_NUSCAS",
+  "quadro": 3,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "n26_soco_giratorio_prep",
+  "slot_antigo": "u_entrada",
+  "clip": "CLIP_ENTRADA_NUSCAS",
+  "quadro": 7,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "n26_chute_rodado_prep",
+  "slot_antigo": "u_idle2",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO",
+  "quadro": 0,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "n26_giro_avancando_prep",
+  "slot_antigo": "u_giro",
+  "clip": "CLIP_NUSCAS_GIRO_AVANCANDO",
+  "quadro": 4,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "n26_vitoria_prep",
+  "slot_antigo": "u_especial",
+  "clip": "CLIP_VITORIA_NUSCAS",
+  "quadro": 0,
+  "ressalva": "inicio/prep/recupera/fim/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ }
+]

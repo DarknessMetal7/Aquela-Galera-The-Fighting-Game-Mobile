@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "n25_giro_troca_lado_meio",
+  "slot_antigo": "u_b_especial_prep_especial67",
+  "clip": "CLIP_NUSCAS_GIRO_TROCA_LADO",
+  "quadro": 2,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_giro_troca_lado_saida",
+  "slot_antigo": "u_b_idle_idle233",
+  "clip": "CLIP_NUSCAS_GIRO_TROCA_LADO",
+  "quadro": 17,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_giro_muda_lado_meio",
+  "slot_antigo": "u_b_idle_giro33",
+  "clip": "CLIP_NUSCAS_GIRO_MUDA_LADO",
+  "quadro": 12,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_giro_muda_lado_saida",
+  "slot_antigo": "u_b_idle_idle233",
+  "clip": "CLIP_NUSCAS_GIRO_MUDA_LADO",
+  "quadro": 17,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_soco_baixo_volta",
+  "slot_antigo": "u_b_idle2_agachar33",
+  "clip": "CLIP_NUSCAS_SOCO_BAIXO",
+  "quadro": 9,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_rasteira_volta",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_NUSCAS_RASTEIRA",
+  "quadro": 11,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_tonto_balanco",
+  "slot_antigo": "u_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_NUSCAS",
+  "quadro": 19,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_rolamento_meio",
+  "slot_antigo": "u_b_idle2_agachar33",
+  "clip": "CLIP_ROLAMENTO_NUSCAS",
+  "quadro": 16,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_rec_aerea_meio",
+  "slot_antigo": "u_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_NUSCAS",
+  "quadro": 13,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_rec_aerea_saida",
+  "slot_antigo": "u_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_NUSCAS",
+  "quadro": 14,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_virar_defesa_meio",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_VIRAR_DEFESA_NUSCAS",
+  "quadro": 4,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_virar_defesa_saida",
+  "slot_antigo": "u_b_idle_defender67",
+  "clip": "CLIP_VIRAR_DEFESA_NUSCAS",
+  "quadro": 5,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_virar_corrida_prep",
+  "slot_antigo": "u_b_correr_pular33",
+  "clip": "CLIP_VIRAR_CORRIDA_NUSCAS",
+  "quadro": 0,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_pouso_andar_meio",
+  "slot_antigo": "u_b_pular_pular233",
+  "clip": "CLIP_POUSO_ANDAR_NUSCAS",
+  "quadro": 4,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_andar_fim_meio",
+  "slot_antigo": "u_b_andar_andar267",
+  "clip": "CLIP_ANDAR_FIM_NUSCAS",
+  "quadro": 3,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_andar_fim_saida",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_ANDAR_FIM_NUSCAS",
+  "quadro": 5,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_corrida_inicio_meio",
+  "slot_antigo": "u_b_correr_pular33",
+  "clip": "CLIP_CORRIDA_INICIO_NUSCAS",
+  "quadro": 7,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_corrida_inicio_saida",
+  "slot_antigo": "u_b_correr_pular33",
+  "clip": "CLIP_CORRIDA_INICIO_NUSCAS",
+  "quadro": 9,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_andar_tras_meio",
+  "slot_antigo": "u_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_NUSCAS",
+  "quadro": 5,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_andar_tras_saida",
+  "slot_antigo": "u_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_NUSCAS",
+  "quadro": 11,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_impacto_guarda_agachado_meio",
+  "slot_antigo": "u_b_idle2_agachar33",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_NUSCAS",
+  "quadro": 4,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_impacto_guarda_agachado_saida",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_NUSCAS",
+  "quadro": 8,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_derrota_meio",
+  "slot_antigo": "u_b_apanhar_idle33",
+  "clip": "CLIP_DERROTA_NUSCAS",
+  "quadro": 1,
+  "ressalva": "meio/saida ativa sem hit"
+ },
+ {
+  "pose": "n25_derrota_saida",
+  "slot_antigo": "u_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_NUSCAS",
+  "quadro": 8,
+  "ressalva": "meio/saida ativa sem hit"
+ }
+]

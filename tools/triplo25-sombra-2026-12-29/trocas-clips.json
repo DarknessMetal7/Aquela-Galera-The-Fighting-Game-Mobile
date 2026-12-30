@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "so25_garra_frente_meio",
+  "slot_antigo": "s2_vitoria",
+  "clip": "CLIP_VITORIA_SOMBRA",
+  "quadro": 11,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_garra_frente_saida",
+  "slot_antigo": "s2_vitoria",
+  "clip": "CLIP_VITORIA_SOMBRA",
+  "quadro": 0,
+  "ressalva": "saida ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_garra_baixa_meio",
+  "slot_antigo": "s2_idle2",
+  "clip": "CLIP_IDLE_SOMBRA",
+  "quadro": 4,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_garra_rasteira_meio",
+  "slot_antigo": "s2_idle2",
+  "clip": "CLIP_IDLE_SOMBRA",
+  "quadro": 5,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_garra_baixa_saida",
+  "slot_antigo": "s2_idle2",
+  "clip": "CLIP_IDLE_SOMBRA",
+  "quadro": 2,
+  "ressalva": "saida ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_garra_rasteira_saida",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_APANHAR_SOMBRA",
+  "quadro": 8,
+  "ressalva": "saida ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_avanco_sombra_meio",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_APANHAR_SOMBRA",
+  "quadro": 0,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_avanco_sombra_saida",
+  "slot_antigo": "s2_cair",
+  "clip": "CLIP_CAIR_SOMBRA",
+  "quadro": 19,
+  "ressalva": "saida ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_garra_aerea_subida",
+  "slot_antigo": "s2_cair",
+  "clip": "CLIP_CAIR_SOMBRA",
+  "quadro": 18,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_garra_aerea_descida",
+  "slot_antigo": "s2_cair",
+  "clip": "CLIP_CAIR_SOMBRA",
+  "quadro": 25,
+  "ressalva": "saida ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_apanhar_meio",
+  "slot_antigo": "s2_agachar",
+  "clip": "CLIP_DESCER_SOMBRA",
+  "quadro": 3,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_tonto_meio",
+  "slot_antigo": "s2_agachar",
+  "clip": "CLIP_DESCER_SOMBRA",
+  "quadro": 5,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_cair_meio",
+  "slot_antigo": "s2_agachar",
+  "clip": "CLIP_DESCER_SOMBRA",
+  "quadro": 6,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_rec_aerea_meio",
+  "slot_antigo": "s2_agachar",
+  "clip": "CLIP_SUBIR_SOMBRA",
+  "quadro": 3,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_virar_agachado_meio",
+  "slot_antigo": "s2_agachar",
+  "clip": "CLIP_SUBIR_SOMBRA",
+  "quadro": 2,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_pouso_andar_meio",
+  "slot_antigo": "s2_agachar",
+  "clip": "CLIP_SUBIR_SOMBRA",
+  "quadro": 0,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_pouso_agachado_meio",
+  "slot_antigo": "s2_agachar",
+  "clip": "CLIP_POUSO_AGACHADO_SOMBRA",
+  "quadro": 5,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_corrida_inicio_meio",
+  "slot_antigo": "s2_agachar",
+  "clip": "CLIP_POUSO_AGACHADO_SOMBRA",
+  "quadro": 4,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_andar_tras_meio",
+  "slot_antigo": "so5_andar_passo_manto",
+  "clip": "CLIP_ANDAR_TRAS_SOMBRA",
+  "quadro": 8,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_impacto_guarda_agachado_meio",
+  "slot_antigo": "s2_andar2",
+  "clip": "CLIP_ANDAR_INICIO_SOMBRA",
+  "quadro": 4,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_derrota_meio",
+  "slot_antigo": "s2_andar",
+  "clip": "CLIP_ANDAR_INICIO_SOMBRA",
+  "quadro": 3,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_esquiva_meio",
+  "slot_antigo": "s2_andar",
+  "clip": "CLIP_ANDAR_INICIO_SOMBRA",
+  "quadro": 5,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_vitoria_meio",
+  "slot_antigo": "s2_andar2",
+  "clip": "CLIP_ANDAR_INICIO_SOMBRA",
+  "quadro": 6,
+  "ressalva": "meio ativo sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "so25_vitoria_saida",
+  "slot_antigo": "s2_andar",
+  "clip": "CLIP_ANDAR_INICIO_SOMBRA",
+  "quadro": 7,
+  "ressalva": "saida ativa sem hit; referencia repetida sem hit (blend esgotado)"
+ }
+]

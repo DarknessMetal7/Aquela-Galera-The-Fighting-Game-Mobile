@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "dk27_cruzada_prep_garras",
+  "slot_antigo": "w_idle",
+  "clip": "CLIP_GARRA_CRUZADA",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_cruzada_volta_garras",
+  "slot_antigo": "w_garra_prep",
+  "clip": "CLIP_GARRA_CRUZADA",
+  "quadro": 11,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_baixa_prep_garras",
+  "slot_antigo": "w_agachar",
+  "clip": "CLIP_GARRA_BAIXA",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_baixa_volta_garras",
+  "slot_antigo": "w_agachar",
+  "clip": "CLIP_GARRA_BAIXA",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_gancho_prep_garras",
+  "slot_antigo": "w_garra_prep",
+  "clip": "CLIP_GARRA_GANCHO",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_gancho_volta_garras",
+  "slot_antigo": "w_garra_prep",
+  "clip": "CLIP_GARRA_GANCHO",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_rasteira_prep_garras",
+  "slot_antigo": "w_agachar",
+  "clip": "CLIP_GARRA_RASTEIRA",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_rasteira_volta_garras",
+  "slot_antigo": "w_agachar",
+  "clip": "CLIP_GARRA_RASTEIRA",
+  "quadro": 15,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_rekka1_prep_garras",
+  "slot_antigo": "w_idle",
+  "clip": "CLIP_GARRA_REKKA1",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_rekka1_volta_garras",
+  "slot_antigo": "w_garra_prep",
+  "clip": "CLIP_GARRA_REKKA1",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_rekka3_prep_garras",
+  "slot_antigo": "w_idle",
+  "clip": "CLIP_GARRAS_REKKA3",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_rekka3_volta_garras",
+  "slot_antigo": "w_garra_prep",
+  "clip": "CLIP_GARRAS_REKKA3",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_aerea_cruzada_prep_garras",
+  "slot_antigo": "w_garra_prep",
+  "clip": "CLIP_GARRA_AEREA_CRUZADA",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_aerea_cruzada_volta_garras",
+  "slot_antigo": "w_garra_prep",
+  "clip": "CLIP_GARRA_AEREA_CRUZADA",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_largo_prep_garras",
+  "slot_antigo": "w_chute_prep",
+  "clip": "CLIP_GARRA_LARGO",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_largo_volta_garras",
+  "slot_antigo": "w_chute_prep",
+  "clip": "CLIP_GARRA_LARGO",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_taunt_prep_garras",
+  "slot_antigo": "w_idle",
+  "clip": "CLIP_TAUNT_DARKNESS",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_taunt_volta_garras",
+  "slot_antigo": "w_garra_prep",
+  "clip": "CLIP_TAUNT_DARKNESS",
+  "quadro": 11,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_vitoria_prep_garras",
+  "slot_antigo": "w_entrada",
+  "clip": "CLIP_VITORIA_DARKNESS",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_vitoria_volta_garras",
+  "slot_antigo": "w_entrada",
+  "clip": "CLIP_VITORIA_DARKNESS",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_max_prep_garras",
+  "slot_antigo": "w_super_prep",
+  "clip": "CLIP_MAX_DARKNESS",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_max_volta_garras",
+  "slot_antigo": "w_super_prep",
+  "clip": "CLIP_MAX_DARKNESS",
+  "quadro": 18,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_bloquear_prep_garras",
+  "slot_antigo": "w_defender",
+  "clip": "CLIP_BLOQUEAR_DARKNESS",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk27_bloquear_volta_garras",
+  "slot_antigo": "w_defender",
+  "clip": "CLIP_BLOQUEAR_DARKNESS",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ }
+]

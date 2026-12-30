@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "p25_soco_baixo_meio",
+  "slot_antigo": "p_idle2",
+  "clip": "CLIP_PIU_SOCO_BAIXO",
+  "quadro": 4,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_soco_baixo_saida",
+  "slot_antigo": "p_idle2",
+  "clip": "CLIP_PIU_SOCO_BAIXO",
+  "quadro": 11,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_soco_aereo_subida",
+  "slot_antigo": "p_pular",
+  "clip": "CLIP_PIU_SOCO_AEREO",
+  "quadro": 5,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_soco_aereo_descida",
+  "slot_antigo": "p_pular",
+  "clip": "CLIP_PIU_SOCO_AEREO",
+  "quadro": 11,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_chute_aereo_subida",
+  "slot_antigo": "p_pular",
+  "clip": "CLIP_PIU_CHUTE_AEREO",
+  "quadro": 5,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_chute_aereo_descida",
+  "slot_antigo": "p_pular",
+  "clip": "CLIP_PIU_CHUTE_AEREO",
+  "quadro": 12,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_empurrao_cd_prep",
+  "slot_antigo": "p_correr",
+  "clip": "CLIP_PIU_EMPURRAO_CD",
+  "quadro": 2,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_empurrao_cd_volta",
+  "slot_antigo": "p8_empurrao_cd_saida",
+  "clip": "CLIP_PIU_EMPURRAO_CD",
+  "quadro": 10,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_rodado_forte_prep",
+  "slot_antigo": "p_agachar",
+  "clip": "CLIP_PIU_RODADO_FORTE",
+  "quadro": 4,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_rodado_forte_volta",
+  "slot_antigo": "p_soco_prep",
+  "clip": "CLIP_PIU_RODADO_FORTE",
+  "quadro": 18,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_esforco_prep",
+  "slot_antigo": "p_idle2",
+  "clip": "CLIP_PIU_ESFORCO",
+  "quadro": 2,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_esforco_volta",
+  "slot_antigo": "p3_esforco_soltando",
+  "clip": "CLIP_PIU_ESFORCO",
+  "quadro": 16,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_beat_final_prep",
+  "slot_antigo": "p_idle2",
+  "clip": "CLIP_PIU_BEAT_FINAL",
+  "quadro": 2,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_beat_final_volta",
+  "slot_antigo": "p3_beat_final_prep",
+  "clip": "CLIP_PIU_BEAT_FINAL",
+  "quadro": 12,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_apanhar_meio",
+  "slot_antigo": "p_apanhar",
+  "clip": "CLIP_APANHAR_PIU",
+  "quadro": 8,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_tonto_balanco",
+  "slot_antigo": "p_apanhar",
+  "clip": "CLIP_TONTO_PIU",
+  "quadro": 18,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_cair_meio",
+  "slot_antigo": "p_cair",
+  "clip": "CLIP_CAIR_PIU",
+  "quadro": 13,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_rec_aerea_meio",
+  "slot_antigo": "p_pular2",
+  "clip": "CLIP_REC_AEREA_PIU",
+  "quadro": 8,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_virar_agachado_meio",
+  "slot_antigo": "p_agachar",
+  "clip": "CLIP_VIRAR_AGACHADO_PIU",
+  "quadro": 3,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_pouso_andar_meio",
+  "slot_antigo": "p_pular2",
+  "clip": "CLIP_POUSO_ANDAR_PIU",
+  "quadro": 5,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_pouso_agachado_meio",
+  "slot_antigo": "p_agachar",
+  "clip": "CLIP_POUSO_AGACHADO_PIU",
+  "quadro": 5,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_corrida_inicio_meio",
+  "slot_antigo": "p_aponta",
+  "clip": "CLIP_ENTRADA_PIU",
+  "quadro": 10,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_andar_tras_meio",
+  "slot_antigo": "p_aponta",
+  "clip": "CLIP_ENTRADA_PIU",
+  "quadro": 8,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "p25_impacto_guarda_agachado_meio",
+  "slot_antigo": "p_agachar",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_PIU",
+  "quadro": 6,
+  "ressalva": "meio/saida/preparacao/volta sem hit; referencia repetida sem hit (blend esgotado)"
+ }
+]

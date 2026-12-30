@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "bt27_especial_prep",
+  "slot_antigo": "v_idle2",
+  "clip": "CLIP_BATUTA_PUNHO_ESPECIAL",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_especial_volta",
+  "slot_antigo": "v_idle2",
+  "clip": "CLIP_BATUTA_PUNHO_ESPECIAL",
+  "quadro": 15,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_sismico_forte_prep",
+  "slot_antigo": "v_especial_prep",
+  "clip": "CLIP_BATUTA_PUNHO_SISMICO_FORTE",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_sismico_forte_volta",
+  "slot_antigo": "v_idle2",
+  "clip": "CLIP_BATUTA_PUNHO_SISMICO_FORTE",
+  "quadro": 13,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_recuo_prep",
+  "slot_antigo": "v_cair",
+  "clip": "CLIP_DERROTA_BATUTA",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_BATUTA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "bt27_recuo_volta",
+  "slot_antigo": "v_cair",
+  "clip": "CLIP_DERROTA_BATUTA",
+  "quadro": 23,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_BATUTA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "bt27_vitoria_prep",
+  "slot_antigo": "v_cair",
+  "clip": "CLIP_DERROTA_BATUTA",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_BATUTA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "bt27_vitoria_volta",
+  "slot_antigo": "v_cair",
+  "clip": "CLIP_DERROTA_BATUTA",
+  "quadro": 22,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_BATUTA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "bt27_derrota_prep",
+  "slot_antigo": "v_cair",
+  "clip": "CLIP_DERROTA_BATUTA",
+  "quadro": 9,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_derrota_volta",
+  "slot_antigo": "v_cair",
+  "clip": "CLIP_DERROTA_BATUTA",
+  "quadro": 25,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_bloquear_prep",
+  "slot_antigo": "v_defender",
+  "clip": "CLIP_BLOQUEAR_BATUTA",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_bloquear_volta",
+  "slot_antigo": "v_defender",
+  "clip": "CLIP_BLOQUEAR_BATUTA",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_agachar_prep",
+  "slot_antigo": "v_agachar",
+  "clip": "CLIP_AGACHAR_BATUTA",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_agachar_volta",
+  "slot_antigo": "v_agachar",
+  "clip": "CLIP_AGACHAR_BATUTA",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_apanhar_prep",
+  "slot_antigo": "v_apanhar",
+  "clip": "CLIP_APANHAR_BATUTA",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_apanhar_volta",
+  "slot_antigo": "v_apanhar",
+  "clip": "CLIP_APANHAR_BATUTA",
+  "quadro": 11,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_esquiva_prep",
+  "slot_antigo": "v_pular2",
+  "clip": "CLIP_ESQUIVA_BATUTA",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_esquiva_volta",
+  "slot_antigo": "v_levantar",
+  "clip": "CLIP_ESQUIVA_BATUTA",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_tonto_prep",
+  "slot_antigo": "v_apanhar",
+  "clip": "CLIP_TONTO_BATUTA",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_tonto_volta",
+  "slot_antigo": "v_apanhar",
+  "clip": "CLIP_TONTO_BATUTA",
+  "quadro": 33,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_rolamento_prep",
+  "slot_antigo": "v_pular2",
+  "clip": "CLIP_ROLAMENTO_BATUTA",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_rolamento_volta",
+  "slot_antigo": "v_agachar",
+  "clip": "CLIP_ROLAMENTO_BATUTA",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_cair_prep",
+  "slot_antigo": "v_cair",
+  "clip": "CLIP_CAIR_BATUTA",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "bt27_cair_volta",
+  "slot_antigo": "v_cair",
+  "clip": "CLIP_CAIR_BATUTA",
+  "quadro": 21,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ }
+]

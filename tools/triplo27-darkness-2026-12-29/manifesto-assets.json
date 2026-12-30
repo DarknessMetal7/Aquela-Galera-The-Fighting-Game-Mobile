@@ -1,0 +1,490 @@
+{
+ "data": "2026-12-29",
+ "canvas_h": 520,
+ "fator_pose_dk27": 1.1818,
+ "referencia_conteudo_px": 435,
+ "lutador": "darkness",
+ "pasta": "guigo",
+ "poses": [
+  {
+   "pose": "cruzada_prep_garras",
+   "folha": "folha1-cruzada-baixa-gancho.webp",
+   "referencia_escala": "cruzada_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1013,
+   "arquivo": "sprites/guigo/skin1/dk27_cruzada_prep_garras.png",
+   "crua": [
+    296,
+    396
+   ],
+   "conteudo": [
+    326,
+    436
+   ],
+   "canvas": [
+    326,
+    520
+   ]
+  },
+  {
+   "pose": "cruzada_volta_garras",
+   "folha": "folha1-cruzada-baixa-gancho.webp",
+   "referencia_escala": "cruzada_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1013,
+   "arquivo": "sprites/guigo/skin1/dk27_cruzada_volta_garras.png",
+   "crua": [
+    323,
+    395
+   ],
+   "conteudo": [
+    356,
+    435
+   ],
+   "canvas": [
+    356,
+    520
+   ]
+  },
+  {
+   "pose": "baixa_prep_garras",
+   "folha": "folha1-cruzada-baixa-gancho.webp",
+   "referencia_escala": "cruzada_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1013,
+   "arquivo": "sprites/guigo/skin1/dk27_baixa_prep_garras.png",
+   "crua": [
+    321,
+    313
+   ],
+   "conteudo": [
+    354,
+    345
+   ],
+   "canvas": [
+    354,
+    520
+   ]
+  },
+  {
+   "pose": "baixa_volta_garras",
+   "folha": "folha1-cruzada-baixa-gancho.webp",
+   "referencia_escala": "cruzada_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1013,
+   "arquivo": "sprites/guigo/skin1/dk27_baixa_volta_garras.png",
+   "crua": [
+    312,
+    386
+   ],
+   "conteudo": [
+    344,
+    425
+   ],
+   "canvas": [
+    344,
+    520
+   ]
+  },
+  {
+   "pose": "gancho_prep_garras",
+   "folha": "folha1-cruzada-baixa-gancho.webp",
+   "referencia_escala": "cruzada_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1013,
+   "arquivo": "sprites/guigo/skin1/dk27_gancho_prep_garras.png",
+   "crua": [
+    394,
+    387
+   ],
+   "conteudo": [
+    434,
+    426
+   ],
+   "canvas": [
+    434,
+    520
+   ]
+  },
+  {
+   "pose": "gancho_volta_garras",
+   "folha": "folha1-cruzada-baixa-gancho.webp",
+   "referencia_escala": "cruzada_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1013,
+   "arquivo": "sprites/guigo/skin1/dk27_gancho_volta_garras.png",
+   "crua": [
+    323,
+    381
+   ],
+   "conteudo": [
+    356,
+    420
+   ],
+   "canvas": [
+    356,
+    520
+   ]
+  },
+  {
+   "pose": "rasteira_prep_garras",
+   "folha": "folha2-rasteira-rekka1-rekka3.webp",
+   "referencia_escala": "rekka1_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1885,
+   "arquivo": "sprites/guigo/skin1/dk27_rasteira_prep_garras.png",
+   "crua": [
+    424,
+    262
+   ],
+   "conteudo": [
+    504,
+    311
+   ],
+   "canvas": [
+    504,
+    520
+   ]
+  },
+  {
+   "pose": "rasteira_volta_garras",
+   "folha": "folha2-rasteira-rekka1-rekka3.webp",
+   "referencia_escala": "rekka1_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1885,
+   "arquivo": "sprites/guigo/skin1/dk27_rasteira_volta_garras.png",
+   "crua": [
+    252,
+    379
+   ],
+   "conteudo": [
+    300,
+    450
+   ],
+   "canvas": [
+    300,
+    520
+   ]
+  },
+  {
+   "pose": "rekka1_prep_garras",
+   "folha": "folha2-rasteira-rekka1-rekka3.webp",
+   "referencia_escala": "rekka1_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1885,
+   "arquivo": "sprites/guigo/skin1/dk27_rekka1_prep_garras.png",
+   "crua": [
+    345,
+    363
+   ],
+   "conteudo": [
+    410,
+    431
+   ],
+   "canvas": [
+    410,
+    520
+   ]
+  },
+  {
+   "pose": "rekka1_volta_garras",
+   "folha": "folha2-rasteira-rekka1-rekka3.webp",
+   "referencia_escala": "rekka1_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1885,
+   "arquivo": "sprites/guigo/skin1/dk27_rekka1_volta_garras.png",
+   "crua": [
+    288,
+    366
+   ],
+   "conteudo": [
+    342,
+    435
+   ],
+   "canvas": [
+    342,
+    520
+   ]
+  },
+  {
+   "pose": "rekka3_prep_garras",
+   "folha": "folha2-rasteira-rekka1-rekka3.webp",
+   "referencia_escala": "rekka1_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1885,
+   "arquivo": "sprites/guigo/skin1/dk27_rekka3_prep_garras.png",
+   "crua": [
+    356,
+    379
+   ],
+   "conteudo": [
+    423,
+    450
+   ],
+   "canvas": [
+    423,
+    520
+   ]
+  },
+  {
+   "pose": "rekka3_volta_garras",
+   "folha": "folha2-rasteira-rekka1-rekka3.webp",
+   "referencia_escala": "rekka1_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1885,
+   "arquivo": "sprites/guigo/skin1/dk27_rekka3_volta_garras.png",
+   "crua": [
+    258,
+    365
+   ],
+   "conteudo": [
+    307,
+    434
+   ],
+   "canvas": [
+    307,
+    520
+   ]
+  },
+  {
+   "pose": "aerea_cruzada_prep_garras",
+   "folha": "folha3-aereacruzada-largo-taunt.webp",
+   "referencia_escala": "taunt_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/guigo/skin1/dk27_aerea_cruzada_prep_garras.png",
+   "crua": [
+    367,
+    305
+   ],
+   "conteudo": [
+    426,
+    354
+   ],
+   "canvas": [
+    426,
+    520
+   ]
+  },
+  {
+   "pose": "aerea_cruzada_volta_garras",
+   "folha": "folha3-aereacruzada-largo-taunt.webp",
+   "referencia_escala": "taunt_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/guigo/skin1/dk27_aerea_cruzada_volta_garras.png",
+   "crua": [
+    339,
+    370
+   ],
+   "conteudo": [
+    393,
+    429
+   ],
+   "canvas": [
+    393,
+    520
+   ]
+  },
+  {
+   "pose": "largo_prep_garras",
+   "folha": "folha3-aereacruzada-largo-taunt.webp",
+   "referencia_escala": "taunt_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/guigo/skin1/dk27_largo_prep_garras.png",
+   "crua": [
+    553,
+    353
+   ],
+   "conteudo": [
+    641,
+    409
+   ],
+   "canvas": [
+    641,
+    520
+   ]
+  },
+  {
+   "pose": "largo_volta_garras",
+   "folha": "folha3-aereacruzada-largo-taunt.webp",
+   "referencia_escala": "taunt_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/guigo/skin1/dk27_largo_volta_garras.png",
+   "crua": [
+    286,
+    373
+   ],
+   "conteudo": [
+    332,
+    433
+   ],
+   "canvas": [
+    332,
+    520
+   ]
+  },
+  {
+   "pose": "taunt_prep_garras",
+   "folha": "folha3-aereacruzada-largo-taunt.webp",
+   "referencia_escala": "taunt_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/guigo/skin1/dk27_taunt_prep_garras.png",
+   "crua": [
+    253,
+    390
+   ],
+   "conteudo": [
+    293,
+    452
+   ],
+   "canvas": [
+    293,
+    520
+   ]
+  },
+  {
+   "pose": "taunt_volta_garras",
+   "folha": "folha3-aereacruzada-largo-taunt.webp",
+   "referencia_escala": "taunt_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.16,
+   "arquivo": "sprites/guigo/skin1/dk27_taunt_volta_garras.png",
+   "crua": [
+    284,
+    375
+   ],
+   "conteudo": [
+    329,
+    435
+   ],
+   "canvas": [
+    329,
+    520
+   ]
+  },
+  {
+   "pose": "vitoria_prep_garras",
+   "folha": "folha4-vitoria-max-bloquear.webp",
+   "referencia_escala": "vitoria_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1299,
+   "arquivo": "sprites/guigo/skin1/dk27_vitoria_prep_garras.png",
+   "crua": [
+    230,
+    403
+   ],
+   "conteudo": [
+    260,
+    455
+   ],
+   "canvas": [
+    260,
+    520
+   ]
+  },
+  {
+   "pose": "vitoria_volta_garras",
+   "folha": "folha4-vitoria-max-bloquear.webp",
+   "referencia_escala": "vitoria_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1299,
+   "arquivo": "sprites/guigo/skin1/dk27_vitoria_volta_garras.png",
+   "crua": [
+    200,
+    385
+   ],
+   "conteudo": [
+    226,
+    435
+   ],
+   "canvas": [
+    226,
+    520
+   ]
+  },
+  {
+   "pose": "max_prep_garras",
+   "folha": "folha4-vitoria-max-bloquear.webp",
+   "referencia_escala": "vitoria_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1299,
+   "arquivo": "sprites/guigo/skin1/dk27_max_prep_garras.png",
+   "crua": [
+    372,
+    304
+   ],
+   "conteudo": [
+    420,
+    343
+   ],
+   "canvas": [
+    420,
+    520
+   ]
+  },
+  {
+   "pose": "max_volta_garras",
+   "folha": "folha4-vitoria-max-bloquear.webp",
+   "referencia_escala": "vitoria_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1299,
+   "arquivo": "sprites/guigo/skin1/dk27_max_volta_garras.png",
+   "crua": [
+    292,
+    372
+   ],
+   "conteudo": [
+    330,
+    420
+   ],
+   "canvas": [
+    330,
+    520
+   ]
+  },
+  {
+   "pose": "bloquear_prep_garras",
+   "folha": "folha4-vitoria-max-bloquear.webp",
+   "referencia_escala": "vitoria_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1299,
+   "arquivo": "sprites/guigo/skin1/dk27_bloquear_prep_garras.png",
+   "crua": [
+    271,
+    353
+   ],
+   "conteudo": [
+    306,
+    399
+   ],
+   "canvas": [
+    306,
+    520
+   ]
+  },
+  {
+   "pose": "bloquear_volta_garras",
+   "folha": "folha4-vitoria-max-bloquear.webp",
+   "referencia_escala": "vitoria_volta_garras",
+   "alvo_referencia_px": 435,
+   "escala": 1.1299,
+   "arquivo": "sprites/guigo/skin1/dk27_bloquear_volta_garras.png",
+   "crua": [
+    285,
+    371
+   ],
+   "conteudo": [
+    322,
+    419
+   ],
+   "canvas": [
+    322,
+    520
+   ]
+  }
+ ]
+}
