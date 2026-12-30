@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "a16_entrada_prep",
+  "slot_antigo": "a_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_ALEX",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a16_entrada_volta",
+  "slot_antigo": "a_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_ALEX",
+  "quadro": 19,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "a16_taunt_prep",
+  "slot_antigo": "a_b_taunt_idle67",
+  "clip": "CLIP_TAUNT_ALEX",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a16_taunt_volta",
+  "slot_antigo": "a_b_taunt_idle67",
+  "clip": "CLIP_TAUNT_ALEX",
+  "quadro": 18,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "a16_idle_prep",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_IDLE_ALEX",
+  "quadro": 6,
+  "ressalva": "idle sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "a16_idle_volta",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_IDLE_ALEX",
+  "quadro": 7,
+  "ressalva": "idle sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "a16_correr_prep",
+  "slot_antigo": "a_b_correr_pular33",
+  "clip": "CLIP_CORRER_ALEX",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a16_correr_volta",
+  "slot_antigo": "a_b_correr_pular33",
+  "clip": "CLIP_CORRER_ALEX",
+  "quadro": 16,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "a16_pular_prep",
+  "slot_antigo": "a_b_correr_pular67",
+  "clip": "CLIP_PULAR_ALEX",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a16_pular_volta",
+  "slot_antigo": "a_b_pular_pular267",
+  "clip": "CLIP_PULAR_ALEX",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "a16_agachar_prep",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_ALEX",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a16_agachar_volta",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_ALEX",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "a16_dash_frente_prep",
+  "slot_antigo": "a_b_correr_pular33",
+  "clip": "CLIP_CORRER_ALEX",
+  "quadro": 1,
+  "ressalva": "dash frente sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "a16_dash_frente_volta",
+  "slot_antigo": "a_b_correr_pular67",
+  "clip": "CLIP_CORRER_ALEX",
+  "quadro": 14,
+  "ressalva": "dash frente sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "a16_dash_tras_prep",
+  "slot_antigo": "a_b_correr_pular33",
+  "clip": "CLIP_DASH_TRAS_ALEX",
+  "quadro": 9,
+  "ressalva": "dash tras sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "a16_dash_tras_volta",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_DASH_TRAS_ALEX",
+  "quadro": 10,
+  "ressalva": "dash tras sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "a16_virar_prep",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_VIRAR_ALEX",
+  "quadro": 6,
+  "ressalva": "virar sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "a16_virar_volta",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_VIRAR_ALEX",
+  "quadro": 7,
+  "ressalva": "virar sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "a16_pouso_prep",
+  "slot_antigo": "a_b_pular_pular233",
+  "clip": "CLIP_POUSO_ALEX",
+  "quadro": 6,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a16_pouso_volta",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_POUSO_ALEX",
+  "quadro": 9,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "a16_freada_prep",
+  "slot_antigo": "a_b_correr_pular33",
+  "clip": "CLIP_CORRER_ALEX",
+  "quadro": 13,
+  "ressalva": "freada sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "a16_freada_volta",
+  "slot_antigo": "a_b_correr_pular67",
+  "clip": "CLIP_CORRER_ALEX",
+  "quadro": 17,
+  "ressalva": "freada sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "a16_bloquear_agachado_prep",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_ALEX",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a16_bloquear_agachado_volta",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_ALEX",
+  "quadro": 11,
+  "ressalva": "volta ativa sem hit"
+ }
+]

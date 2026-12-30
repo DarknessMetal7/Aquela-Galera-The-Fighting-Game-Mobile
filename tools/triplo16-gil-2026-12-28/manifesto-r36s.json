@@ -1,0 +1,415 @@
+{
+ "data": "2026-12-28",
+ "plataforma": "r36s",
+ "total": 24,
+ "poses": [
+  {
+   "pose": "gl16_entrada_prep",
+   "token": "POSE_XGL16_ENTRADA_PREP",
+   "pose_idx": 1782,
+   "arquivo": "extra_gl16_entrada_prep.png",
+   "canvas": [
+    255,
+    440
+   ],
+   "clip": "CLIP_ENTRADA_DARK",
+   "quadro": 13,
+   "token_antes": "POSE_TAUNT",
+   "base_idx": 26,
+   "alt": 208,
+   "anc": 45,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_entrada_volta",
+   "token": "POSE_XGL16_ENTRADA_VOLTA",
+   "pose_idx": 1783,
+   "arquivo": "extra_gl16_entrada_volta.png",
+   "canvas": [
+    304,
+    440
+   ],
+   "clip": "CLIP_ENTRADA_DARK",
+   "quadro": 22,
+   "token_antes": "POSE_TAUNT2_B",
+   "base_idx": 27,
+   "alt": 214,
+   "anc": 47,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_taunt_prep",
+   "token": "POSE_XGL16_TAUNT_PREP",
+   "pose_idx": 1784,
+   "arquivo": "extra_gl16_taunt_prep.png",
+   "canvas": [
+    255,
+    440
+   ],
+   "clip": "CLIP_TAUNT_GIL",
+   "quadro": 20,
+   "token_antes": "POSE_TAUNT",
+   "base_idx": 26,
+   "alt": 208,
+   "anc": 45,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_taunt_volta",
+   "token": "POSE_XGL16_TAUNT_VOLTA",
+   "pose_idx": 1785,
+   "arquivo": "extra_gl16_taunt_volta.png",
+   "canvas": [
+    304,
+    440
+   ],
+   "clip": "CLIP_TAUNT_GIL",
+   "quadro": 27,
+   "token_antes": "POSE_TAUNT2_B",
+   "base_idx": 27,
+   "alt": 214,
+   "anc": 47,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_idle_prep",
+   "token": "POSE_XGL16_IDLE_PREP",
+   "pose_idx": 1786,
+   "arquivo": "extra_gl16_idle_prep.png",
+   "canvas": [
+    201,
+    440
+   ],
+   "clip": "CLIP_IDLE_DARK",
+   "quadro": 55,
+   "token_antes": "POSE_IDLE15_B",
+   "base_idx": 30,
+   "alt": 216,
+   "anc": 50,
+   "fator_largura": 1.1095
+  },
+  {
+   "pose": "gl16_idle_volta",
+   "token": "POSE_XGL16_IDLE_VOLTA",
+   "pose_idx": 1787,
+   "arquivo": "extra_gl16_idle_volta.png",
+   "canvas": [
+    201,
+    440
+   ],
+   "clip": "CLIP_IDLE_DARK",
+   "quadro": 10,
+   "token_antes": "POSE_IDLE15",
+   "base_idx": 30,
+   "alt": 216,
+   "anc": 50,
+   "fator_largura": 1.0896
+  },
+  {
+   "pose": "gl16_correr_prep",
+   "token": "POSE_XGL16_CORRER_PREP",
+   "pose_idx": 1788,
+   "arquivo": "extra_gl16_correr_prep.png",
+   "canvas": [
+    258,
+    360
+   ],
+   "clip": "CLIP_CORRER_DARK",
+   "quadro": 1,
+   "token_antes": "POSE_CORRER_B",
+   "base_idx": 6,
+   "alt": 198,
+   "anc": 48,
+   "fator_largura": 1.1226
+  },
+  {
+   "pose": "gl16_correr_volta",
+   "token": "POSE_XGL16_CORRER_VOLTA",
+   "pose_idx": 1789,
+   "arquivo": "extra_gl16_correr_volta.png",
+   "canvas": [
+    366,
+    440
+   ],
+   "clip": "CLIP_CORRER_DARK",
+   "quadro": 26,
+   "token_antes": "POSE_CORRER25",
+   "base_idx": 35,
+   "alt": 208,
+   "anc": 48,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_pular_prep",
+   "token": "POSE_XGL16_PULAR_PREP",
+   "pose_idx": 1790,
+   "arquivo": "extra_gl16_pular_prep.png",
+   "canvas": [
+    207,
+    307
+   ],
+   "clip": "CLIP_PULO_DARK",
+   "quadro": 1,
+   "token_antes": "POSE_PULAR_B",
+   "base_idx": 9,
+   "alt": 180,
+   "anc": 44,
+   "fator_largura": 1.0988
+  },
+  {
+   "pose": "gl16_pular_volta",
+   "token": "POSE_XGL16_PULAR_VOLTA",
+   "pose_idx": 1791,
+   "arquivo": "extra_gl16_pular_volta.png",
+   "canvas": [
+    207,
+    307
+   ],
+   "clip": "CLIP_PULO_DARK",
+   "quadro": 32,
+   "token_antes": "POSE_PULAR15",
+   "base_idx": 44,
+   "alt": 180,
+   "anc": 44,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_agachar_prep",
+   "token": "POSE_XGL16_AGACHAR_PREP",
+   "pose_idx": 1792,
+   "arquivo": "extra_gl16_agachar_prep.png",
+   "canvas": [
+    327,
+    360
+   ],
+   "clip": "CLIP_AGACHAR_DESCER_DARK",
+   "quadro": 6,
+   "token_antes": "POSE_AGACH2",
+   "base_idx": 22,
+   "alt": 142,
+   "anc": 47,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_agachar_volta",
+   "token": "POSE_XGL16_AGACHAR_VOLTA",
+   "pose_idx": 1793,
+   "arquivo": "extra_gl16_agachar_volta.png",
+   "canvas": [
+    199,
+    440
+   ],
+   "clip": "CLIP_AGACHAR_SUBIR_DARK",
+   "quadro": 6,
+   "token_antes": "POSE_IDLE3",
+   "base_idx": 2,
+   "alt": 216,
+   "anc": 50,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_dash_frente_prep",
+   "token": "POSE_XGL16_DASH_FRENTE_PREP",
+   "pose_idx": 1794,
+   "arquivo": "extra_gl16_dash_frente_prep.png",
+   "canvas": [
+    451,
+    360
+   ],
+   "clip": "CLIP_DASH_FRENTE_DARK",
+   "quadro": 1,
+   "token_antes": "POSE_DASH",
+   "base_idx": 60,
+   "alt": 170,
+   "anc": 59,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_dash_frente_volta",
+   "token": "POSE_XGL16_DASH_FRENTE_VOLTA",
+   "pose_idx": 1795,
+   "arquivo": "extra_gl16_dash_frente_volta.png",
+   "canvas": [
+    404,
+    440
+   ],
+   "clip": "CLIP_DASH_FRENTE_DARK",
+   "quadro": 10,
+   "token_antes": "POSE_CORRER3_B",
+   "base_idx": 8,
+   "alt": 208,
+   "anc": 48,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_dash_tras_prep",
+   "token": "POSE_XGL16_DASH_TRAS_PREP",
+   "pose_idx": 1796,
+   "arquivo": "extra_gl16_dash_tras_prep.png",
+   "canvas": [
+    234,
+    422
+   ],
+   "clip": "CLIP_ASSENTA_DASHBACK",
+   "quadro": 4,
+   "token_antes": "POSE_ANDAR15",
+   "base_idx": 32,
+   "alt": 212,
+   "anc": 48,
+   "fator_largura": 1.2009
+  },
+  {
+   "pose": "gl16_dash_tras_volta",
+   "token": "POSE_XGL16_DASH_TRAS_VOLTA",
+   "pose_idx": 1797,
+   "arquivo": "extra_gl16_dash_tras_volta.png",
+   "canvas": [
+    283,
+    440
+   ],
+   "clip": "CLIP_ASSENTA_DASHBACK",
+   "quadro": 0,
+   "token_antes": "POSE_ANDAR3",
+   "base_idx": 5,
+   "alt": 212,
+   "anc": 48,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_virar_prep",
+   "token": "POSE_XGL16_VIRAR_PREP",
+   "pose_idx": 1798,
+   "arquivo": "extra_gl16_virar_prep.png",
+   "canvas": [
+    265,
+    440
+   ],
+   "clip": "CLIP_VIRAR_DARK",
+   "quadro": 0,
+   "token_antes": "POSE_VIRAR2",
+   "base_idx": 59,
+   "alt": 216,
+   "anc": 40,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_virar_volta",
+   "token": "POSE_XGL16_VIRAR_VOLTA",
+   "pose_idx": 1799,
+   "arquivo": "extra_gl16_virar_volta.png",
+   "canvas": [
+    200,
+    440
+   ],
+   "clip": "CLIP_VIRAR_DARK",
+   "quadro": 8,
+   "token_antes": "POSE_IDLE2",
+   "base_idx": 1,
+   "alt": 216,
+   "anc": 50,
+   "fator_largura": 1.085
+  },
+  {
+   "pose": "gl16_pouso_prep",
+   "token": "POSE_XGL16_POUSO_PREP",
+   "pose_idx": 1800,
+   "arquivo": "extra_gl16_pouso_prep.png",
+   "canvas": [
+    320,
+    300
+   ],
+   "clip": "CLIP_DERROTA_DARK",
+   "quadro": 27,
+   "token_antes": "POSE_CAIR15_B",
+   "base_idx": 50,
+   "alt": 154,
+   "anc": 52,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_pouso_volta",
+   "token": "POSE_XGL16_POUSO_VOLTA",
+   "pose_idx": 1801,
+   "arquivo": "extra_gl16_pouso_volta.png",
+   "canvas": [
+    281,
+    78
+   ],
+   "clip": "CLIP_DERROTA_DARK",
+   "quadro": 28,
+   "token_antes": "POSE_CAIR",
+   "base_idx": 23,
+   "alt": 56,
+   "anc": 48,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_freada_prep",
+   "token": "POSE_XGL16_FREADA_PREP",
+   "pose_idx": 1802,
+   "arquivo": "extra_gl16_freada_prep.png",
+   "canvas": [
+    199,
+    440
+   ],
+   "clip": "CLIP_FREIO_DARK",
+   "quadro": 10,
+   "token_antes": "POSE_IDLE25",
+   "base_idx": 31,
+   "alt": 216,
+   "anc": 50,
+   "fator_largura": 1.4673
+  },
+  {
+   "pose": "gl16_freada_volta",
+   "token": "POSE_XGL16_FREADA_VOLTA",
+   "pose_idx": 1803,
+   "arquivo": "extra_gl16_freada_volta.png",
+   "canvas": [
+    269,
+    300
+   ],
+   "clip": "CLIP_FREIO_DARK",
+   "quadro": 0,
+   "token_antes": "POSE_DASH4",
+   "base_idx": 63,
+   "alt": 150,
+   "anc": 66,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_bloquear_agachado_prep",
+   "token": "POSE_XGL16_BLOQUEAR_AGACHADO_PREP",
+   "pose_idx": 1804,
+   "arquivo": "extra_gl16_bloquear_agachado_prep.png",
+   "canvas": [
+    170,
+    204
+   ],
+   "clip": "CLIP_BLOQUEAR_BAIXO_DARK",
+   "quadro": 15,
+   "token_antes": "POSE_AGACH_B",
+   "base_idx": 21,
+   "alt": 132,
+   "anc": 48,
+   "fator_largura": 1.0
+  },
+  {
+   "pose": "gl16_bloquear_agachado_volta",
+   "token": "POSE_XGL16_BLOQUEAR_AGACHADO_VOLTA",
+   "pose_idx": 1805,
+   "arquivo": "extra_gl16_bloquear_agachado_volta.png",
+   "canvas": [
+    327,
+    360
+   ],
+   "clip": "CLIP_BLOQUEAR_BAIXO_DARK",
+   "quadro": 19,
+   "token_antes": "POSE_AGACH2_B",
+   "base_idx": 22,
+   "alt": 142,
+   "anc": 47,
+   "fator_largura": 1.0
+  }
+ ]
+}

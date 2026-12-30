@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu15_tonto_prep",
+  "slot_antigo": "m2_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 7,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "mu15_tonto_volta",
+  "slot_antigo": "m2_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 30,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "mu15_esquiva_prep",
+  "slot_antigo": "m2_b_idle2_agachar67",
+  "clip": "CLIP_ESQUIVA_MUSHI",
+  "quadro": 8,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "mu15_esquiva_volta",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_ESQUIVA_MUSHI",
+  "quadro": 23,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "mu15_cair_prep",
+  "slot_antigo": "m2_b_cair_levantar67",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "mu15_cair_volta",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 23,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "mu15_vitoria_prep",
+  "slot_antigo": "m2_b_vitoria_idle67",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "mu15_vitoria_volta",
+  "slot_antigo": "m2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_MUSHI",
+  "quadro": 16,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "mu15_rolamento_prep",
+  "slot_antigo": "m2_b_idle2_agachar33",
+  "clip": "CLIP_ROLAMENTO_MUSHI",
+  "quadro": 8,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "mu15_rolamento_volta",
+  "slot_antigo": "m2_b_pular_pular267",
+  "clip": "CLIP_ROLAMENTO_MUSHI",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "mu15_levantar_prep",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_MUSHI",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "mu15_levantar_volta",
+  "slot_antigo": "m2_b_pular_pular233",
+  "clip": "CLIP_LEVANTAR_MUSHI",
+  "quadro": 18,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "mu15_max_prep",
+  "slot_antigo": "m2_b_idle_agarrao_prep33",
+  "clip": "CLIP_MAX_MUSHI",
+  "quadro": 14,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "mu15_max_volta",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_IDLE_MUSHI",
+  "quadro": 7,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "mu15_andar_prep",
+  "slot_antigo": "m2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_MUSHI",
+  "quadro": 14,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "mu15_andar_volta",
+  "slot_antigo": "m2_b_andar_andar233",
+  "clip": "CLIP_ANDAR_MUSHI",
+  "quadro": 17,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "mu15_apanhar_aereo_prep",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_APANHAR_AEREO_MUSHI",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "mu15_apanhar_aereo_volta",
+  "slot_antigo": "m2_b_pular_pular267",
+  "clip": "CLIP_APANHAR_AEREO_MUSHI",
+  "quadro": 14,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "mu15_rec_aerea_prep",
+  "slot_antigo": "m2_b_pular_pular233",
+  "clip": "CLIP_REC_AEREA_MUSHI",
+  "quadro": 13,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "mu15_rec_aerea_volta",
+  "slot_antigo": "m2_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_MUSHI",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "mu15_derrota_prep",
+  "slot_antigo": "m2_b_cair_levantar33",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "mu15_derrota_volta",
+  "slot_antigo": "m2_b_cair_levantar67",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 11,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "mu15_bloquear_prep",
+  "slot_antigo": "m2_b_idle2_agachar33",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_MUSHI",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "mu15_bloquear_volta",
+  "slot_antigo": "m2_b_idle2_agachar33",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_MUSHI",
+  "quadro": 12,
+  "ressalva": "volta ativa sem hit"
+ }
+]

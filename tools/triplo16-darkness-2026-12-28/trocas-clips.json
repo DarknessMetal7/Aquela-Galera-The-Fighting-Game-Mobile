@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "dk16_entrada_prep_garras",
+  "slot_antigo": "w_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_DARKNESS",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk16_entrada_volta_garras",
+  "slot_antigo": "w_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_DARKNESS",
+  "quadro": 19,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk16_taunt_prep_garras",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_TAUNT_DARKNESS",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk16_taunt_volta_garras",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_TAUNT_DARKNESS",
+  "quadro": 20,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk16_idle_prep_garras",
+  "slot_antigo": "w_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_DARKNESS",
+  "quadro": 2,
+  "ressalva": "idle sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "dk16_idle_volta_garras",
+  "slot_antigo": "w_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_DARKNESS",
+  "quadro": 20,
+  "ressalva": "idle sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "dk16_correr_prep_garras",
+  "slot_antigo": "w_b_correr_pular33",
+  "clip": "CLIP_CORRER_DARKNESS",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk16_correr_volta_garras",
+  "slot_antigo": "w_b_correr_pular33",
+  "clip": "CLIP_CORRER_DARKNESS",
+  "quadro": 16,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk16_pular_prep_garras",
+  "slot_antigo": "w_b_correr_pular67",
+  "clip": "CLIP_PULAR_DARKNESS",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk16_pular_volta_garras",
+  "slot_antigo": "w_b_pular_pular267",
+  "clip": "CLIP_PULAR_DARKNESS",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk16_agachar_prep_garras",
+  "slot_antigo": "w_b_idle2_agachar33",
+  "clip": "CLIP_AGACHAR_DARKNESS",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk16_agachar_volta_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_DARKNESS",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk16_dash_frente_prep_garras",
+  "slot_antigo": "w_b_correr_pular67",
+  "clip": "CLIP_CORRER_DARKNESS",
+  "quadro": 14,
+  "ressalva": "dash frente sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "dk16_dash_frente_volta_garras",
+  "slot_antigo": "w_b_correr_pular67",
+  "clip": "CLIP_CORRER_DARKNESS",
+  "quadro": 17,
+  "ressalva": "dash frente sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "dk16_dash_tras_prep_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_DASH_TRAS_DARKNESS",
+  "quadro": 10,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk16_dash_tras_volta_garras",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_DASH_TRAS_DARKNESS",
+  "quadro": 11,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk16_virar_prep_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_VIRAR_AGACHADO_DARKNESS",
+  "quadro": 2,
+  "ressalva": "virar sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "dk16_virar_volta_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_VIRAR_AGACHADO_DARKNESS",
+  "quadro": 6,
+  "ressalva": "virar sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "dk16_pouso_prep_garras",
+  "slot_antigo": "w_b_pular_pular267",
+  "clip": "CLIP_POUSO_DARKNESS",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk16_pouso_volta_garras",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_POUSO_DARKNESS",
+  "quadro": 9,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "dk16_freada_prep_garras",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_ANDAR_FIM_DARKNESS",
+  "quadro": 3,
+  "ressalva": "freada sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "dk16_freada_volta_garras",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_ANDAR_FIM_DARKNESS",
+  "quadro": 7,
+  "ressalva": "freada sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "dk16_bloquear_agachado_prep_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_DARKNESS",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "dk16_bloquear_agachado_volta_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_DARKNESS",
+  "quadro": 11,
+  "ressalva": "volta ativa sem hit"
+ }
+]

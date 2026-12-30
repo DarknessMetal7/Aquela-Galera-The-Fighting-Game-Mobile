@@ -1,0 +1,370 @@
+{
+ "data": "2026-12-28",
+ "plataforma": "3ds",
+ "total": 24,
+ "gfx_entradas": 4202,
+ "gfx_bytes": 49256748,
+ "gfx_sha256": "4d30d0bdb21d334dcabdf8cece5ec91138fe5534085c1d86c81fdba41fa45bb7",
+ "poses": [
+  {
+   "pose": "j16_entrada_prep",
+   "frame": 2426,
+   "arquivo": "extra_jao9_00.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 3,
+   "token_antes": "FR_TAUNT_MEIO",
+   "token": "FR_XJ9_00",
+   "equivalente": 57
+  },
+  {
+   "pose": "j16_entrada_volta",
+   "frame": 2427,
+   "arquivo": "extra_jao9_01.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 2,
+   "token_antes": "FR_IDLE_MEIO",
+   "token": "FR_XJ9_01",
+   "equivalente": 46
+  },
+  {
+   "pose": "j16_taunt_prep",
+   "frame": 2428,
+   "arquivo": "extra_jao9_02.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 21,
+   "token_antes": "FR_VITORIA_MEIO",
+   "token": "FR_XJ9_02",
+   "equivalente": 58
+  },
+  {
+   "pose": "j16_taunt_volta",
+   "frame": 2429,
+   "arquivo": "extra_jao9_03.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 16,
+   "token_antes": "FR_CORRER2",
+   "token": "FR_XJ9_03",
+   "equivalente": 34
+  },
+  {
+   "pose": "j16_idle_prep",
+   "frame": 2430,
+   "arquivo": "extra_jao9_04.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 19,
+   "token_antes": "FR_APANHAR_FUNDO",
+   "token": "FR_XJ9_04",
+   "equivalente": 166
+  },
+  {
+   "pose": "j16_idle_volta",
+   "frame": 2431,
+   "arquivo": "extra_jao9_05.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 4,
+   "token_antes": "FR_TAUNT2",
+   "token": "FR_XJ9_05",
+   "equivalente": 44
+  },
+  {
+   "pose": "j16_correr_prep",
+   "frame": 2432,
+   "arquivo": "extra_jao9_06.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_JAO_CORRER_TICK_Q",
+   "quadro": 4,
+   "token_antes": "FR_CORRER_B",
+   "token": "FR_XJ9_06",
+   "equivalente": 8
+  },
+  {
+   "pose": "j16_correr_volta",
+   "frame": 2433,
+   "arquivo": "extra_jao9_07.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_JAO_CORRER_TICK_Q",
+   "quadro": 5,
+   "token_antes": "FR_MEIO_G02",
+   "token": "FR_XJ9_07",
+   "equivalente": 257
+  },
+  {
+   "pose": "j16_pular_prep",
+   "frame": 2434,
+   "arquivo": "extra_jao9_08.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 14,
+   "token_antes": "FR_PULAR_PREPARO",
+   "token": "FR_XJ9_08",
+   "equivalente": 164
+  },
+  {
+   "pose": "j16_pular_volta",
+   "frame": 2435,
+   "arquivo": "extra_jao9_09.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 20,
+   "token_antes": "FR_CAIR_TOMBANDO",
+   "token": "FR_XJ9_09",
+   "equivalente": 167
+  },
+  {
+   "pose": "j16_agachar_prep",
+   "frame": 2436,
+   "arquivo": "extra_jao9_10.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 5,
+   "token_antes": "FR_IDLE2",
+   "token": "FR_XJ9_10",
+   "equivalente": 30
+  },
+  {
+   "pose": "j16_agachar_volta",
+   "frame": 2437,
+   "arquivo": "extra_jao9_11.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 7,
+   "token_antes": "FR_ESP2",
+   "token": "FR_XJ9_11",
+   "equivalente": 39
+  },
+  {
+   "pose": "j16_dash_frente_prep",
+   "frame": 2438,
+   "arquivo": "extra_jao9_12.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 12,
+   "token_antes": "FR_AGACHAR_INICIO",
+   "token": "FR_XJ9_12",
+   "equivalente": 160
+  },
+  {
+   "pose": "j16_dash_frente_volta",
+   "frame": 2439,
+   "arquivo": "extra_jao9_13.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 18,
+   "token_antes": "FR_CORRER_RETORNO",
+   "token": "FR_XJ9_13",
+   "equivalente": 159
+  },
+  {
+   "pose": "j16_dash_tras_prep",
+   "frame": 2440,
+   "arquivo": "extra_jao9_14.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_JAO_DASH_TRAS_TICK_Q",
+   "quadro": 3,
+   "token_antes": "FR_LEVANTAR",
+   "token": "FR_XJ9_14",
+   "equivalente": 26
+  },
+  {
+   "pose": "j16_dash_tras_volta",
+   "frame": 2441,
+   "arquivo": "extra_jao9_15.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_JAO_DASH_TRAS_TICK_Q",
+   "quadro": 0,
+   "token_antes": "FR_IDLE2",
+   "token": "FR_XJ9_15",
+   "equivalente": 30
+  },
+  {
+   "pose": "j16_virar_prep",
+   "frame": 2442,
+   "arquivo": "extra_jao9_16.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 9,
+   "token_antes": "FR_VITORIA2",
+   "token": "FR_XJ9_16",
+   "equivalente": 45
+  },
+  {
+   "pose": "j16_virar_volta",
+   "frame": 2443,
+   "arquivo": "extra_jao9_17.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 11,
+   "token_antes": "FR_BLOQUEAR_RETORNO",
+   "token": "FR_XJ9_17",
+   "equivalente": 163
+  },
+  {
+   "pose": "j16_pouso_prep",
+   "frame": 2444,
+   "arquivo": "extra_jao9_18.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 10,
+   "token_antes": "FR_AGACHAR_RETORNO",
+   "token": "FR_XJ9_18",
+   "equivalente": 161
+  },
+  {
+   "pose": "j16_pouso_volta",
+   "frame": 2445,
+   "arquivo": "extra_jao9_19.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 22,
+   "token_antes": "FR_CAIR2",
+   "token": "FR_XJ9_19",
+   "equivalente": 43
+  },
+  {
+   "pose": "j16_freada_prep",
+   "frame": 2446,
+   "arquivo": "extra_jao9_20.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 6,
+   "token_antes": "FR_SOCO2",
+   "token": "FR_XJ9_20",
+   "equivalente": 37
+  },
+  {
+   "pose": "j16_freada_volta",
+   "frame": 2447,
+   "arquivo": "extra_jao9_21.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_CENA_HISTORIA_JAO",
+   "quadro": 1,
+   "token_antes": "FR_IDLE3",
+   "token": "FR_XJ9_21",
+   "equivalente": 31
+  },
+  {
+   "pose": "j16_bloquear_agachado_prep",
+   "frame": 2448,
+   "arquivo": "extra_jao9_22.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_JAO_BLOQUEAR_AGACH_TICK_Q",
+   "quadro": 9,
+   "token_antes": "FR_AGACHAR",
+   "token": "FR_XJ9_22",
+   "equivalente": 23
+  },
+  {
+   "pose": "j16_bloquear_agachado_volta",
+   "frame": 2449,
+   "arquivo": "extra_jao9_23.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_JAO_BLOQUEAR_AGACH_TICK_Q",
+   "quadro": 11,
+   "token_antes": "FR_AGACHAR",
+   "token": "FR_XJ9_23",
+   "equivalente": 23
+  }
+ ]
+}

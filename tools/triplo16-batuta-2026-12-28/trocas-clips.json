@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "bt16_entrada_prep",
+  "slot_antigo": "v_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_BATUTA",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt16_entrada_volta",
+  "slot_antigo": "v_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_BATUTA",
+  "quadro": 19,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt16_taunt_prep",
+  "slot_antigo": "v_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_BATUTA",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt16_taunt_volta",
+  "slot_antigo": "v_b_taunt_idle67",
+  "clip": "CLIP_TAUNT_BATUTA",
+  "quadro": 20,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt16_idle_prep",
+  "slot_antigo": "v_b_idle_idle233",
+  "clip": "CLIP_IDLE_BATUTA",
+  "quadro": 7,
+  "ressalva": "idle sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "bt16_idle_volta",
+  "slot_antigo": "v_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_BATUTA",
+  "quadro": 20,
+  "ressalva": "idle sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "bt16_correr_prep",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_CORRER_BATUTA",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt16_correr_volta",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_CORRER_BATUTA",
+  "quadro": 16,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt16_pular_prep",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_PULAR_BATUTA",
+  "quadro": 9,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt16_pular_volta",
+  "slot_antigo": "v_b_pular_pular267",
+  "clip": "CLIP_PULAR_BATUTA",
+  "quadro": 12,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt16_agachar_prep",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_BATUTA",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt16_agachar_volta",
+  "slot_antigo": "v_b_idle2_agachar33",
+  "clip": "CLIP_AGACHAR_BATUTA",
+  "quadro": 13,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt16_dash_frente_prep",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_CORRER_BATUTA",
+  "quadro": 1,
+  "ressalva": "dash frente sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "bt16_dash_frente_volta",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_CORRER_BATUTA",
+  "quadro": 14,
+  "ressalva": "dash frente sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "bt16_dash_tras_prep",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_DASH_TRAS_BATUTA",
+  "quadro": 11,
+  "ressalva": "dash tras sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "bt16_dash_tras_volta",
+  "slot_antigo": "v_b_correr_pular67",
+  "clip": "CLIP_CORRER_BATUTA",
+  "quadro": 17,
+  "ressalva": "dash tras sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "bt16_virar_prep",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_VIRAR_AGACHADO_BATUTA",
+  "quadro": 2,
+  "ressalva": "virar sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "bt16_virar_volta",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_VIRAR_AGACHADO_BATUTA",
+  "quadro": 6,
+  "ressalva": "virar sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "bt16_pouso_prep",
+  "slot_antigo": "v_b_pular_pular267",
+  "clip": "CLIP_POUSO_BATUTA",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt16_pouso_volta",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_POUSO_BATUTA",
+  "quadro": 9,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "bt16_freada_prep",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_CORRER_BATUTA",
+  "quadro": 13,
+  "ressalva": "freada sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "bt16_freada_volta",
+  "slot_antigo": "v_b_idle_idle233",
+  "clip": "CLIP_ANDAR_FIM_BATUTA",
+  "quadro": 7,
+  "ressalva": "freada sem blend livre; vizinho declarado"
+ },
+ {
+  "pose": "bt16_bloquear_agachado_prep",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_BATUTA",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "bt16_bloquear_agachado_volta",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_BATUTA",
+  "quadro": 11,
+  "ressalva": "volta ativa sem hit"
+ }
+]

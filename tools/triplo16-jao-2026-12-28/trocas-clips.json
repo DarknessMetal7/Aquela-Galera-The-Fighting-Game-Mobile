@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "j16_entrada_prep",
+  "slot_antigo": "j2_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_JAO",
+  "quadro": 2,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "j16_entrada_volta",
+  "slot_antigo": "j2_b_idle2_entrada33",
+  "clip": "CLIP_ENTRADA_JAO",
+  "quadro": 19,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "j16_taunt_prep",
+  "slot_antigo": "j2_b_taunt_idle67",
+  "clip": "CLIP_TAUNT_JAO",
+  "quadro": 2,
+  "ressalva": "sem hit; clip proprio, palma aberta"
+ },
+ {
+  "pose": "j16_taunt_volta",
+  "slot_antigo": "j2_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_JAO",
+  "quadro": 15,
+  "ressalva": "sem hit; clip proprio, rindo"
+ },
+ {
+  "pose": "j16_idle_prep",
+  "slot_antigo": "j2_b_idle_idle267",
+  "clip": "CLIP_IDLE_JAO",
+  "quadro": 7,
+  "ressalva": "sem hit; idle esgotado, vizinho sair guarda declarado"
+ },
+ {
+  "pose": "j16_idle_volta",
+  "slot_antigo": "j2_b_idle_idle267",
+  "clip": "CLIP_SAIR_GUARDA_JAO",
+  "quadro": 7,
+  "ressalva": "sem hit; vizinho entrar/sair guarda declarado"
+ },
+ {
+  "pose": "j16_correr_prep",
+  "slot_antigo": "j2_b_correr_pular33",
+  "clip": "CLIP_CORRER_JAO",
+  "quadro": 4,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "j16_correr_volta",
+  "slot_antigo": "j2_b_correr_pular67",
+  "clip": "CLIP_CORRER_JAO",
+  "quadro": 14,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "j16_pular_prep",
+  "slot_antigo": "j2_b_correr_pular67",
+  "clip": "CLIP_PULAR_JAO",
+  "quadro": 1,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "j16_pular_volta",
+  "slot_antigo": "j2_b_pular_pular233",
+  "clip": "CLIP_PULAR_JAO",
+  "quadro": 13,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "j16_agachar_prep",
+  "slot_antigo": "j2_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_JAO",
+  "quadro": 3,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "j16_agachar_volta",
+  "slot_antigo": "j2_b_idle2_agachar33",
+  "clip": "CLIP_AGACHAR_JAO",
+  "quadro": 13,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "j16_dash_frente_prep",
+  "slot_antigo": "j2_b_correr_pular33",
+  "clip": "CLIP_CORRER_JAO",
+  "quadro": 1,
+  "ressalva": "sem hit; dash frente esgotado, vizinho corrida declarado"
+ },
+ {
+  "pose": "j16_dash_frente_volta",
+  "slot_antigo": "j2_b_idle_idle267",
+  "clip": "CLIP_CORRIDA_INICIO_PARADO_JAO",
+  "quadro": 2,
+  "ressalva": "sem hit; vizinho corrida declarado"
+ },
+ {
+  "pose": "j16_dash_tras_prep",
+  "slot_antigo": "j2_b_idle_idle267",
+  "clip": "CLIP_DASH_TRAS_JAO",
+  "quadro": 11,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "j16_dash_tras_volta",
+  "slot_antigo": "j2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_TRAS_JAO",
+  "quadro": 15,
+  "ressalva": "sem hit; dash tras esgotado, vizinho andar tras declarado"
+ },
+ {
+  "pose": "j16_virar_prep",
+  "slot_antigo": "j2_b_idle_idle267",
+  "clip": "CLIP_VIRAR_JAO",
+  "quadro": 7,
+  "ressalva": "sem hit; virar esgotado, vizinho declarado, de costas"
+ },
+ {
+  "pose": "j16_virar_volta",
+  "slot_antigo": "j2_b_idle2_agachar67",
+  "clip": "CLIP_VIRAR_AGACHADO_JAO",
+  "quadro": 7,
+  "ressalva": "sem hit; virar esgotado, vizinho declarado"
+ },
+ {
+  "pose": "j16_pouso_prep",
+  "slot_antigo": "j2_b_idle_idle267",
+  "clip": "CLIP_POUSO_JAO",
+  "quadro": 10,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "j16_pouso_volta",
+  "slot_antigo": "j2_b_pular_pular267",
+  "clip": "CLIP_POUSO_ANDAR_JAO",
+  "quadro": 6,
+  "ressalva": "sem hit; vizinho pouso declarado"
+ },
+ {
+  "pose": "j16_freada_prep",
+  "slot_antigo": "j2_b_andar_andar233",
+  "clip": "CLIP_ANDAR_FIM_JAO",
+  "quadro": 3,
+  "ressalva": "sem hit; freada esgotado, vizinho andar fim declarado"
+ },
+ {
+  "pose": "j16_freada_volta",
+  "slot_antigo": "j2_b_idle_idle267",
+  "clip": "CLIP_ANDAR_FIM_JAO",
+  "quadro": 7,
+  "ressalva": "sem hit; vizinho andar fim declarado"
+ },
+ {
+  "pose": "j16_bloquear_agachado_prep",
+  "slot_antigo": "j2_b_idle2_agachar33",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_JAO",
+  "quadro": 2,
+  "ressalva": "sem hit; clip proprio"
+ },
+ {
+  "pose": "j16_bloquear_agachado_volta",
+  "slot_antigo": "j2_b_idle2_agachar33",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_JAO",
+  "quadro": 11,
+  "ressalva": "sem hit; clip proprio, parecida com prep"
+ }
+]
