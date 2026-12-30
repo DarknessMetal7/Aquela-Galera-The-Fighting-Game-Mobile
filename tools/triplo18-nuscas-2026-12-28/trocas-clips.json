@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "n18_entrada_prep",
+  "slot_antigo": "u_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_NUSCAS",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n18_entrada_volta",
+  "slot_antigo": "u_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_NUSCAS",
+  "quadro": 20,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n18_taunt_prep",
+  "slot_antigo": "u_b_especial_prep_especial67",
+  "clip": "CLIP_TAUNT_NUSCAS",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n18_taunt_volta",
+  "slot_antigo": "u_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_NUSCAS",
+  "quadro": 21,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n18_pular_prep",
+  "slot_antigo": "u_b_correr_pular67",
+  "clip": "CLIP_PULAR_NUSCAS",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "n18_pular_volta",
+  "slot_antigo": "u_b_pular_pular267",
+  "clip": "CLIP_PULAR_NUSCAS",
+  "quadro": 14,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "n18_apanhar_prep",
+  "slot_antigo": "u_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_NUSCAS",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n18_apanhar_volta",
+  "slot_antigo": "u_b_apanhar_idle67",
+  "clip": "CLIP_APANHAR_NUSCAS",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n18_bloquear_prep",
+  "slot_antigo": "u_b_idle_defender33",
+  "clip": "CLIP_BLOQUEAR_NUSCAS",
+  "quadro": 9,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n18_bloquear_volta",
+  "slot_antigo": "u_b_idle_defender67",
+  "clip": "CLIP_BLOQUEAR_NUSCAS",
+  "quadro": 10,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "n18_agachar_prep",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_NUSCAS",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "n18_agachar_volta",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_NUSCAS",
+  "quadro": 10,
+  "ressalva": "volta ativa sem hit; vizinho declarado se clip proprio esgotar"
+ },
+ {
+  "pose": "n18_cair_prep",
+  "slot_antigo": "u_b_apanhar_idle33",
+  "clip": "CLIP_CAIR_NUSCAS",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n18_cair_volta",
+  "slot_antigo": "u_b_cair_levantar67",
+  "clip": "CLIP_CAIR_NUSCAS",
+  "quadro": 23,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n18_levantar_prep",
+  "slot_antigo": "u_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_NUSCAS",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n18_levantar_volta",
+  "slot_antigo": "u_b_pular_pular267",
+  "clip": "CLIP_LEVANTAR_NUSCAS",
+  "quadro": 18,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n18_rolamento_prep",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_ROLAMENTO_NUSCAS",
+  "quadro": 7,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n18_rolamento_volta",
+  "slot_antigo": "u_b_pular_pular267",
+  "clip": "CLIP_ROLAMENTO_NUSCAS",
+  "quadro": 22,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n18_esquiva_prep",
+  "slot_antigo": "u_b_idle2_agachar33",
+  "clip": "CLIP_ESQUIVA_NUSCAS",
+  "quadro": 9,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n18_esquiva_volta",
+  "slot_antigo": "u_b_idle_idle233",
+  "clip": "CLIP_ESQUIVA_NUSCAS",
+  "quadro": 26,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n18_rec_aerea_prep",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_REC_AEREA_NUSCAS",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n18_rec_aerea_volta",
+  "slot_antigo": "u_b_pular_pular233",
+  "clip": "CLIP_REC_AEREA_NUSCAS",
+  "quadro": 16,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n18_andar_tras_prep",
+  "slot_antigo": "u_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_NUSCAS",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n18_andar_tras_volta",
+  "slot_antigo": "u_b_andar_andar267",
+  "clip": "CLIP_ANDAR_TRAS_NUSCAS",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit"
+ }
+]

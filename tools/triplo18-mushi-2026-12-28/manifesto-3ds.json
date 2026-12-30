@@ -1,0 +1,370 @@
+{
+ "data": "2026-12-28",
+ "plataforma": "3ds",
+ "total": 24,
+ "gfx_entradas": 4652,
+ "gfx_bytes": 53667804,
+ "gfx_sha256": "91166930facea94fbba15d9dbab074c5548c2fca8869237576f0281f40674378",
+ "poses": [
+  {
+   "pose": "mu18_entrada_prep",
+   "frame": 2858,
+   "arquivo": "extra_mushi10_00.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_ENTRADA_TICK_Q",
+   "quadro": 13,
+   "token_antes": "FR_VAR_ASSIN6",
+   "token": "FR_XM10_00",
+   "equivalente": 233
+  },
+  {
+   "pose": "mu18_entrada_volta",
+   "frame": 2859,
+   "arquivo": "extra_mushi10_01.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_ENTRADA_TICK_Q",
+   "quadro": 26,
+   "token_antes": "FR_ME_MEIO_ASSIN_PREP",
+   "token": "FR_XM10_01",
+   "equivalente": 126
+  },
+  {
+   "pose": "mu18_taunt_prep",
+   "frame": 2860,
+   "arquivo": "extra_mushi10_02.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_TAUNT_TICK_Q",
+   "quadro": 13,
+   "token_antes": "FR_VAR_ASSIN5",
+   "token": "FR_XM10_02",
+   "equivalente": 216
+  },
+  {
+   "pose": "mu18_taunt_volta",
+   "frame": 2861,
+   "arquivo": "extra_mushi10_03.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_TAUNT_TICK_Q",
+   "quadro": 16,
+   "token_antes": "FR_ME_MEIO_ASSIN_PREP",
+   "token": "FR_XM10_03",
+   "equivalente": 126
+  },
+  {
+   "pose": "mu18_pular_prep",
+   "frame": 2862,
+   "arquivo": "extra_mushi10_04.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_REC_AEREA_TICK_Q",
+   "quadro": 13,
+   "token_antes": "FR_PULAR_B",
+   "token": "FR_XM10_04",
+   "equivalente": 12
+  },
+  {
+   "pose": "mu18_pular_volta",
+   "frame": 2863,
+   "arquivo": "extra_mushi10_05.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_REC_AEREA_TICK_Q",
+   "quadro": 2,
+   "token_antes": "FR_VAR_CAIR_MEIO",
+   "token": "FR_XM10_05",
+   "equivalente": 198
+  },
+  {
+   "pose": "mu18_apanhar_prep",
+   "frame": 2864,
+   "arquivo": "extra_mushi10_06.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_APANHAR_TICK_Q",
+   "quadro": 6,
+   "token_antes": "FR_HIT3",
+   "token": "FR_XM10_06",
+   "equivalente": 40
+  },
+  {
+   "pose": "mu18_apanhar_volta",
+   "frame": 2865,
+   "arquivo": "extra_mushi10_07.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_APANHAR_TICK_Q",
+   "quadro": 11,
+   "token_antes": "FR_IDLE_MEIO",
+   "token": "FR_XM10_07",
+   "equivalente": 46
+  },
+  {
+   "pose": "mu18_bloquear_prep",
+   "frame": 2866,
+   "arquivo": "extra_mushi10_08.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_BLOQUEAR_TICK_Q",
+   "quadro": 5,
+   "token_antes": "FR_VAR_BLOCK",
+   "token": "FR_XM10_08",
+   "equivalente": 226
+  },
+  {
+   "pose": "mu18_bloquear_volta",
+   "frame": 2867,
+   "arquivo": "extra_mushi10_09.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_BLOQUEAR_AGACH_TICK_Q",
+   "quadro": 12,
+   "token_antes": "FR_AGACHAR_MEIO",
+   "token": "FR_XM10_09",
+   "equivalente": 56
+  },
+  {
+   "pose": "mu18_agachar_prep",
+   "frame": 2868,
+   "arquivo": "extra_mushi10_10.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_AGACHAR_TICK_Q",
+   "quadro": 6,
+   "token_antes": "FR_AGACHAR2",
+   "token": "FR_XM10_10",
+   "equivalente": 42
+  },
+  {
+   "pose": "mu18_agachar_volta",
+   "frame": 2869,
+   "arquivo": "extra_mushi10_11.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_AGACHAR_TICK_Q",
+   "quadro": 10,
+   "token_antes": "FR_AGACHAR2",
+   "token": "FR_XM10_11",
+   "equivalente": 42
+  },
+  {
+   "pose": "mu18_cair_prep",
+   "frame": 2870,
+   "arquivo": "extra_mushi10_12.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_QUEDA_PEND_TICK_Q",
+   "quadro": 6,
+   "token_antes": "FR_CAIR_MEIO",
+   "token": "FR_XM10_12",
+   "equivalente": 54
+  },
+  {
+   "pose": "mu18_cair_volta",
+   "frame": 2871,
+   "arquivo": "extra_mushi10_13.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_CAIR_CHAO_TICK_Q",
+   "quadro": 25,
+   "token_antes": "FR_CAIR_MEIO",
+   "token": "FR_XM10_13",
+   "equivalente": 54
+  },
+  {
+   "pose": "mu18_levantar_prep",
+   "frame": 2872,
+   "arquivo": "extra_mushi10_14.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_LEVANTAR_TICK_Q",
+   "quadro": 7,
+   "token_antes": "FR_VAR_LEVANTAR_MEIO",
+   "token": "FR_XM10_14",
+   "equivalente": 253
+  },
+  {
+   "pose": "mu18_levantar_volta",
+   "frame": 2873,
+   "arquivo": "extra_mushi10_15.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_LEVANTAR_TICK_Q",
+   "quadro": 1,
+   "token_antes": "FR_VAR_CHAO",
+   "token": "FR_XM10_15",
+   "equivalente": 195
+  },
+  {
+   "pose": "mu18_rolamento_prep",
+   "frame": 2874,
+   "arquivo": "extra_mushi10_16.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_ROLAMENTO_TICK_Q",
+   "quadro": 6,
+   "token_antes": "FR_VAR_CHAO",
+   "token": "FR_XM10_16",
+   "equivalente": 195
+  },
+  {
+   "pose": "mu18_rolamento_volta",
+   "frame": 2875,
+   "arquivo": "extra_mushi10_17.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_ROLAMENTO_TICK_Q",
+   "quadro": 9,
+   "token_antes": "FR_CHAO",
+   "token": "FR_XM10_17",
+   "equivalente": 25
+  },
+  {
+   "pose": "mu18_esquiva_prep",
+   "frame": 2876,
+   "arquivo": "extra_mushi10_18.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_ESQUIVA_TICK_Q",
+   "quadro": 22,
+   "token_antes": "FR_LEVANTAR",
+   "token": "FR_XM10_18",
+   "equivalente": 26
+  },
+  {
+   "pose": "mu18_esquiva_volta",
+   "frame": 2877,
+   "arquivo": "extra_mushi10_19.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_ESQUIVA_TICK_Q",
+   "quadro": 9,
+   "token_antes": "FR_AGACHAR2",
+   "token": "FR_XM10_19",
+   "equivalente": 42
+  },
+  {
+   "pose": "mu18_rec_aerea_prep",
+   "frame": 2878,
+   "arquivo": "extra_mushi10_20.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_REC_AEREA_TICK_Q",
+   "quadro": 4,
+   "token_antes": "FR_MEIO_T04",
+   "token": "FR_XM10_20",
+   "equivalente": 274
+  },
+  {
+   "pose": "mu18_rec_aerea_volta",
+   "frame": 2879,
+   "arquivo": "extra_mushi10_21.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_REC_AEREA_TICK_Q",
+   "quadro": 6,
+   "token_antes": "FR_VAR_PULAR2",
+   "token": "FR_XM10_21",
+   "equivalente": 200
+  },
+  {
+   "pose": "mu18_andar_tras_prep",
+   "frame": 2880,
+   "arquivo": "extra_mushi10_22.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_ANDAR_TICK_Q",
+   "quadro": 14,
+   "token_antes": "FR_MEIO_M03",
+   "token": "FR_XM10_22",
+   "equivalente": 297
+  },
+  {
+   "pose": "mu18_andar_tras_volta",
+   "frame": 2881,
+   "arquivo": "extra_mushi10_23.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_ANDAR_TICK_Q",
+   "quadro": 16,
+   "token_antes": "FR_VAR_ANDAR",
+   "token": "FR_XM10_23",
+   "equivalente": 222
+  }
+ ]
+}

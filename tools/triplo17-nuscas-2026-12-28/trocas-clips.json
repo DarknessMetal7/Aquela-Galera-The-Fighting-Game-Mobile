@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "n17_rodado_prep",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO",
+  "quadro": 13,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n17_rodado_volta",
+  "slot_antigo": "u_b_idle_idle233",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO_FORTE",
+  "quadro": 17,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n17_agarrao_prep",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_NUSCAS",
+  "quadro": 2,
+  "ressalva": "agarrao sem clip proprio; vizinho declarado sem hit"
+ },
+ {
+  "pose": "n17_agarrao_volta",
+  "slot_antigo": "u_b_idle2_agachar33",
+  "clip": "CLIP_AGACHAR_NUSCAS",
+  "quadro": 12,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n17_especial_prep",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_SAMAMBAIA_TOTAL",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n17_especial_volta",
+  "slot_antigo": "u_b_idle_idle233",
+  "clip": "CLIP_NUSCAS_GIRO_SAMAMBAIA_TOTAL",
+  "quadro": 17,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n17_super_prep",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_SAMAMBAIA_TOTAL",
+  "quadro": 15,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n17_super_volta",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_AVANCANDO",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n17_max_prep",
+  "slot_antigo": "u_b_super_prep_super33",
+  "clip": "CLIP_MAX_NUSCAS",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n17_max_volta",
+  "slot_antigo": "u_b_super_prep_super33",
+  "clip": "CLIP_MAX_NUSCAS",
+  "quadro": 21,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n17_empurrao_prep",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_NUSCAS",
+  "quadro": 10,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n17_empurrao_volta",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_NUSCAS",
+  "quadro": 11,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n17_recuo_prep",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_RECUO",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n17_recuo_volta",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_RECUO",
+  "quadro": 15,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n17_aereo_prep",
+  "slot_antigo": "u_b_chute_prep_chute33",
+  "clip": "CLIP_NUSCAS_CHUTE_AEREO",
+  "quadro": 11,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n17_aereo_volta",
+  "slot_antigo": "u_b_correr_pular67",
+  "clip": "CLIP_NUSCAS_CHUTE_AEREO",
+  "quadro": 17,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n17_vitoria_prep",
+  "slot_antigo": "u_b_especial_prep_especial67",
+  "clip": "CLIP_VITORIA_NUSCAS",
+  "quadro": 5,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n17_vitoria_volta",
+  "slot_antigo": "u_b_especial_prep_especial67",
+  "clip": "CLIP_VITORIA_NUSCAS",
+  "quadro": 21,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n17_andar_prep",
+  "slot_antigo": "u_b_andar_andar267",
+  "clip": "CLIP_ANDAR_NUSCAS",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n17_andar_volta",
+  "slot_antigo": "u_b_andar_andar267",
+  "clip": "CLIP_ANDAR_NUSCAS",
+  "quadro": 14,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n17_tonto_prep",
+  "slot_antigo": "u_b_apanhar_idle33",
+  "clip": "CLIP_TONTO_NUSCAS",
+  "quadro": 7,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n17_tonto_volta",
+  "slot_antigo": "u_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_NUSCAS",
+  "quadro": 30,
+  "ressalva": "volta ativa sem hit"
+ },
+ {
+  "pose": "n17_esquiva_prep",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_ESQUIVA_NUSCAS",
+  "quadro": 8,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "n17_esquiva_volta",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_ESQUIVA_NUSCAS",
+  "quadro": 25,
+  "ressalva": "volta ativa sem hit"
+ }
+]
