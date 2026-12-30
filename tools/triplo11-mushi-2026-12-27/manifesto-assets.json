@@ -1,0 +1,490 @@
+{
+ "data": "2026-12-27",
+ "canvas_h": 520,
+ "fator_pose_mu11": 1.1818,
+ "referencia_conteudo_px": 435,
+ "lutador": "mushi",
+ "pasta": "mushi",
+ "poses": [
+  {
+   "pose": "avanco_agarrao_meio",
+   "folha": "folha1-avanco-judo-longe.webp",
+   "referencia_escala": "avanco_agarrao_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.2219,
+   "arquivo": "sprites/mushi/skin1/mu11_avanco_agarrao_meio.png",
+   "crua": [
+    306,
+    338
+   ],
+   "conteudo": [
+    374,
+    413
+   ],
+   "canvas": [
+    374,
+    520
+   ]
+  },
+  {
+   "pose": "avanco_agarrao_esticada",
+   "folha": "folha1-avanco-judo-longe.webp",
+   "referencia_escala": "avanco_agarrao_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.2219,
+   "arquivo": "sprites/mushi/skin1/mu11_avanco_agarrao_esticada.png",
+   "crua": [
+    449,
+    325
+   ],
+   "conteudo": [
+    549,
+    397
+   ],
+   "canvas": [
+    549,
+    520
+   ]
+  },
+  {
+   "pose": "avanco_agarrao_saida",
+   "folha": "folha1-avanco-judo-longe.webp",
+   "referencia_escala": "avanco_agarrao_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.2219,
+   "arquivo": "sprites/mushi/skin1/mu11_avanco_agarrao_saida.png",
+   "crua": [
+    273,
+    356
+   ],
+   "conteudo": [
+    334,
+    435
+   ],
+   "canvas": [
+    334,
+    520
+   ]
+  },
+  {
+   "pose": "judo_longe_meio",
+   "folha": "folha1-avanco-judo-longe.webp",
+   "referencia_escala": "avanco_agarrao_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.2219,
+   "arquivo": "sprites/mushi/skin1/mu11_judo_longe_meio.png",
+   "crua": [
+    416,
+    343
+   ],
+   "conteudo": [
+    508,
+    419
+   ],
+   "canvas": [
+    508,
+    520
+   ]
+  },
+  {
+   "pose": "judo_longe_esticada",
+   "folha": "folha1-avanco-judo-longe.webp",
+   "referencia_escala": "avanco_agarrao_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.2219,
+   "arquivo": "sprites/mushi/skin1/mu11_judo_longe_esticada.png",
+   "crua": [
+    499,
+    319
+   ],
+   "conteudo": [
+    610,
+    390
+   ],
+   "canvas": [
+    610,
+    520
+   ]
+  },
+  {
+   "pose": "judo_longe_saida",
+   "folha": "folha1-avanco-judo-longe.webp",
+   "referencia_escala": "avanco_agarrao_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.2219,
+   "arquivo": "sprites/mushi/skin1/mu11_judo_longe_saida.png",
+   "crua": [
+    258,
+    359
+   ],
+   "conteudo": [
+    315,
+    439
+   ],
+   "canvas": [
+    315,
+    520
+   ]
+  },
+  {
+   "pose": "judo_longe_recuperacao",
+   "folha": "folha2-recuo-palma-judo.webp",
+   "referencia_escala": "postura_recuo_recuperacao",
+   "alvo_referencia_px": 435,
+   "escala": 1.1013,
+   "arquivo": "sprites/mushi/skin1/mu11_judo_longe_recuperacao.png",
+   "crua": [
+    236,
+    379
+   ],
+   "conteudo": [
+    260,
+    417
+   ],
+   "canvas": [
+    260,
+    520
+   ]
+  },
+  {
+   "pose": "postura_recuo_meio",
+   "folha": "folha2-recuo-palma-judo.webp",
+   "referencia_escala": "postura_recuo_recuperacao",
+   "alvo_referencia_px": 435,
+   "escala": 1.1013,
+   "arquivo": "sprites/mushi/skin1/mu11_postura_recuo_meio.png",
+   "crua": [
+    238,
+    375
+   ],
+   "conteudo": [
+    262,
+    413
+   ],
+   "canvas": [
+    262,
+    520
+   ]
+  },
+  {
+   "pose": "postura_recuo_esticada",
+   "folha": "folha2-recuo-palma-judo.webp",
+   "referencia_escala": "postura_recuo_recuperacao",
+   "alvo_referencia_px": 435,
+   "escala": 1.1013,
+   "arquivo": "sprites/mushi/skin1/mu11_postura_recuo_esticada.png",
+   "crua": [
+    415,
+    347
+   ],
+   "conteudo": [
+    457,
+    382
+   ],
+   "canvas": [
+    457,
+    520
+   ]
+  },
+  {
+   "pose": "postura_recuo_saida",
+   "folha": "folha2-recuo-palma-judo.webp",
+   "referencia_escala": "postura_recuo_recuperacao",
+   "alvo_referencia_px": 435,
+   "escala": 1.1013,
+   "arquivo": "sprites/mushi/skin1/mu11_postura_recuo_saida.png",
+   "crua": [
+    226,
+    381
+   ],
+   "conteudo": [
+    249,
+    420
+   ],
+   "canvas": [
+    249,
+    520
+   ]
+  },
+  {
+   "pose": "postura_recuo_recuperacao",
+   "folha": "folha2-recuo-palma-judo.webp",
+   "referencia_escala": "postura_recuo_recuperacao",
+   "alvo_referencia_px": 435,
+   "escala": 1.1013,
+   "arquivo": "sprites/mushi/skin1/mu11_postura_recuo_recuperacao.png",
+   "crua": [
+    203,
+    395
+   ],
+   "conteudo": [
+    224,
+    435
+   ],
+   "canvas": [
+    224,
+    520
+   ]
+  },
+  {
+   "pose": "palma_judo_meio",
+   "folha": "folha2-recuo-palma-judo.webp",
+   "referencia_escala": "postura_recuo_recuperacao",
+   "alvo_referencia_px": 435,
+   "escala": 1.1013,
+   "arquivo": "sprites/mushi/skin1/mu11_palma_judo_meio.png",
+   "crua": [
+    407,
+    364
+   ],
+   "conteudo": [
+    448,
+    401
+   ],
+   "canvas": [
+    448,
+    520
+   ]
+  },
+  {
+   "pose": "palma_judo_esticada",
+   "folha": "folha3-palma-chute-aerea.webp",
+   "referencia_escala": "chute_judo_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.3142,
+   "arquivo": "sprites/mushi/skin1/mu11_palma_judo_esticada.png",
+   "crua": [
+    411,
+    343
+   ],
+   "conteudo": [
+    540,
+    451
+   ],
+   "canvas": [
+    540,
+    520
+   ]
+  },
+  {
+   "pose": "palma_judo_saida",
+   "folha": "folha3-palma-chute-aerea.webp",
+   "referencia_escala": "chute_judo_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.3142,
+   "arquivo": "sprites/mushi/skin1/mu11_palma_judo_saida.png",
+   "crua": [
+    288,
+    349
+   ],
+   "conteudo": [
+    378,
+    459
+   ],
+   "canvas": [
+    378,
+    520
+   ]
+  },
+  {
+   "pose": "chute_judo_meio",
+   "folha": "folha3-palma-chute-aerea.webp",
+   "referencia_escala": "chute_judo_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.3142,
+   "arquivo": "sprites/mushi/skin1/mu11_chute_judo_meio.png",
+   "crua": [
+    355,
+    383
+   ],
+   "conteudo": [
+    467,
+    503
+   ],
+   "canvas": [
+    467,
+    520
+   ]
+  },
+  {
+   "pose": "chute_judo_saida",
+   "folha": "folha3-palma-chute-aerea.webp",
+   "referencia_escala": "chute_judo_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.3142,
+   "arquivo": "sprites/mushi/skin1/mu11_chute_judo_saida.png",
+   "crua": [
+    278,
+    331
+   ],
+   "conteudo": [
+    365,
+    435
+   ],
+   "canvas": [
+    365,
+    520
+   ]
+  },
+  {
+   "pose": "palma_aerea_meio",
+   "folha": "folha3-palma-chute-aerea.webp",
+   "referencia_escala": "chute_judo_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.3142,
+   "arquivo": "sprites/mushi/skin1/mu11_palma_aerea_meio.png",
+   "crua": [
+    313,
+    288
+   ],
+   "conteudo": [
+    411,
+    378
+   ],
+   "canvas": [
+    411,
+    520
+   ]
+  },
+  {
+   "pose": "palma_aerea_saida",
+   "folha": "folha3-palma-chute-aerea.webp",
+   "referencia_escala": "chute_judo_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.3142,
+   "arquivo": "sprites/mushi/skin1/mu11_palma_aerea_saida.png",
+   "crua": [
+    227,
+    350
+   ],
+   "conteudo": [
+    298,
+    460
+   ],
+   "canvas": [
+    298,
+    520
+   ]
+  },
+  {
+   "pose": "palma_baixa_meio",
+   "folha": "folha4-palma-baixa-saidas.webp",
+   "referencia_escala": "contra_ataque_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.25,
+   "arquivo": "sprites/mushi/skin1/mu11_palma_baixa_meio.png",
+   "crua": [
+    321,
+    274
+   ],
+   "conteudo": [
+    401,
+    342
+   ],
+   "canvas": [
+    401,
+    520
+   ]
+  },
+  {
+   "pose": "palma_baixa_saida",
+   "folha": "folha4-palma-baixa-saidas.webp",
+   "referencia_escala": "contra_ataque_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.25,
+   "arquivo": "sprites/mushi/skin1/mu11_palma_baixa_saida.png",
+   "crua": [
+    254,
+    355
+   ],
+   "conteudo": [
+    318,
+    444
+   ],
+   "canvas": [
+    318,
+    520
+   ]
+  },
+  {
+   "pose": "contra_ataque_saida",
+   "folha": "folha4-palma-baixa-saidas.webp",
+   "referencia_escala": "contra_ataque_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.25,
+   "arquivo": "sprites/mushi/skin1/mu11_contra_ataque_saida.png",
+   "crua": [
+    263,
+    348
+   ],
+   "conteudo": [
+    329,
+    435
+   ],
+   "canvas": [
+    329,
+    520
+   ]
+  },
+  {
+   "pose": "projecao_saida",
+   "folha": "folha4-palma-baixa-saidas.webp",
+   "referencia_escala": "contra_ataque_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.25,
+   "arquivo": "sprites/mushi/skin1/mu11_projecao_saida.png",
+   "crua": [
+    291,
+    349
+   ],
+   "conteudo": [
+    364,
+    436
+   ],
+   "canvas": [
+    364,
+    520
+   ]
+  },
+  {
+   "pose": "queda_pesada_saida",
+   "folha": "folha4-palma-baixa-saidas.webp",
+   "referencia_escala": "contra_ataque_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.25,
+   "arquivo": "sprites/mushi/skin1/mu11_queda_pesada_saida.png",
+   "crua": [
+    272,
+    313
+   ],
+   "conteudo": [
+    340,
+    391
+   ],
+   "canvas": [
+    340,
+    520
+   ]
+  },
+  {
+   "pose": "rasteira_judo_saida",
+   "folha": "folha4-palma-baixa-saidas.webp",
+   "referencia_escala": "contra_ataque_saida",
+   "alvo_referencia_px": 435,
+   "escala": 1.25,
+   "arquivo": "sprites/mushi/skin1/mu11_rasteira_judo_saida.png",
+   "crua": [
+    283,
+    282
+   ],
+   "conteudo": [
+    354,
+    352
+   ],
+   "canvas": [
+    354,
+    520
+   ]
+  }
+ ]
+}

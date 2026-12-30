@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "so11_vitoria_meio",
+  "slot_antigo": "s2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_SOMBRA",
+  "quadro": 7,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_vitoria_saida",
+  "slot_antigo": "s2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_SOMBRA",
+  "quadro": 10,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_vitoria_recuperacao",
+  "slot_antigo": "s2_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_SOMBRA",
+  "quadro": 23,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_entrada_meio",
+  "slot_antigo": "s2_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_SOMBRA",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_entrada_saida",
+  "slot_antigo": "s2_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_SOMBRA",
+  "quadro": 20,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_taunt_meio",
+  "slot_antigo": "s2_b_garra_prep_garra33",
+  "clip": "CLIP_TAUNT_SOMBRA",
+  "quadro": 6,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_taunt_saida",
+  "slot_antigo": "s2_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_SOMBRA",
+  "quadro": 20,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_max_meio",
+  "slot_antigo": "s2_b_super_prep_super33",
+  "clip": "CLIP_MAX_SOMBRA",
+  "quadro": 7,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_max_saida",
+  "slot_antigo": "s2_b_super_prep_super33",
+  "clip": "CLIP_MAX_SOMBRA",
+  "quadro": 20,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_cair_meio",
+  "slot_antigo": "s2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_SOMBRA",
+  "quadro": 7,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_cair_saida",
+  "slot_antigo": "s2_b_cair_levantar67",
+  "clip": "CLIP_CAIR_SOMBRA",
+  "quadro": 16,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_cair_recuperacao",
+  "slot_antigo": "s2_b_cair_levantar33",
+  "clip": "CLIP_CAIR_SOMBRA",
+  "quadro": 24,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_levantar_meio",
+  "slot_antigo": "s2_b_cair_levantar67",
+  "clip": "CLIP_LEVANTAR_SOMBRA",
+  "quadro": 5,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_levantar_saida",
+  "slot_antigo": "s2_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_SOMBRA",
+  "quadro": 14,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_levantar_recuperacao",
+  "slot_antigo": "s2_b_pular_pular267",
+  "clip": "CLIP_LEVANTAR_SOMBRA",
+  "quadro": 17,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_rolamento_meio",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_ROLAMENTO_SOMBRA",
+  "quadro": 7,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_rolamento_saida",
+  "slot_antigo": "s2_b_pular_pular267",
+  "clip": "CLIP_ROLAMENTO_SOMBRA",
+  "quadro": 15,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_rolamento_recuperacao",
+  "slot_antigo": "s2_b_cair_levantar67",
+  "clip": "CLIP_ROLAMENTO_SOMBRA",
+  "quadro": 23,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_esquiva_meio",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_ESQUIVA_SOMBRA",
+  "quadro": 8,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_esquiva_saida",
+  "slot_antigo": "s2_b_cair_levantar33",
+  "clip": "CLIP_ESQUIVA_SOMBRA",
+  "quadro": 20,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_esquiva_recuperacao",
+  "slot_antigo": "s2_b_idle_idle233",
+  "clip": "CLIP_ESQUIVA_SOMBRA",
+  "quadro": 24,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_derrota_meio",
+  "slot_antigo": "s2_b_cair_levantar67",
+  "clip": "CLIP_DERROTA_SOMBRA",
+  "quadro": 10,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_derrota_saida",
+  "slot_antigo": "s2_b_cair_levantar67",
+  "clip": "CLIP_DERROTA_SOMBRA",
+  "quadro": 6,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "so11_rec_aerea_saida",
+  "slot_antigo": "s2_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_SOMBRA",
+  "quadro": 14,
+  "ressalva": "sem hit"
+ }
+]

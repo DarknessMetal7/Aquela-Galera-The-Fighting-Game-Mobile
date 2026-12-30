@@ -1,0 +1,370 @@
+{
+ "data": "2026-12-27",
+ "plataforma": "3ds",
+ "total": 24,
+ "gfx_entradas": 2727,
+ "gfx_bytes": 34756197,
+ "gfx_sha256": "9707c1ed8e71357da433c9ab5a7468661d89ce1363f274da714ebd23cfcbdfea",
+ "poses": [
+  {
+   "pose": "mu11_avanco_agarrao_meio",
+   "frame": 1010,
+   "arquivo": "extra_mushi3_00.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_AGARRAO_TICK_Q",
+   "quadro": 9,
+   "token_antes": "FR_VAR_ASSIN2",
+   "token": "FR_XM3_00",
+   "equivalente": 213
+  },
+  {
+   "pose": "mu11_avanco_agarrao_esticada",
+   "frame": 1011,
+   "arquivo": "extra_mushi3_01.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_AGARRAO_TICK_Q",
+   "quadro": 11,
+   "token_antes": "FR_VAR_ASSIN2",
+   "token": "FR_XM3_01",
+   "equivalente": 213
+  },
+  {
+   "pose": "mu11_avanco_agarrao_saida",
+   "frame": 1012,
+   "arquivo": "extra_mushi3_02.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_AGARRAO_TICK_Q",
+   "quadro": 12,
+   "token_antes": "FR_ME_MEIO_SOLTA_RETORNO",
+   "token": "FR_XM3_02",
+   "equivalente": 129
+  },
+  {
+   "pose": "mu11_judo_longe_meio",
+   "frame": 1013,
+   "arquivo": "extra_mushi3_03.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_AGARRAO_TICK_Q",
+   "quadro": 15,
+   "token_antes": "FR_ME_MEIO_SOLTA_RETORNO",
+   "token": "FR_XM3_03",
+   "equivalente": 129
+  },
+  {
+   "pose": "mu11_judo_longe_esticada",
+   "frame": 1014,
+   "arquivo": "extra_mushi3_04.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_AGARRAO_TICK_Q",
+   "quadro": 18,
+   "token_antes": "FR_VAR_ASSIN9",
+   "token": "FR_XM3_04",
+   "equivalente": 236
+  },
+  {
+   "pose": "mu11_judo_longe_saida",
+   "frame": 1015,
+   "arquivo": "extra_mushi3_05.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_AGARRAO_TICK_Q",
+   "quadro": 2,
+   "token_antes": "FR_ME_PREPARO",
+   "token": "FR_XM3_05",
+   "equivalente": 121
+  },
+  {
+   "pose": "mu11_judo_longe_recuperacao",
+   "frame": 1016,
+   "arquivo": "extra_mushi3_06.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_AGARRAO_TICK_Q",
+   "quadro": 6,
+   "token_antes": "FR_ME_SOLTA",
+   "token": "FR_XM3_06",
+   "equivalente": 123
+  },
+  {
+   "pose": "mu11_postura_recuo_meio",
+   "frame": 1017,
+   "arquivo": "extra_mushi3_07.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_POSTURA_TICK_Q",
+   "quadro": 8,
+   "token_antes": "FR_ME_MEIO_GUARDA_ASSIN",
+   "token": "FR_XM3_07",
+   "equivalente": 131
+  },
+  {
+   "pose": "mu11_postura_recuo_esticada",
+   "frame": 1018,
+   "arquivo": "extra_mushi3_08.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_POSTURA_TICK_Q",
+   "quadro": 12,
+   "token_antes": "FR_ME_MEIO_GUARDA_ASSIN",
+   "token": "FR_XM3_08",
+   "equivalente": 131
+  },
+  {
+   "pose": "mu11_postura_recuo_saida",
+   "frame": 1019,
+   "arquivo": "extra_mushi3_09.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_POSTURA_TICK_Q",
+   "quadro": 16,
+   "token_antes": "FR_VAR_ASSIN0",
+   "token": "FR_XM3_09",
+   "equivalente": 211
+  },
+  {
+   "pose": "mu11_postura_recuo_recuperacao",
+   "frame": 1020,
+   "arquivo": "extra_mushi3_10.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_POSTURA_TICK_Q",
+   "quadro": 3,
+   "token_antes": "FR_VAR_ASSIN5",
+   "token": "FR_XM3_10",
+   "equivalente": 216
+  },
+  {
+   "pose": "mu11_palma_judo_meio",
+   "frame": 1021,
+   "arquivo": "extra_mushi3_11.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_SOCO_TICK_Q",
+   "quadro": 5,
+   "token_antes": "FR_ME_SOLTA",
+   "token": "FR_XM3_11",
+   "equivalente": 123
+  },
+  {
+   "pose": "mu11_palma_judo_esticada",
+   "frame": 1022,
+   "arquivo": "extra_mushi3_12.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_SOCO_TICK_Q",
+   "quadro": 11,
+   "token_antes": "FR_ME_RETORNO",
+   "token": "FR_XM3_12",
+   "equivalente": 124
+  },
+  {
+   "pose": "mu11_palma_judo_saida",
+   "frame": 1023,
+   "arquivo": "extra_mushi3_13.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_SOCO_TICK_Q",
+   "quadro": 14,
+   "token_antes": "FR_ME_GUARDA",
+   "token": "FR_XM3_13",
+   "equivalente": 125
+  },
+  {
+   "pose": "mu11_chute_judo_meio",
+   "frame": 1024,
+   "arquivo": "extra_mushi3_14.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_CHUTE_TICK_Q",
+   "quadro": 20,
+   "token_antes": "FR_IDLE_MEIO",
+   "token": "FR_XM3_14",
+   "equivalente": 46
+  },
+  {
+   "pose": "mu11_chute_judo_saida",
+   "frame": 1025,
+   "arquivo": "extra_mushi3_15.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_CHUTE_TICK_Q",
+   "quadro": 4,
+   "token_antes": "FR_VAR_CHUTE_MEIO",
+   "token": "FR_XM3_15",
+   "equivalente": 209
+  },
+  {
+   "pose": "mu11_palma_aerea_meio",
+   "frame": 1026,
+   "arquivo": "extra_mushi3_16.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_PULAR_TICK_Q",
+   "quadro": 9,
+   "token_antes": "FR_VAR_PULAR_B",
+   "token": "FR_XM3_16",
+   "equivalente": 203
+  },
+  {
+   "pose": "mu11_palma_aerea_saida",
+   "frame": 1027,
+   "arquivo": "extra_mushi3_17.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_PULAR_TICK_Q",
+   "quadro": 13,
+   "token_antes": "FR_VAR_PULAR_B",
+   "token": "FR_XM3_17",
+   "equivalente": 203
+  },
+  {
+   "pose": "mu11_palma_baixa_meio",
+   "frame": 1028,
+   "arquivo": "extra_mushi3_18.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_SOCO_TICK_Q",
+   "quadro": 12,
+   "token_antes": "FR_VAR_ASSIN3",
+   "token": "FR_XM3_18",
+   "equivalente": 214
+  },
+  {
+   "pose": "mu11_palma_baixa_saida",
+   "frame": 1029,
+   "arquivo": "extra_mushi3_19.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_SOCO_TICK_Q",
+   "quadro": 15,
+   "token_antes": "FR_VAR_ASSIN0",
+   "token": "FR_XM3_19",
+   "equivalente": 211
+  },
+  {
+   "pose": "mu11_contra_ataque_saida",
+   "frame": 1030,
+   "arquivo": "extra_mushi3_20.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_AGARRAO_TICK_Q",
+   "quadro": 10,
+   "token_antes": "FR_ME_SOLTA",
+   "token": "FR_XM3_20",
+   "equivalente": 123
+  },
+  {
+   "pose": "mu11_projecao_saida",
+   "frame": 1031,
+   "arquivo": "extra_mushi3_21.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_ARREMESSO_TICK_Q",
+   "quadro": 11,
+   "token_antes": "FR_VAR_ASSIN2",
+   "token": "FR_XM3_21",
+   "equivalente": 213
+  },
+  {
+   "pose": "mu11_queda_pesada_saida",
+   "frame": 1032,
+   "arquivo": "extra_mushi3_22.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_QUEDA_PEND_TICK_Q",
+   "quadro": 5,
+   "token_antes": "FR_CAIR2",
+   "token": "FR_XM3_22",
+   "equivalente": 43
+  },
+  {
+   "pose": "mu11_rasteira_judo_saida",
+   "frame": 1033,
+   "arquivo": "extra_mushi3_23.png",
+   "canvas": [
+    128,
+    104
+   ],
+   "fator_largura": 1.0,
+   "clip": "CLIP_MUSHI_CHUTE_TICK_Q",
+   "quadro": 15,
+   "token_antes": "FR_VAR_CHUTE_MEIO",
+   "token": "FR_XM3_23",
+   "equivalente": 209
+  }
+ ]
+}

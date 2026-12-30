@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "dk10_esquiva_saida_garras",
+  "slot_antigo": "w_b_idle2_agachar33",
+  "clip": "CLIP_ESQUIVA_DARKNESS",
+  "quadro": 19,
+  "ressalva": "saida"
+ },
+ {
+  "pose": "dk10_tonto_maos_cabeca_garras",
+  "slot_antigo": "w_b_apanhar_idle67",
+  "clip": "CLIP_TONTO_DARKNESS",
+  "quadro": 21,
+  "ressalva": "maos na cabeca"
+ },
+ {
+  "pose": "dk10_cair_rolando_garras",
+  "slot_antigo": "w_b_cair_levantar67",
+  "clip": "CLIP_CAIR_DARKNESS",
+  "quadro": 17,
+  "ressalva": "horizontal"
+ },
+ {
+  "pose": "dk10_rolamento_saida_garras",
+  "slot_antigo": "w_b_cair_levantar33",
+  "clip": "CLIP_ROLAMENTO_DARKNESS",
+  "quadro": 21,
+  "ressalva": "saida agachado"
+ },
+ {
+  "pose": "dk10_andar_tras_passo_garras",
+  "slot_antigo": "w_b_andar_andar233",
+  "clip": "CLIP_ANDAR_TRAS_DARKNESS",
+  "quadro": 13,
+  "ressalva": ""
+ },
+ {
+  "pose": "dk10_taunt_garra_levantada",
+  "slot_antigo": "w_b_entrada_idle67",
+  "clip": "CLIP_TAUNT_DARKNESS",
+  "quadro": 15,
+  "ressalva": "garra alto"
+ },
+ {
+  "pose": "dk10_entrada_salto_garras",
+  "slot_antigo": "w_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_DARKNESS",
+  "quadro": 17,
+  "ressalva": "le guarda"
+ },
+ {
+  "pose": "dk10_max_explosao_garras",
+  "slot_antigo": "w_b_super_prep_super67",
+  "clip": "CLIP_MAX_DARKNESS",
+  "quadro": 8,
+  "ressalva": "aura roxa pes grande"
+ },
+ {
+  "pose": "dk10_vitoria_garras_alto",
+  "slot_antigo": "w_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_DARKNESS",
+  "quadro": 8,
+  "ressalva": ""
+ },
+ {
+  "pose": "dk10_garra_baixa_prep",
+  "slot_antigo": "w_b_idle2_agachar33",
+  "clip": "CLIP_GARRA_BAIXA",
+  "quadro": 6,
+  "ressalva": "ativa sem hit"
+ },
+ {
+  "pose": "dk10_rasteira_prep_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_GARRA_RASTEIRA",
+  "quadro": 4,
+  "ressalva": "ativa sem hit sentado"
+ },
+ {
+  "pose": "dk10_garra_cruzada_saida",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_GARRA_CRUZADA",
+  "quadro": 12,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "dk10_empurrao_cd_prep_garras",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_GARRA_EMPURRAO_CD",
+  "quadro": 3,
+  "ressalva": "prep ativa sem hit"
+ },
+ {
+  "pose": "dk10_garra_recuo_saida",
+  "slot_antigo": "w_b_idle_defender33",
+  "clip": "CLIP_GARRA_RECUO",
+  "quadro": 16,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "dk10_especial_saida_garras",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_GARRA_ESPECIAL_DARKNESS",
+  "quadro": 19,
+  "ressalva": "saida aura roxa bracos, ativa sem hit"
+ },
+ {
+  "pose": "dk10_levantar_giro_garras",
+  "slot_antigo": "w_b_cair_levantar33",
+  "clip": "CLIP_LEVANTAR_DARKNESS",
+  "quadro": 13,
+  "ressalva": "joelho chao"
+ },
+ {
+  "pose": "dk10_rec_aerea_pouso_garras",
+  "slot_antigo": "w_b_pular_pular267",
+  "clip": "CLIP_REC_AEREA_DARKNESS",
+  "quadro": 11,
+  "ressalva": "pouso agachado"
+ },
+ {
+  "pose": "dk10_derrota_caido_garras",
+  "slot_antigo": "w_b_cair_levantar67",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 7,
+  "ressalva": "horizontal"
+ },
+ {
+  "pose": "dk10_garra_aerea_saida",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_GARRA_AEREA",
+  "quadro": 12,
+  "ressalva": "saida descendo ativa sem hit"
+ },
+ {
+  "pose": "dk10_impacto_guarda_garras",
+  "slot_antigo": "w_b_especial_prep_especial33",
+  "clip": "CLIP_IMPACTO_GUARDA_DARKNESS",
+  "quadro": 4,
+  "ressalva": "faisca"
+ },
+ {
+  "pose": "dk10_bloquear_firme_garras",
+  "slot_antigo": "w_b_idle_defender33",
+  "clip": "CLIP_BLOQUEAR_DARKNESS",
+  "quadro": 5,
+  "ressalva": "bracos cruzados garra pouco visivel"
+ },
+ {
+  "pose": "dk10_agachar_guarda_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_DARKNESS",
+  "quadro": 5,
+  "ressalva": "maos cabeca"
+ },
+ {
+  "pose": "dk10_rekka1_prep_garra",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_GARRA_REKKA1",
+  "quadro": 3,
+  "ressalva": "prep ativa sem hit"
+ },
+ {
+  "pose": "dk10_teleporte_prep_garras",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_TELEPORTE_SOMBRIO",
+  "quadro": 3,
+  "ressalva": "prep aura roxa grande ativa sem hit"
+ }
+]

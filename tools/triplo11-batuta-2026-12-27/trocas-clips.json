@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "bt11_soco_baixo_meio",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_BATUTA_SOCO_BAIXO",
+  "quadro": 9,
+  "ressalva": "meio agachado ativa sem hit"
+ },
+ {
+  "pose": "bt11_soco_baixo_saida",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_BATUTA_SOCO_BAIXO",
+  "quadro": 12,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "bt11_empurrao_meio",
+  "slot_antigo": "v_b_correr_pular33",
+  "clip": "CLIP_BATUTA_EMPURRAO_CD",
+  "quadro": 6,
+  "ressalva": "palma unica visivel ativa sem hit"
+ },
+ {
+  "pose": "bt11_empurrao_saida",
+  "slot_antigo": "v_b_idle_ombrada33",
+  "clip": "CLIP_BATUTA_EMPURRAO_CD",
+  "quadro": 14,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "bt11_agarrao_meio",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_BATUTA_AGARRAO_FORTE",
+  "quadro": 5,
+  "ressalva": "alcance ativa sem hit"
+ },
+ {
+  "pose": "bt11_agarrao_saida",
+  "slot_antigo": "v_b_especial_prep_especial33",
+  "clip": "CLIP_BATUTA_AGARRAO_FORTE",
+  "quadro": 13,
+  "ressalva": "saida le guarda ativa sem hit"
+ },
+ {
+  "pose": "bt11_ombrada_meio",
+  "slot_antigo": "v_b_idle_defender67",
+  "clip": "CLIP_BATUTA_OMBRADA",
+  "quadro": 2,
+  "ressalva": "avanço ativa sem hit"
+ },
+ {
+  "pose": "bt11_ombrada_saida",
+  "slot_antigo": "v_b_idle_ombrada33",
+  "clip": "CLIP_BATUTA_OMBRADA",
+  "quadro": 13,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "bt11_recuo_meio",
+  "slot_antigo": "v_b_idle_defender67",
+  "clip": "CLIP_BATUTA_RECUO_GUARDA",
+  "quadro": 4,
+  "ressalva": "guarda alta ativa sem hit"
+ },
+ {
+  "pose": "bt11_recuo_saida",
+  "slot_antigo": "v_b_idle_defender67",
+  "clip": "CLIP_BATUTA_RECUO_GUARDA",
+  "quadro": 12,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "bt11_chute_pesado_meio",
+  "slot_antigo": "v_b_chute_prep_chute67",
+  "clip": "CLIP_BATUTA_CHUTE_PESADO",
+  "quadro": 6,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "bt11_chute_pesado_saida",
+  "slot_antigo": "v_b_chute_prep_chute33",
+  "clip": "CLIP_BATUTA_CHUTE_PESADO",
+  "quadro": 14,
+  "ressalva": "joelho alto ativa sem hit"
+ },
+ {
+  "pose": "bt11_rasteira_meio",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_BATUTA_RASTEIRA",
+  "quadro": 5,
+  "ressalva": "varrida ativa sem hit"
+ },
+ {
+  "pose": "bt11_rasteira_saida",
+  "slot_antigo": "v_b_idle2_agachar67",
+  "clip": "CLIP_BATUTA_RASTEIRA",
+  "quadro": 13,
+  "ressalva": "saida le corrida ativa sem hit"
+ },
+ {
+  "pose": "bt11_chute_aereo_meio",
+  "slot_antigo": "v_b_pular_pular267",
+  "clip": "CLIP_BATUTA_CHUTE_AEREO",
+  "quadro": 5,
+  "ressalva": "aereo ativa sem hit"
+ },
+ {
+  "pose": "bt11_chute_aereo_saida",
+  "slot_antigo": "v_b_pular_pular233",
+  "clip": "CLIP_BATUTA_CHUTE_AEREO",
+  "quadro": 15,
+  "ressalva": "aereo agachado ativa sem hit"
+ },
+ {
+  "pose": "bt11_soco_aereo_meio",
+  "slot_antigo": "v_b_soco_prep_soco67",
+  "clip": "CLIP_BATUTA_SOCO_AEREO",
+  "quadro": 8,
+  "ressalva": "aereo ativa sem hit"
+ },
+ {
+  "pose": "bt11_soco_aereo_saida",
+  "slot_antigo": "v_b_pular_pular233",
+  "clip": "CLIP_BATUTA_SOCO_AEREO",
+  "quadro": 13,
+  "ressalva": "aereo agachado ativa sem hit"
+ },
+ {
+  "pose": "bt11_sismico_forte_meio",
+  "slot_antigo": "v_b_especial_prep_especial67",
+  "clip": "CLIP_BATUTA_PUNHO_SISMICO_FORTE",
+  "quadro": 7,
+  "ressalva": "punho no chao brilho verde ativa sem hit"
+ },
+ {
+  "pose": "bt11_sismico_forte_saida",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_BATUTA_PUNHO_SISMICO_FORTE",
+  "quadro": 14,
+  "ressalva": "saida le carga brilho verde ativa sem hit"
+ },
+ {
+  "pose": "bt11_punho_especial_meio",
+  "slot_antigo": "v_b_especial_prep_especial67",
+  "clip": "CLIP_BATUTA_PUNHO_ESPECIAL",
+  "quadro": 7,
+  "ressalva": "carga correndo brilho verde ativa sem hit"
+ },
+ {
+  "pose": "bt11_punho_especial_saida",
+  "slot_antigo": "v_b_idle_idle267",
+  "clip": "CLIP_BATUTA_PUNHO_ESPECIAL",
+  "quadro": 14,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "bt11_max_meio",
+  "slot_antigo": "v_b_especial_prep_especial67",
+  "clip": "CLIP_MAX_BATUTA",
+  "quadro": 13,
+  "ressalva": "carga brilho verde ativa sem hit"
+ },
+ {
+  "pose": "bt11_max_saida",
+  "slot_antigo": "v_b_super_prep_super33",
+  "clip": "CLIP_MAX_BATUTA",
+  "quadro": 19,
+  "ressalva": "saida le idle ativa sem hit"
+ }
+]

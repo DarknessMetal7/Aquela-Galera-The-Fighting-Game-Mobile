@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "dk11_cruzada_meio_garras",
+  "slot_antigo": "w_b_garra_prep_garra33",
+  "clip": "CLIP_GARRA_CRUZADA",
+  "quadro": 10,
+  "ressalva": "meio ativa sem hit arco roxo"
+ },
+ {
+  "pose": "dk11_gancho_subida_garras",
+  "slot_antigo": "w_b_garra_prep_garra33",
+  "clip": "CLIP_GARRA_GANCHO",
+  "quadro": 11,
+  "ressalva": "subida ativa sem hit arco roxo"
+ },
+ {
+  "pose": "dk11_rasteira_varrida_garras",
+  "slot_antigo": "w_b_idle2_agachar33",
+  "clip": "CLIP_GARRA_RASTEIRA",
+  "quadro": 7,
+  "ressalva": "varrida ativa sem hit sentado"
+ },
+ {
+  "pose": "dk11_rekka2_meio_garras",
+  "slot_antigo": "w_b_garra_prep_garra67",
+  "clip": "CLIP_GARRAS_REKKA2",
+  "quadro": 8,
+  "ressalva": "meio ativa sem hit arco roxo"
+ },
+ {
+  "pose": "dk11_rekka3_meio_garras",
+  "slot_antigo": "w_b_garra_prep_garra33",
+  "clip": "CLIP_GARRAS_REKKA3",
+  "quadro": 11,
+  "ressalva": "meio ativa sem hit arco roxo duplo"
+ },
+ {
+  "pose": "dk11_teleporte_saida2_garras",
+  "slot_antigo": "w_b_especial_prep_especial33",
+  "clip": "CLIP_TELEPORTE_SOMBRIO",
+  "quadro": 14,
+  "ressalva": "saida aura roxa pes grande ativa sem hit"
+ },
+ {
+  "pose": "dk11_aerea_meio_garras",
+  "slot_antigo": "w_b_garra_prep_garra33",
+  "clip": "CLIP_GARRA_AEREA",
+  "quadro": 7,
+  "ressalva": "meio aereo ativa sem hit"
+ },
+ {
+  "pose": "dk11_aerea_cruzada_meio_garras",
+  "slot_antigo": "w_b_garra_prep_garra67",
+  "clip": "CLIP_GARRA_AEREA_CRUZADA",
+  "quadro": 5,
+  "ressalva": "meio aereo cruzado ativa sem hit"
+ },
+ {
+  "pose": "dk11_descendente_meio_garras",
+  "slot_antigo": "w_b_idle_soco33",
+  "clip": "CLIP_GARRA_DESCENDENTE",
+  "quadro": 8,
+  "ressalva": "mergulho ativa sem hit horizontal"
+ },
+ {
+  "pose": "dk11_empurrao_meio_garras",
+  "slot_antigo": "w_b_chute_prep_chute67",
+  "clip": "CLIP_GARRA_EMPURRAO_CD",
+  "quadro": 6,
+  "ressalva": "palmas garra ativa sem hit"
+ },
+ {
+  "pose": "dk11_largo_meio_garras",
+  "slot_antigo": "w_b_chute_prep_chute67",
+  "clip": "CLIP_GARRA_LARGO",
+  "quadro": 13,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "dk11_especial_meio_garras",
+  "slot_antigo": "w_b_especial_prep_especial67",
+  "clip": "CLIP_GARRA_ESPECIAL_DARKNESS",
+  "quadro": 8,
+  "ressalva": "meio ativa sem hit rastro roxo"
+ },
+ {
+  "pose": "dk11_baixa_meio_garras",
+  "slot_antigo": "w_b_idle2_agachar67",
+  "clip": "CLIP_GARRA_BAIXA",
+  "quadro": 11,
+  "ressalva": "meio agachado ativa sem hit"
+ },
+ {
+  "pose": "dk11_rekka1_meio_garras",
+  "slot_antigo": "w_b_garra_prep_garra67",
+  "clip": "CLIP_GARRA_REKKA1",
+  "quadro": 8,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "dk11_recuo_meio_garras",
+  "slot_antigo": "w_b_garra_prep_garra67",
+  "clip": "CLIP_GARRA_RECUO",
+  "quadro": 8,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "dk11_gancho_saida2_garras",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_GARRA_GANCHO",
+  "quadro": 14,
+  "ressalva": "saida em pe fraca le idle ativa sem hit"
+ },
+ {
+  "pose": "dk11_rasteira_saida2_garras",
+  "slot_antigo": "w_b_idle2_agachar33",
+  "clip": "CLIP_GARRA_RASTEIRA",
+  "quadro": 13,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "dk11_largo_saida2_garras",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_GARRA_LARGO",
+  "quadro": 15,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "dk11_especial_saida2_garras",
+  "slot_antigo": "w_b_especial_prep_especial33",
+  "clip": "CLIP_GARRA_ESPECIAL_DARKNESS",
+  "quadro": 13,
+  "ressalva": "saida aura pes ativa sem hit"
+ },
+ {
+  "pose": "dk11_teleporte_meio_garras",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_TELEPORTE_SOMBRIO",
+  "quadro": 8,
+  "ressalva": "meio aura roxa grande ativa sem hit"
+ },
+ {
+  "pose": "dk11_aerea_pouso2_garras",
+  "slot_antigo": "w_b_idle_idle267",
+  "clip": "CLIP_GARRA_AEREA",
+  "quadro": 13,
+  "ressalva": "pouso ativa sem hit"
+ },
+ {
+  "pose": "dk11_descendente_pouso_garras",
+  "slot_antigo": "w_b_idle_idle233",
+  "clip": "CLIP_GARRA_DESCENDENTE",
+  "quadro": 12,
+  "ressalva": "pouso agachado ativa sem hit"
+ },
+ {
+  "pose": "dk11_empurrao_saida2_garras",
+  "slot_antigo": "w_b_idle_defender67",
+  "clip": "CLIP_GARRA_EMPURRAO_CD",
+  "quadro": 14,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "dk11_rekka2_saida_garras",
+  "slot_antigo": "w_b_garra_prep_garra67",
+  "clip": "CLIP_GARRAS_REKKA2",
+  "quadro": 15,
+  "ressalva": "saida ativa sem hit"
+ }
+]

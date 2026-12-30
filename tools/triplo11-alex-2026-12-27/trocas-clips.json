@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "a11_avanco_baixo_meio",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_ALEX_AVANCO_BAIXO",
+  "quadro": 7,
+  "ressalva": "meio baixo ativa sem hit"
+ },
+ {
+  "pose": "a11_avanco_baixo_saida",
+  "slot_antigo": "a_b_especial_prep_especial33",
+  "clip": "CLIP_ALEX_AVANCO_BAIXO",
+  "quadro": 15,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "a11_avanco_baixo_forte_meio",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_ALEX_AVANCO_BAIXO_FORTE",
+  "quadro": 8,
+  "ressalva": "meio baixo forte ativa sem hit"
+ },
+ {
+  "pose": "a11_avanco_baixo_forte_saida",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_ALEX_AVANCO_BAIXO_FORTE",
+  "quadro": 17,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "a11_avanco_rapido_meio",
+  "slot_antigo": "a_b_entrada_idle67",
+  "clip": "CLIP_ALEX_AVANCO_RAPIDO",
+  "quadro": 5,
+  "ressalva": "meio rapido ativa sem hit"
+ },
+ {
+  "pose": "a11_avanco_rapido_saida",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_ALEX_AVANCO_RAPIDO",
+  "quadro": 15,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "a11_corte_costas_meio",
+  "slot_antigo": "a_b_idle2_entrada67",
+  "clip": "CLIP_ALEX_CORTE_COSTAS",
+  "quadro": 4,
+  "ressalva": "meio arco azul ativa sem hit"
+ },
+ {
+  "pose": "a11_corte_costas_saida",
+  "slot_antigo": "a_b_idle_corte_costas67",
+  "clip": "CLIP_ALEX_CORTE_COSTAS",
+  "quadro": 17,
+  "ressalva": "saida de costas ativa sem hit"
+ },
+ {
+  "pose": "a11_sumico_costas_meio",
+  "slot_antigo": "a_b_idle2_entrada67",
+  "clip": "CLIP_ALEX_SUMICO_COSTAS",
+  "quadro": 8,
+  "ressalva": "meio rastro roxo ativa sem hit"
+ },
+ {
+  "pose": "a11_sumico_costas_saida",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_ALEX_SUMICO_COSTAS",
+  "quadro": 19,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "a11_sumico_curto_meio",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ALEX_SUMICO_CURTO",
+  "quadro": 7,
+  "ressalva": "meio rastro roxo ativa sem hit"
+ },
+ {
+  "pose": "a11_sumico_curto_saida",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ALEX_SUMICO_CURTO",
+  "quadro": 15,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "a11_soco_baixo_meio",
+  "slot_antigo": "a_b_idle2_agachar33",
+  "clip": "CLIP_ALEX_SOCO_BAIXO",
+  "quadro": 4,
+  "ressalva": "meio agachado ativa sem hit"
+ },
+ {
+  "pose": "a11_soco_baixo_saida",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_ALEX_SOCO_BAIXO",
+  "quadro": 11,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "a11_soco_preciso_meio",
+  "slot_antigo": "a_b_soco_prep_soco67",
+  "clip": "CLIP_ALEX_SOCO_PRECISO",
+  "quadro": 5,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "a11_soco_preciso_saida",
+  "slot_antigo": "a_b_soco_prep_soco67",
+  "clip": "CLIP_ALEX_SOCO_PRECISO",
+  "quadro": 12,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "a11_chute_baixo_meio",
+  "slot_antigo": "a_b_chute_prep_chute67",
+  "clip": "CLIP_ALEX_CHUTE_BAIXO",
+  "quadro": 6,
+  "ressalva": "meio le chute alto ativa sem hit"
+ },
+ {
+  "pose": "a11_chute_baixo_saida",
+  "slot_antigo": "a_b_chute_prep_chute67",
+  "clip": "CLIP_ALEX_CHUTE_BAIXO",
+  "quadro": 13,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "a11_rasteira_meio",
+  "slot_antigo": "a_b_chute_prep_chute67",
+  "clip": "CLIP_ALEX_RASTEIRA",
+  "quadro": 4,
+  "ressalva": "varrida mao chao ativa sem hit"
+ },
+ {
+  "pose": "a11_rasteira_saida",
+  "slot_antigo": "a_b_chute_prep_chute33",
+  "clip": "CLIP_ALEX_RASTEIRA",
+  "quadro": 11,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "a11_chute_aereo_meio",
+  "slot_antigo": "a_b_correr_pular67",
+  "clip": "CLIP_ALEX_CHUTE_AEREO",
+  "quadro": 4,
+  "ressalva": "aereo ativa sem hit"
+ },
+ {
+  "pose": "a11_chute_aereo_saida",
+  "slot_antigo": "a_b_pular_pular267",
+  "clip": "CLIP_ALEX_CHUTE_AEREO",
+  "quadro": 15,
+  "ressalva": "aereo descendo ativa sem hit"
+ },
+ {
+  "pose": "a11_empurrao_cd_meio",
+  "slot_antigo": "a_b_correr_pular67",
+  "clip": "CLIP_ALEX_EMPURRAO_CD",
+  "quadro": 6,
+  "ressalva": "meio palmas abertas brilho ativa sem hit"
+ },
+ {
+  "pose": "a11_empurrao_cd_saida",
+  "slot_antigo": "a_b_soco_prep_soco33",
+  "clip": "CLIP_ALEX_EMPURRAO_CD",
+  "quadro": 15,
+  "ressalva": "saida ativa sem hit"
+ }
+]

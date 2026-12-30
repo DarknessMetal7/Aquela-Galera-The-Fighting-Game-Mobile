@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "p11_beat_final_meio",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_BEAT_FINAL",
+  "quadro": 3,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "p11_beat_final_saida",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_BEAT_FINAL",
+  "quadro": 16,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "p11_chute_aereo_meio",
+  "slot_antigo": "p_b_pular_pular267",
+  "clip": "CLIP_PIU_CHUTE_AEREO",
+  "quadro": 4,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "p11_chute_aereo_saida",
+  "slot_antigo": "p_b_pular_pular233",
+  "clip": "CLIP_PIU_CHUTE_AEREO",
+  "quadro": 15,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "p11_chute_rodado_meio",
+  "slot_antigo": "p_b_soco_prep_soco67",
+  "clip": "CLIP_PIU_CHUTE_RODADO",
+  "quadro": 3,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "p11_chute_rodado_saida",
+  "slot_antigo": "p_b_soco_prep_soco67",
+  "clip": "CLIP_PIU_CHUTE_RODADO",
+  "quadro": 13,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "p11_esforco_meio",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_ESFORCO",
+  "quadro": 7,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "p11_esforco_saida",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_PIU_ESFORCO",
+  "quadro": 17,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "p11_rasteira_meio",
+  "slot_antigo": "p_b_especial_prep_especial67",
+  "clip": "CLIP_PIU_RASTEIRA",
+  "quadro": 5,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "p11_rasteira_saida",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_PIU_RASTEIRA",
+  "quadro": 13,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "p11_recuo_tropecando_meio",
+  "slot_antigo": "p_b_soco_prep_soco67",
+  "clip": "CLIP_PIU_RECUO_TROPECANDO",
+  "quadro": 5,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "p11_recuo_tropecando_saida",
+  "slot_antigo": "p_b_apanhar_idle67",
+  "clip": "CLIP_PIU_RECUO_TROPECANDO",
+  "quadro": 16,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "p11_rodado_curto_meio",
+  "slot_antigo": "p_b_chute_prep_chute33",
+  "clip": "CLIP_PIU_RODADO_CURTO",
+  "quadro": 7,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "p11_rodado_curto_saida",
+  "slot_antigo": "p_b_correr_pular67",
+  "clip": "CLIP_PIU_RODADO_CURTO",
+  "quadro": 16,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "p11_rodado_esforcado_meio",
+  "slot_antigo": "p_b_especial_prep_especial33",
+  "clip": "CLIP_PIU_RODADO_ESFORCADO",
+  "quadro": 7,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "p11_rodado_esforcado_saida",
+  "slot_antigo": "p_b_soco_prep_soco67",
+  "clip": "CLIP_PIU_RODADO_ESFORCADO",
+  "quadro": 16,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "p11_rodado_forte_meio",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_PIU_RODADO_FORTE",
+  "quadro": 7,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "p11_rodado_forte_saida",
+  "slot_antigo": "p_b_soco_prep_soco33",
+  "clip": "CLIP_PIU_RODADO_FORTE",
+  "quadro": 16,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "p11_soco_aereo_meio",
+  "slot_antigo": "p_b_correr_pular67",
+  "clip": "CLIP_PIU_SOCO_AEREO",
+  "quadro": 2,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "p11_soco_aereo_saida",
+  "slot_antigo": "p_b_correr_pular67",
+  "clip": "CLIP_PIU_SOCO_AEREO",
+  "quadro": 15,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "p11_soco_baixo_meio",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_PIU_SOCO_BAIXO",
+  "quadro": 5,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "p11_soco_baixo_saida",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_PIU_SOCO_BAIXO",
+  "quadro": 12,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "p11_soco_esforcado_meio",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_SOCO_ESFORCADO",
+  "quadro": 3,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "p11_soco_esforcado_saida",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_SOCO_ESFORCADO",
+  "quadro": 13,
+  "ressalva": "saida ativa sem hit"
+ }
+]

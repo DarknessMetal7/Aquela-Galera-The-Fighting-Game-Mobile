@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu11_avanco_agarrao_meio",
+  "slot_antigo": "m2_b_correr_pular33",
+  "clip": "CLIP_MUSHI_AVANCO_AGARRAO",
+  "quadro": 1,
+  "ressalva": "meio sem hit"
+ },
+ {
+  "pose": "mu11_avanco_agarrao_esticada",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_MUSHI_AVANCO_AGARRAO",
+  "quadro": 11,
+  "ressalva": "esticada sem hit"
+ },
+ {
+  "pose": "mu11_avanco_agarrao_saida",
+  "slot_antigo": "m2_b_idle_idle267",
+  "clip": "CLIP_MUSHI_AVANCO_AGARRAO",
+  "quadro": 14,
+  "ressalva": "saida sem hit"
+ },
+ {
+  "pose": "mu11_judo_longe_meio",
+  "slot_antigo": "m2_b_especial_prep_especial33",
+  "clip": "CLIP_MUSHI_JUDO_LONGE",
+  "quadro": 3,
+  "ressalva": "meio sem hit"
+ },
+ {
+  "pose": "mu11_judo_longe_esticada",
+  "slot_antigo": "m2_b_idle_idle267",
+  "clip": "CLIP_MUSHI_JUDO_LONGE",
+  "quadro": 11,
+  "ressalva": "esticada sem hit"
+ },
+ {
+  "pose": "mu11_judo_longe_saida",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_MUSHI_JUDO_LONGE",
+  "quadro": 12,
+  "ressalva": "saida sem hit"
+ },
+ {
+  "pose": "mu11_judo_longe_recuperacao",
+  "slot_antigo": "m2_b_especial_prep_especial67",
+  "clip": "CLIP_MUSHI_JUDO_LONGE",
+  "quadro": 1,
+  "ressalva": "recuperacao sem hit"
+ },
+ {
+  "pose": "mu11_postura_recuo_meio",
+  "slot_antigo": "m2_b_idle_defender67",
+  "clip": "CLIP_MUSHI_POSTURA_RECUO",
+  "quadro": 2,
+  "ressalva": "meio sem hit"
+ },
+ {
+  "pose": "mu11_postura_recuo_esticada",
+  "slot_antigo": "m2_b_idle_defender33",
+  "clip": "CLIP_MUSHI_POSTURA_RECUO",
+  "quadro": 4,
+  "ressalva": "esticada sem hit"
+ },
+ {
+  "pose": "mu11_postura_recuo_saida",
+  "slot_antigo": "m2_b_idle_defender67",
+  "clip": "CLIP_MUSHI_POSTURA_RECUO",
+  "quadro": 11,
+  "ressalva": "saida sem hit"
+ },
+ {
+  "pose": "mu11_postura_recuo_recuperacao",
+  "slot_antigo": "m2_b_idle_defender33",
+  "clip": "CLIP_MUSHI_POSTURA_RECUO",
+  "quadro": 13,
+  "ressalva": "recuperacao sem hit"
+ },
+ {
+  "pose": "mu11_palma_judo_meio",
+  "slot_antigo": "m2_b_soco_prep_soco33",
+  "clip": "CLIP_MUSHI_EMPURRAO_CD",
+  "quadro": 3,
+  "ressalva": "vizinho empurrao CD, palma_judo sem blend"
+ },
+ {
+  "pose": "mu11_palma_judo_esticada",
+  "slot_antigo": "m2_b_chute_prep_chute67",
+  "clip": "CLIP_MUSHI_EMPURRAO_CD",
+  "quadro": 12,
+  "ressalva": "vizinho empurrao CD, palma_judo sem blend"
+ },
+ {
+  "pose": "mu11_palma_judo_saida",
+  "slot_antigo": "m2_b_chute_prep_chute67",
+  "clip": "CLIP_MUSHI_EMPURRAO_CD",
+  "quadro": 16,
+  "ressalva": "vizinho empurrao CD, palma_judo sem blend"
+ },
+ {
+  "pose": "mu11_chute_judo_meio",
+  "slot_antigo": "m2_b_chute_prep_chute33",
+  "clip": "CLIP_MUSHI_CHUTE_JUDO",
+  "quadro": 5,
+  "ressalva": "meio sem hit"
+ },
+ {
+  "pose": "mu11_chute_judo_saida",
+  "slot_antigo": "m2_b_chute_prep_chute33",
+  "clip": "CLIP_MUSHI_CHUTE_JUDO",
+  "quadro": 13,
+  "ressalva": "saida sem hit"
+ },
+ {
+  "pose": "mu11_palma_aerea_meio",
+  "slot_antigo": "m2_b_correr_pular67",
+  "clip": "CLIP_MUSHI_PALMA_AEREA",
+  "quadro": 2,
+  "ressalva": "meio sem hit"
+ },
+ {
+  "pose": "mu11_palma_aerea_saida",
+  "slot_antigo": "m2_b_pular_pular233",
+  "clip": "CLIP_MUSHI_PALMA_AEREA",
+  "quadro": 13,
+  "ressalva": "saida sem hit"
+ },
+ {
+  "pose": "mu11_palma_baixa_meio",
+  "slot_antigo": "m2_b_idle_idle267",
+  "clip": "CLIP_MUSHI_PALMA_BAIXA",
+  "quadro": 3,
+  "ressalva": "meio sem hit"
+ },
+ {
+  "pose": "mu11_palma_baixa_saida",
+  "slot_antigo": "m2_b_especial_prep_especial67",
+  "clip": "CLIP_MUSHI_PALMA_BAIXA",
+  "quadro": 2,
+  "ressalva": "saida sem hit"
+ },
+ {
+  "pose": "mu11_contra_ataque_saida",
+  "slot_antigo": "m2_b_idle_defender67",
+  "clip": "CLIP_MUSHI_CONTRA_ATAQUE",
+  "quadro": 1,
+  "ressalva": "saida sem hit"
+ },
+ {
+  "pose": "mu11_projecao_saida",
+  "slot_antigo": "m2_b_idle_idle267",
+  "clip": "CLIP_MUSHI_PROJECAO",
+  "quadro": 2,
+  "ressalva": "saida sem hit"
+ },
+ {
+  "pose": "mu11_queda_pesada_saida",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_MUSHI_QUEDA_PESADA",
+  "quadro": 3,
+  "ressalva": "saida sem hit"
+ },
+ {
+  "pose": "mu11_rasteira_judo_saida",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_MUSHI_RASTEIRA_JUDO",
+  "quadro": 17,
+  "ressalva": "saida sem hit"
+ }
+]

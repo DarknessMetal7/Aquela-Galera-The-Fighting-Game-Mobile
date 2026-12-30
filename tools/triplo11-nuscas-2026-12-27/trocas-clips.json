@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "n11_chute_rodado_meio",
+  "slot_antigo": "u_b_idle_giro67",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO",
+  "quadro": 4,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "n11_chute_rodado_saida",
+  "slot_antigo": "u_b_chute_prep_chute33",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO",
+  "quadro": 14,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "n11_chute_rodado_forte_meio",
+  "slot_antigo": "u_b_idle_giro33",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO_FORTE",
+  "quadro": 12,
+  "ressalva": "meio quase igual rodado ativa sem hit"
+ },
+ {
+  "pose": "n11_chute_rodado_forte_saida",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_CHUTE_RODADO_FORTE",
+  "quadro": 16,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "n11_giro_avancando_meio",
+  "slot_antigo": "u_b_idle_giro67",
+  "clip": "CLIP_NUSCAS_GIRO_AVANCANDO",
+  "quadro": 5,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "n11_giro_avancando_saida",
+  "slot_antigo": "u_b_idle_idle233",
+  "clip": "CLIP_NUSCAS_GIRO_AVANCANDO",
+  "quadro": 17,
+  "ressalva": "saida le guarda ativa sem hit"
+ },
+ {
+  "pose": "n11_giro_muda_lado_meio",
+  "slot_antigo": "u_b_idle_giro67",
+  "clip": "CLIP_NUSCAS_GIRO_MUDA_LADO",
+  "quadro": 5,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "n11_giro_muda_lado_saida",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_MUDA_LADO",
+  "quadro": 16,
+  "ressalva": "saida le guarda ativa sem hit"
+ },
+ {
+  "pose": "n11_giro_recuo_meio",
+  "slot_antigo": "u_b_idle_giro67",
+  "clip": "CLIP_NUSCAS_GIRO_RECUO",
+  "quadro": 5,
+  "ressalva": "meio baixo ativa sem hit"
+ },
+ {
+  "pose": "n11_giro_recuo_saida",
+  "slot_antigo": "u_b_idle_idle233",
+  "clip": "CLIP_NUSCAS_GIRO_RECUO",
+  "quadro": 17,
+  "ressalva": "saida le guarda ativa sem hit"
+ },
+ {
+  "pose": "n11_giro_troca_lado_meio",
+  "slot_antigo": "u_b_idle_giro33",
+  "clip": "CLIP_NUSCAS_GIRO_TROCA_LADO",
+  "quadro": 12,
+  "ressalva": "meio aereo ativa sem hit"
+ },
+ {
+  "pose": "n11_giro_troca_lado_saida",
+  "slot_antigo": "u_b_especial_prep_especial67",
+  "clip": "CLIP_NUSCAS_GIRO_TROCA_LADO",
+  "quadro": 16,
+  "ressalva": "saida agachada ativa sem hit"
+ },
+ {
+  "pose": "n11_giro_samambaia_total_meio",
+  "slot_antigo": "u_b_idle_giro33",
+  "clip": "CLIP_NUSCAS_GIRO_SAMAMBAIA_TOTAL",
+  "quadro": 12,
+  "ressalva": "meio chute alto ativa sem hit"
+ },
+ {
+  "pose": "n11_giro_samambaia_total_saida",
+  "slot_antigo": "u_b_idle_idle267",
+  "clip": "CLIP_NUSCAS_GIRO_SAMAMBAIA_TOTAL",
+  "quadro": 16,
+  "ressalva": "saida le guarda ativa sem hit"
+ },
+ {
+  "pose": "n11_soco_baixo_meio",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_NUSCAS_SOCO_BAIXO",
+  "quadro": 4,
+  "ressalva": "meio agachado ativa sem hit"
+ },
+ {
+  "pose": "n11_soco_baixo_saida",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_NUSCAS_SOCO_BAIXO",
+  "quadro": 11,
+  "ressalva": "saida ativa sem hit"
+ },
+ {
+  "pose": "n11_soco_giratorio_meio",
+  "slot_antigo": "u_b_soco_prep_soco33",
+  "clip": "CLIP_NUSCAS_SOCO_GIRATORIO",
+  "quadro": 3,
+  "ressalva": "meio ativa sem hit"
+ },
+ {
+  "pose": "n11_soco_giratorio_saida",
+  "slot_antigo": "u_b_idle_giro33",
+  "clip": "CLIP_NUSCAS_SOCO_GIRATORIO",
+  "quadro": 13,
+  "ressalva": "saida le guarda ativa sem hit"
+ },
+ {
+  "pose": "n11_soco_aereo_meio",
+  "slot_antigo": "u_b_pular_pular267",
+  "clip": "CLIP_NUSCAS_SOCO_AEREO",
+  "quadro": 5,
+  "ressalva": "aereo ativa sem hit"
+ },
+ {
+  "pose": "n11_soco_aereo_saida",
+  "slot_antigo": "u_b_pular_pular233",
+  "clip": "CLIP_NUSCAS_SOCO_AEREO",
+  "quadro": 13,
+  "ressalva": "aereo descendo ativa sem hit"
+ },
+ {
+  "pose": "n11_rasteira_meio",
+  "slot_antigo": "u_b_idle2_agachar67",
+  "clip": "CLIP_NUSCAS_RASTEIRA",
+  "quadro": 5,
+  "ressalva": "varrida mao chao ativa sem hit"
+ },
+ {
+  "pose": "n11_rasteira_saida",
+  "slot_antigo": "u_b_idle2_agachar33",
+  "clip": "CLIP_NUSCAS_RASTEIRA",
+  "quadro": 15,
+  "ressalva": "saida agachada ativa sem hit"
+ },
+ {
+  "pose": "n11_chute_aereo_meio",
+  "slot_antigo": "u_b_pular_pular267",
+  "clip": "CLIP_NUSCAS_CHUTE_AEREO",
+  "quadro": 5,
+  "ressalva": "aereo ativa sem hit"
+ },
+ {
+  "pose": "n11_chute_aereo_saida",
+  "slot_antigo": "u_b_correr_pular33",
+  "clip": "CLIP_NUSCAS_CHUTE_AEREO",
+  "quadro": 12,
+  "ressalva": "aereo descendo ativa sem hit"
+ }
+]
