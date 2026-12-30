@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "a13_andar_prep",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_ANDAR_INICIO_ALEX",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_andar_volta",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ANDAR_FIM_ALEX",
+  "quadro": 7,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_correr_prep",
+  "slot_antigo": "a_b_correr_pular33",
+  "clip": "CLIP_CORRIDA_INICIO_ALEX",
+  "quadro": 6,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_correr_volta",
+  "slot_antigo": "a_b_correr_pular33",
+  "clip": "CLIP_CORRIDA_INICIO_ALEX",
+  "quadro": 8,
+  "ressalva": "sem hit; freada sem slot blend, vizinho corrida inicio"
+ },
+ {
+  "pose": "a13_pular_prep",
+  "slot_antigo": "a_b_correr_pular67",
+  "clip": "CLIP_PULAR_ALEX",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_pouso_prep",
+  "slot_antigo": "a_b_pular_pular267",
+  "clip": "CLIP_POUSO_ALEX",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_agachar_prep",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_AGACHAR_ALEX",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_agachar_volta",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_SUBIR_ALEX",
+  "quadro": 6,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_defender_prep",
+  "slot_antigo": "a_b_idle_defender67",
+  "clip": "CLIP_BLOQUEAR_ALEX",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_defender_volta",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_VIRAR_DEFESA_ALEX",
+  "quadro": 6,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_dash_frente_prep",
+  "slot_antigo": "a_b_correr_pular67",
+  "clip": "CLIP_CORRER_ALEX",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_dash_tras_prep",
+  "slot_antigo": "a_b_correr_pular33",
+  "clip": "CLIP_DASH_TRAS_ALEX",
+  "quadro": 7,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_apanhar_prep",
+  "slot_antigo": "a_b_apanhar_idle67",
+  "clip": "CLIP_APANHAR_ALEX",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_apanhar_volta",
+  "slot_antigo": "a_b_apanhar_idle67",
+  "clip": "CLIP_APANHAR_ALEX",
+  "quadro": 14,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_cair_prep",
+  "slot_antigo": "a_b_cair_levantar33",
+  "clip": "CLIP_CAIR_ALEX",
+  "quadro": 4,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_levantar_prep",
+  "slot_antigo": "a_b_cair_levantar67",
+  "clip": "CLIP_LEVANTAR_ALEX",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_esquiva_prep",
+  "slot_antigo": "a_b_pular_pular233",
+  "clip": "CLIP_ESQUIVA_ALEX",
+  "quadro": 4,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_esquiva_volta",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_ESQUIVA_ALEX",
+  "quadro": 24,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_taunt_prep",
+  "slot_antigo": "a_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_ALEX",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_taunt_volta",
+  "slot_antigo": "a_b_taunt_idle33",
+  "clip": "CLIP_TAUNT_ALEX",
+  "quadro": 19,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_vitoria_prep",
+  "slot_antigo": "a_b_vitoria_idle33",
+  "clip": "CLIP_VITORIA_ALEX",
+  "quadro": 4,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_vitoria_volta",
+  "slot_antigo": "a_b_taunt_idle33",
+  "clip": "CLIP_VITORIA_ALEX",
+  "quadro": 22,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_entrada_prep",
+  "slot_antigo": "a_b_entrada_idle33",
+  "clip": "CLIP_ENTRADA_ALEX",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "a13_guarda_prep",
+  "slot_antigo": "a_b_idle_defender67",
+  "clip": "CLIP_ENTRAR_GUARDA_ALEX",
+  "quadro": 6,
+  "ressalva": "sem hit"
+ }
+]

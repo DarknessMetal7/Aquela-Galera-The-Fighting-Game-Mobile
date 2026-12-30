@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "pv12_soco_prep",
+  "slot_antigo": "pv2_b_soco_prep_soco67",
+  "clip": "CLIP_FORTE_PV",
+  "quadro": 2,
+  "ressalva": "sem hit; vizinho FORTE declarado (soco sem blend livre)"
+ },
+ {
+  "pose": "pv12_soco_volta",
+  "slot_antigo": "pv2_b_idle_idle267",
+  "clip": "CLIP_FORTE_PV",
+  "quadro": 19,
+  "ressalva": "sem hit; vizinho FORTE declarado (soco sem blend livre)"
+ },
+ {
+  "pose": "pv12_soco_baixo_prep",
+  "slot_antigo": "pv2_b_idle2_agachar33",
+  "clip": "CLIP_SOCO_BAIXO_PV",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_soco_baixo_volta",
+  "slot_antigo": "pv2_b_idle2_agachar67",
+  "clip": "CLIP_SOCO_BAIXO_PV",
+  "quadro": 1,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_soco_aereo_prep",
+  "slot_antigo": "pv2_b_correr_pular67",
+  "clip": "CLIP_PULAR_PV",
+  "quadro": 2,
+  "ressalva": "sem hit; vizinho PULAR declarado (soco aereo sem blend livre)"
+ },
+ {
+  "pose": "pv12_soco_aereo_volta",
+  "slot_antigo": "pv2_b_pular_pular267",
+  "clip": "CLIP_PULAR_PV",
+  "quadro": 14,
+  "ressalva": "sem hit; vizinho PULAR declarado (soco aereo sem blend livre)"
+ },
+ {
+  "pose": "pv12_chute_prep",
+  "slot_antigo": "pv2_b_chute_prep_chute67",
+  "clip": "CLIP_CHUTE_PV",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_chute_volta",
+  "slot_antigo": "pv2_b_chute_prep_chute33",
+  "clip": "CLIP_CHUTE_PV",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_chute_aereo_prep",
+  "slot_antigo": "pv2_b_correr_pular33",
+  "clip": "CLIP_CHUTE_AEREO_PV",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_chute_aereo_volta",
+  "slot_antigo": "pv2_b_correr_pular67",
+  "clip": "CLIP_CHUTE_AEREO_PV",
+  "quadro": 5,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_rasteira_prep",
+  "slot_antigo": "pv2_b_idle2_agachar33",
+  "clip": "CLIP_RASTEIRA_PV",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_rasteira_volta",
+  "slot_antigo": "pv2_b_idle_idle267",
+  "clip": "CLIP_RASTEIRA_PV",
+  "quadro": 16,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_empurrao_prep",
+  "slot_antigo": "pv2_b_idle_defender33",
+  "clip": "CLIP_EMPURRAO_CD_PV",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_empurrao_volta",
+  "slot_antigo": "pv2_b_idle_idle267",
+  "clip": "CLIP_EMPURRAO_CD_PV",
+  "quadro": 16,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_especial_prep",
+  "slot_antigo": "pv2_b_especial_prep_especial67",
+  "clip": "CLIP_ESPECIAL_PV",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_especial_volta",
+  "slot_antigo": "pv2_b_idle_idle267",
+  "clip": "CLIP_ESPECIAL_PV",
+  "quadro": 19,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_forte_prep",
+  "slot_antigo": "pv2_b_soco_prep_soco33",
+  "clip": "CLIP_FORTE_PV",
+  "quadro": 3,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_forte_volta",
+  "slot_antigo": "pv2_b_soco_prep_soco33",
+  "clip": "CLIP_FORTE_PV",
+  "quadro": 5,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_frente_prep",
+  "slot_antigo": "pv2_b_andar_andar267",
+  "clip": "CLIP_FRENTE_PV",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_frente_volta",
+  "slot_antigo": "pv2_b_idle_idle267",
+  "clip": "CLIP_FRENTE_PV",
+  "quadro": 19,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_recuo_prep",
+  "slot_antigo": "pv2_b_idle_defender33",
+  "clip": "CLIP_RECUO_PV",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_recuo_volta",
+  "slot_antigo": "pv2_b_idle_idle267",
+  "clip": "CLIP_RECUO_PV",
+  "quadro": 19,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_super_prep",
+  "slot_antigo": "pv2_b_super_prep_super67",
+  "clip": "CLIP_SUPER_PV",
+  "quadro": 2,
+  "ressalva": "sem hit"
+ },
+ {
+  "pose": "pv12_super_volta",
+  "slot_antigo": "pv2_b_idle_idle267",
+  "clip": "CLIP_SUPER_PV",
+  "quadro": 19,
+  "ressalva": "sem hit"
+ }
+]

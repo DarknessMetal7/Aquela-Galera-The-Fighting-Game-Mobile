@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "so12_andar_prep",
+  "slot_antigo": "s2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_SOMBRA",
+  "quadro": 2,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_andar_volta",
+  "slot_antigo": "s2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_SOMBRA",
+  "quadro": 16,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_correr_prep",
+  "slot_antigo": "s2_b_correr_pular67",
+  "clip": "CLIP_CORRER_SOMBRA",
+  "quadro": 2,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_correr_volta",
+  "slot_antigo": "s2_b_correr_pular67",
+  "clip": "CLIP_CORRER_SOMBRA",
+  "quadro": 17,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_apanhar_prep",
+  "slot_antigo": "s2_b_apanhar_idle33",
+  "clip": "CLIP_APANHAR_SOMBRA",
+  "quadro": 1,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_apanhar_volta",
+  "slot_antigo": "s2_b_apanhar_idle67",
+  "clip": "CLIP_APANHAR_SOMBRA",
+  "quadro": 14,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_bloquear_prep",
+  "slot_antigo": "s2_b_idle_defender67",
+  "clip": "CLIP_BLOQUEAR_SOMBRA",
+  "quadro": 1,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_bloquear_volta",
+  "slot_antigo": "s2_b_idle_defender33",
+  "clip": "CLIP_BLOQUEAR_SOMBRA",
+  "quadro": 11,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_bloquear_agachado_prep",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_SOMBRA",
+  "quadro": 1,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_bloquear_agachado_volta",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_BLOQUEAR_AGACHADO_SOMBRA",
+  "quadro": 11,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_pouso_prep",
+  "slot_antigo": "s2_b_idle_idle233",
+  "clip": "CLIP_POUSO_SOMBRA",
+  "quadro": 9,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_pouso_volta",
+  "slot_antigo": "s2_b_idle_idle267",
+  "clip": "CLIP_POUSO_SOMBRA",
+  "quadro": 10,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_entrar_guarda_prep",
+  "slot_antigo": "s2_b_idle_idle233",
+  "clip": "CLIP_ENTRAR_GUARDA_SOMBRA",
+  "quadro": 1,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_entrar_guarda_volta",
+  "slot_antigo": "s2_b_idle_defender67",
+  "clip": "CLIP_ENTRAR_GUARDA_SOMBRA",
+  "quadro": 7,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_sair_guarda_prep",
+  "slot_antigo": "s2_b_idle_idle267",
+  "clip": "CLIP_SAIR_GUARDA_SOMBRA",
+  "quadro": 6,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_sair_guarda_volta",
+  "slot_antigo": "s2_b_idle_idle267",
+  "clip": "CLIP_SAIR_GUARDA_SOMBRA",
+  "quadro": 7,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_impacto_agachado_prep",
+  "slot_antigo": "s2_b_idle2_agachar33",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_SOMBRA",
+  "quadro": 2,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_impacto_agachado_volta",
+  "slot_antigo": "s2_b_idle2_agachar33",
+  "clip": "CLIP_IMPACTO_GUARDA_AGACHADO_SOMBRA",
+  "quadro": 12,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_parar_prep",
+  "slot_antigo": "s2_b_idle_idle233",
+  "clip": "CLIP_ANDAR_FIM_SOMBRA",
+  "quadro": 6,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_parar_volta",
+  "slot_antigo": "s2_b_idle_idle267",
+  "clip": "CLIP_ANDAR_FIM_SOMBRA",
+  "quadro": 7,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_descer_prep",
+  "slot_antigo": "s2_b_idle_idle233",
+  "clip": "CLIP_DESCER_SOMBRA",
+  "quadro": 1,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_descer_volta",
+  "slot_antigo": "s2_b_idle2_agachar67",
+  "clip": "CLIP_DESCER_SOMBRA",
+  "quadro": 7,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_subir_prep",
+  "slot_antigo": "s2_b_idle_idle233",
+  "clip": "CLIP_SUBIR_SOMBRA",
+  "quadro": 6,
+  "ressalva": " preparacao/volta sem hit"
+ },
+ {
+  "pose": "so12_subir_volta",
+  "slot_antigo": "s2_b_idle_idle233",
+  "clip": "CLIP_SUBIR_SOMBRA",
+  "quadro": 7,
+  "ressalva": " preparacao/volta sem hit"
+ }
+]

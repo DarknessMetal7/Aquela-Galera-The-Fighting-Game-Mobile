@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu12_palma_prep",
+  "slot_antigo": "m2_b_idle_defender67",
+  "clip": "CLIP_BLOQUEAR_MUSHI",
+  "quadro": 1,
+  "ressalva": "vizinho declarado palma sem blend proprio preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_palma_volta",
+  "slot_antigo": "m2_b_idle_defender33",
+  "clip": "CLIP_BLOQUEAR_MUSHI",
+  "quadro": 12,
+  "ressalva": "vizinho declarado palma sem blend proprio preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_palma_baixa_prep",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_MUSHI_PALMA_BAIXA",
+  "quadro": 1,
+  "ressalva": " preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_palma_baixa_volta",
+  "slot_antigo": "m2_b_idle2_agachar33",
+  "clip": "CLIP_AGACHAR_MUSHI",
+  "quadro": 13,
+  "ressalva": " preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_chute_prep",
+  "slot_antigo": "m2_b_chute_prep_chute33",
+  "clip": "CLIP_MUSHI_CHUTE_JUDO",
+  "quadro": 2,
+  "ressalva": " preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_chute_volta",
+  "slot_antigo": "m2_b_chute_prep_chute67",
+  "clip": "CLIP_MUSHI_CHUTE_JUDO",
+  "quadro": 16,
+  "ressalva": " preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_rasteira_prep",
+  "slot_antigo": "m2_b_idle2_agachar67",
+  "clip": "CLIP_MUSHI_RASTEIRA_JUDO",
+  "quadro": 4,
+  "ressalva": " preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_rasteira_volta",
+  "slot_antigo": "m2_b_chute_prep_chute33",
+  "clip": "CLIP_MUSHI_RASTEIRA_JUDO",
+  "quadro": 3,
+  "ressalva": " preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_agarrao_prep",
+  "slot_antigo": "m2_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_MUSHI",
+  "quadro": 4,
+  "ressalva": "vizinho declarado agarrao sem blend proprio preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_agarrao_volta",
+  "slot_antigo": "m2_b_idle_idle233",
+  "clip": "CLIP_ENTRADA_MUSHI",
+  "quadro": 19,
+  "ressalva": "vizinho declarado agarrao sem blend proprio preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_projecao_prep",
+  "slot_antigo": "m2_b_especial_prep_especial67",
+  "clip": "CLIP_MUSHI_PROJECAO",
+  "quadro": 1,
+  "ressalva": " preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_projecao_volta",
+  "slot_antigo": "m2_b_entrada_idle67",
+  "clip": "CLIP_ENTRADA_MUSHI",
+  "quadro": 20,
+  "ressalva": " preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_avanco_prep",
+  "slot_antigo": "m2_b_correr_pular67",
+  "clip": "CLIP_CORRER_MUSHI",
+  "quadro": 2,
+  "ressalva": "vizinho declarado avanco sem blend proprio preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_avanco_volta",
+  "slot_antigo": "m2_b_correr_pular33",
+  "clip": "CLIP_CORRER_MUSHI",
+  "quadro": 16,
+  "ressalva": "vizinho declarado avanco sem blend proprio preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_judo_longe_prep",
+  "slot_antigo": "m2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_MUSHI",
+  "quadro": 2,
+  "ressalva": "vizinho declarado judo longe sem blend proprio preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_judo_longe_volta",
+  "slot_antigo": "m2_b_andar_andar267",
+  "clip": "CLIP_ANDAR_MUSHI",
+  "quadro": 16,
+  "ressalva": "vizinho declarado judo longe sem blend proprio preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_contra_prep",
+  "slot_antigo": "m2_b_idle_defender67",
+  "clip": "CLIP_IMPACTO_GUARDA_MUSHI",
+  "quadro": 1,
+  "ressalva": "vizinho declarado contra sem blend proprio preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_contra_volta",
+  "slot_antigo": "m2_b_idle_defender33",
+  "clip": "CLIP_IMPACTO_GUARDA_MUSHI",
+  "quadro": 11,
+  "ressalva": "vizinho declarado contra sem blend proprio preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_queda_prep",
+  "slot_antigo": "m2_b_especial_prep_especial67",
+  "clip": "CLIP_MUSHI_QUEDA_PESADA",
+  "quadro": 1,
+  "ressalva": " preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_queda_volta",
+  "slot_antigo": "m2_b_cair_levantar67",
+  "clip": "CLIP_CAIR_MUSHI",
+  "quadro": 22,
+  "ressalva": " preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_max_prep",
+  "slot_antigo": "m2_b_super_prep_super33",
+  "clip": "CLIP_MAX_MUSHI",
+  "quadro": 6,
+  "ressalva": " preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_max_volta",
+  "slot_antigo": "m2_b_super_prep_super33",
+  "clip": "CLIP_MAX_MUSHI",
+  "quadro": 19,
+  "ressalva": " preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_empurrao_prep",
+  "slot_antigo": "m2_b_soco_prep_soco67",
+  "clip": "CLIP_MUSHI_EMPURRAO_CD",
+  "quadro": 1,
+  "ressalva": " preparacao/volta ativa sem hit"
+ },
+ {
+  "pose": "mu12_empurrao_volta",
+  "slot_antigo": "m2_b_idle_idle267",
+  "clip": "CLIP_MUSHI_EMPURRAO_CD",
+  "quadro": 17,
+  "ressalva": " preparacao/volta ativa sem hit"
+ }
+]

@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "a12_soco_prep",
+  "slot_antigo": "a_b_soco_prep_soco33",
+  "clip": "CLIP_ALEX_SOCO_PRECISO",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a12_soco_volta",
+  "slot_antigo": "a_b_soco_prep_soco33",
+  "clip": "CLIP_ALEX_SOCO_PRECISO",
+  "quadro": 14,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a12_soco_baixo_prep",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_ALEX_SOCO_BAIXO",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a12_soco_baixo_volta",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_ALEX_SOCO_BAIXO",
+  "quadro": 13,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a12_chute_baixo_prep",
+  "slot_antigo": "a_b_chute_prep_chute33",
+  "clip": "CLIP_ALEX_CHUTE_BAIXO",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a12_chute_baixo_volta",
+  "slot_antigo": "a_b_chute_prep_chute33",
+  "clip": "CLIP_ALEX_CHUTE_BAIXO",
+  "quadro": 15,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a12_rasteira_prep",
+  "slot_antigo": "a_b_idle2_agachar67",
+  "clip": "CLIP_ALEX_RASTEIRA",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a12_rasteira_volta",
+  "slot_antigo": "a_b_idle2_agachar33",
+  "clip": "CLIP_ALEX_RASTEIRA",
+  "quadro": 16,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a12_corte_prep",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_ALEX_CORTE_COSTAS",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a12_corte_volta",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_ALEX_CORTE_COSTAS",
+  "quadro": 19,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a12_agarrao_prep",
+  "slot_antigo": "a_b_correr_pular33",
+  "clip": "CLIP_ALEX_EMPURRAO_CD",
+  "quadro": 3,
+  "ressalva": "preparacao agarrao vizinho declarado ativa sem hit"
+ },
+ {
+  "pose": "a12_agarrao_volta",
+  "slot_antigo": "a_b_soco_prep_soco67",
+  "clip": "CLIP_ALEX_EMPURRAO_CD",
+  "quadro": 16,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a12_avanco_prep",
+  "slot_antigo": "a_b_correr_pular33",
+  "clip": "CLIP_ALEX_AVANCO_RAPIDO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a12_avanco_volta",
+  "slot_antigo": "a_b_idle_idle233",
+  "clip": "CLIP_ALEX_AVANCO_RAPIDO",
+  "quadro": 19,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a12_especial_prep",
+  "slot_antigo": "a_b_entrada_idle33",
+  "clip": "CLIP_ALEX_SUMICO_COSTAS",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a12_especial_volta",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ALEX_SUMICO_COSTAS",
+  "quadro": 7,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a12_max_prep",
+  "slot_antigo": "a_b_super_prep_super67",
+  "clip": "CLIP_MAX_ALEX",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a12_max_volta",
+  "slot_antigo": "a_b_super_prep_super33",
+  "clip": "CLIP_MAX_ALEX",
+  "quadro": 19,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a12_empurrao_prep",
+  "slot_antigo": "a_b_correr_pular33",
+  "clip": "CLIP_ALEX_EMPURRAO_CD",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a12_empurrao_volta",
+  "slot_antigo": "a_b_soco_prep_soco33",
+  "clip": "CLIP_ALEX_EMPURRAO_CD",
+  "quadro": 11,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a12_aereo_prep",
+  "slot_antigo": "a_b_pular_pular267",
+  "clip": "CLIP_ALEX_CHUTE_AEREO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a12_aereo_volta",
+  "slot_antigo": "a_b_correr_pular67",
+  "clip": "CLIP_ALEX_CHUTE_AEREO",
+  "quadro": 17,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "a12_recuo_prep",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ALEX_SUMICO_CURTO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "a12_recuo_volta",
+  "slot_antigo": "a_b_idle_idle267",
+  "clip": "CLIP_ALEX_SUMICO_CURTO",
+  "quadro": 18,
+  "ressalva": "volta le guarda ativa sem hit"
+ }
+]

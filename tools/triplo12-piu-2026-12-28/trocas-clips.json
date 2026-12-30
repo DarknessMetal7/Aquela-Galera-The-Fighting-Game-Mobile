@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "p12_soco_prep",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_PIU_SOCO_ESFORCADO",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p12_soco_volta",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_SOCO_ESFORCADO",
+  "quadro": 14,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "p12_soco_baixo_prep",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_SOCO_BAIXO",
+  "quadro": 2,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p12_soco_baixo_volta",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_SOCO_BAIXO",
+  "quadro": 14,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "p12_rodado_prep",
+  "slot_antigo": "p_b_chute_prep_chute67",
+  "clip": "CLIP_PIU_CHUTE_RODADO",
+  "quadro": 1,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p12_rodado_volta",
+  "slot_antigo": "p_b_soco_prep_soco33",
+  "clip": "CLIP_PIU_CHUTE_RODADO",
+  "quadro": 16,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "p12_rasteira_prep",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_PIU_RASTEIRA",
+  "quadro": 4,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p12_rasteira_volta",
+  "slot_antigo": "p_b_idle2_agachar33",
+  "clip": "CLIP_PIU_RASTEIRA",
+  "quadro": 16,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "p12_agarrao_prep",
+  "slot_antigo": "p_b_soco_prep_soco67",
+  "clip": "CLIP_PIU_EMPURRAO_CD",
+  "quadro": 1,
+  "ressalva": "preparacao agarrao vizinho declarado palmas abertas ativa sem hit"
+ },
+ {
+  "pose": "p12_agarrao_volta",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_EMPURRAO_CD",
+  "quadro": 16,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "p12_esforco_prep",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_PIU_ESFORCO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p12_esforco_volta",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_ESFORCO",
+  "quadro": 18,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "p12_rodado_curto_prep",
+  "slot_antigo": "p_b_chute_prep_chute67",
+  "clip": "CLIP_PIU_RODADO_CURTO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p12_rodado_curto_volta",
+  "slot_antigo": "p_b_correr_pular67",
+  "clip": "CLIP_PIU_RODADO_CURTO",
+  "quadro": 19,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "p12_rodado_forte_prep",
+  "slot_antigo": "p_b_idle2_agachar67",
+  "clip": "CLIP_PIU_RODADO_FORTE",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p12_rodado_forte_volta",
+  "slot_antigo": "p_b_soco_prep_soco33",
+  "clip": "CLIP_PIU_RODADO_FORTE",
+  "quadro": 19,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "p12_max_prep",
+  "slot_antigo": "p_b_super_prep_super67",
+  "clip": "CLIP_MAX_PIU",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p12_max_volta",
+  "slot_antigo": "p_b_super_prep_super33",
+  "clip": "CLIP_MAX_PIU",
+  "quadro": 19,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "p12_empurrao_prep",
+  "slot_antigo": "p_b_soco_prep_soco33",
+  "clip": "CLIP_PIU_EMPURRAO_CD",
+  "quadro": 13,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p12_empurrao_volta",
+  "slot_antigo": "p_b_idle_idle233",
+  "clip": "CLIP_PIU_EMPURRAO_CD",
+  "quadro": 14,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "p12_aereo_prep",
+  "slot_antigo": "p_b_correr_pular67",
+  "clip": "CLIP_PIU_CHUTE_AEREO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p12_aereo_volta",
+  "slot_antigo": "p_b_correr_pular33",
+  "clip": "CLIP_PIU_CHUTE_AEREO",
+  "quadro": 17,
+  "ressalva": "volta le guarda ativa sem hit"
+ },
+ {
+  "pose": "p12_recuo_prep",
+  "slot_antigo": "p_b_soco_prep_soco67",
+  "clip": "CLIP_PIU_RECUO_TROPECANDO",
+  "quadro": 3,
+  "ressalva": "preparacao ativa sem hit"
+ },
+ {
+  "pose": "p12_recuo_volta",
+  "slot_antigo": "p_b_idle_idle267",
+  "clip": "CLIP_PIU_RECUO_TROPECANDO",
+  "quadro": 19,
+  "ressalva": "volta le guarda ativa sem hit"
+ }
+]
