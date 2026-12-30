@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "pv28_entrada_prep",
+  "slot_antigo": "pv2_entrada",
+  "clip": "CLIP_ENTRADA_PV",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_entrada_volta",
+  "slot_antigo": "pv2_entrada",
+  "clip": "CLIP_ENTRADA_PV",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_idle_prep",
+  "slot_antigo": "pv2_idle2",
+  "clip": "CLIP_IDLE_PV",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_idle_volta",
+  "slot_antigo": "pv2_idle2",
+  "clip": "CLIP_IDLE_PV",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_andar_prep",
+  "slot_antigo": "pv2_andar",
+  "clip": "CLIP_ANDAR_PV",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_andar_volta",
+  "slot_antigo": "pv2_andar",
+  "clip": "CLIP_ANDAR_PV",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_correr_prep",
+  "slot_antigo": "pv2_correr",
+  "clip": "CLIP_CORRER_PV",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_correr_volta",
+  "slot_antigo": "pv2_correr",
+  "clip": "CLIP_CORRER_PV",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_pular_prep",
+  "slot_antigo": "pv2_pular",
+  "clip": "CLIP_PULAR_PV",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_pular_volta",
+  "slot_antigo": "pv2_pular2",
+  "clip": "CLIP_PULAR_PV",
+  "quadro": 15,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_dash_frente_prep",
+  "slot_antigo": "pv2_correr",
+  "clip": "CLIP_DASH_FRENTE_PV",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_dash_frente_volta",
+  "slot_antigo": "pv2_correr",
+  "clip": "CLIP_DASH_FRENTE_PV",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_dash_tras_prep",
+  "slot_antigo": "pv2_agachar",
+  "clip": "CLIP_DASH_TRAS_PV",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_dash_tras_volta",
+  "slot_antigo": "pv2_correr",
+  "clip": "CLIP_DASH_TRAS_PV",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_esquiva_prep",
+  "slot_antigo": "pv2_pular2",
+  "clip": "CLIP_ESQUIVA_PV",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_esquiva_volta",
+  "slot_antigo": "pv2_idle2",
+  "clip": "CLIP_ESQUIVA_PV",
+  "quadro": 26,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_rolamento_prep",
+  "slot_antigo": "pv2_pular2",
+  "clip": "CLIP_ROLAMENTO_PV",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_rolamento_volta",
+  "slot_antigo": "pv2_levantar",
+  "clip": "CLIP_ROLAMENTO_PV",
+  "quadro": 22,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_agachar_prep",
+  "slot_antigo": "pv2_agachar",
+  "clip": "CLIP_AGACHAR_PV",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_agachar_volta",
+  "slot_antigo": "pv2_agachar",
+  "clip": "CLIP_AGACHAR_PV",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_apanhar_prep",
+  "slot_antigo": "pv2_apanhar",
+  "clip": "CLIP_APANHAR_PV",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_apanhar_volta",
+  "slot_antigo": "pv2_apanhar",
+  "clip": "CLIP_APANHAR_PV",
+  "quadro": 11,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_cair_prep",
+  "slot_antigo": "pv2_cair",
+  "clip": "CLIP_CAIR_PV",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ },
+ {
+  "pose": "pv28_cair_volta",
+  "slot_antigo": "pv2_cair",
+  "clip": "CLIP_CAIR_PV",
+  "quadro": 23,
+  "ressalva": "prep/volta sem hit; vizinho declarado se clip proprio esgotar; referencia repetida sem hit (blend esgotado)"
+ }
+]

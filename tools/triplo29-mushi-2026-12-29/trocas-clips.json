@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu29_palma_prep",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu29_palma_volta",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 20,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu29_chute_prep",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu29_chute_volta",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 19,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu29_projecao_prep",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_MUSHI_PROJECAO",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_projecao_volta",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_MUSHI_PROJECAO",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_especial_prep",
+  "slot_antigo": "m2_especial",
+  "clip": "CLIP_MUSHI_JUDO_LONGE",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_especial_volta",
+  "slot_antigo": "m2_especial",
+  "clip": "CLIP_MUSHI_JUDO_LONGE",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_super_prep",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_MUSHI_QUEDA_PESADA",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_super_volta",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_MUSHI_QUEDA_PESADA",
+  "quadro": 13,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_empurrao_prep",
+  "slot_antigo": "m2_correr",
+  "clip": "CLIP_MUSHI_EMPURRAO_CD",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_empurrao_volta",
+  "slot_antigo": "m2_correr",
+  "clip": "CLIP_MUSHI_EMPURRAO_CD",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_taunt_prep",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu29_taunt_volta",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 17,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu29_vitoria_prep",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu29_vitoria_volta",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 16,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu29_derrota_prep",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 9,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_derrota_volta",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_bloquear_prep",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_BLOQUEAR_MUSHI",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_bloquear_volta",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_BLOQUEAR_MUSHI",
+  "quadro": 7,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_tonto_prep",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 9,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_tonto_volta",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_TONTO_MUSHI",
+  "quadro": 28,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_max_prep",
+  "slot_antigo": "m2_super_prep",
+  "clip": "CLIP_MAX_MUSHI",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu29_max_volta",
+  "slot_antigo": "m2_super_prep",
+  "clip": "CLIP_MAX_MUSHI",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ }
+]

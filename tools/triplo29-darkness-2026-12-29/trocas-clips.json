@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "dk29_garra_cruzada_prep_garras",
+  "slot_antigo": "w_especial_prep",
+  "clip": "CLIP_GARRA_ESPECIAL_DARKNESS",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk29_garra_cruzada_volta_garras",
+  "slot_antigo": "w_idle",
+  "clip": "CLIP_GARRA_ESPECIAL_DARKNESS",
+  "quadro": 16,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk29_garra_baixa_prep_garras",
+  "slot_antigo": "w_idle",
+  "clip": "CLIP_GARRA_ESPECIAL_DARKNESS",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk29_garra_baixa_volta_garras",
+  "slot_antigo": "w_especial_prep",
+  "clip": "CLIP_GARRA_ESPECIAL_DARKNESS",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk29_gancho_prep_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_gancho_volta_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 22,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_rasteira_prep_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 9,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_rasteira_volta_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 25,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_especial_prep_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 13,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_especial_volta_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 20,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_super_prep_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_super_volta_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 19,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_taunt_prep_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_taunt_volta_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 17,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_vitoria_prep_garras",
+  "slot_antigo": "w_cair",
+  "clip": "CLIP_DERROTA_DARKNESS",
+  "quadro": 16,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_vitoria_volta_garras",
+  "slot_antigo": "w_defender",
+  "clip": "CLIP_SAIR_GUARDA_DARKNESS",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_SAIR_GUARDA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_derrota_prep_garras",
+  "slot_antigo": "w_defender",
+  "clip": "CLIP_SAIR_GUARDA_DARKNESS",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_SAIR_GUARDA_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_derrota_volta_garras",
+  "slot_antigo": "w_andar",
+  "clip": "CLIP_ANDAR_DARKNESS",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_ANDAR_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_bloquear_prep_garras",
+  "slot_antigo": "w_andar",
+  "clip": "CLIP_ANDAR_DARKNESS",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_ANDAR_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_bloquear_volta_garras",
+  "slot_antigo": "w_andar",
+  "clip": "CLIP_ANDAR_DARKNESS",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_ANDAR_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_tonto_prep_garras",
+  "slot_antigo": "w_apanhar",
+  "clip": "CLIP_TONTO_DARKNESS",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk29_tonto_volta_garras",
+  "slot_antigo": "w_apanhar",
+  "clip": "CLIP_TONTO_DARKNESS",
+  "quadro": 31,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "dk29_max_prep_garras",
+  "slot_antigo": "w_correr",
+  "clip": "CLIP_CORRER_DARKNESS",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_CORRER_DARKNESS declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "dk29_max_volta_garras",
+  "slot_antigo": "w_correr",
+  "clip": "CLIP_CORRER_DARKNESS",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_CORRER_DARKNESS declarado (clip proprio sem repetida livre)"
+ }
+]

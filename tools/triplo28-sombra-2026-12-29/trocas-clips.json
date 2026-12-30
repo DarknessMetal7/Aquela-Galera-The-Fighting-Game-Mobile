@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "so28_entrada_prep",
+  "slot_antigo": "s2_andar",
+  "clip": "CLIP_ANDAR_FIM_SOMBRA",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_ANDAR_FIM_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_entrada_volta",
+  "slot_antigo": "s2_andar2",
+  "clip": "CLIP_ANDAR_FIM_SOMBRA",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_ANDAR_FIM_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_idle_prep",
+  "slot_antigo": "s2_andar2",
+  "clip": "CLIP_ANDAR_FIM_SOMBRA",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_ANDAR_FIM_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_idle_volta",
+  "slot_antigo": "s2_andar2",
+  "clip": "CLIP_ANDAR_FIM_SOMBRA",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_ANDAR_FIM_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_andar_prep",
+  "slot_antigo": "so7_andar_passo_manto",
+  "clip": "CLIP_ANDAR_TRAS_SOMBRA",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_ANDAR_TRAS_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_andar_volta",
+  "slot_antigo": "t_andar_calcanhar",
+  "clip": "CLIP_ANDAR_TRAS_SOMBRA",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_ANDAR_TRAS_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_correr_prep",
+  "slot_antigo": "t_andar_calcanhar",
+  "clip": "CLIP_ANDAR_TRAS_SOMBRA",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_ANDAR_TRAS_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_correr_volta",
+  "slot_antigo": "so7_andar_passo_manto",
+  "clip": "CLIP_ANDAR_TRAS_SOMBRA",
+  "quadro": 13,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_ANDAR_TRAS_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_pular_prep",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_APANHAR_AEREO_SOMBRA",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_APANHAR_AEREO_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_pular_volta",
+  "slot_antigo": "s2_pular2",
+  "clip": "CLIP_APANHAR_AEREO_SOMBRA",
+  "quadro": 10,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_APANHAR_AEREO_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_dash_frente_prep",
+  "slot_antigo": "s2_cair",
+  "clip": "CLIP_APANHAR_AEREO_SOMBRA",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_APANHAR_AEREO_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_dash_frente_volta",
+  "slot_antigo": "s2_idle2",
+  "clip": "CLIP_DASH_TRAS_SOMBRA",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DASH_TRAS_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_dash_tras_prep",
+  "slot_antigo": "s2_correr",
+  "clip": "CLIP_DASH_TRAS_SOMBRA",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; referencia base s2 repetida entre clips sem hit (derivados zerados)"
+ },
+ {
+  "pose": "so28_dash_tras_volta",
+  "slot_antigo": "s2_pular2",
+  "clip": "CLIP_DASH_TRAS_SOMBRA",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; referencia base s2 repetida entre clips sem hit (derivados zerados)"
+ },
+ {
+  "pose": "so28_esquiva_prep",
+  "slot_antigo": "s2_idle",
+  "clip": "CLIP_DASH_TRAS_SOMBRA",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DASH_TRAS_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_esquiva_volta",
+  "slot_antigo": "s2_pular2",
+  "clip": "CLIP_REC_AEREA_SOMBRA",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_REC_AEREA_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_rolamento_prep",
+  "slot_antigo": "s2_cair",
+  "clip": "CLIP_REC_AEREA_SOMBRA",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_REC_AEREA_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_rolamento_volta",
+  "slot_antigo": "s2_agachar",
+  "clip": "CLIP_REC_AEREA_SOMBRA",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_REC_AEREA_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_agachar_prep",
+  "slot_antigo": "s2_apanhar",
+  "clip": "CLIP_REC_AEREA_SOMBRA",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_REC_AEREA_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_agachar_volta",
+  "slot_antigo": "s2_especial",
+  "clip": "CLIP_MAX_SOMBRA",
+  "quadro": 15,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_MAX_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_apanhar_prep",
+  "slot_antigo": "s2_super_prep",
+  "clip": "CLIP_MAX_SOMBRA",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_MAX_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_apanhar_volta",
+  "slot_antigo": "s2_super",
+  "clip": "CLIP_MAX_SOMBRA",
+  "quadro": 14,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_MAX_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_cair_prep",
+  "slot_antigo": "s2_especial_prep",
+  "clip": "CLIP_MAX_SOMBRA",
+  "quadro": 13,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_MAX_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so28_cair_volta",
+  "slot_antigo": "s2_andar2",
+  "clip": "CLIP_POUSO_ANDAR_SOMBRA",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_POUSO_ANDAR_SOMBRA declarado (clip proprio sem repetida livre)"
+ }
+]
