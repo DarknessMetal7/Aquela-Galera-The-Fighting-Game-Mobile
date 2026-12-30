@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "mu30_entrada_prep",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 10,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu30_entrada_volta",
+  "slot_antigo": "m2_cair",
+  "clip": "CLIP_DERROTA_MUSHI",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_DERROTA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu30_idle_prep",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_SAIR_GUARDA_MUSHI",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_SAIR_GUARDA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu30_idle_volta",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_SAIR_GUARDA_MUSHI",
+  "quadro": 7,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_SAIR_GUARDA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu30_andar_prep",
+  "slot_antigo": "m2_defender",
+  "clip": "CLIP_SAIR_GUARDA_MUSHI",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_SAIR_GUARDA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu30_andar_volta",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_SAIR_GUARDA_MUSHI",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_SAIR_GUARDA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu30_correr_prep",
+  "slot_antigo": "m2_correr",
+  "clip": "CLIP_CORRER_MUSHI",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu30_correr_volta",
+  "slot_antigo": "m2_correr",
+  "clip": "CLIP_CORRER_MUSHI",
+  "quadro": 9,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu30_pular_prep",
+  "slot_antigo": "m2_pular",
+  "clip": "CLIP_PULAR_MUSHI",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu30_pular_volta",
+  "slot_antigo": "m2_pular2",
+  "clip": "CLIP_PULAR_MUSHI",
+  "quadro": 15,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu30_dash_frente_prep",
+  "slot_antigo": "m2_idle2",
+  "clip": "CLIP_SAIR_GUARDA_MUSHI",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_SAIR_GUARDA_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu30_dash_frente_volta",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_ROLAMENTO_MUSHI",
+  "quadro": 17,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_ROLAMENTO_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu30_dash_tras_prep",
+  "slot_antigo": "m2_correr",
+  "clip": "CLIP_DASH_TRAS_MUSHI",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu30_dash_tras_volta",
+  "slot_antigo": "m2_correr",
+  "clip": "CLIP_DASH_TRAS_MUSHI",
+  "quadro": 7,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu30_esquiva_prep",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_ROLAMENTO_MUSHI",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_ROLAMENTO_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu30_esquiva_volta",
+  "slot_antigo": "m2_agachar",
+  "clip": "CLIP_ROLAMENTO_MUSHI",
+  "quadro": 16,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_ROLAMENTO_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu30_rolamento_prep",
+  "slot_antigo": "m2_levantar",
+  "clip": "CLIP_ROLAMENTO_MUSHI",
+  "quadro": 10,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu30_rolamento_volta",
+  "slot_antigo": "m2_levantar",
+  "clip": "CLIP_ROLAMENTO_MUSHI",
+  "quadro": 12,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu30_agachar_prep",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_APANHAR_MUSHI",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_APANHAR_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu30_agachar_volta",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_APANHAR_MUSHI",
+  "quadro": 10,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_APANHAR_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu30_apanhar_prep",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_APANHAR_MUSHI",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu30_apanhar_volta",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_APANHAR_MUSHI",
+  "quadro": 9,
+  "ressalva": "prep/volta sem hit; referencia repetida sem hit (derivados zerados)"
+ },
+ {
+  "pose": "mu30_cair_prep",
+  "slot_antigo": "m2_apanhar",
+  "clip": "CLIP_APANHAR_MUSHI",
+  "quadro": 7,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_APANHAR_MUSHI declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "mu30_cair_volta",
+  "slot_antigo": "m2_pular2",
+  "clip": "CLIP_PULAR_MUSHI",
+  "quadro": 10,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_PULAR_MUSHI declarado (clip proprio sem repetida livre)"
+ }
+]

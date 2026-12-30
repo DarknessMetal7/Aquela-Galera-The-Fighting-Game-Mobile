@@ -1,0 +1,170 @@
+[
+ {
+  "pose": "so30_entrada_prep",
+  "slot_antigo": "s2_agachar",
+  "clip": "CLIP_SAIR_GUARDA_AGACHADO_SOMBRA",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_SAIR_GUARDA_AGACHADO_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_entrada_volta",
+  "slot_antigo": "s2_defender",
+  "clip": "CLIP_SUBIR_DEFESA_SOMBRA",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_SUBIR_DEFESA_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_idle_prep",
+  "slot_antigo": "s2_idle",
+  "clip": "CLIP_SUBIR_SOMBRA",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_SUBIR_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_idle_volta",
+  "slot_antigo": "s2_correr",
+  "clip": "CLIP_VIRAR_CORRIDA_SOMBRA",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_VIRAR_CORRIDA_SOMBRA declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_andar_prep",
+  "slot_antigo": "tonto2",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 5,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_andar_volta",
+  "slot_antigo": "m_tonto_tonto2",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 31,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_correr_prep",
+  "slot_antigo": "tonto",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 6,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_correr_volta",
+  "slot_antigo": "tonto",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 32,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_pular_prep",
+  "slot_antigo": "m_tonto_tonto2",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 3,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_pular_volta",
+  "slot_antigo": "tonto",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 30,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_dash_frente_prep",
+  "slot_antigo": "tonto",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 4,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_dash_frente_volta",
+  "slot_antigo": "tonto",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 34,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_dash_tras_prep",
+  "slot_antigo": "tonto",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 8,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_dash_tras_volta",
+  "slot_antigo": "tonto2",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 33,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_esquiva_prep",
+  "slot_antigo": "tonto",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 2,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_esquiva_volta",
+  "slot_antigo": "m_tonto_tonto2",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 35,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_rolamento_prep",
+  "slot_antigo": "m_tonto_tonto2",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 7,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_rolamento_volta",
+  "slot_antigo": "tonto2",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 29,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_agachar_prep",
+  "slot_antigo": "tonto2",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 9,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_agachar_volta",
+  "slot_antigo": "m_tonto_tonto2",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 27,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_apanhar_prep",
+  "slot_antigo": "tonto2",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 1,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_apanhar_volta",
+  "slot_antigo": "tonto",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 28,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_cair_prep",
+  "slot_antigo": "tonto",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 0,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ },
+ {
+  "pose": "so30_cair_volta",
+  "slot_antigo": "tonto",
+  "clip": "CLIP_TONTO_JHONATAN",
+  "quadro": 26,
+  "ressalva": "prep/volta sem hit; vizinho CLIP_TONTO_JHONATAN declarado (clip proprio sem repetida livre)"
+ }
+]
