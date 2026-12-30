@@ -6609,7 +6609,7 @@ val LUTADORES by lazy { listOf(
         Color.rgb(22, 22, 26), Color.rgb(30, 30, 36), Color.rgb(239, 68, 68),
         pasta = "rodolpho",
         skins = listOf("Clássico"),
-        vidaMax = 132f, velocidade = 315f, puloVy = 720f, gravidade = 3150f,
+        vidaMax = 132f, velocidade = 315f, puloVy = 820f, gravidade = 2850f, // SFA2_2026_12_30 pulo pesado 36,6->42,6f total
         danoSoco = 9f, danoChute = 13f, danoEspecial = 18f, velEspecial = 780f,
         durSoco = 0.3500f, durChute = 0.5333f, durEspecial = 0.5800f, alturaEscala = 1.02f,
         larguraEscala = 1.0f, // 0.167.0 uniforme
@@ -6653,7 +6653,7 @@ val LUTADORES by lazy { listOf(
         Color.rgb(185, 28, 28), // 0.123.0 aura vermelha da camiseta (era ciano eletrico do raio)
         pasta = "mushi",
         skins = listOf("Camisa Vermelha"),
-        vidaMax = 122f, velocidade = 335f, puloVy = 790f, gravidade = 3050f,
+        vidaMax = 122f, velocidade = 335f, puloVy = 860f, gravidade = 2800f, // SFA2_2026_12_30 pulo pesado 37,7->42,7f total
         danoSoco = 6f, danoChute = 9f, danoEspecial = 16f, velEspecial = 760f,
         durSoco = 0.2833f, durChute = 0.4333f, durEspecial = 0.5000f, alturaEscala = 1.02f,
         larguraEscala = 1.0f, // 0.167.0 uniforme
@@ -7430,7 +7430,7 @@ val CLIP_CAIR by lazy { ClipAnim("cair", listOf(
 // ticks (era 12), do chao de volta pra guarda em
 // smoothstep (esforco, subida, assentamento sem
 // overshoot). Pontas exatas, hurtbox por tick
-// identica -- os 0,42s de levantar nao mudam.
+// identica -- os 20f de levantar (SFA2_2026_12_30).
 val CLIP_LEVANTAR by lazy { ClipAnim("levantar", listOf(
     QuadroAnim("rf22_levantar_prep", 1, escY = 0.92f, rot = -3f,
         hurt = CaixaAnim(-58f, 2f, 116f, 74f)),
@@ -7541,7 +7541,7 @@ val CLIP_VITORIA by lazy { ClipAnim("vitoria", listOf(
     QuadroAnim("idle3v15", 1, dy = -1.225f, escY = 1.004f, rot = -0.41f))) }
 
 // Rolamento (0.68.0): 24 subquadros = teto dos 24
-// ticks dos 0,40s do rolamentoT (era o cair assentado
+// ticks dos 0,32s do rolamentoT (era o cair assentado
 // deslizando). Deitado (cair), encolhe (cair2/
 // agachar2), gira a volta inteira e assenta na pose
 // de levantar; rot negativa = pra tras em relacao ao
@@ -33145,7 +33145,7 @@ class JogoView(context: Context) : View(context) {
             l.rastroT = 0f; l.reacaoT = 0f; l.reacaoDur = 0f; l.reacaoTipo = 0
             l.reacaoForca = 0f; l.bloqueioT = 0f; l.recuoT = 0f; l.caidoT = 0f
             // Levanta agachado pro anuncio do round (cair/levantar)
-            l.levantarT = 0.42f
+            l.levantarT = 20f / 60f // SFA2 quick rise
             l.animEspecialT = 0f // 0.67.0 sem fantasma
             l.animEspecialTipo = 0 // do round anterior
             l.energia = max(l.energia, 30f)
@@ -35607,7 +35607,7 @@ class JogoView(context: Context) : View(context) {
                 alvo) > 0) 165f else 180f
             when {
                 // levantando de perto: guarda em pe
-                alvo.caidoT > 0.71f && dist < 180f -> {
+                alvo.caidoT > 0.64f && dist < 180f -> { // SFA2_2026_12_30: wakeup 47f
                     cpu.defendendo = true
                     cpu.andando = -direcao
                 }
@@ -39037,6 +39037,64 @@ class JogoView(context: Context) : View(context) {
             else -> 15 to ((-495f - vy) / 90f).coerceIn(0f, 1f)
         }
 
+    /** TRANSICAO_QUEDA_2026_12_30: playback do clip
+     *  cair/derrota (36 ticks em todos) remapeado pelo
+     *  caidoT em fases legiveis -- era caidoT*60, os 36
+     *  ticks pingando em 0,60s e o resto parado no ultimo
+     *  quadro. SFA2_2026_12_30: fases comprimidas sem perder
+     *  a leitura hit->queda->impacto->deitado: reacao ao hit
+     *  0-0,12s (ticks 0-5), queda 0,12-0,47s (5-24, hurtbox
+     *  baixa do tick 16 em ~0,35s), impacto+quique
+     *  0,47-0,57s (24-32, fundo do impacto ticks 28-30 em
+     *  ~0,52-0,55s) e assenta deitado 0,57-0,75s (32-36,
+     *  HURT_CAIDO). Total visual 0,75s; wakeup em 47f
+     *  (0,783s, referencia SFA2) + levantar de 20f (quick
+     *  rise) = 67f pos-impacto (era 61+25=86f).
+     *  Ticks/poses/caixas
+     *  do clip intactos -- so o relogio de leitura muda,
+     *  e a hurtbox le o mesmo quadro (caixaHurtMundo),
+     *  entao caixa e desenho andam juntos. Crossfade
+     *  existente intacto (entrar em cair segue snap de
+     *  impacto, levantar segue com transicao). */
+    private fun posicaoClipCaido(caidoT: Float): Float =
+        when {
+            caidoT <= 0f -> 0f
+            caidoT < 0.12f -> caidoT / 0.12f * 5f
+            caidoT < 0.31f ->
+                5f + (caidoT - 0.12f) / 0.19f * 8f
+            caidoT < 0.47f ->
+                13f + (caidoT - 0.31f) / 0.16f * 11f
+            caidoT < 0.57f ->
+                24f + (caidoT - 0.47f) / 0.10f * 8f
+            caidoT < 0.75f ->
+                32f + (caidoT - 0.57f) / 0.18f * 4f
+            else -> 36f
+        }
+
+    /** ESCALA_QUEDA_2026_12_30 (Rodolfo aumentava ao
+     *  cair: deitado bbox 631x188 contra ~437 de altura
+     *  em pe, canvas cair 520 contra 440 do idle =
+     *  1,18x). Fator uniforme 0,82 pra TODOS na queda/
+     *  deitado (0,82 x 520/440 = 0,97: corpo deitado no
+     *  mesmo tamanho do corpo em pe), interpolado em
+     *  smoothstep do hit (1,0) ao impacto (0,82 em
+     *  0,47s), sem pop, e de volta a 1,0 ao longo do
+     *  levantar (20f, SFA2_2026_12_30). Desenho (escalaX/Y + offsets) e
+     *  caixas (caixaMundo/caixaPushMundo) leem o MESMO
+     *  fator: hitbox/hurtbox/pushbox acompanham. */
+    private fun fatorQueda(l: Lutador): Float {
+        if (l.caido) {
+            val u = (l.caidoT / 0.47f).coerceIn(0f, 1f)
+            return 1f - 0.18f * u * u * (3f - 2f * u)
+        }
+        if (l.levantarT > 0f) {
+            val u = (1f - l.levantarT / (20f / 60f))
+                .coerceIn(0f, 1f)
+            return 0.82f + 0.18f * u * u * (3f - 2f * u)
+        }
+        return 1f
+    }
+
     /** Quadro atual + fracao dentro dele (0.28.0). O par
      *  (clip, indice) e EXATAMENTE o de antes -- hitbox, hurtbox,
      *  pushbox e treino leem so ele; a fracao e so pro desenho
@@ -39175,7 +39233,7 @@ class JogoView(context: Context) : View(context) {
         }
         if (l.caido) {
             // 0.68.0 ROLAMENTO com clip proprio (24
-            // subquadros nos 0,40s do rolamentoT); sem
+            // subquadros nos 0,32s do rolamentoT); sem
             // rolar, o cair de sempre
             if (l.rolamentoT > 0f && l.vida > 0f) {
                 // 0.97.0 rolamento dele (giro sombrio)
@@ -39184,7 +39242,7 @@ class JogoView(context: Context) : View(context) {
                     CLIP_ROLAMENTO_DARKNESS else if (soloBatuta) CLIP_ROLAMENTO_BATUTA else if (soloNuscas) CLIP_ROLAMENTO_NUSCAS else if (soloAlex) CLIP_ROLAMENTO_ALEX else if (soloPiu) CLIP_ROLAMENTO_PIU else if (soloMushi) CLIP_ROLAMENTO_MUSHI else if (soloRafael) CLIP_ROLAMENTO_RAFAEL else if (soloJhonatan) CLIP_ROLAMENTO_JHONATAN else if (soloGil) CLIP_ROLAMENTO_GIL else if (soloJao) CLIP_ROLAMENTO_JAO else if (soloPv) CLIP_ROLAMENTO_PV else CLIP_ROLAMENTO
                 val (i, f) = indiceFaseFrac(clipRol, 0,
                     clipRol.quadros.size,
-                    1f - (l.rolamentoT / 0.40f).coerceIn(0f, 1f))
+                    1f - (l.rolamentoT / 0.32f).coerceIn(0f, 1f))
                 return Triple(clipRol, i, f)
             }
             // 0.172.0 derrota dele no K.O.
@@ -39212,7 +39270,7 @@ class JogoView(context: Context) : View(context) {
                     l.vida <= 0f)
                 CLIP_DERROTA_MUSHI
                 else if (soloMushi) CLIP_CAIR_MUSHI else if (soloRafael && l.vida <= 0f) CLIP_DERROTA_RAFAEL else if (soloJhonatan && l.vida <= 0f) CLIP_DERROTA_JHONATAN else if (soloGil && l.vida <= 0f) CLIP_DERROTA_GIL else if (soloJao && l.vida <= 0f) CLIP_DERROTA_JAO else if (soloPv && l.vida <= 0f) CLIP_DERROTA_PV else if (soloRafael) CLIP_CAIR_RAFAEL else if (soloJhonatan) CLIP_CAIR_JHONATAN else if (soloGil) CLIP_CAIR_GIL else if (soloJao) CLIP_CAIR_JAO else if (soloPv) CLIP_CAIR_PV else CLIP_CAIR
-            var pos = l.caidoT * 60f
+            var pos = posicaoClipCaido(l.caidoT)
             for ((i, q) in clipCair.quadros.withIndex()) {
                 if (pos < q.ticks)
                     return Triple(clipCair, i,
@@ -39795,7 +39853,7 @@ class JogoView(context: Context) : View(context) {
                 CLIP_ROLAMENTO_DARKNESS else if (soloBatuta) CLIP_ROLAMENTO_BATUTA else if (soloNuscas) CLIP_ROLAMENTO_NUSCAS else if (soloAlex) CLIP_ROLAMENTO_ALEX else if (soloPiu) CLIP_ROLAMENTO_PIU else if (soloMushi) CLIP_ROLAMENTO_MUSHI else if (soloRafael) CLIP_ROLAMENTO_RAFAEL else if (soloJhonatan) CLIP_ROLAMENTO_JHONATAN else if (soloGil) CLIP_ROLAMENTO_GIL else if (soloJao) CLIP_ROLAMENTO_JAO else if (soloPv) CLIP_ROLAMENTO_PV else CLIP_ROLAMENTO
             val (i, f) = indiceFaseFrac(clipRol, 0,
                 clipRol.quadros.size,
-                1f - (l.rolamentoT / 0.40f).coerceIn(0f, 1f))
+                1f - (l.rolamentoT / 0.32f).coerceIn(0f, 1f))
             return Triple(clipRol, i, f)
         }
         if (l.evasaoT > 0f && l.noChao() &&
@@ -39820,7 +39878,7 @@ class JogoView(context: Context) : View(context) {
                 CLIP_LEVANTAR_DARKNESS else if (soloBatuta) CLIP_LEVANTAR_BATUTA else if (soloNuscas) CLIP_LEVANTAR_NUSCAS else if (soloAlex) CLIP_LEVANTAR_ALEX else if (soloPiu) CLIP_LEVANTAR_PIU else if (soloMushi) CLIP_LEVANTAR_MUSHI else if (soloRafael) CLIP_LEVANTAR_RAFAEL else if (soloJhonatan) CLIP_LEVANTAR_JHONATAN else if (soloGil) CLIP_LEVANTAR_GIL else if (soloJao) CLIP_LEVANTAR_JAO else if (soloPv) CLIP_LEVANTAR_PV else CLIP_LEVANTAR
             val (i, f) = indiceFaseFrac(clipLev, 0,
                 clipLev.quadros.size,
-                1f - (l.levantarT / 0.42f).coerceIn(0f, 1f))
+                1f - (l.levantarT / (20f / 60f)).coerceIn(0f, 1f))
             return Triple(clipLev, i, f)
         }
         if (l.bloqueioT > 0f) {
@@ -40866,12 +40924,16 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
      *  eixo nos pes, espelhada pelo virado, escala do lutador. */
     private fun caixaMundo(l: Lutador, quadro: QuadroAnim,
                            caixa: CaixaAnim): RectF {
-        val esc = l.def.alturaEscala
+        // ESCALA_QUEDA_2026_12_30: caixa acompanha o
+        // sprite encolhido da queda/deitado (mesmo
+        // fatorQueda do desenho, interpolado)
+        val esc = l.def.alturaEscala * fatorQueda(l)
         val base = CHAO - l.y
         // dx do quadro no desenho e multiplicado por
         // FATOR_TAMANHO (deslocX em desenharSprite); a caixa usa
         // o MESMO fator pra acompanhar o sprite (0.25.0).
-        val dxVisual = quadro.dx * FATOR_TAMANHO
+        val dxVisual = quadro.dx * FATOR_TAMANHO *
+            fatorQueda(l)
         val xa = l.x + l.virado * (dxVisual + caixa.x * esc)
         val xb = l.x + l.virado * (dxVisual + (caixa.x + caixa.w) * esc)
         return RectF(min(xa, xb), base - (caixa.y + caixa.h) * esc,
@@ -40906,7 +40968,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // 0.82.0 rolamento evasivo atravessa o oponente
         if (superSumido(l) || l.evasaoT > 0f)
             return RectF(-999f, -999f, -998f, -998f)
-        val esc = l.def.alturaEscala
+        val esc = l.def.alturaEscala * fatorQueda(l)
         val base = CHAO - l.y
         val cs = caixaSprite(l)
         val meia = (cs[1] - 12f) / 2f * esc
@@ -41614,11 +41676,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     }
 
     /**
-     * FRAME_DATA_2026_12_30 (pesquisa aplicada, 60fps): tabela
-     * unica startup/ativo/recuperacao por peso do golpe, pra
-     * todo o elenco (Sombra copiando incluso, pois le o def do
-     * estilo). Leve 3-5/2-3/8-12, medio 6-9/2-4/12-18,
-     * pesado 10-18/3-6/16-25, especial recuperacao 20-40.
+     * FRAME_DATA_2026_12_30 + SFA2_2026_12_30 (Street Fighter
+     * Alpha 2 Normal, SuperCombo/ComboVid, 60fps 100% sem
+     * frameskip/turbo): tabela unica startup/ativo/recuperacao
+     * por peso do golpe, pra todo o elenco (Sombra copiando
+     * incluso, pois le o def do estilo). Normais na referencia
+     * SFA2: leve startup 3-4/ativo 3-4, medio startup 6-7,
+     * pesado (chute pesado/rasteira) startup 7-10; recuperacao
+     * e especiais seguem as faixas de antes (especial 20-40).
      * O valor de cada lutador fica DENTRO da faixa (clamp, nao
      * iguala todo mundo): rushdown segue rapido no piso da
      * faixa, pesado segue lento no teto. Excecoes desenhadas:
@@ -41641,17 +41706,17 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // faixas em frames: startup, ativo, recuperacao
         val (faixaStartup, faixaAtivo, faixaRec) = when {
             tipo == 1 && pesado ->
-                Triple(6f..9f, 2f..4f, 12f..18f) // soco pesado = medio
+                Triple(6f..7f, 3f..4f, 12f..18f) // soco pesado = medio SFA2
             tipo == 1 && l.golpeBaixo ->
-                Triple(3f..6f, 2f..3f, 10f..14f) // command normal
+                Triple(3f..4f, 3f..4f, 10f..14f) // command normal leve SFA2
             tipo == 1 ->
-                Triple(3f..5f, 2f..3f, 8f..12f) // leve
+                Triple(3f..4f, 3f..4f, 8f..12f) // leve SFA2
             tipo == 2 && l.golpeBaixo ->
-                Triple(8f..12f, 2f..4f, 14f..20f) // rasteira
+                Triple(7f..10f, 3f..4f, 14f..20f) // rasteira = pesado SFA2
             tipo == 2 && pesado ->
-                Triple(10f..12f, 3f..6f, 16f..25f) // chute pesado
+                Triple(7f..10f, 3f..4f, 16f..25f) // chute pesado SFA2
             tipo == 2 ->
-                Triple(6f..9f, 2f..4f, 12f..18f) // medio
+                Triple(6f..7f, 3f..4f, 12f..18f) // medio SFA2
             tipo == 3 && l.def.nome == "DARKNESS" ->
                 Triple(4f..10f, 3f..6f, 20f..32f) // rekka (excecao)
             tipo == 3 && especialRapido ->
@@ -42092,11 +42157,12 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
      *  levanta igual a antes. K.O./no ar/levantando nao rola. */
     private fun tentarRolamento(l: Lutador, outro: Lutador): Boolean {
         if (fase != 1 || !l.caido || !l.noChao() || l.vida <= 0f ||
-            l.caidoT > 0.65f || l.rolamentoT > 0f) return false
+            l.caidoT < 0.42f || l.caidoT > 0.70f ||
+            l.rolamentoT > 0f) return false // SFA2_2026_12_30: rola da queda final em diante, sem cortar hit/queda/impacto
         val dirFora = if (l.x >= outro.x) 1 else -1
         l.rolamentoDir = dirFora
-        l.rolamentoT = 0.40f
-        if (l.caidoT < 0.45f) l.caidoT = 0.45f
+        l.rolamentoT = 0.32f
+        if (l.caidoT < 0.47f) l.caidoT = 0.47f // wakeup 47f = impacto + rolamento
         l.vx = dirFora * 430f
         l.hitstun = 0f
         rolamentoAvisoT = 0.9f
@@ -42737,7 +42803,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // derrubada, nunca sempre; treino/PvP nao sorteiam
             if (ehCpuDefensora(l) && modo != Modo.TREINO &&
                 !l.rolamentoDecidido && l.noChao() &&
-                l.caidoT >= 0.15f && abs(outro.x - l.x) < 300f) {
+                l.caidoT >= 0.47f && abs(outro.x - l.x) < 300f) { // SFA2_2026_12_30: CPU decide rolar no impacto, nao corta a queda
                 l.rolamentoDecidido = true
                 val difCpuRol = if (chefeAtivo)
                     min(3, dificuldade + 1) else dificuldade
@@ -42750,7 +42816,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // o jogador perto, nunca sempre; treino/PvP nao
             if (ehCpuDefensora(l) && modo != Modo.TREINO &&
                 !l.reversalDecidido && l.noChao() &&
-                l.caidoT >= 0.25f && l.rolamentoT <= 0f &&
+                l.caidoT >= 0.19f && l.rolamentoT <= 0f &&
                 l.energia >= 30f && abs(outro.x - l.x) < 300f) {
                 l.reversalDecidido = true
                 val difCpuRev = if (chefeAtivo)
@@ -42763,10 +42829,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // levanta sozinho com invulnerabilidade curta de
             // wakeup; K.O. de verdade (vida 0) nao levanta
             if (fase == 1 && l.vida > 0f && l.noChao() &&
-                l.caidoT > 0.85f) {
+                l.caidoT > 47f / 60f) { // SFA2_2026_12_30 wakeup 47f apos assentar deitado (0,75s)
                 l.caido = false; l.caidoT = 0f
-                l.levantarT = 0.42f; l.hitstun = 0f
-                l.invulnT = max(l.invulnT, 0.35f)
+                l.levantarT = 20f / 60f; l.hitstun = 0f
+                l.invulnT = max(l.invulnT, 0.27f)
                 l.ataqueAereoFeito = false
             }
         }
@@ -42775,7 +42841,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val alvoAgach = if (l.noChao() && (l.agachado ||
             (l.hitstun > 0f && l.reacaoAgachado) || l.defendendo ||
             (l.golpeBaixo && l.ataque in 1..2) ||
-            l.puloPreT > 0f || l.pousoT > 0.03f || l.levantarT > 0.16f)) 1f else 0f
+            l.puloPreT > 0f || l.pousoT > 0.03f || l.levantarT > 0.13f)) 1f else 0f
         l.agachamento += (alvoAgach - l.agachamento) *
             min(1f, dt * 16f)
         if (l.piscar > 0f) l.piscar -= dt
@@ -43245,12 +43311,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 val pousoApanhando = l.caido || l.hitstun > 0f
                 l.y = 0f; l.vy = 0f
                 if (!pousoApanhando) l.vx = 0f
-                // Queda no ar ja tocou a parte de cair do
-                // clip: no chao comeca o assentado/deitado
-                // (16 ticks), sem o tempo de voo comer o
-                // deitado ate o wakeup de 0,85s.
-                if (l.caido && l.caidoT > 16f / 60f)
-                    l.caidoT = 16f / 60f
+                // SFA2_2026_12_30: queda no ar ja tocou a
+                // parte de cair do clip: no chao entra na
+                // queda final (0,38s = tick ~18, hurtbox
+                // baixa), impacto logo depois em 0,47s,
+                // sem o voo comer o deitado ate o wakeup
+                // de 47f.
+                if (l.caido && l.caidoT > 0.38f)
+                    l.caidoT = 0.38f
                 // 0.27.0: pouso cancela o golpe aereo (a
                 // recuperacao e a do pouso, nao a do golpe)
                 if (l.ataqueAereoFeito && l.ataque in 1..2) {
@@ -44021,26 +44089,27 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         } else if (tipo == 1 || tipo == 2) {
             atacante.vx = -atacante.virado * (20f + dano * 2f)
         }
-        // FRAME_DATA_2026_12_30 hitstop por peso (pesquisa
-        // 60fps): leve 6-9, medio 9-12, pesado 12-16. Soco 7,
-        // chute 10, especial 13, forte (baixo) 14, unico
-        // (cima) 12, frente 12, recuo 10, super 16, partes da
-        // sequencia do super 6 (nao trava o ritmo dos 9f),
-        // Empurrao CD 12. Defendido congela menos (4/6/8).
+        // SFA2_2026_12_30 hitstop dos NORMAIS na referencia
+        // Alpha 2 Normal: 7f no acerto, 8f no block (soco e
+        // chute iguais; era chute 10 e block 4/6). Fora dos
+        // normais segue o peso de antes: especial 13, forte
+        // (baixo) 14, unico (cima) 12, frente 12, recuo 10,
+        // super 16, partes da sequencia do super 6 (nao trava
+        // o ritmo dos 9f), Empurrao CD 12, block de especial/
+        // super 8. Contra-ataque/punicao +1f como antes.
         // Durante o hitstop o cancel e ACEITO no buffer e
         // executa no 1o frame depois (buffer nao anda no
         // congelamento, ver atualizar/apertar). Hitstun tambem
         // congela junto: o combo nao muda, so o peso na tela.
         hitstopT = max(hitstopT, min(16, when {
-            defendeu || escudado -> when (tipo) {
-                1 -> 4; 2 -> 6; else -> 8 }
+            defendeu || escudado -> 8
             empurraoCdHit -> 12
             tipo == 10 -> if (parteSeqSuper) 6 else 16
             tipo == 5 -> 14
             tipo == 3 -> 13
             tipo == 6 || tipo == 7 -> 12
             tipo == 8 -> 10
-            tipo == 2 -> 10
+            tipo == 2 -> 7 // normal medio: 7f igual ao leve
             else -> 7
         } + if (contraAtaque && !defendeu) 1 else 0 +
             if (puniu && !defendeu) 1 else 0) / 60f)
@@ -49496,9 +49565,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             for (i in 0..12) {
                 val px = 34f + i * 74f + dx * 2.7f
                 val r = 13f + (i % 3) * 2.5f
+                // PLATEIA_VISIVEL_2026_12_30: base era
+                // VH+16 (so a pontinha da cabeca na tela);
+                // VH-26 poe cabeca/ombros no rodape, pulo
+                // maior, atras dos lutadores e dos botoes
                 val pulo = abs(sin(t * (3f + (i % 4) * 0.55f) +
-                    i * 1.43f)) * (6f + agit * 13f)
-                val cy = VH + 16f - pulo - r * 1.35f
+                    i * 1.43f)) * (11f + agit * 19f)
+                val cy = VH - 26f - pulo - r * 1.35f
                 p.color = Color.argb(232, 7, 5, 16)
                 retTemp.set(px - r * 1.75f, cy + r * 0.65f,
                     px + r * 1.75f, cy + r * 3.6f)
@@ -49519,16 +49592,20 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                     c.drawRect(px + r * 0.35f, cy - r * 0.52f,
                         px + r * 1.75f, cy - r * 0.24f, p)
                 }
-                // Maozinha torcendo quando a plateia agita
-                if (agit > 0.3f && i % 2 == 0) {
-                    val maoX = px + r * 1.45f +
-                        sin(t * 7f + i * 1.8f) * 5f
+                // PLATEIA_VISIVEL_2026_12_30: braco
+                // torcendo SEMPRE (era so com agitacao e
+                // so nos pares), lado alternado por pessoa
+                run {
+                    val ladoBraco = if (i % 2 == 0) 1f else -1f
+                    val maoX = px + ladoBraco * r * 1.45f +
+                        sin(t * 7f + i * 1.8f) *
+                        (3f + agit * 5f)
                     val maoY = cy - r * 1.75f - pulo * 0.4f
                     p.style = Paint.Style.STROKE
                     p.strokeWidth = r * 0.5f
                     p.strokeCap = Paint.Cap.ROUND
-                    c.drawLine(px + r * 1.05f, cy + r * 1.05f,
-                        maoX, maoY, p)
+                    c.drawLine(px + ladoBraco * r * 1.05f,
+                        cy + r * 1.05f, maoX, maoY, p)
                     p.style = Paint.Style.FILL
                     c.drawCircle(maoX, maoY, r * 0.34f, p)
                 }
@@ -49611,6 +49688,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         }
         desenharReflexoUsina(c, 600f + dx * 1.3f, 220f, 190, 110, 255,
             t, 0.6f)
+        // PLATEIA_VISIVEL_2026_12_30: clientes animados
+        // nas mesas laterais sobre o bar pintado, atras
+        // dos lutadores (cenario desenha antes deles)
+        desenharClientesMesasUsina(c, dx)
         // 2026-12-22 sem faixa listrada no piso:
         // o video tem piso limpo e reflexivo.
         // Plateia da frente em silhueta (2 fileiras de cabecas e
@@ -49626,7 +49707,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             // repouso, ~505/500 pulando com agitacao cheia),
             // atras do HUD/botoes e abaixo do chao (474),
             // sem cobrir lutador -- plateia generica fica.
-            val base = if (fileira == 0) VH + 14f else VH + 34f
+            // PLATEIA_VISIVEL_2026_12_30: bases eram
+            // VH+14/VH+34 (so pontinha); VH-34/VH-10
+            // poe as 2 fileiras visiveis no rodape
+            val base = if (fileira == 0) VH - 34f else VH - 10f
             val par = if (fileira == 0) 2.6f else 3.4f
             val corSil = if (fileira == 0) Color.rgb(12, 22, 18)
                 else Color.rgb(6, 12, 10)
@@ -49673,16 +49757,20 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                             px + r * 1.8f, cy - r * 0.25f, p)
                     }
                 }
-                if (false) { // 2026-12-22 sem bracinhos soltos na plateia
+                run { // PLATEIA_VISIVEL_2026_12_30: braco
+                    // com chifrinho habilitado (era if(false)),
+                    // lado alternado por pessoa/fileira
+                    val ladoBraco =
+                        if ((i + fileira) % 2 == 0) 1f else -1f
                     val bal = sin(t * 6.8f + i * 1.37f) * 5f * vibra
-                    val maoX = px + r * 1.5f + bal
+                    val maoX = px + ladoBraco * r * 1.5f + bal
                     val maoY = cy - r * 1.7f - pulo * 0.4f
                     p.style = Paint.Style.STROKE
                     p.strokeWidth = r * 0.55f
                     p.strokeCap = Paint.Cap.ROUND
                     p.color = corSil
-                    c.drawLine(px + r * 1.1f, cy + r * 1.1f,
-                        maoX, maoY, p)
+                    c.drawLine(px + ladoBraco * r * 1.1f,
+                        cy + r * 1.1f, maoX, maoY, p)
                     p.style = Paint.Style.FILL
                     desenharChifrinho(c, maoX, maoY - 9f, 0.95f)
                 }
@@ -49697,6 +49785,177 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             }
         }
         p.strokeWidth = 1f
+    }
+
+    /** PLATEIA_VISIVEL_2026_12_30: clientes sentados nas
+     *  mesas laterais da Usina, sobre os pintados do fundo
+     *  bar (x/baseY medidos nas mesas do bar.png), atras
+     *  dos lutadores. Cada um com gesto proprio em ciclo:
+     *  palma, chifrinho, copo levantando e apontando pra
+     *  luta, com bob no ritmo e mais agitacao no hit/K.O.
+     *  So formas, sem alocacao por quadro. */
+    private fun desenharClientesMesasUsina(c: Canvas,
+            dx: Float) {
+        val t = tempoGlobal
+        val agit = plateiaAgitacao
+        for (i in 0..7) {
+            val px = when (i) {
+                0 -> 16f; 1 -> 62f; 2 -> 112f; 3 -> 152f
+                4 -> 806f; 5 -> 854f; 6 -> 900f; else -> 942f
+            } + dx * 0.9f
+            val baseY = when (i) {
+                0 -> 356f; 1 -> 336f; 2 -> 366f; 3 -> 344f
+                4 -> 344f; 5 -> 366f; 6 -> 336f; else -> 356f
+            }
+            val fase = i * 1.73f
+            val bob = sin(t * (2.6f + (i % 3) * 0.55f) +
+                fase) * (2.2f + agit * 3.6f)
+            val r = 10.5f + (i % 3) * 1.2f
+            val cy = baseY - 44f + bob
+            val corCamisa = when (i % 4) {
+                0 -> Color.argb(238, 96, 32, 44)
+                1 -> Color.argb(238, 28, 74, 78)
+                2 -> Color.argb(238, 110, 84, 26)
+                else -> Color.argb(238, 62, 40, 92)
+            }
+            val corPele = when (i % 3) {
+                0 -> Color.argb(242, 222, 178, 140)
+                1 -> Color.argb(242, 168, 116, 78)
+                else -> Color.argb(242, 116, 76, 52)
+            }
+            val ladoCentro = if (px < 480f) 1f else -1f
+            p.style = Paint.Style.FILL
+            // Tronco sentado atras do tampo da mesa
+            p.color = corCamisa
+            retTemp.set(px - 19f, cy + r * 0.75f,
+                px + 19f, baseY + 16f)
+            c.drawOval(retTemp, p)
+            p.color = corPele
+            c.drawCircle(px, cy, r, p) // cabeca
+            // Cabelao/bone/moicano/barba por cliente
+            p.color = Color.argb(242, 24, 16, 20)
+            when (i % 4) {
+                0 -> {
+                    caminhoTemp.reset()
+                    caminhoTemp.moveTo(px - r, cy - r * 0.55f)
+                    caminhoTemp.lineTo(px + r, cy - r * 0.55f)
+                    caminhoTemp.lineTo(px + r * 1.2f,
+                        cy + r * 1.9f)
+                    caminhoTemp.lineTo(px - r * 1.2f,
+                        cy + r * 1.9f)
+                    caminhoTemp.close()
+                    c.drawPath(caminhoTemp, p)
+                }
+                1 -> {
+                    retTemp.set(px - r, cy - r - 2f,
+                        px + r, cy + r * 0.4f)
+                    c.drawArc(retTemp, 180f, 180f, true, p)
+                    c.drawRect(min(px + ladoCentro * r * 0.3f,
+                            px + ladoCentro * r * 1.7f),
+                        cy - r * 0.5f,
+                        max(px + ladoCentro * r * 0.3f,
+                            px + ladoCentro * r * 1.7f),
+                        cy - r * 0.22f, p)
+                }
+                2 -> {
+                    caminhoTemp.reset()
+                    caminhoTemp.moveTo(px - r * 0.38f,
+                        cy - r * 0.8f)
+                    caminhoTemp.lineTo(px + r * 0.38f,
+                        cy - r * 0.8f)
+                    caminhoTemp.lineTo(px, cy - r * 2f)
+                    caminhoTemp.close()
+                    c.drawPath(caminhoTemp, p)
+                }
+                else -> {
+                    retTemp.set(px - r * 0.85f, cy - r * 0.1f,
+                        px + r * 0.85f, cy + r * 1.25f)
+                    c.drawArc(retTemp, 15f, 150f, true, p)
+                }
+            }
+            // Braco de apoio na mesa (lado de fora)
+            p.style = Paint.Style.STROKE
+            p.strokeCap = Paint.Cap.ROUND
+            p.strokeWidth = 7f
+            p.color = corCamisa
+            c.drawLine(px - ladoCentro * 14f, cy + 16f,
+                px - ladoCentro * 20f, baseY + 4f, p)
+            // Gesto animado de cada cliente
+            when (i % 4) {
+                0 -> { // palma: maos se encontram na frente
+                    val abre = 7f + abs(sin(t * 7.5f + fase)) *
+                        (7f + agit * 5f)
+                    val maoY = cy + 18f + bob * 0.3f
+                    p.color = corCamisa
+                    c.drawLine(px - 13f, cy + 15f,
+                        px - abre, maoY, p)
+                    c.drawLine(px + 13f, cy + 15f,
+                        px + abre, maoY, p)
+                    p.style = Paint.Style.FILL
+                    p.color = corPele
+                    c.drawCircle(px - abre, maoY, 4.6f, p)
+                    c.drawCircle(px + abre, maoY, 4.6f, p)
+                }
+                1 -> { // chifrinho pro alto balancando
+                    val maoX = px + ladoCentro * 22f +
+                        sin(t * 6.4f + fase) * 4f
+                    val maoY = cy - r * 2.1f - bob * 0.4f
+                    p.color = corCamisa
+                    c.drawLine(px + ladoCentro * 14f,
+                        cy + 16f, maoX, maoY, p)
+                    desenharChifrinho(c, maoX, maoY - 6f, 0.8f)
+                }
+                2 -> { // copo levantando em brinde
+                    val levanta = sin(t * 1.9f + fase) *
+                        0.5f + 0.5f
+                    val maoX = px + ladoCentro *
+                        (16f + levanta * 7f)
+                    val maoY = baseY - 2f - levanta * 34f
+                    p.color = corCamisa
+                    c.drawLine(px + ladoCentro * 14f,
+                        cy + 16f, maoX, maoY, p)
+                    p.style = Paint.Style.FILL
+                    p.color = Color.argb(238, 245, 180, 60)
+                    c.drawRect(maoX - 4f, maoY - 10f,
+                        maoX + 4f, maoY + 3f, p)
+                    p.color = Color.argb(242, 255, 246, 220)
+                    c.drawRect(maoX - 4f, maoY - 13f,
+                        maoX + 4f, maoY - 9f, p)
+                    p.color = corPele
+                    c.drawCircle(maoX, maoY, 4.4f, p)
+                }
+                else -> { // apontando pra luta, animado
+                    val maoX = px + ladoCentro * 36f
+                    val maoY = cy + 10f + sin(t * 5.2f + fase) *
+                        (3f + agit * 4f)
+                    p.color = corCamisa
+                    c.drawLine(px + ladoCentro * 14f,
+                        cy + 16f, maoX, maoY, p)
+                    p.strokeWidth = 3.4f
+                    p.color = corPele
+                    c.drawLine(maoX, maoY,
+                        maoX + ladoCentro * 10f, maoY - 2f, p)
+                    p.style = Paint.Style.FILL
+                    c.drawCircle(maoX, maoY, 4.6f, p)
+                }
+            }
+            // Tampo da mesa na frente do tronco + brilho
+            p.style = Paint.Style.FILL
+            p.color = Color.argb(246, 52, 30, 20)
+            retTemp.set(px - 26f, baseY + 8f,
+                px + 26f, baseY + 19f)
+            c.drawOval(retTemp, p)
+            p.color = Color.argb(110, 255, 196, 110)
+            c.drawRect(px - 19f, baseY + 9.5f,
+                px + 19f, baseY + 11.5f, p)
+            // Contorno de luz quente no topo da cabeca
+            p.style = Paint.Style.STROKE
+            p.strokeWidth = 2.4f
+            p.color = Color.argb(95, 255, 196, 110)
+            retTemp.set(px - r, cy - r, px + r, cy + r)
+            c.drawArc(retTemp, 195f, 150f, false, p)
+            p.style = Paint.Style.FILL
+        }
     }
 
     /** Trevo de radiacao: disco + 3 setores de 60 graus + centro. */
@@ -71916,7 +72175,11 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             l.def.alturaEscala *
             fatorProporcaoVisual(defSprite.pasta)
         val altura = alturaCanvasReal(alturaBaseSprite, bmp)
-        val sv = s * FATOR_TAMANHO
+        // ESCALA_QUEDA_2026_12_30: fator uniforme da
+        // queda/deitado (1,0 fora dela); offsets em px
+        // (sv) e escala do sprite encolhem juntos
+        val fatorQ = if (idleForcado) 1f else fatorQueda(l)
+        val sv = s * FATOR_TAMANHO * fatorQ
         var bob = dyAnim * sv
         // Transformacao fluida estilo KOF (0.9.24): squash no
         // agachamento do pulo e no pouso, stretch na subida,
@@ -71985,7 +72248,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             }
             if (l.levantarT > 0f) {
                 // Levantando agachado pro comeco do round
-                val forca = (l.levantarT / 0.42f).coerceIn(0f, 1f)
+                val forca = (l.levantarT / (20f / 60f)).coerceIn(0f, 1f)
                 escalaY -= 0.10f * forca * pers.squash
                 escalaX += 0.08f * forca * pers.squash
             }
@@ -72058,8 +72321,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val escUniforme = kotlin.math.sqrt(
             (escalaX * escalaY).coerceIn(0.98f, 1.02f))
             .coerceIn(0.99f, 1.01f)
-        escalaX = escUniforme
-        escalaY = escUniforme
+        escalaX = escUniforme * fatorQ
+        escalaY = escUniforme * fatorQ
         val largura = larguraCanvasReal(alturaBaseSprite, bmp)
         // Flash branco de 1 tick (0.25.0) + piscar de invuln.
         // 0.79.0 flash reduzido/desligado: sprite nao
@@ -72095,13 +72358,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 obterSprite(defEspecial, l.skin, poseEspecial)
                 else null
             if (defEspecial != null && bmpEspecial != null) {
-                val baseEspecial = ALTURA_LUTADOR * s *
+                val alturaBaseEspecial = ALTURA_LUTADOR * s *
                     defEspecial.alturaEscala *
                     fatorProporcaoVisual(defEspecial.pasta)
                 val alturaEspecial =
-                    alturaCanvasReal(baseEspecial, bmpEspecial)
+                    alturaCanvasReal(alturaBaseEspecial, bmpEspecial)
                 val larguraEspecial =
-                    larguraCanvasReal(baseEspecial, bmpEspecial)
+                    larguraCanvasReal(alturaBaseEspecial, bmpEspecial)
                 val centroEspecial = if (
                         l.animEspecialTipo == 1)
                     x + avancoVisual + deslocX
@@ -72172,10 +72435,14 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 (rotacao - rotAnim))
             c.translate(0f, altura / 2f)
         } else if (l.caido && !idleForcado) {
-            // Cair em 11 quadros do clip + quiquezinho ao assentar
-            val quique = if (l.caidoT > 0.38f)
-                sin((l.caidoT - 0.38f) * 18f) * 3f *
-                    max(0f, 1f - (l.caidoT - 0.38f) * 3f) else 0f
+            // SFA2_2026_12_30: quique sincronizado com o
+            // impacto do clip (0,47-0,57s; pico junto do
+            // fundo ticks 28-30 em ~0,52s), assentando
+            // ate ~0,64s
+            val quique = if (l.caidoT > 0.47f)
+                sin((l.caidoT - 0.47f) * 29f) * 3.5f *
+                    max(0f, 1f - (l.caidoT - 0.47f) * 5.9f)
+                else 0f
             c.rotate(rotacao + quique * 0.4f)
         } else {
             c.rotate(rotacao)
@@ -73019,7 +73286,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         val respirar = sin(t * 4.2f + x * 0.01f) * 2f * s
         val pers = movimentoPers(def)
         val agachado = (l.agachado || l.puloPreT > 0f ||
-            l.levantarT > 0.16f || l.pousoT > 0.03f) && !idleForcado
+            l.levantarT > 0.13f || l.pousoT > 0.03f) && !idleForcado
         val alturaQuadril = (if (agachado) 62f else 96f) * s
         val quadrilY = baseY - alturaQuadril + respirar * 0.3f
         val ombroY = quadrilY - (if (agachado) 44f else 62f) * s + respirar
