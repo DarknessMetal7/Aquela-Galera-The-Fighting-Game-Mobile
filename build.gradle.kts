@@ -86,7 +86,7 @@ run {
     decodificar(
         listOf("tools/vozes.adpcm.b64"),
         "app/src/main/assets/narrador/vozes.adpcm",
-        927823L
+        920326L
     )
 
     // Sprites andar/correr sem tremida (504 PNG wc01-24 + cr01-18
