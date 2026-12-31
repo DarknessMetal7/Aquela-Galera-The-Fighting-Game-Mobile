@@ -36,22 +36,10 @@ kotlin {
 // Sem dependencias externas: jogo leve, tudo desenhado por codigo.
 // INTERNET/Wi-Fi Direct/Bluetooth so pro PvP 2 jogadores.
 
-// Intros aprovadas + Piu reais via base64 em tools/: decodifica na configuracao.
-val raizProjeto = rootProject.projectDir
-val pastaApp = projectDir
-val decodificadorBase64 = java.util.Base64.getMimeDecoder()
-fun gravarAssetBase64(origens: List<String>, destino: String) {
-    val texto = StringBuilder()
-    for (origem in origens) {
-        texto.append(java.io.File(raizProjeto, origem).readText())
-    }
-    val alvo = java.io.File(pastaApp, destino)
-    alvo.parentFile.mkdirs()
-    alvo.writeBytes(decodificadorBase64.decode(texto.toString()))
-    println("Asset decodificado: " + alvo.name + " " + alvo.length() + " bytes")
-}
-gravarAssetBase64(listOf("tools/intro_usina.mp4.b64.part00","tools/intro_usina.mp4.b64.part01","tools/intro_usina.mp4.b64.part02","tools/intro_usina.mp4.b64.part03","tools/intro_usina.mp4.b64.part04","tools/intro_usina.mp4.b64.part05"), "src/main/res/raw/intro_usina.mp4")
-gravarAssetBase64(listOf("tools/intro_garage.mp4.b64.part00","tools/intro_garage.mp4.b64.part01","tools/intro_garage.mp4.b64.part02","tools/intro_garage.mp4.b64.part03","tools/intro_garage.mp4.b64.part04","tools/intro_garage.mp4.b64.part05","tools/intro_garage.mp4.b64.part06"), "src/main/res/raw/intro_garage.mp4")
-gravarAssetBase64(listOf("tools/intro_amarelinho.mp4.b64.part00","tools/intro_amarelinho.mp4.b64.part01","tools/intro_amarelinho.mp4.b64.part02","tools/intro_amarelinho.mp4.b64.part03","tools/intro_amarelinho.mp4.b64.part04","tools/intro_amarelinho.mp4.b64.part05"), "src/main/res/raw/intro_amarelinho.mp4")
-gravarAssetBase64(listOf("tools/piu-pato.wav.b64"), "src/main/assets/piu/pato.wav")
-gravarAssetBase64(listOf("tools/vozes.adpcm.b64"), "src/main/assets/narrador/vozes.adpcm")
+// Intros aprovadas + Piu reais + sprites wc/cr via base64 em
+// tools/: quem decodifica e o build.gradle.kts da raiz, na
+// configuracao, antes da avaliacao deste modulo (o workflow novo
+// nao sobe pela integracao, 403).
+// NAO decodificar aqui: as tentativas neste script (tarefa
+// preBuild em #233-#235 e configuracao em #236, run 52954673902)
+// derrubaram o CI em ~13s no passo "APK debug", antes de compilar.
