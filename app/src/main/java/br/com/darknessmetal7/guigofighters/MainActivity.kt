@@ -74696,8 +74696,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                         // do preset (sem o livre aplicado)
                         val livreAntes = layoutLivreAtivo
                         layoutLivreAtivo = false
-                        val base = posicoesBotoesToque()
-                            [editorAlvo - 1]
+                        val base = posicoesBotoesToque()[editorAlvo - 1]
                         layoutLivreAtivo = livreAntes
                         botoesLivres[(editorAlvo - 1) * 2] =
                             (vx - editorPegaDX - base[0])
