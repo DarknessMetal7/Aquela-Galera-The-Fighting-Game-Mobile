@@ -7042,39 +7042,64 @@ val CLIP_IDLE by lazy { ClipAnim("idle", listOf(
     QuadroAnim("gl16_idle_volta", 8, dy = -0.83f, escY = 0.997f, rot = -0.67f, hurt = HURT_PE.copy(h=310f)),
     QuadroAnim("gl28_idle_volta", 19, dy = -2.25f, escY = 1.004f, rot = -0.25f, hurt = HURT_PE.copy(h=313f)),
     QuadroAnim("gl28_idle_prep", 8, dy = -1.17f, escY = 1.001f, rot = 0.29f, hurt = HURT_PE.copy(h=316f)))) }
-// Andar (0.66.0): 30 subquadros = teto dos 30 ticks
-// (era 20; 2 passos x 15, recuar toca ao contrario),
-// smoothstep entre pontas antigas exatas, pose/hurtbox
-// por tick e fase do passo identicas. dx=0 em todos:
-// o pe plantado nao desliza (dash/backdash idem).
+// Andar (2026-12-31): TODOS os 24 quadros reais
+// wc01..wc24 (antes so os impares, 3-5 ticks cada =
+// pose pulando); 2 ticks por quadro somam os MESMOS
+// 48 ticks do ciclo, dy/rot/hurtbox dos pares
+// interpolados entre as chaves impares de sempre --
+// duracao, fase do passo e caixa por fase iguais,
+// passada alternada pe a pe sem tremida nem mudanca
+// de tamanho (canvas/ancora dos wc conferidos iguais
+// nos 12 lutadores). Recuar toca ao contrario.
 val CLIP_ANDAR by lazy { ClipAnim("andar", listOf(
-    QuadroAnim("gl21_andar_tras_volta", 5, dy = 0f, rot = 2f),
-    QuadroAnim("m_andar_andar2", 3, dy = -2.073f, rot = 2.856f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("gl21_andar_tras_prep", 5, dy = -4.5f, rot = 2.779f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("m_andar2_andar3", 3, dy = -5.934f, rot = 1.813f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("j21_andar_tras_prep", 5, dy = -4.5f, rot = 1.221f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("m_andar3_andar4", 3, dy = -0.993f, rot = 1.331f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("j21_andar_tras_volta", 5, dy = 0f, rot = 2f),
-    QuadroAnim("m_andar4_andar5", 3, dy = -2.073f, rot = 2.856f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv21_andar_tras_prep", 5, dy = -4.5f, rot = 2.779f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("m_andar5_andar6", 3, dy = -5.934f, rot = 1.813f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("pv21_andar_tras_volta", 5, dy = -4.5f, rot = 1.221f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("m_andar6_andar", 3, dy = -0.993f, rot = 1.331f, hurt = HURT_PE.copy(h=309f)))) }
-// Correr: 18 quadros (2x9), contato curto e voo com
-// plato de transformacao. dx=0 igual ao andar
+    QuadroAnim("wc01", 2, dy = 0.000f, rot = 0.800f, ghost = 0f, hurt = HURT_PE.copy(h=322.0f)),
+    QuadroAnim("wc02", 2, dy = -0.375f, rot = 0.995f, ghost = 0f, hurt = HURT_PE.copy(h=320.5f)),
+    QuadroAnim("wc03", 2, dy = -0.750f, rot = 1.190f, ghost = 0f, hurt = HURT_PE.copy(h=319.0f)),
+    QuadroAnim("wc04", 2, dy = -1.500f, rot = 1.190f, ghost = 0f, hurt = HURT_PE.copy(h=319.0f)),
+    QuadroAnim("wc05", 2, dy = -2.250f, rot = 1.190f, ghost = 0f, hurt = HURT_PE.copy(h=319.0f)),
+    QuadroAnim("wc06", 2, dy = -2.625f, rot = 0.995f, ghost = 0f, hurt = HURT_PE.copy(h=317.5f)),
+    QuadroAnim("wc07", 2, dy = -3.000f, rot = 0.800f, ghost = 0f, hurt = HURT_PE.copy(h=316.0f)),
+    QuadroAnim("wc08", 2, dy = -2.625f, rot = 0.605f, ghost = 0f, hurt = HURT_PE.copy(h=309.0f)),
+    QuadroAnim("wc09", 2, dy = -2.250f, rot = 0.410f, ghost = 0f, hurt = HURT_PE.copy(h=302.0f)),
+    QuadroAnim("wc10", 2, dy = -1.500f, rot = 0.410f, ghost = 0f, hurt = HURT_PE.copy(h=305.5f)),
+    QuadroAnim("wc11", 2, dy = -0.750f, rot = 0.410f, ghost = 0f, hurt = HURT_PE.copy(h=309.0f)),
+    QuadroAnim("wc12", 2, dy = -0.375f, rot = 0.605f, ghost = 0f, hurt = HURT_PE.copy(h=315.5f)),
+    QuadroAnim("wc13", 2, dy = 0.000f, rot = 0.800f, ghost = 0f, hurt = HURT_PE.copy(h=322.0f)),
+    QuadroAnim("wc14", 2, dy = -0.375f, rot = 0.995f, ghost = 0f, hurt = HURT_PE.copy(h=320.5f)),
+    QuadroAnim("wc15", 2, dy = -0.750f, rot = 1.190f, ghost = 0f, hurt = HURT_PE.copy(h=319.0f)),
+    QuadroAnim("wc16", 2, dy = -1.500f, rot = 1.190f, ghost = 0f, hurt = HURT_PE.copy(h=319.0f)),
+    QuadroAnim("wc17", 2, dy = -2.250f, rot = 1.190f, ghost = 0f, hurt = HURT_PE.copy(h=319.0f)),
+    QuadroAnim("wc18", 2, dy = -2.625f, rot = 0.995f, ghost = 0f, hurt = HURT_PE.copy(h=317.5f)),
+    QuadroAnim("wc19", 2, dy = -3.000f, rot = 0.800f, ghost = 0f, hurt = HURT_PE.copy(h=316.0f)),
+    QuadroAnim("wc20", 2, dy = -2.625f, rot = 0.605f, ghost = 0f, hurt = HURT_PE.copy(h=309.0f)),
+    QuadroAnim("wc21", 2, dy = -2.250f, rot = 0.410f, ghost = 0f, hurt = HURT_PE.copy(h=302.0f)),
+    QuadroAnim("wc22", 2, dy = -1.500f, rot = 0.410f, ghost = 0f, hurt = HURT_PE.copy(h=305.5f)),
+    QuadroAnim("wc23", 2, dy = -0.750f, rot = 0.410f, ghost = 0f, hurt = HURT_PE.copy(h=309.0f)),
+    QuadroAnim("wc24", 2, dy = -0.375f, rot = 0.605f, ghost = 0f, hurt = HURT_PE.copy(h=315.5f)))) }
+// Correr (2026-12-31): TODOS os 18 quadros reais
+// cr01..cr18 (antes 12, faltavam cr02/06/08/12/14/18);
+// ticks somam os MESMOS 32 do ciclo, dy/rot/hurtbox
+// dos novos interpolados entre as chaves de sempre.
+// dx=0 igual ao andar: pe de apoio nao desliza.
 val CLIP_CORRER by lazy { ClipAnim("correr", listOf(
-    QuadroAnim("gl16_dash_frente_volta", 3, dy = 0f, dx = 0f, rot = 4.5f,         hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("gl16_dash_frente_prep", 2, dx = 0f, dy = -3.925f, rot = 5.682f,         smear = 0.13f, ghost = 0.09f,         hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("gl13_dash_frente_prep", 3, dx = 0f, dy = -7.125f, rot = 5.539f,         smear = 0.24f, ghost = 0.16f,         hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("m_correr2_correr3", 2, dx = 0f, dy = -9.214f, rot = 4.09f,         ghost = 0.13f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("gl30_dash_frente_prep", 3, dx = 0f, dy = -7.125f, rot = 3.461f,         ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("gl30_dash_frente_volta", 2, dx = 0f, dy = -1.111f, rot = 3.729f,         smear = 0.2f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("gl25_virar_corrida_meio", 3, dy = 0f, dx = 0f, rot = 4.5f,         hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("j13_dash_frente_prep", 2, dx = 0f, dy = -3.925f, rot = 5.682f,         smear = 0.13f, ghost = 0.09f,         hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("j16_dash_frente_volta", 3, dx = 0f, dy = -7.125f, rot = 5.539f,         smear = 0.24f, ghost = 0.16f,         hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("m_correr5_correr6", 2, dx = 0f, dy = -9.214f, rot = 4.09f,         ghost = 0.13f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("j30_dash_frente_prep", 3, dx = 0f, dy = -7.125f, rot = 3.461f,         ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("j30_dash_frente_volta", 2, dx = 0f, dy = -1.111f, rot = 3.729f,         smear = 0.2f, hurt = HURT_PE.copy(x = -46f, h = 304f)))) }
+    QuadroAnim("cr01", 2, dx = 0f, dy = 0.000f, rot = 2.600f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46.0f, h = 302.0f)),
+    QuadroAnim("cr02", 2, dx = 0f, dy = -1.446f, rot = 2.822f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -43.0f, h = 303.0f)),
+    QuadroAnim("cr03", 1, dx = 0f, dy = -2.892f, rot = 3.043f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40.0f, h = 304.0f)),
+    QuadroAnim("cr04", 2, dx = 0f, dy = -5.250f, rot = 2.990f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32.0f, h = 306.0f)),
+    QuadroAnim("cr05", 2, dx = 0f, dy = -6.789f, rot = 2.754f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45.0f, h = 308.0f)),
+    QuadroAnim("cr06", 2, dx = 0f, dy = -6.019f, rot = 2.482f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45.0f, h = 307.0f)),
+    QuadroAnim("cr07", 1, dx = 0f, dy = -5.250f, rot = 2.210f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45.0f, h = 306.0f)),
+    QuadroAnim("cr08", 2, dx = 0f, dy = -3.034f, rot = 2.260f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45.5f, h = 305.0f)),
+    QuadroAnim("cr09", 2, dx = 0f, dy = -0.819f, rot = 2.311f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46.0f, h = 304.0f)),
+    QuadroAnim("cr10", 2, dx = 0f, dy = 0.000f, rot = 2.600f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46.0f, h = 302.0f)),
+    QuadroAnim("cr11", 2, dx = 0f, dy = -0.819f, rot = 2.889f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40.0f, h = 304.0f)),
+    QuadroAnim("cr12", 1, dx = 0f, dy = -3.034f, rot = 2.939f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -36.0f, h = 305.0f)),
+    QuadroAnim("cr13", 2, dx = 0f, dy = -5.250f, rot = 2.990f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32.0f, h = 306.0f)),
+    QuadroAnim("cr14", 2, dx = 0f, dy = -6.019f, rot = 2.718f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -38.5f, h = 307.0f)),
+    QuadroAnim("cr15", 2, dx = 0f, dy = -6.789f, rot = 2.446f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45.0f, h = 308.0f)),
+    QuadroAnim("cr16", 1, dx = 0f, dy = -5.250f, rot = 2.210f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45.0f, h = 306.0f)),
+    QuadroAnim("cr17", 2, dx = 0f, dy = -2.892f, rot = 2.157f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46.0f, h = 304.0f)),
+    QuadroAnim("cr18", 2, dx = 0f, dy = -1.446f, rot = 2.378f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46.0f, h = 303.0f)))) }
 // Pular: 16 quadros em 16 faixas de velocidade
 // vertical (impulso/subida/apice/queda/mergulho,
 // 0.62.0; ticks somando os mesmos 20)
@@ -8112,23 +8137,23 @@ val CLIP_POUSO_AGACHADO by lazy { ClipAnim("pousoAgachado", listOf(
 // ja viajavam no snapshot: PvP/replay sem campo
 // novo e o convidado arma igual.
 val CLIP_ANDAR_INICIO by lazy { ClipAnim("andarInicio", listOf(
-    QuadroAnim("pv30_andar_volta", 2, hurt = HURT_PE),
-    QuadroAnim("gl30_andar_volta", 2, dy = -0.5f, escY = 0.995f, rot = 1f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("j30_andar_volta", 2, dy = -1f, escY = 0.99f, rot = 1.5f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("rf15_andar_prep", 2, dy = -2f, escY = 0.99f, rot = 2f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("bt30_andar_prep", 2, dy = -3f, escY = 0.99f, rot = 2.5f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("mu17_andar_prep", 2, dy = -4f, escY = 0.99f, rot = 2f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("mu28_andar_prep", 2, dy = -2.5f, escY = 0.99f, rot = 2f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("mu30_andar_prep", 2, dy = -1f, rot = 2f, hurt = HURT_PE)), loop = false) }
+    QuadroAnim("wc19", 2, dy = -3f, rot = 0.8f, hurt = HURT_PE),
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc21", 2, dy = -2.25f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, hurt = HURT_PE)), loop = false) }
 val CLIP_ANDAR_FIM by lazy { ClipAnim("andarFim", listOf(
-    QuadroAnim("pv30_andar_prep", 2, dy = -4f, escY = 0.99f, rot = 1.5f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("gl30_andar_prep", 2, dy = -2.5f, escY = 0.99f, rot = 1f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("j30_andar_prep", 2, dy = -1f, escY = 0.99f, rot = 0.5f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("andar6v15", 2, escX = 1.01f, escY = 0.98f, rot = -1f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("rf15_andar_volta", 2, escY = 0.985f, rot = -1f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("bt30_andar_volta", 2, dy = -0.5f, escY = 0.99f, rot = -0.5f, hurt = HURT_PE),
-    QuadroAnim("mu17_andar_volta", 2, dy = -0.5f, escY = 0.995f, hurt = HURT_PE),
-    QuadroAnim("mu28_andar_volta", 2, hurt = HURT_PE)), loop = false) }
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc16", 2, dy = -1.5f, escX = 1f, escY = 1f, rot = 1.25f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc17", 2, dy = -2.25f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE),
+    QuadroAnim("wc19", 2, dy = -3f, escY = 1f, hurt = HURT_PE),
+    QuadroAnim("wc19", 2, dy = -3f, rot = 0.8f, hurt = HURT_PE)), loop = false) }
 val CLIP_ENTRAR_GUARDA by lazy { ClipAnim("entrarGuarda", listOf(
     QuadroAnim("pv20_bloquear_volta", 1, hurt = HURT_GUARDA),
     QuadroAnim("j20_bloquear_volta", 1, dy = -0.5f, escY = 0.99f, rot = -0.5f, ghost = 0.02f, hurt = HURT_GUARDA),
@@ -9118,54 +9143,54 @@ val CLIP_IDLE_DARKNESS by lazy { ClipAnim("idleDarkness", listOf(
 // Intermediarios t_* derivados (morph), nao
 // desenho a mao. Idle triplo rejeitado: fora.
 val CLIP_ANDAR_DARKNESS by lazy { ClipAnim("andarDarkness", listOf(
-    QuadroAnim("dk20_andar_prep_garras", 2, dy = -2.527f, rot = 5.104f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("dk28_andar_volta_garras", 2, dy = -2.734f, rot = 5.289f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=320.7f)),
-    QuadroAnim("dk20_andar_volta_garras", 2, dy = -3.104f, rot = 5.413f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=307.7f)),
-    QuadroAnim("dk28_andar_prep_garras", 2, dy = -3.558f, rot = 5.449f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("dk30_andar_prep_garras", 2, dy = -4.000f, rot = 5.390f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=307.7f)),
-    QuadroAnim("dk9_andar_passo_garras", 2, dy = -4.335f, rot = 5.247f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=322.7f)),
-    QuadroAnim("r_andar_passo_garras", 3, dy = -4.500f, rot = 5.000f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=320.7f)),
-    QuadroAnim("dk22_andar_volta_garras", 3, dy = -4.266f, rot = 4.711f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("s_andar_inicio_passo_garras", 2, dy = -3.787f, rot = 4.569f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=311.3f)),
-    QuadroAnim("k_andar_contato_frente", 3, dy = -3.213f, rot = 4.569f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("dk17_andar_volta_garras", 2, dy = -2.734f, rot = 4.711f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=322.7f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -2.527f, rot = 4.896f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("dk9_andar_passo_garras", 2, dy = -2.527f, rot = 5.104f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=320.7f)),
-    QuadroAnim("r_andar_passo_garras", 2, dy = -2.734f, rot = 5.289f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=326.3f)),
-    QuadroAnim("dk15_andar_prep_garras", 2, dy = -3.104f, rot = 5.413f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=313.3f)),
-    QuadroAnim("dk15_andar_volta_garras", 3, dy = -3.674f, rot = 5.443f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=322.7f)),
-    QuadroAnim("dk17_andar_prep_garras", 2, dy = -4.186f, rot = 5.327f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=313.3f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -4.440f, rot = 5.154f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("k_idle_garra_baixando", 2, dy = -4.493f, rot = 4.948f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("dk22_andar_prep_garras", 3, dy = -4.266f, rot = 4.711f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("k_andar_contato_frente", 2, dy = -3.787f, rot = 4.569f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=326.3f)),
-    QuadroAnim("k_andar_contato_frente", 2, dy = -3.326f, rot = 4.557f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("s_andar_fim_guarda_garras", 2, dy = -2.903f, rot = 4.639f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=311.3f)),
-    QuadroAnim("q_dash_tras_passo", 3, dy = -2.560f, rot = 4.846f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=307.7f))))}
+    QuadroAnim("wc01", 2, dy = 0f, rot = 0.8f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=320.7f)),
+    QuadroAnim("wc03", 2, dy = -0.75f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=307.7f)),
+    QuadroAnim("wc04", 2, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc05", 2, dy = -2.25f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=307.7f)),
+    QuadroAnim("wc06", 2, dy = -2.799f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=322.7f)),
+    QuadroAnim("wc07", 3, dy = -3f, rot = 0.8f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=320.7f)),
+    QuadroAnim("wc08", 3, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc09", 2, dy = -2.25f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=311.3f)),
+    QuadroAnim("wc10", 3, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc11", 2, dy = -0.75f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=322.7f)),
+    QuadroAnim("wc12", 2, dy = -0.201f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc13", 2, dy = 0f, rot = 0.8f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=320.7f)),
+    QuadroAnim("wc14", 2, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=326.3f)),
+    QuadroAnim("wc15", 2, dy = -0.75f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=313.3f)),
+    QuadroAnim("wc16", 3, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=322.7f)),
+    QuadroAnim("wc17", 2, dy = -2.25f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=313.3f)),
+    QuadroAnim("wc18", 2, dy = -2.799f, rot = 1.025f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc19", 2, dy = -3f, rot = 0.8f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc20", 3, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc21", 2, dy = -2.25f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=326.3f)),
+    QuadroAnim("wc22", 2, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=311.3f)),
+    QuadroAnim("wc24", 3, dy = -0.201f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=307.7f))))}
 // Correr dele: disparo inclinado de garra,
 // fantasma mais forte -- cacada, nao corrida comum.
 // 0.171.0 triplo: 18 slots/18 ticks (1 tick por
 // slot), hurt/dy/rot/ghost/smear interpolados
 // entre as chaves; t_* derivados (morph).
 val CLIP_CORRER_DARKNESS by lazy { ClipAnim("correrDarkness", listOf(
-    QuadroAnim("dk16_dash_frente_prep_garras", 2, dx = 0f, dy = -3.590f, rot = 9.654f, escY = 0.994f, ghost = 0.08f, smear = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("y_correr_contato", 2, dx = 0f, dy = -4.250f, rot = 9.890f, escY = 0.994f, ghost = 0.187f, smear = 0.21f, hurt = HURT_PE.copy(x = -36.7f, h = 304.7f)),
-    QuadroAnim("dk13_dash_frente_prep_garras", 2, dx = 0f, dy = -5.260f, rot = 9.943f, escY = 0.994f, ghost = 0.147f, smear = 0.05f, hurt = HURT_PE.copy(x = -45.3f, h = 304.7f)),
-    QuadroAnim("dk30_dash_frente_volta_garras", 2, dx = 0f, dy = -6.149f, rot = 9.789f, escY = 0.994f, ghost = 0.187f, smear = 0.21f, hurt = HURT_PE.copy(x = -36.7f, h = 304.7f)),
-    QuadroAnim("dk16_dash_frente_volta_garras", 2, dx = 0f, dy = -6.500f, rot = 9.500f, escY = 0.994f, ghost = 0.2f, smear = 0.13f, hurt = HURT_PE.copy(x = -40.7f, h = 306f)),
-    QuadroAnim("r_correr_passada_garras", 2, dx = 0f, dy = -6.149f, rot = 9.211f, escY = 0.994f, ghost = 0.147f, smear = 0.05f, hurt = HURT_PE.copy(x = -45.3f, h = 304.7f)),
-    QuadroAnim("dk16_correr_volta_garras", 2, dx = 0f, dy = -5.260f, rot = 9.057f, escY = 0.994f, ghost = 0.24f, smear = 0.29f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("dk16_correr_prep_garras", 2, dx = 0f, dy = -4.250f, rot = 9.110f, escY = 0.994f, ghost = 0.113f, smear = 0.05f, hurt = HURT_PE.copy(x = -45.7f, h = 303.3f)),
-    QuadroAnim("dk30_dash_frente_prep_garras", 2, dx = 0f, dy = -3.590f, rot = 9.346f, escY = 0.994f, ghost = 0.2f, smear = 0.13f, hurt = HURT_PE.copy(x = -40.7f, h = 306f)),
-    QuadroAnim("y_correr_passagem", 2, dx = 0f, dy = -3.590f, rot = 9.654f, escY = 0.994f, ghost = 0.133f, smear = 0.13f, hurt = HURT_PE.copy(x = -41.3f, h = 303.3f)),
-    QuadroAnim("dk28_correr_volta_garras", 2, dx = 0f, dy = -4.250f, rot = 9.890f, escY = 0.994f, ghost = 0.24f, smear = 0.29f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("dk9_correr_passada_garras", 2, dx = 0f, dy = -5.260f, rot = 9.943f, escY = 0.994f, ghost = 0.18f, smear = 0.05f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("dk28_correr_prep_garras", 2, dx = 0f, dy = -6.149f, rot = 9.789f, escY = 0.994f, ghost = 0.133f, smear = 0.13f, hurt = HURT_PE.copy(x = -41.3f, h = 303.3f)),
-    QuadroAnim("k_correr_suspensao", 2, dx = 0f, dy = -6.500f, rot = 9.500f, escY = 0.994f, ghost = 0.18f, smear = 0.05f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("t_correr_impulso", 2, dx = 0f, dy = -6.149f, rot = 9.211f, escY = 0.994f, ghost = 0.113f, smear = 0.05f, hurt = HURT_PE.copy(x = -45.7f, h = 303.3f)),
-    QuadroAnim("w_correr", 2, dx = 0f, dy = -5.260f, rot = 9.057f, escY = 0.994f, ghost = 0.22f, smear = 0.21f, hurt = HURT_PE.copy(x = -36.3f, h = 306f)),
-    QuadroAnim("w_correr", 2, dx = 0f, dy = -4.250f, rot = 9.110f, escY = 0.994f, ghost = 0.08f, smear = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("w_correr", 2, dx = 0f, dy = -3.590f, rot = 9.346f, escY = 0.994f, ghost = 0.22f, smear = 0.21f, hurt = HURT_PE.copy(x = -36.3f, h = 306f))))}
+    QuadroAnim("cr01", 2, dx = 0f, dy = 0f, rot = 2.6f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr02", 2, dx = 0f, dy = -0.819f, rot = 2.889f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -36.7f, h = 304.7f)),
+    QuadroAnim("cr03", 2, dx = 0f, dy = -2.892f, rot = 3.043f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -45.3f, h = 304.7f)),
+    QuadroAnim("cr04", 2, dx = 0f, dy = -5.25f, rot = 2.99f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -36.7f, h = 304.7f)),
+    QuadroAnim("cr05", 2, dx = 0f, dy = -6.789f, rot = 2.754f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -40.7f, h = 306f)),
+    QuadroAnim("cr06", 2, dx = 0f, dy = -6.789f, rot = 2.446f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -45.3f, h = 304.7f)),
+    QuadroAnim("cr07", 2, dx = 0f, dy = -5.25f, rot = 2.21f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr08", 2, dx = 0f, dy = -2.892f, rot = 2.157f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -45.7f, h = 303.3f)),
+    QuadroAnim("cr09", 2, dx = 0f, dy = -0.819f, rot = 2.311f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -40.7f, h = 306f)),
+    QuadroAnim("cr10", 2, dx = 0f, dy = 0f, rot = 2.6f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -41.3f, h = 303.3f)),
+    QuadroAnim("cr11", 2, dx = 0f, dy = -0.819f, rot = 2.889f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr12", 2, dx = 0f, dy = -2.892f, rot = 3.043f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr13", 2, dx = 0f, dy = -5.25f, rot = 2.99f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -41.3f, h = 303.3f)),
+    QuadroAnim("cr14", 2, dx = 0f, dy = -6.789f, rot = 2.754f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr15", 2, dx = 0f, dy = -6.789f, rot = 2.446f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -45.7f, h = 303.3f)),
+    QuadroAnim("cr16", 2, dx = 0f, dy = -5.25f, rot = 2.21f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -36.3f, h = 306f)),
+    QuadroAnim("cr17", 2, dx = 0f, dy = -2.892f, rot = 2.157f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr18", 2, dx = 0f, dy = -0.819f, rot = 2.311f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -36.3f, h = 306f))))}
 // Pular dele: sobe fechado pra tras, abre no
 // apice e mergulha inclinado com a garra pronta.
 val CLIP_PULAR_DARKNESS by lazy { ClipAnim("pularDarkness", listOf(
@@ -9743,21 +9768,21 @@ val CLIP_POUSO_AGACHADO_DARKNESS by lazy { ClipAnim("pousoAgachadoDarkness", lis
     QuadroAnim("dk25_pouso_agachado_prep_garras", 1, escY = 0.945f, escX = 1.025f, dy = 1.8f, rot = 0f, hurt = HURT_PE)), loop = false) }
 val CLIP_ANDAR_INICIO_DARKNESS by lazy { ClipAnim("andarInicioDarkness", listOf(
     QuadroAnim("w_idle", 2, hurt = HURT_PE),
-    QuadroAnim("dk13_andar_prep_garras", 2, dy = -0.717f, escY = 0.995f, rot = 1.521f, ghost = 0.029f, hurt = HURT_PE),
-    QuadroAnim("s_andar_inicio_passo_garras", 2, dy = -1.391f, escY = 0.99f, rot = 2.438f, ghost = 0.046f, hurt = HURT_PE),
-    QuadroAnim("dk27_baixa_volta_garras", 2, dy = -2.487f, escY = 0.99f, rot = 3.17f, ghost = 0.059f, hurt = HURT_PE),
-    QuadroAnim("k_cair_girando_lado", 2, dy = -3.487f, escY = 0.99f, rot = 3.67f, ghost = 0.059f, hurt = HURT_PE),
-    QuadroAnim("w_andar", 2, dy = -4.391f, escY = 0.99f, rot = 2.938f, ghost = 0.046f, hurt = HURT_PE),
-    QuadroAnim("dk27_rasteira_prep_garras", 2, dy = -2.717f, escY = 0.99f, rot = 2.521f, ghost = 0.029f, hurt = HURT_PE),
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc21", 2, dy = -2.25f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
     QuadroAnim("x_idle_peso", 2, dy = -1.0f, rot = 2.0f, hurt = HURT_PE)), loop = false) }
 val CLIP_ANDAR_FIM_DARKNESS by lazy { ClipAnim("andarFimDarkness", listOf(
-    QuadroAnim("x_esquiva_rolamento", 2, dy = -4.0f, escY = 0.99f, rot = 1.5f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("w_andar", 2, dy = -2.63f, escY = 0.99f, rot = 1.347f, ghost = 0.037f, hurt = HURT_PE),
-    QuadroAnim("dk9_esquiva_recuo_garras", 2, dy = -1.235f, escY = 0.99f, rot = 1.125f, ghost = 0.032f, hurt = HURT_PE),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE),
     QuadroAnim("w_b_idle_idle267", 2, dy = -0.292f, escX = 1.01f, escY = 0.98f, rot = -0.22f, ghost = 0.035f, hurt = HURT_PE),
-    QuadroAnim("dk30_andar_volta_garras", 2, dy = -0.292f, escY = 0.985f, rot = -0.22f, ghost = 0.035f, hurt = HURT_PE),
-    QuadroAnim("s_andar_fim_guarda_garras", 2, dy = -0.735f, escY = 0.99f, rot = 0.125f, ghost = 0.012f, hurt = HURT_PE),
-    QuadroAnim("dk13_andar_volta_garras", 2, dy = -0.63f, escY = 0.995f, rot = 0.347f, ghost = 0.007f, hurt = HURT_PE),
+    QuadroAnim("wc17", 2, dy = -2.25f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc19", 2, dy = -3f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
     QuadroAnim("w_b_idle_idle233", 2, hurt = HURT_PE)), loop = false) }
 val CLIP_ENTRAR_GUARDA_DARKNESS by lazy { ClipAnim("entrarGuardaDarkness", listOf(
     QuadroAnim("w_idle", 1, hurt = HURT_GUARDA),
@@ -9834,29 +9859,29 @@ val CLIP_CORRIDA_INICIO_PARADO_DARKNESS by lazy { ClipAnim("corridaInicioParadoD
 // andar; caixa le o bloquear antigo
 // (caixaHurtMundo), fase do passo decrescente.
 val CLIP_ANDAR_TRAS_DARKNESS by lazy { ClipAnim("andarTrasDarkness", listOf(
-    QuadroAnim("dk19_andar_tras_volta_garras", 3, dy = -1.948f, rot = 3.843f, escY = 0.996f, ghost = 0.035f, escX = 1f),
-    QuadroAnim("dk19_andar_tras_prep_garras", 3, dy = -2.403f, rot = 4.081f, escY = 0.978f, ghost = 0.053f, escX = 1.014f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("y_andartras_passagem", 2, dy = -2.975f, rot = 4.135f, escY = 0.978f, ghost = 0.053f, escX = 1.014f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("z_andar_tras_cruzado", 2, dy = -3.420f, rot = 4.067f, escY = 0.996f, ghost = 0.035f, escX = 1f),
-    QuadroAnim("dk21_andar_tras_prep_garras", 2, dy = -3.747f, rot = 3.916f, escY = 0.986f, ghost = 0.045f, escX = 1.007f, hurt = HURT_PE.copy(h=322.7f)),
-    QuadroAnim("z_andar_tras_passo_longo", 3, dy = -3.884f, rot = 3.660f, escY = 0.973f, ghost = 0.058f, escX = 1.017f, hurt = HURT_PE.copy(h=307.7f)),
-    QuadroAnim("dk18_andar_tras_prep_garras", 2, dy = -3.681f, rot = 3.414f, escY = 0.986f, ghost = 0.045f, escX = 1.007f, hurt = HURT_PE.copy(h=311.3f)),
-    QuadroAnim("dk9_andar_tras_guarda_garras", 2, dy = -3.316f, rot = 3.281f, escY = 0.973f, ghost = 0.058f, escX = 1.017f, hurt = HURT_PE.copy(h=313.3f)),
-    QuadroAnim("r_andar_tras_passo_garras", 2, dy = -2.856f, rot = 3.237f, escY = 0.993f, ghost = 0.038f, escX = 1.002f, hurt = HURT_PE.copy(h=326.3f)),
-    QuadroAnim("dk9_andar_tras_guarda_garras", 2, dy = -2.403f, rot = 3.293f, escY = 0.993f, ghost = 0.038f, escX = 1.002f, hurt = HURT_PE.copy(h=320.7f)),
-    QuadroAnim("dk21_andar_tras_volta_garras", 2, dy = -2.056f, rot = 3.435f, escY = 0.973f, ghost = 0.058f, escX = 1.017f, hurt = HURT_PE.copy(h=307.7f)),
-    QuadroAnim("z_andar_tras_passo_longo", 3, dy = -1.886f, rot = 3.687f, escY = 0.986f, ghost = 0.045f, escX = 1.007f, hurt = HURT_PE.copy(h=322.7f)),
-    QuadroAnim("z_andar_tras_cruzado", 2, dy = -2.056f, rot = 3.938f, escY = 0.993f, ghost = 0.038f, escX = 1.002f, hurt = HURT_PE.copy(h=326.3f)),
-    QuadroAnim("w_andar", 2, dy = -2.403f, rot = 4.081f, escY = 0.973f, ghost = 0.058f, escX = 1.017f, hurt = HURT_PE.copy(h=307.7f)),
-    QuadroAnim("w_andar", 2, dy = -2.856f, rot = 4.137f, escY = 0.986f, ghost = 0.045f, escX = 1.007f, hurt = HURT_PE.copy(h=311.3f)),
-    QuadroAnim("w_andar", 2, dy = -3.316f, rot = 4.093f, escY = 0.996f, ghost = 0.035f, escX = 1f),
-    QuadroAnim("dk10_andar_tras_passo_garras", 3, dy = -3.747f, rot = 3.916f, escY = 0.978f, ghost = 0.053f, escX = 1.014f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("dk10_andar_tras_passo_garras", 3, dy = -3.870f, rot = 3.607f, escY = 0.993f, ghost = 0.038f, escX = 1.002f, hurt = HURT_PE.copy(h=320.7f)),
-    QuadroAnim("y_andartras_calcanhar", 3, dy = -3.516f, rot = 3.337f, escY = 0.978f, ghost = 0.053f, escX = 1.014f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("r_andar_tras_passo_garras", 2, dy = -2.975f, rot = 3.239f, escY = 0.986f, ghost = 0.045f, escX = 1.007f, hurt = HURT_PE.copy(h=322.7f)),
-    QuadroAnim("dk25_andar_tras_prep_garras", 2, dy = -2.510f, rot = 3.270f, escY = 0.993f, ghost = 0.038f, escX = 1.002f, hurt = HURT_PE.copy(h=320.7f)),
-    QuadroAnim("dk18_andar_tras_volta_garras", 2, dy = -2.128f, rot = 3.393f, escY = 0.978f, ghost = 0.053f, escX = 1.014f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("dk25_andar_tras_volta_garras", 2, dy = -1.914f, rot = 3.581f, escY = 0.973f, ghost = 0.058f, escX = 1.017f, hurt = HURT_PE.copy(h=313.3f))))}
+    QuadroAnim("wc01", 3, dy = 0f, rot = 0.8f, escY = 1f, ghost = 0f, escX = 1f),
+    QuadroAnim("wc24", 3, dy = -0.201f, rot = 0.575f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, rot = 0.41f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc22", 2, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f, escX = 1f),
+    QuadroAnim("wc21", 2, dy = -2.25f, rot = 0.41f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=322.7f)),
+    QuadroAnim("wc20", 3, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=307.7f)),
+    QuadroAnim("wc19", 2, dy = -3f, rot = 0.8f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=311.3f)),
+    QuadroAnim("wc18", 2, dy = -2.799f, rot = 1.025f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=313.3f)),
+    QuadroAnim("wc17", 2, dy = -2.25f, rot = 1.19f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=326.3f)),
+    QuadroAnim("wc16", 2, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=320.7f)),
+    QuadroAnim("wc15", 2, dy = -0.75f, rot = 1.19f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=307.7f)),
+    QuadroAnim("wc14", 3, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=322.7f)),
+    QuadroAnim("wc12", 2, dy = -0.201f, rot = 0.575f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=326.3f)),
+    QuadroAnim("wc11", 2, dy = -0.75f, rot = 0.41f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=307.7f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=311.3f)),
+    QuadroAnim("wc09", 2, dy = -2.25f, rot = 0.41f, escY = 1f, ghost = 0f, escX = 1f),
+    QuadroAnim("wc08", 3, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc07", 3, dy = -3f, rot = 0.8f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=320.7f)),
+    QuadroAnim("wc06", 3, dy = -2.799f, rot = 1.025f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc05", 2, dy = -2.25f, rot = 1.19f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=322.7f)),
+    QuadroAnim("wc04", 2, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=320.7f)),
+    QuadroAnim("wc03", 2, dy = -0.75f, rot = 1.19f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=313.3f))))}
 
 // 0.172.0 IMPACTO NA GUARDA dele: recoil do
 // bloqueioT com sequencia propria (cabeca
@@ -10122,53 +10147,53 @@ val CLIP_IDLE_SOMBRA by lazy { ClipAnim("idleSombra", listOf(
     QuadroAnim("so16_idle_volta", 19, dy = -3.250f, escY = 1.008f, rot = 1.350f, hurt = HURT_PE.copy(h=313f)),
     QuadroAnim("so28_idle_volta", 8, dy = -2.170f, escY = 1.005f, rot = 1.890f, hurt = HURT_PE.copy(h=316f)))) }
 val CLIP_ANDAR_SOMBRA by lazy { ClipAnim("andarSombra", listOf(
-    QuadroAnim("so3_andar_passo_cruzado", 2, dy = -2.184f, rot = 5.107f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("so3_andar_passo_cruzado", 2, dy = -2.365f, rot = 5.283f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("so20_andar_prep", 2, dy = -2.692f, rot = 5.408f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("so5_andar_passo_manto", 2, dy = -3.107f, rot = 5.460f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("so5_andar_passo_manto", 2, rot = 5.428f, dy = -3.531f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("so8_andar_manto_arrastando", 2, rot = 5.320f, dy = -3.887f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("so8_andar_manto_arrastando", 2, dy = -4.108f, rot = 5.154f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -4.155f, rot = 4.962f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("so12_andar_prep", 2, dy = -4.018f, rot = 4.778f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("so12_andar_volta", 2, dy = -3.722f, rot = 4.638f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("so19_andar_tras_volta", 3, rot = 4.561f, dy = -3.215f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("so13_andar_prep", 2, dy = -2.692f, rot = 4.613f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("so6_andar_inicio_passo", 2, rot = 4.738f, dy = -2.365f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("so28_andar_prep", 2, rot = 4.914f, dy = -2.184f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("so19_andar_tras_prep", 2, dy = -2.184f, rot = 5.107f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("so2_andar_passada", 2, dy = -2.365f, rot = 5.283f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("so2_andar_passada", 2, rot = 5.408f, dy = -2.692f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("so25_pouso_andar_meio", 3, dy = -3.215f, rot = 5.460f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("t_andar_calcanhar", 2, rot = 5.383f, dy = -3.722f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("t_andar_calcanhar", 2, rot = 5.242f, dy = -4.018f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("so13_andar_volta", 2, rot = 5.059f, dy = -4.155f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("so24_andar_prep", 2, rot = 4.867f, dy = -4.108f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("so6_andar_fim_passo", 2, dy = -3.887f, rot = 4.701f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("so7_andar_passo_manto", 2, dy = -3.531f, rot = 4.592f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("so30_andar_volta", 2, dy = -3.107f, rot = 4.561f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("so20_andar_volta", 2, rot = 4.613f, dy = -2.692f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("t_andar_agachado", 2, dy = -2.365f, rot = 4.738f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("so3_apanhar_costas_curvado", 2, dy = -2.184f, rot = 4.914f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f))))}
+    QuadroAnim("wc01", 2, dy = 0f, rot = 0.8f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc03", 2, dy = -0.75f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc04", 2, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc04", 2, rot = 1.25f, dy = -1.5f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc05", 2, rot = 1.19f, dy = -2.25f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc06", 2, dy = -2.799f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc07", 2, dy = -3f, rot = 0.8f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc08", 2, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc09", 2, dy = -2.25f, rot = 0.41f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc10", 3, rot = 0.35f, dy = -1.5f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc10", 2, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc11", 2, rot = 0.41f, dy = -0.75f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc12", 2, rot = 0.575f, dy = -0.201f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc13", 2, dy = 0f, rot = 0.8f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc14", 2, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc15", 2, rot = 1.19f, dy = -0.75f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc16", 3, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc16", 2, rot = 1.25f, dy = -1.5f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc17", 2, rot = 1.19f, dy = -2.25f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc18", 2, rot = 1.025f, dy = -2.799f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc19", 2, rot = 0.8f, dy = -3f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc20", 2, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc21", 2, dy = -2.25f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc22", 2, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc22", 2, rot = 0.35f, dy = -1.5f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc23", 2, dy = -0.75f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc24", 2, dy = -0.201f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f))))}
 val CLIP_CORRER_SOMBRA by lazy { ClipAnim("correrSombra", listOf(
-    QuadroAnim("so28_dash_frente_prep", 2, dx = 0f, rot = 9.654f, hurt = HURT_PE.copy(x = -46f, h = 302f), dy = 0f, escY = 0.994f, ghost = 0.08f, smear = 0.05f),
-    QuadroAnim("so13_correr_volta", 2, dx = 0f, dy = -4.250f, rot = 9.890f, ghost = 0.187f, escY = 0.994f, smear = 0.21f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("so22_pouso_corrida_volta", 2, dx = 0f, dy = -5.260f, rot = 9.943f, smear = 0.05f, ghost = 0.147f, hurt = HURT_PE.copy(x = -45f, h = 306f), escY = 0.994f),
-    QuadroAnim("so28_dash_frente_volta", 2, dx = 0f, dy = -6.149f, rot = 9.789f, ghost = 0.187f, escY = 0.994f, smear = 0.21f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("so20_virar_corrida_prep", 2, dx = 0f, dy = -6.500f, rot = 9.500f, ghost = 0.2f, escY = 0.994f, smear = 0.13f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("so23_dash_frente_volta", 2, dx = 0f, dy = -6.149f, rot = 9.211f, smear = 0.05f, ghost = 0.147f, hurt = HURT_PE.copy(x = -45f, h = 306f), escY = 0.994f),
-    QuadroAnim("so12_correr_prep", 2, dx = 0f, rot = 9.057f, hurt = HURT_PE.copy(x = -32f, h = 306f), dy = -7.5f, escY = 0.994f, ghost = 0.24f, smear = 0.29f),
-    QuadroAnim("so13_dash_frente_prep", 2, dx = 0f, dy = -4.250f, rot = 9.110f, ghost = 0.113f, escY = 0.994f, smear = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("so30_dash_frente_volta", 2, dx = 0f, dy = -3.590f, rot = 9.346f, ghost = 0.2f, escY = 0.994f, smear = 0.13f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("so12_correr_volta", 2, dx = 0f, dy = -3.590f, rot = 9.654f, smear = 0.13f, ghost = 0.133f, hurt = HURT_PE.copy(x = -46f, h = 302f), escY = 0.994f),
-    QuadroAnim("so20_virar_corrida_volta", 2, dx = 0f, rot = 9.890f, hurt = HURT_PE.copy(x = -32f, h = 306f), dy = -7.5f, escY = 0.994f, ghost = 0.24f, smear = 0.29f),
-    QuadroAnim("so30_dash_frente_prep", 2, dx = 0f, rot = 9.943f, hurt = HURT_PE.copy(x = -45f, h = 306f), dy = -7.5f, escY = 0.994f, ghost = 0.18f, smear = 0.05f),
-    QuadroAnim("so23_dash_frente_prep", 2, dx = 0f, dy = -6.149f, rot = 9.789f, smear = 0.13f, ghost = 0.133f, hurt = HURT_PE.copy(x = -46f, h = 302f), escY = 0.994f),
-    QuadroAnim("so13_correr_prep", 2, dx = 0f, rot = 9.500f, hurt = HURT_PE.copy(x = -45f, h = 306f), dy = -7.5f, escY = 0.994f, ghost = 0.18f, smear = 0.05f),
-    QuadroAnim("so5_correr_inclinado_manto", 2, dx = 0f, dy = -6.149f, rot = 9.211f, ghost = 0.113f, escY = 0.994f, smear = 0.05f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("so16_correr_prep", 2, dx = 0f, dy = -5.260f, rot = 9.057f, smear = 0.21f, ghost = 0.22f, hurt = HURT_PE.copy(x = -32f, h = 306f), escY = 0.994f),
-    QuadroAnim("so16_correr_volta", 2, dx = 0f, rot = 9.110f, hurt = HURT_PE.copy(x = -46f, h = 302f), dy = 0f, escY = 0.994f, ghost = 0.08f, smear = 0.05f),
-    QuadroAnim("so22_pouso_corrida_prep", 2, dx = 0f, dy = -3.590f, rot = 9.346f, smear = 0.21f, ghost = 0.22f, hurt = HURT_PE.copy(x = -32f, h = 306f), escY = 0.994f)))}
+    QuadroAnim("cr01", 2, dx = 0f, rot = 2.6f, hurt = HURT_PE.copy(x = -46f, h = 302f), dy = 0f, escY = 1f, ghost = 0f, smear = 0f),
+    QuadroAnim("cr02", 2, dx = 0f, dy = -0.819f, rot = 2.889f, ghost = 0f, escY = 1f, smear = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr03", 2, dx = 0f, dy = -2.892f, rot = 3.043f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f), escY = 1f),
+    QuadroAnim("cr04", 2, dx = 0f, dy = -5.25f, rot = 2.99f, ghost = 0f, escY = 1f, smear = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr05", 2, dx = 0f, dy = -6.789f, rot = 2.754f, ghost = 0f, escY = 1f, smear = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr06", 2, dx = 0f, dy = -6.789f, rot = 2.446f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f), escY = 1f),
+    QuadroAnim("cr07", 2, dx = 0f, rot = 2.21f, hurt = HURT_PE.copy(x = -32f, h = 306f), dy = -5.25f, escY = 1f, ghost = 0f, smear = 0f),
+    QuadroAnim("cr08", 2, dx = 0f, dy = -2.892f, rot = 2.157f, ghost = 0f, escY = 1f, smear = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr09", 2, dx = 0f, dy = -0.819f, rot = 2.311f, ghost = 0f, escY = 1f, smear = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr10", 2, dx = 0f, dy = 0f, rot = 2.6f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f), escY = 1f),
+    QuadroAnim("cr11", 2, dx = 0f, rot = 2.889f, hurt = HURT_PE.copy(x = -32f, h = 306f), dy = -0.819f, escY = 1f, ghost = 0f, smear = 0f),
+    QuadroAnim("cr12", 2, dx = 0f, rot = 3.043f, hurt = HURT_PE.copy(x = -45f, h = 306f), dy = -2.892f, escY = 1f, ghost = 0f, smear = 0f),
+    QuadroAnim("cr13", 2, dx = 0f, dy = -5.25f, rot = 2.99f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f), escY = 1f),
+    QuadroAnim("cr14", 2, dx = 0f, rot = 2.754f, hurt = HURT_PE.copy(x = -45f, h = 306f), dy = -6.789f, escY = 1f, ghost = 0f, smear = 0f),
+    QuadroAnim("cr15", 2, dx = 0f, dy = -6.789f, rot = 2.446f, ghost = 0f, escY = 1f, smear = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr16", 2, dx = 0f, dy = -5.25f, rot = 2.21f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f), escY = 1f),
+    QuadroAnim("cr17", 2, dx = 0f, rot = 2.157f, hurt = HURT_PE.copy(x = -46f, h = 302f), dy = -2.892f, escY = 1f, ghost = 0f, smear = 0f),
+    QuadroAnim("cr18", 2, dx = 0f, dy = -0.819f, rot = 2.311f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f), escY = 1f)))}
 val CLIP_PULAR_SOMBRA by lazy { ClipAnim("pularSombra", listOf(
     QuadroAnim("so18_pular_prep", 1, escX = 0.95f, escY = 1.056f, rot = -7.000f,
         hurt = HURT_AR.copy(y = 30f, h = 282f), dy = -2.000f),
@@ -10696,23 +10721,23 @@ val CLIP_POUSO_AGACHADO_SOMBRA by lazy { ClipAnim("pousoAgachadoSombra", listOf(
     QuadroAnim("so16_pouso_prep", 1, dy = 0.603f, escY = 0.934f, rot = -0.124f, ghost = 0.006f, escX = 1.023f, hurt = HURT_PE),
     QuadroAnim("so16_pouso_volta", 1, escY = 0.94f, escX = 1.025f, dy = 1.9f, rot = 0f, hurt = HURT_PE)), loop = false) }
 val CLIP_ANDAR_INICIO_SOMBRA by lazy { ClipAnim("andarInicioSombra", listOf(
-    QuadroAnim("so30_andar_prep", 2, hurt = HURT_PE),
-    QuadroAnim("so15_andar_volta", 2, dy = -0.717f, escY = 0.995f, rot = 1.521f, ghost = 0.029f, hurt = HURT_PE),
-    QuadroAnim("so17_andar_prep", 2, dy = -1.391f, escY = 0.99f, rot = 2.438f, ghost = 0.046f, hurt = HURT_PE),
-    QuadroAnim("so2_bloquear_cruzado", 2, dy = -2.487f, escY = 0.99f, rot = 3.17f, ghost = 0.059f, hurt = HURT_PE),
-    QuadroAnim("so14_teleporte_volta", 2, dy = -3.487f, escY = 0.99f, rot = 3.67f, ghost = 0.059f, hurt = HURT_PE),
-    QuadroAnim("so4_apanhar_giro_costas", 2, dy = -4.391f, escY = 0.99f, rot = 2.938f, ghost = 0.046f, hurt = HURT_PE),
-    QuadroAnim("s2_andar2", 2, dy = -2.717f, escY = 0.99f, rot = 2.521f, ghost = 0.029f, hurt = HURT_PE),
-    QuadroAnim("s2_andar", 2, dy = -1.0f, rot = 2.0f, hurt = HURT_PE)), loop = false) }
+    QuadroAnim("wc19", 2, dy = -3f, rot = 0.8f, hurt = HURT_PE),
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc21", 2, dy = -2.25f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, hurt = HURT_PE)), loop = false) }
 val CLIP_ANDAR_FIM_SOMBRA by lazy { ClipAnim("andarFimSombra", listOf(
-    QuadroAnim("so28_andar_volta", 2, dy = -4.0f, escY = 0.99f, rot = 1.5f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("so15_andar_prep", 2, dy = -2.63f, escY = 0.99f, rot = 1.347f, ghost = 0.037f, hurt = HURT_PE),
-    QuadroAnim("so24_andar_volta", 2, dy = -1.235f, escY = 0.99f, rot = 1.125f, ghost = 0.032f, hurt = HURT_PE),
-    QuadroAnim("so2_agachar_manto", 2, dy = -0.292f, escX = 1.01f, escY = 0.98f, rot = -0.22f, ghost = 0.035f, hurt = HURT_PE),
-    QuadroAnim("so17_andar_volta", 2, dy = -0.292f, escY = 0.985f, rot = -0.22f, ghost = 0.035f, hurt = HURT_PE),
-    QuadroAnim("so6_andar_fim_passo", 2, dy = -0.735f, escY = 0.99f, rot = 0.125f, ghost = 0.012f, hurt = HURT_PE),
-    QuadroAnim("so12_parar_prep", 2, dy = -0.63f, escY = 0.995f, rot = 0.347f, ghost = 0.007f, hurt = HURT_PE),
-    QuadroAnim("so12_parar_volta", 2, hurt = HURT_PE)), loop = false) }
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc16", 2, dy = -1.5f, escX = 1f, escY = 1f, rot = 1.25f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc17", 2, dy = -2.25f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc19", 2, dy = -3f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc19", 2, dy = -3f, rot = 0.8f, hurt = HURT_PE)), loop = false) }
 val CLIP_ENTRAR_GUARDA_SOMBRA by lazy { ClipAnim("entrarGuardaSombra", listOf(
     QuadroAnim("so27_bloquear_prep", 1, hurt = HURT_GUARDA),
     QuadroAnim("so12_entrar_guarda_prep", 1, dy = -0.63f, escY = 0.99f, rot = -0.804f, ghost = 0.029f, hurt = HURT_GUARDA),
@@ -10786,25 +10811,25 @@ val CLIP_CORRIDA_INICIO_PARADO_SOMBRA by lazy { ClipAnim("corridaInicioParadoSom
 // slots/30 ticks do andar; caixa le o bloquear
 // antigo (caixaHurtMundo), fase decrescente.
 val CLIP_ANDAR_TRAS_SOMBRA by lazy { ClipAnim("andarTrasSombra", listOf(
-    QuadroAnim("so6_subir_manto_levantando", 3, rot = 3.820f, dy = -1.440f, escY = 0.996f, ghost = 0.035f, escX = 1f),
-    QuadroAnim("so8_cair_rolando_manto", 3, rot = 4.062f, dy = -1.962f, escY = 0.978f, ghost = 0.053f, escX = 1.014f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("so23_andar_tras_volta", 3, rot = 4.073f, dy = -2.712f, escY = 0.978f, ghost = 0.053f, escX = 1.014f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("so3_andar_passo_cruzado", 2, dy = -3.205f, rot = 3.896f, escY = 0.993f, ghost = 0.038f, escX = 1.002f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -3.364f, rot = 3.680f, escY = 0.973f, ghost = 0.058f, escX = 1.017f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("so3_dash_tras_manto", 2, dy = -3.267f, rot = 3.456f, escY = 0.986f, ghost = 0.045f, escX = 1.007f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("so2_andar_passada", 2, dy = -2.939f, rot = 3.282f, escY = 0.993f, ghost = 0.038f, escX = 1.002f),
-    QuadroAnim("s2_andar", 3, dy = -2.334f, rot = 3.201f, escY = 0.973f, ghost = 0.058f, escX = 1.017f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("so25_andar_tras_meio", 2, dy = -1.743f, rot = 3.299f, escY = 0.993f, ghost = 0.038f, escX = 1.002f),
-    QuadroAnim("so18_andar_tras_volta", 3, rot = 3.537f, dy = -1.399f, escY = 0.978f, ghost = 0.053f, escX = 1.014f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("so5_andar_passo_manto", 3, dy = -1.495f, rot = 3.872f, escY = 0.993f, ghost = 0.038f, escX = 1.002f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("so4_andar_tras_passo_manto", 3, rot = 4.082f, dy = -2.082f, escY = 0.996f, ghost = 0.035f, escX = 1f),
-    QuadroAnim("so4_andar_tras_passo_manto", 2, dy = -2.712f, rot = 4.073f, escY = 0.973f, ghost = 0.058f, escX = 1.017f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("so8_andar_manto_arrastando", 3, dy = -3.205f, rot = 3.896f, escY = 0.986f, ghost = 0.045f, escX = 1.007f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("so3_bloquear_agachado_baixo", 3, rot = 3.565f, dy = -3.348f, escY = 0.978f, ghost = 0.053f, escX = 1.014f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("so21_andar_tras_volta", 3, dy = -2.939f, rot = 3.282f, escY = 0.973f, ghost = 0.058f, escX = 1.017f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("so21_andar_tras_prep", 2, dy = -2.334f, rot = 3.201f, escY = 0.993f, ghost = 0.038f, escX = 1.002f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("so18_andar_tras_prep", 3, dy = -1.743f, rot = 3.299f, escY = 0.986f, ghost = 0.045f, escX = 1.007f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("so23_andar_tras_prep", 2, dy = -1.399f, rot = 3.537f, escY = 0.986f, ghost = 0.045f, escX = 1.007f, hurt = HURT_PE.copy(h=302f))))}
+    QuadroAnim("wc01", 3, rot = 0.8f, dy = 0f, escY = 1f, ghost = 0f, escX = 1f),
+    QuadroAnim("wc24", 3, rot = 0.575f, dy = -0.201f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc22", 3, rot = 0.35f, dy = -1.5f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc21", 2, dy = -2.25f, rot = 0.41f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc20", 2, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc19", 2, dy = -3f, rot = 0.8f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc17", 2, dy = -2.25f, rot = 1.19f, escY = 1f, ghost = 0f, escX = 1f),
+    QuadroAnim("wc16", 3, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc15", 2, dy = -0.75f, rot = 1.19f, escY = 1f, ghost = 0f, escX = 1f),
+    QuadroAnim("wc14", 3, rot = 1.025f, dy = -0.201f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc12", 3, dy = -0.201f, rot = 0.575f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc11", 3, rot = 0.41f, dy = -0.75f, escY = 1f, ghost = 0f, escX = 1f),
+    QuadroAnim("wc10", 2, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc09", 3, dy = -2.25f, rot = 0.41f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc07", 3, rot = 0.8f, dy = -3f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc06", 3, dy = -2.799f, rot = 1.025f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc05", 2, dy = -2.25f, rot = 1.19f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc04", 3, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f, escX = 1f, hurt = HURT_PE.copy(h=302f))))}
 
 // 0.178.0 IMPACTO NA GUARDA dele: recoil do
 // bloqueioT com sequencia propria, espelho do
@@ -11329,51 +11354,51 @@ val CLIP_IDLE_BATUTA by lazy { ClipAnim("idleBatuta", listOf(
     QuadroAnim("bt16_idle_volta", 18, dy = -1.25f, escY = 0.994f, rot = 0.5f, hurt = HURT_PE.copy(h=313f)),
     QuadroAnim("bt16_idle_prep", 8, dy = -1.061f, escY = 0.991f, rot = 1.369f, hurt = HURT_PE.copy(h=316f)))) }
 val CLIP_ANDAR_BATUTA by lazy { ClipAnim("andarBatuta", listOf(
-    QuadroAnim("bt28_andar_prep", 2, dy = -1.914f, rot = 3.720f, escY = 0.99f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("bt20_andar_volta", 2, dy = -2.049f, rot = 3.900f, escY = 0.99f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("bt8_andar_inicio_passo", 2, dy = -2.292f, rot = 4.025f, escY = 0.99f),
-    QuadroAnim("t_andar_passagem", 2, dy = -2.596f, rot = 4.070f, escY = 0.99f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -2.900f, rot = 4.025f, escY = 0.99f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("bt20_andar_prep", 2, dy = -3.143f, rot = 3.900f, escY = 0.99f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("bt28_andar_volta", 2, dy = -3.279f, rot = 3.720f, escY = 0.99f),
-    QuadroAnim("bt17_andar_volta", 2, dy = -3.279f, rot = 3.520f, escY = 0.99f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("bt29_chute_prep", 2, dy = -3.143f, rot = 3.339f, escY = 0.99f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("bt7_andar_passo", 2, dy = -2.900f, rot = 3.214f, escY = 0.99f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar_agachado", 2, dy = -2.596f, rot = 3.170f, escY = 0.99f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("bt7_andar_passo", 2, dy = -2.292f, rot = 3.214f, escY = 0.99f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("bt9_andar_passo", 2, dy = -2.049f, rot = 3.339f, escY = 0.99f),
-    QuadroAnim("bt15_andar_volta", 3, dy = -1.901f, rot = 3.570f, escY = 0.99f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("bt8_andar_fim_guarda", 3, dy = -2.003f, rot = 3.859f, escY = 0.99f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar_calcanhar", 2, dy = -2.292f, rot = 4.025f, escY = 0.99f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("t_andar_calcanhar", 2, dy = -2.596f, rot = 4.070f, escY = 0.99f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("bt15_andar_prep", 2, dy = -2.900f, rot = 4.025f, escY = 0.99f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("q_andar_contato_calcanhar_frente", 2, dy = -3.143f, rot = 3.900f, escY = 0.99f),
-    QuadroAnim("q_andar_contato_calcanhar_frente", 2, dy = -3.279f, rot = 3.720f, escY = 0.99f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("bt9_andar_passo", 3, dy = -3.257f, rot = 3.471f, escY = 0.99f),
-    QuadroAnim("bt24_andar_prep", 2, dy = -3.033f, rot = 3.268f, escY = 0.99f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("bt17_andar_prep", 2, dy = -2.752f, rot = 3.181f, escY = 0.99f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("bt24_andar_volta", 3, dy = -2.365f, rot = 3.195f, escY = 0.99f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("v_andar", 2, dy = -2.049f, rot = 3.339f, escY = 0.99f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("bt9_correr_passada", 2, dy = -1.914f, rot = 3.520f, escY = 0.99f, hurt = HURT_PE.copy(h=319f))))}
+    QuadroAnim("wc01", 2, dy = 0f, rot = 0.8f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, escY = 1f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc03", 2, dy = -0.75f, rot = 1.19f, escY = 1f),
+    QuadroAnim("wc04", 2, dy = -1.5f, rot = 1.25f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc05", 2, dy = -2.25f, rot = 1.19f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc06", 2, dy = -2.799f, rot = 1.025f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc07", 2, dy = -3f, rot = 0.8f, escY = 1f),
+    QuadroAnim("wc07", 2, dy = -3f, rot = 0.8f, escY = 1f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc08", 2, dy = -2.799f, rot = 0.575f, escY = 1f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc09", 2, dy = -2.25f, rot = 0.41f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, rot = 0.35f, escY = 1f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc11", 2, dy = -0.75f, rot = 0.41f, escY = 1f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc12", 2, dy = -0.201f, rot = 0.575f, escY = 1f),
+    QuadroAnim("wc13", 3, dy = 0f, rot = 0.8f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc14", 3, dy = -0.201f, rot = 1.025f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc15", 2, dy = -0.75f, rot = 1.19f, escY = 1f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc16", 2, dy = -1.5f, rot = 1.25f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc17", 2, dy = -2.25f, rot = 1.19f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc18", 2, dy = -2.799f, rot = 1.025f, escY = 1f),
+    QuadroAnim("wc19", 2, dy = -3f, rot = 0.8f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc19", 3, dy = -3f, rot = 0.8f, escY = 1f),
+    QuadroAnim("wc20", 2, dy = -2.799f, rot = 0.575f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc21", 2, dy = -2.25f, rot = 0.41f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc22", 3, dy = -1.5f, rot = 0.35f, escY = 1f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, rot = 0.41f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc24", 2, dy = -0.201f, rot = 0.575f, escY = 1f, hurt = HURT_PE.copy(h=319f))))}
 val CLIP_CORRER_BATUTA by lazy { ClipAnim("correrBatuta", listOf(
-    QuadroAnim("bt29_especial_prep", 2, dx = 0f, dy = -3.342f, rot = 6.554f, escY = 0.99f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("x_correr_contato", 2, dx = 0f, dy = -3.650f, rot = 6.790f, escY = 0.99f, ghost = 0.107f, smear = 0.16f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("bt29_especial_volta", 2, dx = 0f, dy = -4.122f, rot = 6.843f, escY = 0.99f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("bt30_dash_frente_volta", 2, dx = 0f, dy = -4.536f, rot = 6.689f, escY = 0.99f, ghost = 0.107f, smear = 0.16f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("bt29_chute_volta", 2, dx = 0f, dy = -4.700f, rot = 6.400f, escY = 0.99f, ghost = 0.12f, smear = 0.08f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("bt16_correr_volta", 2, dx = 0f, dy = -4.536f, rot = 6.111f, escY = 0.99f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("bt16_dash_frente_prep", 2, dx = 0f, dy = -4.122f, rot = 5.957f, escY = 0.99f, ghost = 0.16f, smear = 0.24f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("bt28_correr_prep", 2, dx = 0f, dy = -3.650f, rot = 6.010f, escY = 0.99f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("bt13_dash_frente_prep", 2, dx = 0f, dy = -3.342f, rot = 6.246f, escY = 0.99f, ghost = 0.12f, smear = 0.08f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("bt28_correr_volta", 2, dx = 0f, dy = -3.342f, rot = 6.554f, escY = 0.99f, ghost = 0.053f, smear = 0.08f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("bt16_dash_frente_volta", 2, dx = 0f, dy = -3.650f, rot = 6.790f, escY = 0.99f, ghost = 0.16f, smear = 0.24f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("bt16_freada_prep", 2, dx = 0f, dy = -4.122f, rot = 6.843f, escY = 0.99f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("bt30_dash_frente_prep", 2, dx = 0f, dy = -4.536f, rot = 6.689f, escY = 0.99f, ghost = 0.053f, smear = 0.08f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("v_b_correr_pular67", 2, dx = 0f, dy = -4.700f, rot = 6.400f, escY = 0.99f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("x_correr_passagem", 2, dx = 0f, dy = -4.536f, rot = 6.111f, escY = 0.99f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("bt16_correr_prep", 2, dx = 0f, dy = -4.122f, rot = 5.957f, escY = 0.99f, ghost = 0.14f, smear = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("bt7_correr_passada", 2, dx = 0f, dy = -3.650f, rot = 6.010f, escY = 0.99f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("t_correr_aereo", 2, dx = 0f, dy = -3.342f, rot = 6.246f, escY = 0.99f, ghost = 0.14f, smear = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
+    QuadroAnim("cr01", 2, dx = 0f, dy = 0f, rot = 2.6f, escY = 1f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr02", 2, dx = 0f, dy = -0.819f, rot = 2.889f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr03", 2, dx = 0f, dy = -2.892f, rot = 3.043f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr04", 2, dx = 0f, dy = -5.25f, rot = 2.99f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr05", 2, dx = 0f, dy = -6.789f, rot = 2.754f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr06", 2, dx = 0f, dy = -6.789f, rot = 2.446f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr07", 2, dx = 0f, dy = -5.25f, rot = 2.21f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr08", 2, dx = 0f, dy = -2.892f, rot = 2.157f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr09", 2, dx = 0f, dy = -0.819f, rot = 2.311f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr10", 2, dx = 0f, dy = 0f, rot = 2.6f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr11", 2, dx = 0f, dy = -0.819f, rot = 2.889f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr12", 2, dx = 0f, dy = -2.892f, rot = 3.043f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr13", 2, dx = 0f, dy = -5.25f, rot = 2.99f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr14", 2, dx = 0f, dy = -6.789f, rot = 2.754f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr15", 2, dx = 0f, dy = -6.789f, rot = 2.446f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr16", 2, dx = 0f, dy = -5.25f, rot = 2.21f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr17", 2, dx = 0f, dy = -2.892f, rot = 2.157f, escY = 1f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr18", 2, dx = 0f, dy = -0.819f, rot = 2.311f, escY = 1f, ghost = 0f, smear = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
 val CLIP_PULAR_BATUTA by lazy { ClipAnim("pularBatuta", listOf(
     QuadroAnim("v_pular", 1, escX = 0.95f, escY = 1.049f, rot = -3.2f, hurt = HURT_AR.copy(y = 30f, h = 282f)),
     QuadroAnim("z_pular_subida_joelhos", 1, escX = 0.95f, escY = 1.049f, rot = -3.2f, hurt = HURT_AR.copy(y = 30f, h = 282f)),
@@ -11802,21 +11827,21 @@ val CLIP_POUSO_AGACHADO_BATUTA by lazy { ClipAnim("pousoAgachadoBatuta", listOf(
     QuadroAnim("v_b_idle2_agachar33", 1, escY = 0.92f, escX = 1.025f, dy = 2.2f, rot = 0f, hurt = HURT_PE)), loop = false) }
 val CLIP_ANDAR_INICIO_BATUTA by lazy { ClipAnim("andarInicioBatuta", listOf(
     QuadroAnim("v_idle2", 2, escY = 0.99f, hurt = HURT_PE),
-    QuadroAnim("bt13_andar_prep", 2, dy = 0.151f, escY = 0.985f, rot = 2.276f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("bt8_andar_inicio_passo", 2, dy = 0.173f, escY = 0.98f, rot = 3.526f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("v_andar", 2, dy = -0.538f, escY = 0.98f, rot = 4.021f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("v_andar2", 2, dy = -1.538f, escY = 0.98f, rot = 3.959f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("v_andar", 2, dy = -2.827f, escY = 0.98f, rot = 2.991f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("v_andar2", 2, dy = -1.849f, escY = 0.98f, rot = 2.653f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("v_andar", 2, dy = -1f, rot = 1.8f, escY = 0.99f, hurt = HURT_PE)), loop = false) }
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc21", 2, dy = -2.25f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, escY = 1f, hurt = HURT_PE)), loop = false) }
 val CLIP_ANDAR_FIM_BATUTA by lazy { ClipAnim("andarFimBatuta", listOf(
-    QuadroAnim("v_andar2", 2, dy = -4f, escY = 0.98f, rot = 1.35f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("v_andar", 2, dy = -1.719f, escY = 0.98f, rot = 1.719f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("bt24_andar_fim_volta", 2, dy = 0.407f, escY = 0.98f, rot = 1.784f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("bt24_andar_fim_prep", 2, escX = 1.01f, escY = 0.97f, rot = 0.338f, dy = 1.755f, ghost = 0.02f, hurt = HURT_PE),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc16", 2, escX = 1f, escY = 1f, rot = 1.25f, dy = -1.5f, ghost = 0f, hurt = HURT_PE),
     QuadroAnim("v_idle2", 2, escY = 0.975f, rot = -0.173f, dy = 1.755f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("bt8_andar_fim_guarda", 2, dy = 0.907f, escY = 0.98f, rot = -0.101f, hurt = HURT_PE),
-    QuadroAnim("bt13_andar_volta", 2, dy = 0.281f, escY = 0.985f, rot = 0.296f, hurt = HURT_PE),
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE),
+    QuadroAnim("wc19", 2, dy = -3f, escY = 1f, rot = 0.8f, hurt = HURT_PE),
     QuadroAnim("v_b_idle_idle233", 2, escY = 0.99f, hurt = HURT_PE)), loop = false) }
 val CLIP_ENTRAR_GUARDA_BATUTA by lazy { ClipAnim("entrarGuardaBatuta", listOf(
     QuadroAnim("v_idle2", 1, escY = 0.99f, hurt = HURT_GUARDA),
@@ -11892,26 +11917,26 @@ val CLIP_CORRIDA_INICIO_PARADO_BATUTA by lazy { ClipAnim("corridaInicioParadoBat
 // caixa le o bloquear antigo (caixaHurtMundo),
 // fase do passo decrescente.
 val CLIP_ANDAR_TRAS_BATUTA by lazy { ClipAnim("andarTrasBatuta", listOf(
-    QuadroAnim("bt21_andar_tras_prep", 3, dy = -1.239f, rot = 2.725f, escY = 0.99f, escX = 1f, ghost = 0f),
-    QuadroAnim("v_b_andar_andar267", 3, dy = -1.592f, rot = 2.966f, escY = 0.972f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("v_b_andar_andar233", 2, dy = -2.021f, rot = 3.001f, escY = 0.98f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("k_andartras_passo_cruzado", 2, dy = -2.336f, rot = 2.906f, escY = 0.99f, escX = 1f, ghost = 0f),
-    QuadroAnim("x_andartras_passagem", 2, dy = -2.541f, rot = 2.725f, escY = 0.967f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("bt19_andar_tras_prep", 3, dy = -2.568f, rot = 2.447f, escY = 0.987f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("bt23_andar_tras_prep", 3, dy = -2.265f, rot = 2.179f, escY = 0.967f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("bt18_andar_tras_prep", 2, dy = -1.846f, rot = 2.110f, escY = 0.987f, escX = 1.002f, ghost = 0.003f),
-    QuadroAnim("bt9_andar_tras_passo", 2, dy = -1.515f, rot = 2.179f, escY = 0.987f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("bt18_andar_tras_volta", 2, dy = -1.277f, rot = 2.342f, escY = 0.967f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("bt10_andar_tras_saida", 2, dy = -1.190f, rot = 2.559f, escY = 0.987f, escX = 1.002f, ghost = 0.003f),
-    QuadroAnim("bt21_andar_tras_volta", 3, dy = -1.324f, rot = 2.824f, escY = 0.98f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("bt19_andar_tras_volta", 3, dy = -1.759f, rot = 3.001f, escY = 0.972f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("x_andartras_calcanhar", 2, dy = -2.188f, rot = 2.966f, escY = 0.99f, escX = 1f, ghost = 0f),
-    QuadroAnim("bt9_andar_tras_passo", 3, dy = -2.504f, rot = 2.776f, escY = 0.972f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("bt7_andar_tras_passo", 2, dy = -2.585f, rot = 2.503f, escY = 0.98f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("bt7_andar_tras_passo", 3, dy = -2.400f, rot = 2.251f, escY = 0.972f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("bt23_andar_tras_volta", 3, dy = -1.934f, rot = 2.110f, escY = 0.98f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("k_andartras_guarda_baixa", 2, dy = -1.515f, rot = 2.179f, escY = 0.987f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("q_andartras_guarda_alta_ponta_pe", 3, dy = -1.239f, rot = 2.393f, escY = 0.967f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=316f))))}
+    QuadroAnim("wc01", 3, dy = 0f, rot = 0.8f, escY = 1f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc24", 3, dy = -0.201f, rot = 0.575f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, rot = 0.41f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc21", 2, dy = -2.25f, rot = 0.41f, escY = 1f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc20", 2, dy = -2.799f, rot = 0.575f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc19", 3, dy = -3f, rot = 0.8f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc18", 3, dy = -2.799f, rot = 1.025f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc17", 2, dy = -2.25f, rot = 1.19f, escY = 1f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc15", 2, dy = -0.75f, rot = 1.19f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc14", 2, dy = -0.201f, rot = 1.025f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc13", 2, dy = 0f, rot = 0.8f, escY = 1f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc12", 3, dy = -0.201f, rot = 0.575f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc11", 3, dy = -0.75f, rot = 0.41f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc09", 2, dy = -2.25f, rot = 0.41f, escY = 1f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc08", 3, dy = -2.799f, rot = 0.575f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc07", 2, dy = -3f, rot = 0.8f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc06", 3, dy = -2.799f, rot = 1.025f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc05", 3, dy = -2.25f, rot = 1.19f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc03", 2, dy = -0.75f, rot = 1.19f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc02", 3, dy = -0.201f, rot = 1.025f, escY = 1f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f))))}
 
 // 0.173.0 IMPACTO NA GUARDA dele: recoil do
 // bloqueioT com sequencia propria, espelho do
@@ -12474,50 +12499,50 @@ val CLIP_IDLE_NUSCAS by lazy { ClipAnim("idleNuscas", listOf(
     QuadroAnim("n16_idle_volta", 8, dy = -1.249f, escY = 1.005f, rot = -1.152f, hurt = HURT_PE.copy(h=316f)))) }
 // andarNuscas: passo solto girando o tronco
 val CLIP_ANDAR_NUSCAS by lazy { ClipAnim("andarNuscas", listOf(
-    QuadroAnim("n20_andar_prep", 2, dy = -2.277f, escY = 1.004f, rot = 4.104f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("n17_andar_prep", 2, dy = -2.484f, escY = 1.004f, rot = 4.289f),
-    QuadroAnim("n28_andar_prep", 2, dy = -2.854f, escY = 1.004f, rot = 4.413f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("n28_andar_volta", 2, dy = -3.308f, escY = 1.004f, rot = 4.449f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("n15_andar_prep", 2, dy = -3.750f, escY = 1.004f, rot = 4.390f),
-    QuadroAnim("n20_andar_volta", 3, dy = -4.144f, escY = 1.004f, rot = 4.202f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("n15_andar_volta", 2, dy = -4.243f, escY = 1.004f, rot = 3.948f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("n7_andar_passo_guarda", 2, dy = -4.085f, escY = 1.004f, rot = 3.753f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("n7_andar_passo_guarda", 3, dy = -3.646f, escY = 1.004f, rot = 3.587f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("n17_andar_volta", 2, dy = -3.076f, escY = 1.004f, rot = 3.557f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("n30_andar_volta", 3, dy = -2.564f, escY = 1.004f, rot = 3.673f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("n30_andar_prep", 2, dy = -2.277f, escY = 1.004f, rot = 3.896f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("n26_andar_prep", 2, dy = -2.277f, escY = 1.004f, rot = 4.104f),
-    QuadroAnim("n5_andar_passo_guarda", 2, dy = -2.484f, escY = 1.004f, rot = 4.289f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("n5_andar_passo_guarda", 2, dy = -2.854f, escY = 1.004f, rot = 4.413f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("u_andar2", 3, dy = -3.424f, escY = 1.004f, rot = 4.443f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -3.936f, escY = 1.004f, rot = 4.327f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -4.190f, escY = 1.004f, rot = 4.154f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar_calcanhar", 3, dy = -4.223f, escY = 1.004f, rot = 3.896f),
-    QuadroAnim("t_andar_calcanhar", 2, dy = -3.936f, escY = 1.004f, rot = 3.673f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("n24_andar_prep", 3, dy = -3.424f, escY = 1.004f, rot = 3.557f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("n2_andar_contato_frente", 2, dy = -2.854f, escY = 1.004f, rot = 3.587f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("n2_andar_contato_frente", 2, dy = -2.484f, escY = 1.004f, rot = 3.711f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar_agachado", 2, dy = -2.277f, escY = 1.004f, rot = 3.896f)))}
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc02", 2, dy = -0.201f, escY = 1f, rot = 1.025f),
+    QuadroAnim("wc03", 2, dy = -0.75f, escY = 1f, rot = 1.19f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc04", 2, dy = -1.5f, escY = 1f, rot = 1.25f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc05", 2, dy = -2.25f, escY = 1f, rot = 1.19f),
+    QuadroAnim("wc06", 3, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc07", 2, dy = -3f, escY = 1f, rot = 0.8f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc08", 2, dy = -2.799f, escY = 1f, rot = 0.575f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc09", 3, dy = -2.25f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, escY = 1f, rot = 0.35f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc11", 3, dy = -0.75f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc12", 2, dy = -0.201f, escY = 1f, rot = 0.575f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc16", 3, dy = -1.5f, escY = 1f, rot = 1.25f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc17", 2, dy = -2.25f, escY = 1f, rot = 1.19f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc19", 3, dy = -3f, escY = 1f, rot = 0.8f),
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc21", 3, dy = -2.25f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f)))}
 // correrNuscas: corre inclinado girando
 val CLIP_CORRER_NUSCAS by lazy { ClipAnim("correrNuscas", listOf(
-    QuadroAnim("n28_correr_volta", 2, dy = -3.340f, escY = 1.004f, rot = 7.154f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("n16_correr_volta", 2, dy = -4.000f, escY = 1.004f, rot = 7.390f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("n16_freada_volta", 2, dy = -5.010f, escY = 1.004f, rot = 7.443f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("n30_correr_volta", 2, dy = -5.899f, escY = 1.004f, rot = 7.289f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("n13_dash_frente_prep", 2, dy = -6.250f, escY = 1.004f, rot = 7.000f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("n24_correr_prep", 2, dy = -5.899f, escY = 1.004f, rot = 6.711f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("n30_dash_frente_prep", 2, dy = -5.010f, escY = 1.004f, rot = 6.557f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("n16_dash_frente_prep", 2, dy = -4.000f, escY = 1.004f, rot = 6.610f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("n16_freada_prep", 2, dy = -3.340f, escY = 1.004f, rot = 6.846f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("n30_dash_frente_volta", 2, dy = -3.340f, escY = 1.004f, rot = 7.154f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("n16_dash_frente_volta", 2, dy = -4.000f, escY = 1.004f, rot = 7.390f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("n2_correr_impulso_baixo", 2, dy = -5.010f, escY = 1.004f, rot = 7.443f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("n26_correr_prep", 2, dy = -5.899f, escY = 1.004f, rot = 7.289f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("n16_correr_prep", 2, dy = -6.250f, escY = 1.004f, rot = 7.000f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("n28_correr_prep", 2, dy = -5.899f, escY = 1.004f, rot = 6.711f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("u_correr", 2, dy = -5.010f, escY = 1.004f, rot = 6.557f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("n30_correr_prep", 2, dy = -4.000f, escY = 1.004f, rot = 6.610f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("t_correr_aereo", 2, dy = -3.340f, escY = 1.004f, rot = 6.846f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
+    QuadroAnim("cr01", 2, dy = 0f, escY = 1f, rot = 2.6f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr02", 2, dy = -0.819f, escY = 1f, rot = 2.889f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr03", 2, dy = -2.892f, escY = 1f, rot = 3.043f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr04", 2, dy = -5.25f, escY = 1f, rot = 2.99f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr05", 2, dy = -6.789f, escY = 1f, rot = 2.754f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr06", 2, dy = -6.789f, escY = 1f, rot = 2.446f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr07", 2, dy = -5.25f, escY = 1f, rot = 2.21f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr08", 2, dy = -2.892f, escY = 1f, rot = 2.157f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr09", 2, dy = -0.819f, escY = 1f, rot = 2.311f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr10", 2, dy = 0f, escY = 1f, rot = 2.6f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr11", 2, dy = -0.819f, escY = 1f, rot = 2.889f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr12", 2, dy = -2.892f, escY = 1f, rot = 3.043f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr13", 2, dy = -5.25f, escY = 1f, rot = 2.99f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr14", 2, dy = -6.789f, escY = 1f, rot = 2.754f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr15", 2, dy = -6.789f, escY = 1f, rot = 2.446f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr16", 2, dy = -5.25f, escY = 1f, rot = 2.21f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr17", 2, dy = -2.892f, escY = 1f, rot = 2.157f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr18", 2, dy = -0.819f, escY = 1f, rot = 2.311f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
 // pularNuscas: sobe girando, abre no apice
 val CLIP_PULAR_NUSCAS by lazy { ClipAnim("pularNuscas", listOf(
     QuadroAnim("u_pular", 1, dy = -1.4f, escX = 0.95f, escY = 1.064f, rot = -3f, hurt = HURT_AR.copy(y = 30f, h = 282f)),
@@ -12977,23 +13002,23 @@ val CLIP_POUSO_AGACHADO_NUSCAS by lazy { ClipAnim("pousoAgachadoNuscas", listOf(
 // andarInicioNuscas: arranca girando o tronco
 val CLIP_ANDAR_INICIO_NUSCAS by lazy { ClipAnim("andarInicioNuscas", listOf(
     QuadroAnim("u_idle2", 2, dy = -0.7f, escY = 1.004f, rot = 1.4f, hurt = HURT_PE),
-    QuadroAnim("n7_esquiva_saida_bracos", 2, dy = -1.46f, escY = 0.999f, rot = 3.281f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("n13_andar_prep", 2, dy = -2.169f, escY = 0.994f, rot = 4.457f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("u_andar", 2, dy = -3.285f, escY = 0.994f, rot = 5.355f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("u_andar2", 2, dy = -4.285f, escY = 0.994f, rot = 5.905f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("u_andar", 2, dy = -5.169f, escY = 0.994f, rot = 5.007f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("t_backdash", 2, dy = -3.46f, escY = 0.994f, rot = 4.381f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("u_andar", 2, dy = -1.7f, escY = 1.004f, rot = 3.6f, hurt = HURT_PE)), loop = false) }
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc21", 2, dy = -2.25f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc02", 2, dy = -0.201f, escY = 1f, rot = 1.025f, hurt = HURT_PE)), loop = false) }
 // andarFimNuscas: para desenrolando
 val CLIP_ANDAR_FIM_NUSCAS by lazy { ClipAnim("andarFimNuscas", listOf(
-    QuadroAnim("u_andar2", 2, dy = -4.3f, escY = 0.994f, rot = 0.65f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("u_andar", 2, dy = -3.017f, escY = 0.994f, rot = 0.881f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("u_andar2", 2, dy = -1.691f, escY = 0.994f, rot = 0.957f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("n25_andar_fim_meio", 2, dy = -0.787f, escX = 1.01f, escY = 0.984f, rot = -0.345f, ghost = 0.02f, hurt = HURT_PE),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc16", 2, dy = -1.5f, escX = 1f, escY = 1f, rot = 1.25f, ghost = 0f, hurt = HURT_PE),
     QuadroAnim("u_idle2", 2, dy = -0.787f, escY = 0.989f, rot = -0.345f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("n25_andar_fim_saida", 2, dy = -1.191f, escY = 0.994f, rot = -0.143f, hurt = HURT_PE),
-    QuadroAnim("n24_andar_volta", 2, dy = -1.017f, escY = 0.999f, rot = -0.219f, hurt = HURT_PE),
-    QuadroAnim("n13_andar_volta", 2, dy = -0.3f, escY = 1.004f, rot = -1f, hurt = HURT_PE)), loop = false) }
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE),
+    QuadroAnim("wc19", 2, dy = -3f, escY = 1f, rot = 0.8f, hurt = HURT_PE),
+    QuadroAnim("wc19", 2, dy = -3f, escY = 1f, rot = 0.8f, hurt = HURT_PE)), loop = false) }
 // entrarGuardaNuscas: entra na guarda torcendo
 val CLIP_ENTRAR_GUARDA_NUSCAS by lazy { ClipAnim("entrarGuardaNuscas", listOf(
     QuadroAnim("u_idle2", 1, dy = -0.4f, escY = 1.004f, rot = -2f, hurt = HURT_GUARDA),
@@ -13075,27 +13100,27 @@ val CLIP_CORRIDA_INICIO_PARADO_NUSCAS by lazy { ClipAnim("corridaInicioParadoNus
 // ticks do andar; caixa le o bloquear antigo
 // (caixaHurtMundo), fase do passo decrescente.
 val CLIP_ANDAR_TRAS_NUSCAS by lazy { ClipAnim("andarTrasNuscas", listOf(
-    QuadroAnim("n2_andartras_guarda_alta", 3, dy = -1.671f, escY = 1.004f, rot = 2.987f, escX = 1f, ghost = 0f),
-    QuadroAnim("n25_andar_tras_meio", 3, dy = -2.158f, escY = 0.986f, rot = 3.227f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("n21_andar_tras_prep", 2, dy = -2.757f, escY = 0.986f, rot = 3.269f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("n3_andartras_passo_cruzado", 2, dy = -3.206f, escY = 1.004f, rot = 3.183f, escX = 1f, ghost = 0f),
-    QuadroAnim("u_b_andar_andar233", 2, dy = -3.512f, escY = 0.981f, rot = 3.012f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("u_b_andar_andar267", 2, dy = -3.602f, escY = 0.994f, rot = 2.796f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("n23_andar_tras_prep", 3, dy = -3.383f, escY = 0.986f, rot = 2.542f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("n5_andar_tras_guarda", 3, dy = -2.757f, escY = 0.994f, rot = 2.379f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("n5_andar_tras_guarda", 2, dy = -2.158f, escY = 1.001f, rot = 2.421f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("n19_andar_tras_prep", 2, dy = -1.788f, escY = 0.986f, rot = 2.564f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("n19_andar_tras_volta", 3, dy = -1.604f, escY = 0.994f, rot = 2.824f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("n21_andar_tras_volta", 2, dy = -1.788f, escY = 1.001f, rot = 3.084f, escX = 1.002f, ghost = 0.003f),
-    QuadroAnim("n18_andar_tras_volta", 3, dy = -2.272f, escY = 0.981f, rot = 3.248f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("n3_andartras_guarda_baixa", 2, dy = -2.878f, escY = 1.001f, rot = 3.257f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("n25_andar_tras_saida", 2, dy = -3.300f, escY = 1.001f, rot = 3.147f, escX = 1.002f, ghost = 0.003f),
-    QuadroAnim("n7_andar_tras_guarda_passo", 3, dy = -3.587f, escY = 0.981f, rot = 2.907f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("n7_andar_tras_guarda_passo", 3, dy = -3.454f, escY = 1.001f, rot = 2.587f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("n8_andar_tras_passo_longo", 3, dy = -2.878f, escY = 0.986f, rot = 2.391f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("n8_andar_tras_passo_longo", 2, dy = -2.272f, escY = 1.004f, rot = 2.400f, escX = 1f, ghost = 0f),
-    QuadroAnim("n23_andar_tras_volta", 2, dy = -1.865f, escY = 0.994f, rot = 2.521f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("n18_andar_tras_prep", 2, dy = -1.634f, escY = 0.981f, rot = 2.714f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=319f))))}
+    QuadroAnim("wc01", 3, dy = 0f, escY = 1f, rot = 0.8f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc24", 3, dy = -0.201f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc19", 2, dy = -3f, escY = 1f, rot = 0.8f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc18", 3, dy = -2.799f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc17", 3, dy = -2.25f, escY = 1f, rot = 1.19f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc16", 2, dy = -1.5f, escY = 1f, rot = 1.25f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc14", 3, dy = -0.201f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc12", 2, dy = -0.201f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc11", 3, dy = -0.75f, escY = 1f, rot = 0.41f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, escY = 1f, rot = 0.35f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc09", 2, dy = -2.25f, escY = 1f, rot = 0.41f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc08", 3, dy = -2.799f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc07", 3, dy = -3f, escY = 1f, rot = 0.8f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc06", 3, dy = -2.799f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc04", 2, dy = -1.5f, escY = 1f, rot = 1.25f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc03", 2, dy = -0.75f, escY = 1f, rot = 1.19f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc02", 2, dy = -0.201f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f))))}
 
 // 0.174.0 IMPACTO NA GUARDA dele: recoil do
 // bloqueioT com sequencia propria, espelho do
@@ -13657,50 +13682,50 @@ val CLIP_IDLE_ALEX by lazy { ClipAnim("idleAlex", listOf(
     QuadroAnim("a16_idle_volta", 8, dy = 1.472f, escY = 0.986f, rot = 2.897f, hurt = HURT_PE.copy(h=316f)))) }
 // andarAlex: passo baixo e rapido, tronco inclinado pra frente
 val CLIP_ANDAR_ALEX by lazy { ClipAnim("andarAlex", listOf(
-    QuadroAnim("t_andar_calcanhar", 2, dy = -1.777f, escY = 0.99f, rot = 5.104f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("a20_andar_volta", 3, dy = -2.064f, escY = 0.99f, rot = 5.327f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("a7_andar_passo_guarda", 2, dy = -2.576f, escY = 0.99f, rot = 5.443f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("a7_andar_passo_guarda", 3, dy = -3.146f, escY = 0.99f, rot = 5.413f),
-    QuadroAnim("a28_andar_volta", 2, dy = -3.585f, escY = 0.99f, rot = 5.247f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -3.743f, escY = 0.99f, rot = 5.052f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("a5_andar_passo_guarda", 2, dy = -3.690f, escY = 0.99f, rot = 4.846f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("a30_andar_prep", 2, dy = -3.436f, escY = 0.99f, rot = 4.673f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("a15_andar_volta", 3, dy = -2.924f, escY = 0.99f, rot = 4.557f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("t_andar_agachado", 2, dy = -2.354f, escY = 0.99f, rot = 4.587f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("a30_andar_volta", 3, dy = -1.915f, escY = 0.99f, rot = 4.753f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("a5_andar_passo_guarda", 2, dy = -1.750f, escY = 0.99f, rot = 5.000f),
-    QuadroAnim("a17_andar_prep", 2, dy = -1.856f, escY = 0.99f, rot = 5.202f),
-    QuadroAnim("a17_andar_volta", 2, dy = -2.153f, escY = 0.99f, rot = 5.361f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("a3_andar_contato_calcanhar", 2, dy = -2.576f, escY = 0.99f, rot = 5.443f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("a3_andar_contato_calcanhar", 2, dy = -3.037f, escY = 0.99f, rot = 5.431f),
-    QuadroAnim("a20_andar_prep", 2, dy = -3.436f, escY = 0.99f, rot = 5.327f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("a_andar2", 2, dy = -3.690f, escY = 0.99f, rot = 5.154f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("a26_andar_prep", 3, dy = -3.723f, escY = 0.99f, rot = 4.896f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("a15_andar_prep", 2, dy = -3.436f, escY = 0.99f, rot = 4.673f),
-    QuadroAnim("t_andar_passagem", 2, dy = -3.037f, escY = 0.99f, rot = 4.569f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar_calcanhar", 2, dy = -2.576f, escY = 0.99f, rot = 4.557f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("a24_andar_prep", 3, dy = -2.064f, escY = 0.99f, rot = 4.673f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("a28_andar_prep", 2, dy = -1.777f, escY = 0.99f, rot = 4.896f, hurt = HURT_PE.copy(h=319f))))}
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc02", 3, dy = -0.201f, escY = 1f, rot = 1.025f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc03", 2, dy = -0.75f, escY = 1f, rot = 1.19f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc04", 3, dy = -1.5f, escY = 1f, rot = 1.25f),
+    QuadroAnim("wc05", 2, dy = -2.25f, escY = 1f, rot = 1.19f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc06", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc07", 2, dy = -3f, escY = 1f, rot = 0.8f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc08", 2, dy = -2.799f, escY = 1f, rot = 0.575f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc09", 3, dy = -2.25f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, escY = 1f, rot = 0.35f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc11", 3, dy = -0.75f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc12", 2, dy = -0.201f, escY = 1f, rot = 0.575f),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc16", 2, dy = -1.5f, escY = 1f, rot = 1.25f),
+    QuadroAnim("wc17", 2, dy = -2.25f, escY = 1f, rot = 1.19f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc19", 3, dy = -3f, escY = 1f, rot = 0.8f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f),
+    QuadroAnim("wc21", 2, dy = -2.25f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc23", 3, dy = -0.75f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, hurt = HURT_PE.copy(h=319f))))}
 // correrAlex: corre baixo inclinado, disparo seco
 val CLIP_CORRER_ALEX by lazy { ClipAnim("correrAlex", listOf(
-    QuadroAnim("a16_freada_prep", 2, dy = -3.090f, escY = 0.985f, rot = 10.154f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("a30_correr_prep", 2, dy = -3.750f, escY = 0.985f, rot = 10.390f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("a16_freada_volta", 2, dy = -4.760f, escY = 0.985f, rot = 10.443f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("a16_dash_frente_volta", 2, dy = -5.649f, escY = 0.985f, rot = 10.289f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("a30_dash_frente_volta", 2, dy = -6.000f, escY = 0.985f, rot = 10.000f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("a16_correr_prep", 2, dy = -5.649f, escY = 0.985f, rot = 9.711f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("a13_dash_frente_prep", 2, dy = -4.760f, escY = 0.985f, rot = 9.557f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("a30_correr_volta", 2, dy = -3.750f, escY = 0.985f, rot = 9.610f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("a28_correr_volta", 2, dy = -3.090f, escY = 0.985f, rot = 9.846f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("a5_correr_inclinado", 2, dy = -3.090f, escY = 0.985f, rot = 10.154f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("a16_correr_volta", 2, dy = -3.750f, escY = 0.985f, rot = 10.390f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("a28_correr_prep", 2, dy = -4.760f, escY = 0.985f, rot = 10.443f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("a7_correr_inclinado_frente", 2, dy = -5.649f, escY = 0.985f, rot = 10.289f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("a26_correr_prep", 2, dy = -6.000f, escY = 0.985f, rot = 10.000f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("a16_dash_frente_prep", 2, dy = -5.649f, escY = 0.985f, rot = 9.711f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("a3_correr_contato_chao", 2, dy = -4.760f, escY = 0.985f, rot = 9.557f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("a2_correr_impulso_baixo", 2, dy = -3.750f, escY = 0.985f, rot = 9.610f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("t_correr_aereo", 2, dy = -3.090f, escY = 0.985f, rot = 9.846f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
+    QuadroAnim("cr01", 2, dy = 0f, escY = 1f, rot = 2.6f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr02", 2, dy = -0.819f, escY = 1f, rot = 2.889f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr03", 2, dy = -2.892f, escY = 1f, rot = 3.043f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr04", 2, dy = -5.25f, escY = 1f, rot = 2.99f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr05", 2, dy = -6.789f, escY = 1f, rot = 2.754f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr06", 2, dy = -6.789f, escY = 1f, rot = 2.446f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr07", 2, dy = -5.25f, escY = 1f, rot = 2.21f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr08", 2, dy = -2.892f, escY = 1f, rot = 2.157f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr09", 2, dy = -0.819f, escY = 1f, rot = 2.311f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr10", 2, dy = 0f, escY = 1f, rot = 2.6f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr11", 2, dy = -0.819f, escY = 1f, rot = 2.889f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr12", 2, dy = -2.892f, escY = 1f, rot = 3.043f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr13", 2, dy = -5.25f, escY = 1f, rot = 2.99f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr14", 2, dy = -6.789f, escY = 1f, rot = 2.754f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr15", 2, dy = -6.789f, escY = 1f, rot = 2.446f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr16", 2, dy = -5.25f, escY = 1f, rot = 2.21f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr17", 2, dy = -2.892f, escY = 1f, rot = 2.157f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr18", 2, dy = -0.819f, escY = 1f, rot = 2.311f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
 // pularAlex: sobe encolhido e inclinado, pronto pra cair baixo
 val CLIP_PULAR_ALEX by lazy { ClipAnim("pularAlex", listOf(
     QuadroAnim("a28_pular_prep", 1, dy = 0.996f, escX = 0.95f, escY = 1.049f, rot = -2.367f,
@@ -14257,22 +14282,22 @@ val CLIP_POUSO_AGACHADO_ALEX by lazy { ClipAnim("pousoAgachadoAlex", listOf(
 val CLIP_ANDAR_INICIO_ALEX by lazy { ClipAnim("andarInicioAlex", listOf(
     QuadroAnim("a_idle2", 2, rot = 2.948f, escY = 0.99f, dy = 1.593f, hurt = HURT_PE),
     QuadroAnim("a_idle2", 2, dy = 1.392f, escY = 0.985f, rot = 4.12f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("a13_andar_prep", 2, dy = 1.121f, escY = 0.98f, rot = 4.453f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("a_andar", 2, dy = 0.109f, escY = 0.98f, rot = 4.572f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("a_andar2", 2, dy = -1.136f, escY = 0.98f, rot = 4.766f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("a_andar", 2, dy = -2.429f, escY = 0.98f, rot = 4.263f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("a_andar2", 2, dy = -1.05f, escY = 0.98f, rot = 4.567f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("a_andar", 2, escY = 0.99f, dy = 0.593f, rot = 4.948f, hurt = HURT_PE)), loop = false) }
+    QuadroAnim("wc21", 2, dy = -2.25f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc02", 2, escY = 1f, dy = -0.201f, rot = 1.025f, hurt = HURT_PE)), loop = false) }
 // andarFimAlex: para ainda baixo, guarda de poser
 val CLIP_ANDAR_FIM_ALEX by lazy { ClipAnim("andarFimAlex", listOf(
-    QuadroAnim("a_andar2", 2, dy = -2.506f, escY = 0.98f, rot = 3.921f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("a_andar", 2, dy = -0.742f, escY = 0.98f, rot = 3.326f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("a_andar2", 2, dy = 0.805f, escY = 0.98f, rot = 2.471f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("a24_andar_fim_prep", 2, dy = 1.6f, escX = 1.01f, escY = 0.97f, rot = 0.622f, ghost = 0.02f, hurt = HURT_PE),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc16", 2, dy = -1.5f, escX = 1f, escY = 1f, rot = 1.25f, ghost = 0f, hurt = HURT_PE),
     QuadroAnim("a_idle2", 2, dy = 1.297f, escY = 0.975f, rot = 0.543f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("a24_andar_fim_volta", 2, dy = 0.624f, escY = 0.98f, rot = 1.293f, hurt = HURT_PE),
-    QuadroAnim("a24_andar_volta", 2, rot = 2.184f, dy = 0.712f, escY = 0.985f, hurt = HURT_PE),
-    QuadroAnim("a13_andar_volta", 2, rot = 2.421f, escY = 0.99f, dy = 1.494f, hurt = HURT_PE)), loop = false) }
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE),
+    QuadroAnim("wc19", 2, rot = 0.8f, dy = -3f, escY = 1f, hurt = HURT_PE),
+    QuadroAnim("wc19", 2, rot = 0.8f, escY = 1f, dy = -3f, hurt = HURT_PE)), loop = false) }
 // entrarGuardaAlex: fecha a guarda baixa, bloquear limpa
 val CLIP_ENTRAR_GUARDA_ALEX by lazy { ClipAnim("entrarGuardaAlex", listOf(
     QuadroAnim("a_idle2", 1, rot = 2.086f, escY = 0.98f, dy = 2.983f, hurt = HURT_GUARDA),
@@ -14354,27 +14379,27 @@ val CLIP_CORRIDA_INICIO_PARADO_ALEX by lazy { ClipAnim("corridaInicioParadoAlex"
 // ticks do andar; caixa le o bloquear antigo
 // (caixaHurtMundo), fase do passo decrescente.
 val CLIP_ANDAR_TRAS_ALEX by lazy { ClipAnim("andarTrasAlex", listOf(
-    QuadroAnim("a3_andartras_ponta_pe", 3, dy = -1.148f, escY = 0.99f, rot = 3.750f, escX = 1f, ghost = 0f),
-    QuadroAnim("a18_andar_tras_prep", 3, dy = -1.634f, escY = 0.972f, rot = 3.990f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("a2_andartras_guarda_alta", 2, dy = -2.234f, escY = 0.972f, rot = 4.032f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("a7_andar_tras_guarda_passo", 2, dy = -2.683f, escY = 0.99f, rot = 3.946f, escX = 1f, ghost = 0f),
-    QuadroAnim("a7_andar_tras_guarda_passo", 2, dy = -2.989f, escY = 0.967f, rot = 3.775f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("a23_andar_tras_prep", 2, dy = -3.078f, escY = 0.98f, rot = 3.559f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("a21_andar_tras_prep", 3, dy = -2.859f, escY = 0.972f, rot = 3.305f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("a19_andar_tras_volta", 3, dy = -2.234f, escY = 0.98f, rot = 3.142f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("a8_andar_tras_passo_longo", 2, dy = -1.634f, escY = 0.987f, rot = 3.184f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("a8_andar_tras_passo_longo", 2, dy = -1.264f, escY = 0.972f, rot = 3.327f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("a_b_andar_andar267", 3, dy = -1.080f, escY = 0.98f, rot = 3.587f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("a_b_andar_andar267", 2, dy = -1.264f, escY = 0.987f, rot = 3.847f, escX = 1.002f, ghost = 0.003f),
-    QuadroAnim("a_b_andar_andar267", 3, dy = -1.748f, escY = 0.967f, rot = 4.011f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("a_b_andar_andar233", 2, dy = -2.354f, escY = 0.987f, rot = 4.020f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("a18_andar_tras_volta", 2, dy = -2.776f, escY = 0.987f, rot = 3.910f, escX = 1.002f, ghost = 0.003f),
-    QuadroAnim("a23_andar_tras_volta", 3, dy = -3.063f, escY = 0.967f, rot = 3.670f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("a25_andar_tras_meio", 3, dy = -2.930f, escY = 0.987f, rot = 3.350f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("a21_andar_tras_volta", 3, dy = -2.354f, escY = 0.972f, rot = 3.154f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("a5_andar_tras_guarda", 2, dy = -1.748f, escY = 0.99f, rot = 3.163f, escX = 1f, ghost = 0f),
-    QuadroAnim("a5_andar_tras_guarda", 2, dy = -1.341f, escY = 0.98f, rot = 3.284f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("a19_andar_tras_prep", 2, dy = -1.110f, escY = 0.967f, rot = 3.477f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=319f))))}
+    QuadroAnim("wc01", 3, dy = 0f, escY = 1f, rot = 0.8f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc24", 3, dy = -0.201f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc19", 2, dy = -3f, escY = 1f, rot = 0.8f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc18", 3, dy = -2.799f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc17", 3, dy = -2.25f, escY = 1f, rot = 1.19f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc16", 2, dy = -1.5f, escY = 1f, rot = 1.25f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc14", 3, dy = -0.201f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc12", 2, dy = -0.201f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc11", 3, dy = -0.75f, escY = 1f, rot = 0.41f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, escY = 1f, rot = 0.35f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc09", 2, dy = -2.25f, escY = 1f, rot = 0.41f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc08", 3, dy = -2.799f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc07", 3, dy = -3f, escY = 1f, rot = 0.8f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc06", 3, dy = -2.799f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc04", 2, dy = -1.5f, escY = 1f, rot = 1.25f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc03", 2, dy = -0.75f, escY = 1f, rot = 1.19f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc02", 2, dy = -0.201f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f))))}
 
 // 0.175.0 IMPACTO NA GUARDA dele: recoil do
 // bloqueioT com sequencia propria, espelho do
@@ -14973,49 +14998,49 @@ val CLIP_IDLE_PIU by lazy { ClipAnim("idlePiu", listOf(
     QuadroAnim("p16_idle_volta", 8, dy = -0.108f, escY = 0.996f, rot = 2.519f, hurt = HURT_PE.copy(h=316f)))) }
 // andarPiu: passo saltitante de rap, quicando a cada passada
 val CLIP_ANDAR_PIU by lazy { ClipAnim("andarPiu", listOf(
-    QuadroAnim("p17_andar_volta", 2, dy = -2.941f, escY = 0.999f, rot = 3.061f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -3.156f, escY = 1.001f, rot = 3.249f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar_passagem", 3, dy = -3.649f, escY = 0.996f, rot = 3.389f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("p24_andar_prep", 2, dy = -4.233f, escY = 1.004f, rot = 3.381f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar_calcanhar", 3, dy = -4.708f, escY = 1.003f, rot = 3.228f),
-    QuadroAnim("p_b_andar_andar233", 2, dy = -4.911f, escY = 1.001f, rot = 2.982f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("p23_andar_tras_prep", 3, dy = -4.774f, escY = 0.996f, rot = 2.726f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("p23_andar_tras_volta", 3, dy = -4.233f, escY = 1.001f, rot = 2.529f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("p7_andar_passo_guarda", 2, dy = -3.649f, escY = 1.004f, rot = 2.521f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("p7_andar_passo_guarda", 2, dy = -3.238f, escY = 1.001f, rot = 2.623f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("p24_andar_volta", 2, dy = -2.976f, escY = 0.999f, rot = 2.798f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("p15_andar_volta", 2, dy = -2.920f, escY = 0.999f, rot = 3.008f),
-    QuadroAnim("t_andar_calcanhar", 2, dy = -3.084f, escY = 0.996f, rot = 3.206f),
-    QuadroAnim("p28_andar_prep", 3, dy = -3.537f, escY = 1.004f, rot = 3.372f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("p17_andar_prep", 2, dy = -4.119f, escY = 1.001f, rot = 3.395f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("p25_andar_tras_meio", 2, dy = -4.543f, escY = 1.001f, rot = 3.304f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("p15_andar_prep", 3, dy = -4.869f, escY = 0.999f, rot = 3.086f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("p5_andar_passo_guarda", 2, dy = -4.869f, escY = 0.999f, rot = 2.823f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("p5_andar_passo_guarda", 2, dy = -4.631f, escY = 1.001f, rot = 2.641f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("p_b_andar_andar267", 2, dy = -4.233f, escY = 1.001f, rot = 2.529f),
-    QuadroAnim("p_b_andar_andar233", 3, dy = -3.649f, escY = 0.998f, rot = 2.521f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("p28_andar_volta", 2, dy = -3.156f, escY = 0.998f, rot = 2.661f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar_agachado", 2, dy = -2.941f, escY = 0.996f, rot = 2.849f)))}
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc02", 2, dy = -0.201f, escY = 1f, rot = 1.025f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc03", 3, dy = -0.75f, escY = 1f, rot = 1.19f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc04", 2, dy = -1.5f, escY = 1f, rot = 1.25f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc05", 3, dy = -2.25f, escY = 1f, rot = 1.19f),
+    QuadroAnim("wc06", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc07", 3, dy = -3f, escY = 1f, rot = 0.8f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc08", 3, dy = -2.799f, escY = 1f, rot = 0.575f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc09", 2, dy = -2.25f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, escY = 1f, rot = 0.35f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc11", 2, dy = -0.75f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc12", 2, dy = -0.201f, escY = 1f, rot = 0.575f),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f),
+    QuadroAnim("wc15", 3, dy = -0.75f, escY = 1f, rot = 1.19f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc16", 2, dy = -1.5f, escY = 1f, rot = 1.25f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc17", 2, dy = -2.25f, escY = 1f, rot = 1.19f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc18", 3, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc19", 2, dy = -3f, escY = 1f, rot = 0.8f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc21", 2, dy = -2.25f, escY = 1f, rot = 0.41f),
+    QuadroAnim("wc22", 3, dy = -1.5f, escY = 1f, rot = 0.35f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f)))}
 // correrPiu: corre quicando no beat, tronco balancando bobo
 val CLIP_CORRER_PIU by lazy { ClipAnim("correrPiu", listOf(
-    QuadroAnim("p16_correr_prep", 2, dy = -4.090f, escY = 1.002f, rot = 8.154f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("p3_correr_passada_longa", 2, dy = -4.750f, escY = 0.997f, rot = 8.390f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("p16_dash_frente_volta", 2, dy = -5.760f, escY = 1.002f, rot = 8.443f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("p13_dash_frente_prep", 2, dy = -6.649f, escY = 0.999f, rot = 8.289f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("p24_correr_volta", 2, dy = -7.000f, escY = 0.997f, rot = 8.000f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("p30_correr_volta", 2, dy = -6.649f, escY = 0.999f, rot = 7.711f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("p28_correr_volta", 2, dy = -5.760f, escY = 0.996f, rot = 7.557f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("p16_dash_frente_prep", 2, dy = -4.750f, escY = 1.003f, rot = 7.610f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("p13_correr_volta", 2, dy = -4.090f, escY = 0.999f, rot = 7.846f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("p28_correr_prep", 2, dy = -4.090f, escY = 1f, rot = 8.154f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("p16_correr_volta", 2, dy = -4.750f, escY = 0.995f, rot = 8.390f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("p24_correr_prep", 2, dy = -5.760f, escY = 1.001f, rot = 8.443f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("p7_correr_inclinado_frente", 2, dy = -6.649f, escY = 1.001f, rot = 8.289f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("p5_correr_inclinado", 2, dy = -7.000f, escY = 0.998f, rot = 8.000f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("p16_freada_prep", 2, dy = -6.649f, escY = 1.001f, rot = 7.711f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("p2_correr_impulso", 2, dy = -5.760f, escY = 0.997f, rot = 7.557f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("p30_correr_prep", 2, dy = -4.750f, escY = 1.004f, rot = 7.610f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("t_correr_aereo", 2, dy = -4.090f, escY = 0.997f, rot = 7.846f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
+    QuadroAnim("cr01", 2, dy = 0f, escY = 1f, rot = 2.6f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr02", 2, dy = -0.819f, escY = 1f, rot = 2.889f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr03", 2, dy = -2.892f, escY = 1f, rot = 3.043f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr04", 2, dy = -5.25f, escY = 1f, rot = 2.99f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr05", 2, dy = -6.789f, escY = 1f, rot = 2.754f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr06", 2, dy = -6.789f, escY = 1f, rot = 2.446f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr07", 2, dy = -5.25f, escY = 1f, rot = 2.21f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr08", 2, dy = -2.892f, escY = 1f, rot = 2.157f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr09", 2, dy = -0.819f, escY = 1f, rot = 2.311f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr10", 2, dy = 0f, escY = 1f, rot = 2.6f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr11", 2, dy = -0.819f, escY = 1f, rot = 2.889f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr12", 2, dy = -2.892f, escY = 1f, rot = 3.043f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr13", 2, dy = -5.25f, escY = 1f, rot = 2.99f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr14", 2, dy = -6.789f, escY = 1f, rot = 2.754f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr15", 2, dy = -6.789f, escY = 1f, rot = 2.446f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr16", 2, dy = -5.25f, escY = 1f, rot = 2.21f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr17", 2, dy = -2.892f, escY = 1f, rot = 2.157f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr18", 2, dy = -0.819f, escY = 1f, rot = 2.311f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
 // pularPiu: pula encolhendo e girando bobo no ar
 val CLIP_PULAR_PIU by lazy { ClipAnim("pularPiu", listOf(
     QuadroAnim("p_pular", 1, dy = -0.593f, escX = 0.95f, escY = 1.06f, rot = -4.973f, hurt = HURT_AR.copy(y = 30f, h = 282f)),
@@ -15474,23 +15499,23 @@ val CLIP_POUSO_AGACHADO_PIU by lazy { ClipAnim("pousoAgachadoPiu", listOf(
 // andarInicioPiu: arranca andando com pulinho
 val CLIP_ANDAR_INICIO_PIU by lazy { ClipAnim("andarInicioPiu", listOf(
     QuadroAnim("p_idle2", 2, dy = -0.343f, escY = 1.004f, rot = 3.599f, hurt = HURT_PE),
-    QuadroAnim("p20_andar_prep", 2, dy = 0.42f, escY = 1f, rot = 3.296f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("p13_andar_prep", 2, dy = -1.545f, escY = 0.994f, rot = 1.283f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("p_andar", 2, dy = -4.759f, escY = 0.992f, rot = 1.454f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("p_andar2", 2, dy = -5.733f, escY = 0.988f, rot = 4.253f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("p30_andar_prep", 2, dy = -4.501f, escY = 0.986f, rot = 5.575f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("p_andar2", 2, dy = -1.578f, escY = 0.985f, rot = 4.46f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("p_andar", 2, dy = -1.385f, escY = 0.996f, rot = 1.914f, hurt = HURT_PE)), loop = false) }
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc21", 2, dy = -2.25f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc02", 2, dy = -0.201f, escY = 1f, rot = 1.025f, hurt = HURT_PE)), loop = false) }
 // andarFimPiu: para andando e assenta quicando
 val CLIP_ANDAR_FIM_PIU by lazy { ClipAnim("andarFimPiu", listOf(
-    QuadroAnim("p_andar2", 2, dy = -3.813f, escY = 0.995f, rot = 4.892f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("p_andar", 2, dy = -1.885f, escY = 0.995f, rot = 2.499f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("p20_andar_volta", 2, dy = -2.273f, escY = 0.993f, rot = -0.028f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("p_b_andar_andar267", 2, dy = -2.927f, escX = 1.01f, escY = 0.98f, rot = -0.952f, ghost = 0.02f, hurt = HURT_PE),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc16", 2, dy = -1.5f, escX = 1f, escY = 1f, rot = 1.25f, ghost = 0f, hurt = HURT_PE),
     QuadroAnim("p_idle2", 2, dy = -2.114f, escY = 0.982f, rot = 1.45f, ghost = 0.02f, hurt = HURT_PE),
     QuadroAnim("p_b_idle_idle267", 2, dy = -0.432f, escY = 0.985f, rot = 2.934f, hurt = HURT_PE),
-    QuadroAnim("p30_andar_volta", 2, dy = 0.173f, escY = 0.99f, rot = 1.671f, hurt = HURT_PE),
-    QuadroAnim("p13_andar_volta", 2, dy = -1.117f, escY = 0.997f, rot = -0.457f, hurt = HURT_PE)), loop = false) }
+    QuadroAnim("wc19", 2, dy = -3f, escY = 1f, rot = 0.8f, hurt = HURT_PE),
+    QuadroAnim("wc19", 2, dy = -3f, escY = 1f, rot = 0.8f, hurt = HURT_PE)), loop = false) }
 // entrarGuardaPiu: entra na guarda quicando
 val CLIP_ENTRAR_GUARDA_PIU by lazy { ClipAnim("entrarGuardaPiu", listOf(
     QuadroAnim("p22_entrar_guarda_volta", 1, dy = 1.758f, escY = 1.004f, rot = 0.335f, hurt = HURT_GUARDA),
@@ -15571,27 +15596,27 @@ val CLIP_CORRIDA_INICIO_PARADO_PIU by lazy { ClipAnim("corridaInicioParadoPiu", 
 // slots/30 ticks do andar; caixa le o bloquear
 // antigo (caixaHurtMundo), fase decrescente.
 val CLIP_ANDAR_TRAS_PIU by lazy { ClipAnim("andarTrasPiu", listOf(
-    QuadroAnim("p5_andar_tras_guarda", 3, dy = -2.173f, escY = 0.978f, rot = 1.788f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("p21_andar_tras_prep", 2, dy = -2.553f, escY = 0.986f, rot = 2.000f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("p2_andartras_guarda", 3, dy = -3.136f, escY = 1.003f, rot = 2.075f, escX = 1f, ghost = 0f),
-    QuadroAnim("p3_andartras_passo_cruzado", 2, dy = -3.708f, escY = 0.99f, rot = 1.984f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("p5_andar_tras_guarda", 2, dy = -4.014f, escY = 0.997f, rot = 1.813f, escX = 1.002f, ghost = 0.003f),
-    QuadroAnim("p8_andar_tras_passo_longo", 2, dy = -4.104f, escY = 0.99f, rot = 1.598f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("p19_andar_tras_volta", 2, dy = -3.956f, escY = 0.977f, rot = 1.388f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("p7_andar_tras_guarda_passo", 2, dy = -3.605f, escY = 0.996f, rot = 1.236f, escX = 1f, ghost = 0f),
-    QuadroAnim("p7_andar_tras_guarda_passo", 3, dy = -3.013f, escY = 0.985f, rot = 1.177f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("p21_andar_tras_volta", 3, dy = -2.366f, escY = 0.978f, rot = 1.322f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("p8_andar_tras_passo_longo", 3, dy = -2.105f, escY = 0.982f, rot = 1.625f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("p_b_andar_andar233", 2, dy = -2.289f, escY = 0.977f, rot = 1.885f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("p18_andar_tras_volta", 3, dy = -2.773f, escY = 0.973f, rot = 2.050f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("p18_andar_tras_prep", 2, dy = -3.379f, escY = 0.986f, rot = 2.058f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("p_b_andar_andar233", 2, dy = -3.802f, escY = 0.992f, rot = 1.948f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("p_b_andar_andar233", 3, dy = -4.088f, escY = 0.995f, rot = 1.708f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("p_b_andar_andar267", 3, dy = -3.956f, escY = 1.001f, rot = 1.388f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("p19_andar_tras_prep", 2, dy = -3.495f, escY = 0.996f, rot = 1.211f, escX = 1f, ghost = 0f),
-    QuadroAnim("p_b_andar_andar267", 2, dy = -3.013f, escY = 0.992f, rot = 1.177f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("p_b_andar_andar267", 2, dy = -2.553f, escY = 0.996f, rot = 1.250f, escX = 1.002f, ghost = 0.003f),
-    QuadroAnim("p_b_andar_andar267", 3, dy = -2.173f, escY = 0.986f, rot = 1.463f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=319f))))}
+    QuadroAnim("wc01", 3, dy = 0f, escY = 1f, rot = 0.8f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc23", 3, dy = -0.75f, escY = 1f, rot = 0.41f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc19", 2, dy = -3f, escY = 1f, rot = 0.8f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc17", 2, dy = -2.25f, escY = 1f, rot = 1.19f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc16", 3, dy = -1.5f, escY = 1f, rot = 1.25f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc15", 3, dy = -0.75f, escY = 1f, rot = 1.19f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc14", 3, dy = -0.201f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc12", 2, dy = -0.201f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc11", 3, dy = -0.75f, escY = 1f, rot = 0.41f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, escY = 1f, rot = 0.35f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc09", 2, dy = -2.25f, escY = 1f, rot = 0.41f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc08", 3, dy = -2.799f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc07", 3, dy = -3f, escY = 1f, rot = 0.8f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc06", 2, dy = -2.799f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc04", 2, dy = -1.5f, escY = 1f, rot = 1.25f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc03", 2, dy = -0.75f, escY = 1f, rot = 1.19f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc02", 3, dy = -0.201f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f))))}
 
 // 0.176.0 IMPACTO NA GUARDA dele: recoil do
 // bloqueioT com sequencia propria, espelho do
@@ -16132,51 +16157,51 @@ val CLIP_IDLE_MUSHI by lazy { ClipAnim("idleMushi", listOf(
     QuadroAnim("m2_b_idle_idle233", 8, dy = 0.526f, escY = 0.994f, rot = -1.15f, hurt = HURT_PE.copy(h=316f)))) }
 // andarMushi: passo firme de judo, baixo e sem pressa, sem quicar a cada passada
 val CLIP_ANDAR_MUSHI by lazy { ClipAnim("andarMushi", listOf(
-    QuadroAnim("mu5_andar_passo_frente", 3, dy = -1.608f, escY = 0.992f, rot = 3.179f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -1.939f, escY = 0.995f, rot = 3.384f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("m2_b_andar_andar267", 3, dy = -2.464f, escY = 0.994f, rot = 3.476f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("mu3_andar_passo_longo", 2, dy = -3.017f, escY = 0.995f, rot = 3.426f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("mu3_andar_passo_longo", 2, dy = -3.359f, escY = 0.992f, rot = 3.292f),
-    QuadroAnim("mu13_andar_prep", 2, dy = -3.535f, escY = 0.993f, rot = 3.104f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("mu19_andar_tras_prep", 2, dy = -3.509f, escY = 0.996f, rot = 2.901f),
-    QuadroAnim("mu23_andar_tras_prep", 2, dy = -3.287f, escY = 0.995f, rot = 2.723f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("mu21_andar_tras_volta", 2, dy = -2.913f, escY = 0.994f, rot = 2.608f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("mu23_andar_tras_volta", 2, dy = -2.464f, escY = 0.995f, rot = 2.579f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("mu15_andar_volta", 2, dy = -2.034f, escY = 0.992f, rot = 2.642f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("mu18_andar_tras_volta", 3, dy = -1.653f, escY = 0.992f, rot = 2.829f),
-    QuadroAnim("mu20_andar_prep", 2, dy = -1.557f, escY = 0.996f, rot = 3.079f),
-    QuadroAnim("mu21_andar_tras_prep", 2, dy = -1.709f, escY = 0.996f, rot = 3.271f),
-    QuadroAnim("mu20_andar_volta", 2, dy = -2.034f, escY = 0.994f, rot = 3.413f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("mu2_andar_passo", 2, dy = -2.464f, escY = 0.993f, rot = 3.476f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("mu15_andar_prep", 2, dy = -2.913f, escY = 0.995f, rot = 3.447f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("mu24_andar_prep", 2, dy = -3.287f, escY = 0.992f, rot = 3.332f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar_calcanhar", 2, dy = -3.509f, escY = 0.995f, rot = 3.154f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("mu24_andar_volta", 2, dy = -3.535f, escY = 0.995f, rot = 2.951f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("mu19_andar_tras_volta", 3, dy = -3.287f, escY = 0.993f, rot = 2.723f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("mu25_andar_tras_meio", 2, dy = -2.804f, escY = 0.993f, rot = 2.593f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("mu7_andar_passo_guarda", 3, dy = -2.241f, escY = 0.992f, rot = 2.600f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("mu7_andar_passo_guarda", 2, dy = -1.776f, escY = 0.993f, rot = 2.743f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar_agachado", 2, dy = -1.576f, escY = 0.994f, rot = 2.926f, hurt = HURT_PE.copy(h=319f))))}
+    QuadroAnim("wc01", 3, dy = 0f, escY = 1f, rot = 0.8f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc02", 2, dy = -0.201f, escY = 1f, rot = 1.025f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc03", 3, dy = -0.75f, escY = 1f, rot = 1.19f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc04", 2, dy = -1.5f, escY = 1f, rot = 1.25f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc05", 2, dy = -2.25f, escY = 1f, rot = 1.19f),
+    QuadroAnim("wc06", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc07", 2, dy = -3f, escY = 1f, rot = 0.8f),
+    QuadroAnim("wc08", 2, dy = -2.799f, escY = 1f, rot = 0.575f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc09", 2, dy = -2.25f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, escY = 1f, rot = 0.35f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc11", 2, dy = -0.75f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc12", 3, dy = -0.201f, escY = 1f, rot = 0.575f),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc16", 2, dy = -1.5f, escY = 1f, rot = 1.25f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc17", 2, dy = -2.25f, escY = 1f, rot = 1.19f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc19", 2, dy = -3f, escY = 1f, rot = 0.8f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc20", 3, dy = -2.799f, escY = 1f, rot = 0.575f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc21", 2, dy = -2.25f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc22", 3, dy = -1.5f, escY = 1f, rot = 0.35f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, hurt = HURT_PE.copy(h=319f))))}
 // correrMushi: corrida pesada controlada, tronco firme, sem bounce
 val CLIP_CORRER_MUSHI by lazy { ClipAnim("correrMushi", listOf(
-    QuadroAnim("mu28_correr_volta", 2, dy = -2.590f, escY = 0.992f, rot = 6.154f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("mu16_correr_prep", 2, dy = -3.250f, escY = 0.993f, rot = 6.390f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("mu13_correr_volta", 2, dy = -4.260f, escY = 0.996f, rot = 6.443f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("mu30_correr_volta", 2, dy = -5.149f, escY = 0.994f, rot = 6.289f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("mu24_correr_volta", 2, dy = -5.500f, escY = 0.992f, rot = 6.000f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("mu12_avanco_prep", 2, dy = -5.149f, escY = 0.992f, rot = 5.711f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("mu7_dash_frente_baixo", 2, dy = -4.260f, escY = 0.993f, rot = 5.557f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("mu13_correr_prep", 2, dy = -3.250f, escY = 0.996f, rot = 5.610f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("mu28_correr_prep", 2, dy = -2.590f, escY = 0.995f, rot = 5.846f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("mu30_dash_frente_volta", 2, dy = -2.590f, escY = 0.993f, rot = 6.154f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("mu16_dash_frente_prep", 2, dy = -3.250f, escY = 0.994f, rot = 6.390f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("mu16_dash_frente_volta", 2, dy = -4.260f, escY = 0.996f, rot = 6.443f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("mu30_dash_frente_prep", 2, dy = -5.149f, escY = 0.995f, rot = 6.289f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("mu13_dash_frente_prep", 2, dy = -5.500f, escY = 0.992f, rot = 6.000f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("mu30_correr_prep", 2, dy = -5.149f, escY = 0.992f, rot = 5.711f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("t_correr_aereo", 2, dy = -4.260f, escY = 0.993f, rot = 5.557f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("mu24_correr_prep", 2, dy = -3.250f, escY = 0.996f, rot = 5.610f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("mu7_correr_inclinado", 2, dy = -2.590f, escY = 0.995f, rot = 5.846f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
+    QuadroAnim("cr01", 2, dy = 0f, escY = 1f, rot = 2.6f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr02", 2, dy = -0.819f, escY = 1f, rot = 2.889f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr03", 2, dy = -2.892f, escY = 1f, rot = 3.043f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr04", 2, dy = -5.25f, escY = 1f, rot = 2.99f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr05", 2, dy = -6.789f, escY = 1f, rot = 2.754f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr06", 2, dy = -6.789f, escY = 1f, rot = 2.446f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr07", 2, dy = -5.25f, escY = 1f, rot = 2.21f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr08", 2, dy = -2.892f, escY = 1f, rot = 2.157f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr09", 2, dy = -0.819f, escY = 1f, rot = 2.311f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr10", 2, dy = 0f, escY = 1f, rot = 2.6f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr11", 2, dy = -0.819f, escY = 1f, rot = 2.889f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr12", 2, dy = -2.892f, escY = 1f, rot = 3.043f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr13", 2, dy = -5.25f, escY = 1f, rot = 2.99f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr14", 2, dy = -6.789f, escY = 1f, rot = 2.754f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr15", 2, dy = -6.789f, escY = 1f, rot = 2.446f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr16", 2, dy = -5.25f, escY = 1f, rot = 2.21f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr17", 2, dy = -2.892f, escY = 1f, rot = 2.157f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr18", 2, dy = -0.819f, escY = 1f, rot = 2.311f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
 // pularMushi: pulo contido de judoca, sobe firme e ja prepara a queda pesada
 val CLIP_PULAR_MUSHI by lazy { ClipAnim("pularMushi", listOf(
     QuadroAnim("m2_pular", 1, dy = 1.171f, escX = 0.95f, escY = 1.054f, rot = -3.762f, hurt = HURT_AR.copy(y = 30f, h = 282f)),
@@ -16635,21 +16660,21 @@ val CLIP_POUSO_AGACHADO_MUSHI by lazy { ClipAnim("pousoAgachadoMushi", listOf(
 // andarInicioMushi: sai do lugar com passo firme de judoca
 val CLIP_ANDAR_INICIO_MUSHI by lazy { ClipAnim("andarInicioMushi", listOf(
     QuadroAnim("m2_idle2", 2, dy = 0.996f, escY = 0.994f, rot = -0.828f, hurt = HURT_PE),
-    QuadroAnim("mu30_andar_volta", 2, dy = 0.873f, escY = 0.987f, rot = 0.382f, ghost = 0.02f, hurt = HURT_PE),
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
     QuadroAnim("m2_idle2", 2, dy = 0.574f, escY = 0.982f, rot = 0.677f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("m2_andar", 2, dy = -0.221f, escY = 0.983f, rot = 0.631f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("m2_andar2", 2, dy = -1.075f, escY = 0.985f, rot = 0.776f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("m2_andar", 2, dy = -1.823f, escY = 0.986f, rot = 0.58f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("m2_andar2", 2, dy = -0.821f, escY = 0.986f, rot = 1.058f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("m2_andar", 2, dy = 0.327f, escY = 0.994f, rot = 1.244f, hurt = HURT_PE)), loop = false) }
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc02", 2, dy = -0.201f, escY = 1f, rot = 1.025f, hurt = HURT_PE)), loop = false) }
 // andarFimMushi: para plantando os pes na base, sem balancar quicando
 val CLIP_ANDAR_FIM_MUSHI by lazy { ClipAnim("andarFimMushi", listOf(
-    QuadroAnim("m2_andar2", 2, dy = -0.915f, escY = 0.98f, rot = 1.118f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("m2_andar", 2, dy = 0.027f, escY = 0.979f, rot = 0.372f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("m2_andar2", 2, dy = 0.789f, escY = 0.981f, rot = -0.512f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("m2_andar2", 2, dy = 1.169f, escX = 1.01f, escY = 0.973f, rot = -1.865f, ghost = 0.02f, hurt = HURT_PE),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc16", 2, dy = -1.5f, escX = 1f, escY = 1f, rot = 1.25f, ghost = 0f, hurt = HURT_PE),
     QuadroAnim("m2_idle2", 2, dy = 1.025f, escY = 0.979f, rot = -1.473f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("mu13_andar_volta", 2, dy = 0.759f, escY = 0.984f, rot = -0.63f, hurt = HURT_PE),
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE),
     QuadroAnim("m2_idle2", 2, dy = 0.948f, escY = 0.987f, rot = -0.234f, hurt = HURT_PE),
     QuadroAnim("m2_idle2", 2, dy = 1.456f, escY = 0.99f, rot = -0.678f, hurt = HURT_PE)), loop = false) }
 // entrarGuardaMushi: fecha a guarda cruzada de judo, firme
@@ -16732,27 +16757,27 @@ val CLIP_CORRIDA_INICIO_PARADO_MUSHI by lazy { ClipAnim("corridaInicioParadoMush
 // slots/30 ticks do andar; caixa le o bloquear
 // antigo (caixaHurtMundo), fase decrescente.
 val CLIP_ANDAR_TRAS_MUSHI by lazy { ClipAnim("andarTrasMushi", listOf(
-    QuadroAnim("m2_b_andar_andar267", 3, dy = -0.937f, escY = 0.992f, rot = 1.941f, escX = 1f, ghost = 0f),
-    QuadroAnim("m2_b_andar_andar233", 2, dy = -1.317f, escY = 0.976f, rot = 2.153f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("m2_b_andar_andar233", 2, dy = -1.777f, escY = 0.969f, rot = 2.226f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("m2_b_andar_andar233", 2, dy = -2.260f, escY = 0.993f, rot = 2.192f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("m2_b_andar_andar233", 3, dy = -2.720f, escY = 0.986f, rot = 2.015f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("mu8_andar_tras_passo", 2, dy = -2.868f, escY = 0.982f, rot = 1.750f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("mu7_andar_tras_guarda", 3, dy = -2.649f, escY = 0.975f, rot = 1.496f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("mu18_andar_tras_prep", 2, dy = -2.143f, escY = 0.996f, rot = 1.345f, escX = 1f, ghost = 0f),
-    QuadroAnim("mu14_ombrada_prep", 2, dy = -1.656f, escY = 0.976f, rot = 1.338f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("mu7_andar_tras_guarda", 3, dy = -1.131f, escY = 0.982f, rot = 1.475f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("mu8_andar_tras_passo", 3, dy = -0.870f, escY = 0.974f, rot = 1.778f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("m2_b_andar_andar267", 2, dy = -1.054f, escY = 0.989f, rot = 2.038f, escX = 1.002f, ghost = 0.003f),
-    QuadroAnim("m2_b_andar_andar267", 2, dy = -1.424f, escY = 0.971f, rot = 2.181f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("m2_b_andar_andar267", 2, dy = -1.901f, escY = 0.985f, rot = 2.228f, escX = 1.007f, ghost = 0.01f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("m2_b_andar_andar267", 2, dy = -2.370f, escY = 0.996f, rot = 2.168f, escX = 1f, ghost = 0f),
-    QuadroAnim("m2_b_andar_andar267", 3, dy = -2.778f, escY = 0.971f, rot = 1.966f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("mu14_ombrada_volta", 3, dy = -2.823f, escY = 0.989f, rot = 1.642f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("mu2_andartras_guarda", 2, dy = -2.472f, escY = 0.993f, rot = 1.419f, escX = 1.002f, ghost = 0.003f),
-    QuadroAnim("mu3_andartras_passo_cruzado", 2, dy = -2.023f, escY = 0.993f, rot = 1.333f, escX = 1.002f, ghost = 0.003f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("mu5_andar_tras_passo", 3, dy = -1.424f, escY = 0.97f, rot = 1.375f, escX = 1.017f, ghost = 0.023f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("mu5_andar_tras_passo", 3, dy = -0.937f, escY = 0.977f, rot = 1.615f, escX = 1.014f, ghost = 0.018f, hurt = HURT_PE.copy(h=319f))))}
+    QuadroAnim("wc01", 3, dy = 0f, escY = 1f, rot = 0.8f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc20", 3, dy = -2.799f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc19", 2, dy = -3f, escY = 1f, rot = 0.8f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc18", 3, dy = -2.799f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc17", 2, dy = -2.25f, escY = 1f, rot = 1.19f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc16", 2, dy = -1.5f, escY = 1f, rot = 1.25f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc15", 3, dy = -0.75f, escY = 1f, rot = 1.19f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc14", 3, dy = -0.201f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc12", 2, dy = -0.201f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc11", 2, dy = -0.75f, escY = 1f, rot = 0.41f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, escY = 1f, rot = 0.35f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc09", 2, dy = -2.25f, escY = 1f, rot = 0.41f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc08", 3, dy = -2.799f, escY = 1f, rot = 0.575f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc07", 3, dy = -3f, escY = 1f, rot = 0.8f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc06", 2, dy = -2.799f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f),
+    QuadroAnim("wc04", 2, dy = -1.5f, escY = 1f, rot = 1.25f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc03", 3, dy = -0.75f, escY = 1f, rot = 1.19f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc02", 3, dy = -0.201f, escY = 1f, rot = 1.025f, escX = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f))))}
 
 // 0.177.0 IMPACTO NA GUARDA dele: recoil do
 // bloqueioT com sequencia propria, espelho do
@@ -17703,72 +17728,72 @@ val CLIP_IDLE_RAFAEL by lazy { ClipAnim("idle", listOf(
     QuadroAnim("rf16_idle_volta", 18, dy = -1.323f, escY = 1.004f, rot = -2.414f, hurt = HURT_PE.copy(h=313f), dx = -3.051f),
     QuadroAnim("rf16_idle_prep", 8, dy = -1.150f, escY = 1.001f, rot = 0.337f, hurt = HURT_PE.copy(h=316f), dx = -3.439f))) }
 val CLIP_ANDAR_RAFAEL by lazy { ClipAnim("andar", listOf(
-    QuadroAnim("rf13_andar_prep", 2, dy = -1.164f, rot = 2.301f, hurt = HURT_PE.copy(h=309f), dx = -1.314f),
-    QuadroAnim("rf2_andar_passada", 2, dy = -1.434f, rot = 2.486f, hurt = HURT_PE.copy(h=319f), dx = -1.768f),
-    QuadroAnim("rf17_andar_prep", 2, dy = -1.914f, rot = 2.610f, hurt = HURT_PE.copy(h=302f), dx = 1.227f),
-    QuadroAnim("rf24_andar_volta", 2, dy = -2.505f, rot = 2.646f, hurt = HURT_PE.copy(h=302f), dx = 0.938f),
-    QuadroAnim("rf2_andar_passada", 3, dy = -3.206f, rot = 2.558f, hurt = HURT_PE.copy(h=316f), dx = 0.637f),
-    QuadroAnim("rf13_andar_volta", 2, dy = -3.651f, rot = 2.351f, hurt = HURT_PE.copy(h=319f), dx = -1.992f),
-    QuadroAnim("rf21_andar_tras_volta", 2, dy = -3.721f, rot = 2.145f, hurt = HURT_PE.copy(h=309f), dx = -1.314f),
-    QuadroAnim("rf28_andar_volta", 2, dy = -3.516f, rot = 1.950f, hurt = HURT_PE.copy(h=319f), dx = 2.152f),
-    QuadroAnim("rf30_andar_volta", 2, dy = -3.079f, rot = 1.807f, dx = -2.216f),
-    QuadroAnim("rf30_andar_prep", 2, dy = -2.505f, rot = 1.748f, hurt = HURT_PE.copy(h=319f), dx = -1.992f),
-    QuadroAnim("rf20_andar_volta", 2, dy = -1.914f, rot = 1.784f, dx = -2.44f),
-    QuadroAnim("rf19_pouso_andar_volta", 2, dy = -1.434f, rot = 1.908f, dx = 0.92f),
-    QuadroAnim("rf28_andar_prep", 2, dy = -1.164f, rot = 2.093f, dx = -2.44f),
-    QuadroAnim("rf4_andar_cambaleando", 3, dy = -1.208f, rot = 2.351f, hurt = HURT_PE.copy(h=319f), dx = 2.759f),
-    QuadroAnim("t_andar_passagem", 2, dy = -1.653f, rot = 2.558f, hurt = HURT_PE.copy(h=316f), dx = 1.545f),
-    QuadroAnim("rf17_andar_volta", 3, dy = -2.354f, rot = 2.646f, hurt = HURT_PE.copy(h=302f), dx = 1.84f),
-    QuadroAnim("rf4_andar_cambaleando", 3, dy = -3.206f, rot = 2.558f, hurt = HURT_PE.copy(h=309f), dx = 0.613f),
-    QuadroAnim("rf7_andar_passo", 3, dy = -3.694f, rot = 2.301f, hurt = HURT_PE.copy(h=319f), dx = 1.839f),
-    QuadroAnim("rf20_andar_prep", 3, dy = -3.591f, rot = 1.995f, dx = 0f),
-    QuadroAnim("t_andar_agachado", 2, dy = -3.079f, rot = 1.807f, hurt = HURT_PE.copy(h=302f), dx = 0.938f),
-    QuadroAnim("rf21_andar_tras_prep", 2, dy = -2.505f, rot = 1.748f, hurt = HURT_PE.copy(h=319f), dx = -0.565f),
-    QuadroAnim("t_andar_calcanhar", 2, dy = -1.914f, rot = 1.784f, hurt = HURT_PE.copy(h=316f), dx = 1.545f),
-    QuadroAnim("t_andar_calcanhar", 2, dy = -1.434f, rot = 1.908f, hurt = HURT_PE.copy(h=319f), dx = -1.768f),
-    QuadroAnim("rf24_andar_prep", 2, dy = -1.164f, rot = 2.093f, hurt = HURT_PE.copy(h=302f), dx = -0.188f)))}
+    QuadroAnim("wc01", 2, dy = 0f, rot = 0.8f, hurt = HURT_PE.copy(h=309f), dx = 0f),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, hurt = HURT_PE.copy(h=319f), dx = 0f),
+    QuadroAnim("wc03", 2, dy = -0.75f, rot = 1.19f, hurt = HURT_PE.copy(h=302f), dx = 0f),
+    QuadroAnim("wc04", 2, dy = -1.5f, rot = 1.25f, hurt = HURT_PE.copy(h=302f), dx = 0f),
+    QuadroAnim("wc05", 3, dy = -2.25f, rot = 1.19f, hurt = HURT_PE.copy(h=316f), dx = 0f),
+    QuadroAnim("wc06", 2, dy = -2.799f, rot = 1.025f, hurt = HURT_PE.copy(h=319f), dx = 0f),
+    QuadroAnim("wc07", 2, dy = -3f, rot = 0.8f, hurt = HURT_PE.copy(h=309f), dx = 0f),
+    QuadroAnim("wc08", 2, dy = -2.799f, rot = 0.575f, hurt = HURT_PE.copy(h=319f), dx = 0f),
+    QuadroAnim("wc09", 2, dy = -2.25f, rot = 0.41f, dx = 0f),
+    QuadroAnim("wc10", 2, dy = -1.5f, rot = 0.35f, hurt = HURT_PE.copy(h=319f), dx = 0f),
+    QuadroAnim("wc11", 2, dy = -0.75f, rot = 0.41f, dx = 0f),
+    QuadroAnim("wc12", 2, dy = -0.201f, rot = 0.575f, dx = 0f),
+    QuadroAnim("wc13", 2, dy = 0f, rot = 0.8f, dx = 0f),
+    QuadroAnim("wc14", 3, dy = -0.201f, rot = 1.025f, hurt = HURT_PE.copy(h=319f), dx = 0f),
+    QuadroAnim("wc15", 2, dy = -0.75f, rot = 1.19f, hurt = HURT_PE.copy(h=316f), dx = 0f),
+    QuadroAnim("wc16", 3, dy = -1.5f, rot = 1.25f, hurt = HURT_PE.copy(h=302f), dx = 0f),
+    QuadroAnim("wc17", 3, dy = -2.25f, rot = 1.19f, hurt = HURT_PE.copy(h=309f), dx = 0f),
+    QuadroAnim("wc18", 3, dy = -2.799f, rot = 1.025f, hurt = HURT_PE.copy(h=319f), dx = 0f),
+    QuadroAnim("wc19", 3, dy = -3f, rot = 0.8f, dx = 0f),
+    QuadroAnim("wc20", 2, dy = -2.799f, rot = 0.575f, hurt = HURT_PE.copy(h=302f), dx = 0f),
+    QuadroAnim("wc21", 2, dy = -2.25f, rot = 0.41f, hurt = HURT_PE.copy(h=319f), dx = 0f),
+    QuadroAnim("wc22", 2, dy = -1.5f, rot = 0.35f, hurt = HURT_PE.copy(h=316f), dx = 0f),
+    QuadroAnim("wc23", 2, dy = -0.75f, rot = 0.41f, hurt = HURT_PE.copy(h=319f), dx = 0f),
+    QuadroAnim("wc24", 2, dy = -0.201f, rot = 0.575f, hurt = HURT_PE.copy(h=302f), dx = 0f)))}
 val CLIP_ANDAR_TRAS_RAFAEL by lazy { ClipAnim("andarTrasRafael", listOf(
-    QuadroAnim("r2_andar2", 3, dy = -2.125f, rot = 4.723f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("r2_b_andar_andar233", 3, dy = -2.737f, rot = 4.962f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("rf4_andar_tras_cambaleando", 2, dy = -3.498f, rot = 5.010f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("r2_b_andar_andar233", 2, dy = -4.079f, rot = 4.934f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("rf26_andar_tras_prep", 2, dy = -4.492f, rot = 4.773f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("rf19_andar_tras_prep", 3, dy = -4.631f, rot = 4.509f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("rf2_andar_tras_passada", 2, dy = -4.314f, rot = 4.265f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("rf2_andar_tras_passada", 3, dy = -3.652f, rot = 4.127f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("rf19_andar_tras_volta", 2, dy = -2.880f, rot = 4.143f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("r2_b_andar_andar267", 2, dy = -2.368f, rot = 4.265f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("r2_b_andar_andar267", 2, dy = -2.079f, rot = 4.456f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("r2_b_andar_andar233", 2, dy = -2.079f, rot = 4.671f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("rf4_andar_tras_cambaleando", 3, dy = -2.479f, rot = 4.901f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("rf8_andar_tras_cambaleio", 2, dy = -3.184f, rot = 5.010f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("rf8_andar_tras_cambaleio", 2, dy = -3.802f, rot = 4.984f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("rf18_andar_tras_volta", 2, dy = -4.314f, rot = 4.862f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("rf7_andar_tras_passo", 3, dy = -4.631f, rot = 4.618f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("rf7_andar_tras_passo", 3, dy = -4.411f, rot = 4.308f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("rf26_andar_tras_volta", 2, dy = -3.802f, rot = 4.143f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("rf23_andar_tras_prep", 2, dy = -3.184f, rot = 4.117f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("rf18_andar_tras_prep", 2, dy = -2.602f, rot = 4.193f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("rf23_andar_tras_volta", 3, dy = -2.125f, rot = 4.404f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f))))}
+    QuadroAnim("wc01", 3, dy = 0f, rot = 0.8f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc24", 3, dy = -0.201f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc22", 2, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc21", 2, dy = -2.25f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc20", 3, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc18", 2, dy = -2.799f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc17", 3, dy = -2.25f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc16", 2, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc15", 2, dy = -0.75f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc14", 2, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc13", 2, dy = 0f, rot = 0.8f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc12", 3, dy = -0.201f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc11", 2, dy = -0.75f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc09", 2, dy = -2.25f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc08", 3, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc06", 3, dy = -2.799f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc05", 2, dy = -2.25f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc04", 2, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc03", 2, dy = -0.75f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc02", 3, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f))))}
 val CLIP_CORRER_RAFAEL by lazy { ClipAnim("correr", listOf(
-    QuadroAnim("rf25_correr_meio", 2, dy = -2.985f, dx = 0f, rot = 5.014f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("rf16_correr_volta", 2, dy = -3.557f, dx = 1.839f, rot = 5.250f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("rf24_correr_volta", 2, dy = -4.432f, dx = -0.188f, rot = 5.303f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("rf20_virar_corrida_volta", 2, dy = -5.203f, dx = -1.992f, rot = 5.149f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("rf13_correr_prep", 2, dy = -5.507f, dx = 0.637f, rot = 4.860f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("rf28_correr_prep", 2, dy = -5.203f, dx = 1.227f, rot = 4.571f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("rf24_correr_prep", 2, dy = -4.432f, dx = -1.768f, rot = 4.417f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("rf7_dash_frente_baixo", 2, dy = -3.557f, dx = -1.314f, rot = 4.470f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("rf7_correr_cambaleio", 2, dy = -2.985f, dx = 1.545f, rot = 4.706f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("rf28_correr_volta", 2, dy = -2.985f, dx = 0.92f, rot = 5.014f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("rf2_correr_tropeco", 2, dy = -3.557f, dx = 2.759f, rot = 5.250f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("rf13_correr_volta", 2, dy = -4.432f, dx = 0.938f, rot = 5.303f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("rf30_correr_volta", 2, dy = -5.203f, dx = -2.216f, rot = 5.149f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("rf30_dash_frente_prep", 2, dy = -5.507f, dx = 1.84f, rot = 4.860f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("t_correr_aereo", 2, dy = -5.203f, dx = 0.613f, rot = 4.571f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("rf16_correr_prep", 2, dy = -4.432f, dx = -0.565f, rot = 4.417f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("rf4_correr_cambaleando", 2, dy = -3.557f, dx = -2.44f, rot = 4.470f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("rf30_correr_prep", 2, dy = -2.985f, dx = 2.152f, rot = 4.706f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
+    QuadroAnim("cr01", 2, dy = 0f, dx = 0f, rot = 2.6f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr02", 2, dy = -0.819f, dx = 0f, rot = 2.889f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr03", 2, dy = -2.892f, dx = 0f, rot = 3.043f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr04", 2, dy = -5.25f, dx = 0f, rot = 2.99f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr05", 2, dy = -6.789f, dx = 0f, rot = 2.754f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr06", 2, dy = -6.789f, dx = 0f, rot = 2.446f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr07", 2, dy = -5.25f, dx = 0f, rot = 2.21f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr08", 2, dy = -2.892f, dx = 0f, rot = 2.157f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr09", 2, dy = -0.819f, dx = 0f, rot = 2.311f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr10", 2, dy = 0f, dx = 0f, rot = 2.6f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr11", 2, dy = -0.819f, dx = 0f, rot = 2.889f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr12", 2, dy = -2.892f, dx = 0f, rot = 3.043f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr13", 2, dy = -5.25f, dx = 0f, rot = 2.99f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr14", 2, dy = -6.789f, dx = 0f, rot = 2.754f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr15", 2, dy = -6.789f, dx = 0f, rot = 2.446f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr16", 2, dy = -5.25f, dx = 0f, rot = 2.21f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr17", 2, dy = -2.892f, dx = 0f, rot = 2.157f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr18", 2, dy = -0.819f, dx = 0f, rot = 2.311f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
 val CLIP_CORRIDA_INICIO_RAFAEL by lazy { ClipAnim("corridaInicio", listOf(
     QuadroAnim("correr2", 1, dy = -1.000f, escY = 0.995f, rot = 2.000f, ghost = 0.02f, hurt = HURT_PE),
     QuadroAnim("correr3", 1, dy = -1.842f, escY = 0.990f, rot = 4.035f, ghost = 0.03f, hurt = HURT_PE, dx = 1.578f),
@@ -18328,21 +18353,21 @@ val CLIP_SUBIR_DEFESA_RAFAEL by lazy { ClipAnim("subirDefesa", listOf(
     QuadroAnim("r2_b_idle_defender67", 1, dy = 1.056f, escX = 1.005f, escY = 0.960f, rot = -2.298f, ghost = 0.03f, hurt = HURT_GUARDA, dx = -1.830f),
     QuadroAnim("r2_defender", 1, hurt = HURT_GUARDA, dx = -2.063f, dy = 0.012f, rot = 0.028f)), loop = false) }
 val CLIP_ANDAR_INICIO_RAFAEL by lazy { ClipAnim("andarInicio", listOf(
-    QuadroAnim("rf26_andar_inicio_prep", 2, hurt = HURT_PE),
+    QuadroAnim("wc19", 2, dy = -3f, rot = 0.8f, hurt = HURT_PE),
     QuadroAnim("r2_idle2", 2, dy = 0.252f, escY = 0.995f, rot = 2.755f, ghost = 0.02f, hurt = HURT_PE, dx = 1.804f),
-    QuadroAnim("rf25_andar_inicio_meio", 2, dy = -0.065f, escY = 0.990f, rot = 3.681f, ghost = 0.03f, hurt = HURT_PE, dx = 2.759f),
-    QuadroAnim("r2_andar", 2, dy = -1.590f, escY = 0.990f, rot = 2.957f, ghost = 0.04f, hurt = HURT_PE, dx = 2.417f),
-    QuadroAnim("r2_andar2", 2, dy = -2.575f, escY = 0.990f, rot = 1.509f, ghost = 0.04f, hurt = HURT_PE, dx = 0.938f),
-    QuadroAnim("r2_andar", 2, dy = -3.062f, escY = 0.990f, rot = -0.190f, ghost = 0.03f, hurt = HURT_PE, dx = -0.982f),
-    QuadroAnim("r2_andar2", 2, dy = -1.758f, escY = 0.990f, rot = 0.269f, ghost = 0.02f, hurt = HURT_PE, dx = -2.440f),
-    QuadroAnim("r2_andar", 2, dy = -0.984f, rot = 2.038f, hurt = HURT_PE, dx = -2.751f)), loop = false) }
+    QuadroAnim("wc21", 2, dy = -2.25f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, hurt = HURT_PE, dx = 0f)), loop = false) }
 val CLIP_ANDAR_FIM_RAFAEL by lazy { ClipAnim("andarFim", listOf(
-    QuadroAnim("r2_andar2", 2, dy = -4.000f, escY = 0.990f, rot = 1.500f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("r2_andar", 2, dy = -1.748f, escY = 0.990f, rot = 2.755f, ghost = 0.03f, hurt = HURT_PE, dx = 1.804f),
-    QuadroAnim("r2_andar2", 2, dy = -0.065f, escY = 0.990f, rot = 2.681f, ghost = 0.02f, hurt = HURT_PE, dx = 2.759f),
-    QuadroAnim("r2_b_andar_andar267", 2, escX = 1.01f, escY = 0.980f, rot = -0.043f, ghost = 0.02f, hurt = HURT_PE, dx = 2.417f, dy = 0.410f),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc16", 2, escX = 1f, escY = 1f, rot = 1.25f, ghost = 0f, hurt = HURT_PE, dx = 0f, dy = -1.5f),
     QuadroAnim("r2_idle2", 2, escY = 0.985f, rot = -1.991f, ghost = 0.02f, hurt = HURT_PE, dx = 0.938f, dy = 0.425f),
-    QuadroAnim("rf25_andar_fim_meio", 2, dy = 0.438f, escY = 0.990f, rot = -2.690f, hurt = HURT_PE, dx = -0.982f),
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE, dx = 0f),
     QuadroAnim("r2_idle2", 2, dy = 0.242f, escY = 0.995f, hurt = HURT_PE, dx = -2.440f, rot = -1.731f),
     QuadroAnim("r2_b_idle_idle267", 2, hurt = HURT_PE, dx = -2.751f, dy = 0.016f, rot = 0.038f)), loop = false) }
 val CLIP_ENTRAR_GUARDA_RAFAEL by lazy { ClipAnim("entrarGuarda", listOf(
@@ -19016,62 +19041,62 @@ val CLIP_IDLE_JHONATAN by lazy { ClipAnim("idle", listOf(
     QuadroAnim("idle2v25", 19, dy = -4.050f, escY = 1.029f, rot = -1.250f, hurt = HURT_PE.copy(h=313f)),
     QuadroAnim("m_idle_idle2", 8, dy = -1.170f, escY = 1.001f, rot = 0.284f, hurt = HURT_PE.copy(h=316f)))) }
 val CLIP_ANDAR_JHONATAN by lazy { ClipAnim("andar", listOf(
-    QuadroAnim("andar", 3, dy = 0f, rot = 2.8f, escY = 1f),
-    QuadroAnim("t_andar_andar2_33", 2, dy = -1.98f, rot = 2.526f, escY = 1.007f),
-    QuadroAnim("t_andar_andar2_67", 3, dy = -3.96f, rot = 2.253f, escY = 1.013f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("andar2", 3, dy = -5.94f, rot = 1.979f, escY = 1.02f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar2_andar3_33", 2, dy = -5.46f, rot = 1.993f, escY = 1.013f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar2_andar3_67", 3, dy = -4.98f, rot = 2.007f, escY = 1.007f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("andar3", 3, dy = -4.5f, rot = 2.021f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar3_andar4_33", 2, dy = -3.48f, rot = 1.747f, escY = 1.007f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar3_andar4_67", 3, dy = -2.46f, rot = 1.474f, escY = 1.013f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("andar4", 3, dy = -1.44f, rot = 1.2f, escY = 1.02f),
-    QuadroAnim("t_andar4_andar5_33", 2, dy = -2.46f, rot = 1.993f, escY = 1.013f),
-    QuadroAnim("t_andar4_andar5_67", 3, dy = -3.48f, rot = 2.786f, escY = 1.007f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("andar5", 3, dy = -4.5f, rot = 3.579f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar5_andar6_33", 2, dy = -4.98f, rot = 2.526f, escY = 1.007f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar5_andar6_67", 3, dy = -5.46f, rot = 1.474f, escY = 1.013f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("andar6", 3, dy = -5.94f, rot = 0.421f, escY = 1.02f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar6_andar_33", 2, dy = -3.96f, rot = 1.214f, escY = 1.013f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar6_andar_67", 3, dy = -1.98f, rot = 2.007f, escY = 1.007f, hurt = HURT_PE.copy(h=309f)))) }
+    QuadroAnim("wc01", 3, dy = 0f, rot = 0.8f, escY = 1f),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, escY = 1f),
+    QuadroAnim("wc04", 3, dy = -1.5f, rot = 1.25f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc05", 3, dy = -2.25f, rot = 1.19f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc06", 2, dy = -2.799f, rot = 1.025f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc08", 3, dy = -2.799f, rot = 0.575f, escY = 1f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc09", 3, dy = -2.25f, rot = 0.41f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, rot = 0.35f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc12", 3, dy = -0.201f, rot = 0.575f, escY = 1f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc13", 3, dy = 0f, rot = 0.8f, escY = 1f),
+    QuadroAnim("wc14", 2, dy = -0.201f, rot = 1.025f, escY = 1f),
+    QuadroAnim("wc16", 3, dy = -1.5f, rot = 1.25f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc17", 3, dy = -2.25f, rot = 1.19f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc18", 2, dy = -2.799f, rot = 1.025f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc20", 3, dy = -2.799f, rot = 0.575f, escY = 1f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc21", 3, dy = -2.25f, rot = 0.41f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc22", 2, dy = -1.5f, rot = 0.35f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc24", 3, dy = -0.201f, rot = 0.575f, escY = 1f, hurt = HURT_PE.copy(h=309f)))) }
 val CLIP_ANDAR_TRAS_JHONATAN by lazy { ClipAnim("andarTrasJhonatan", listOf(
-    QuadroAnim("andar", 3, dy = 0f, rot = 2.8f, escY = 1f),
-    QuadroAnim("t_andar_andar2_33", 2, dy = -1.98f, rot = 2.526f, escY = 1.007f),
-    QuadroAnim("t_andar_andar2_67", 3, dy = -3.96f, rot = 2.253f, escY = 1.013f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("andar2", 3, dy = -5.94f, rot = 1.979f, escY = 1.02f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar2_andar3_33", 2, dy = -5.46f, rot = 1.993f, escY = 1.013f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar2_andar3_67", 3, dy = -4.98f, rot = 2.007f, escY = 1.007f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("andar3", 3, dy = -4.5f, rot = 2.021f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar3_andar4_33", 2, dy = -3.48f, rot = 1.747f, escY = 1.007f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar3_andar4_67", 3, dy = -2.46f, rot = 1.474f, escY = 1.013f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("andar4", 3, dy = -1.44f, rot = 1.2f, escY = 1.02f),
-    QuadroAnim("t_andar4_andar5_33", 2, dy = -2.46f, rot = 1.993f, escY = 1.013f),
-    QuadroAnim("t_andar4_andar5_67", 3, dy = -3.48f, rot = 2.786f, escY = 1.007f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("andar5", 3, dy = -4.5f, rot = 3.579f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar5_andar6_33", 2, dy = -4.98f, rot = 2.526f, escY = 1.007f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar5_andar6_67", 3, dy = -5.46f, rot = 1.474f, escY = 1.013f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("andar6", 3, dy = -5.94f, rot = 0.421f, escY = 1.02f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar6_andar_33", 2, dy = -3.96f, rot = 1.214f, escY = 1.013f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar6_andar_67", 3, dy = -1.98f, rot = 2.007f, escY = 1.007f, hurt = HURT_PE.copy(h=309f)))) }
+    QuadroAnim("wc01", 3, dy = 0f, rot = 0.8f, escY = 1f),
+    QuadroAnim("wc24", 2, dy = -0.201f, rot = 0.575f, escY = 1f),
+    QuadroAnim("wc22", 3, dy = -1.5f, rot = 0.35f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc21", 3, dy = -2.25f, rot = 0.41f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc20", 2, dy = -2.799f, rot = 0.575f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc18", 3, dy = -2.799f, rot = 1.025f, escY = 1f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc17", 3, dy = -2.25f, rot = 1.19f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc16", 2, dy = -1.5f, rot = 1.25f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc14", 3, dy = -0.201f, rot = 1.025f, escY = 1f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc13", 3, dy = 0f, rot = 0.8f, escY = 1f),
+    QuadroAnim("wc12", 2, dy = -0.201f, rot = 0.575f, escY = 1f),
+    QuadroAnim("wc10", 3, dy = -1.5f, rot = 0.35f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc09", 3, dy = -2.25f, rot = 0.41f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc08", 2, dy = -2.799f, rot = 0.575f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc06", 3, dy = -2.799f, rot = 1.025f, escY = 1f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc05", 3, dy = -2.25f, rot = 1.19f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc04", 2, dy = -1.5f, rot = 1.25f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc02", 3, dy = -0.201f, rot = 1.025f, escY = 1f, hurt = HURT_PE.copy(h=309f)))) }
 val CLIP_CORRER_JHONATAN by lazy { ClipAnim("correr", listOf(
-    QuadroAnim("correr", 2, dy = 0f, rot = 5.3f, escY = 1f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("t_correr_correr2_33", 2, dy = -2.855f, rot = 5.113f, escY = 1.007f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("t_correr_correr2_67", 2, dy = -5.71f, rot = 4.926f, escY = 1.013f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("correr2", 2, dy = -8.565f, rot = 4.739f, escY = 1.02f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("t_correr2_correr3_33", 2, dy = -8.085f, rot = 4.58f, escY = 1.013f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("t_correr2_correr3_67", 2, dy = -7.605f, rot = 4.42f, escY = 1.007f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("correr3", 2, dy = -7.125f, rot = 4.261f, escY = 1f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("t_correr3_correr4_33", 2, dy = -5.23f, rot = 4.074f, escY = 1.007f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("t_correr3_correr4_67", 2, dy = -3.335f, rot = 3.887f, escY = 1.013f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("correr4", 2, dy = -1.44f, rot = 3.7f, escY = 1.02f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("t_correr4_correr5_33", 2, dy = -3.335f, rot = 4.58f, escY = 1.013f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("t_correr4_correr5_67", 2, dy = -5.23f, rot = 5.459f, escY = 1.007f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("correr5", 2, dy = -7.125f, rot = 6.339f, escY = 1f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("t_correr5_correr6_33", 2, dy = -7.605f, rot = 5.113f, escY = 1.007f, ghost = 0.033f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("t_correr5_correr6_67", 2, dy = -8.085f, rot = 3.887f, escY = 1.013f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("correr6", 2, dy = -8.565f, rot = 2.661f, escY = 1.02f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("t_correr6_correr_33", 2, dy = -5.71f, rot = 3.541f, escY = 1.013f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("t_correr6_correr_67", 2, dy = -2.855f, rot = 4.42f, escY = 1.007f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)))) }
+    QuadroAnim("cr01", 2, dy = 0f, rot = 2.6f, escY = 1f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr02", 2, dy = -0.819f, rot = 2.889f, escY = 1f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr03", 2, dy = -2.892f, rot = 3.043f, escY = 1f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr04", 2, dy = -5.25f, rot = 2.99f, escY = 1f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr05", 2, dy = -6.789f, rot = 2.754f, escY = 1f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr06", 2, dy = -6.789f, rot = 2.446f, escY = 1f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr07", 2, dy = -5.25f, rot = 2.21f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr08", 2, dy = -2.892f, rot = 2.157f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr09", 2, dy = -0.819f, rot = 2.311f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr10", 2, dy = 0f, rot = 2.6f, escY = 1f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr11", 2, dy = -0.819f, rot = 2.889f, escY = 1f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr12", 2, dy = -2.892f, rot = 3.043f, escY = 1f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr13", 2, dy = -5.25f, rot = 2.99f, escY = 1f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr14", 2, dy = -6.789f, rot = 2.754f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr15", 2, dy = -6.789f, rot = 2.446f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr16", 2, dy = -5.25f, rot = 2.21f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr17", 2, dy = -2.892f, rot = 2.157f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr18", 2, dy = -0.819f, rot = 2.311f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)))) }
 val CLIP_CORRIDA_INICIO_JHONATAN by lazy { ClipAnim("corridaInicio", listOf(
     QuadroAnim("correr", 1, dy = -1.000f, escY = 0.995f, rot = 2.700f, ghost = 0.02f, hurt = HURT_PE),
     QuadroAnim("correr2", 1, dy = -3.760f, escY = 1.007f, rot = 2.501f, ghost = 0.03f, hurt = HURT_PE),
@@ -19630,16 +19655,16 @@ val CLIP_ANDAR_INICIO_JHONATAN by lazy { ClipAnim("andarInicio", listOf(
     QuadroAnim("idle2", 2, hurt = HURT_PE, rot = 0.800f),
     QuadroAnim("idle3", 2, dy = -1.940f, escY = 1.015f, rot = 1.001f, ghost = 0.02f, hurt = HURT_PE),
     QuadroAnim("idle3v15", 2, dy = -2.440f, escY = 1.010f, rot = 0.700f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("andar", 2, dy = -2.000f, escY = 0.990f, rot = 1.997f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("andar2", 2, dy = -3.000f, escY = 0.990f, rot = 3.300f, ghost = 0.04f, hurt = HURT_PE),
-    QuadroAnim("andar3", 2, dy = -5.440f, escY = 1.010f, rot = 2.004f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("andar4", 2, dy = -3.940f, escY = 1.010f, rot = 1.200f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("andar5", 2, dy = -1.000f, rot = 1.995f, hurt = HURT_PE)), loop = false) }
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, hurt = HURT_PE)), loop = false) }
 val CLIP_ANDAR_FIM_JHONATAN by lazy { ClipAnim("andarFim", listOf(
-    QuadroAnim("andar4", 2, dy = -4.000f, escY = 0.990f, rot = 2.300f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("andar5", 2, dy = -3.940f, escY = 1.010f, rot = 1.001f, ghost = 0.03f, hurt = HURT_PE),
-    QuadroAnim("andar6", 2, dy = -2.440f, escY = 1.010f, rot = -0.300f, ghost = 0.02f, hurt = HURT_PE),
-    QuadroAnim("andar6v15", 2, escX = 1.01f, escY = 0.980f, rot = -1.003f, ghost = 0.02f, hurt = HURT_PE),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE),
+    QuadroAnim("wc16", 2, dy = -1.5f, escX = 1f, escY = 1f, rot = 1.25f, ghost = 0f, hurt = HURT_PE),
     QuadroAnim("idle3", 2, escY = 0.985f, rot = -0.200f, ghost = 0.02f, hurt = HURT_PE),
     QuadroAnim("idle3v15", 2, dy = -1.940f, escY = 1.010f, rot = -0.496f, hurt = HURT_PE),
     QuadroAnim("idle2", 2, dy = -1.940f, escY = 1.015f, hurt = HURT_PE, rot = -0.800f),
@@ -20319,71 +20344,71 @@ val CLIP_IDLE_GIL by lazy { ClipAnim("idle", listOf(
     QuadroAnim("gl6_idle_quicando_cabelo", 18, dy = -2.250f, escY = 1.004f, rot = -0.910f, hurt = HURT_PE.copy(h=313f), dx = 1.521f),
     QuadroAnim("g2_b_idle_idle267", 8, dy = -1.170f, escY = 1.001f, rot = -1.502f, hurt = HURT_PE.copy(h=316f), dx = -1.190f))) }
 val CLIP_ANDAR_GIL by lazy { ClipAnim("andar", listOf(
-    QuadroAnim("gl2_andar_passada", 2, dy = -2.027f, rot = 2.148f, dx = 1.027f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("gl28_andar_prep", 3, dy = -2.314f, rot = 2.372f, dx = 1.232f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("g2_andar", 2, dy = -2.826f, rot = 2.488f, dx = -0.228f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("g2_andar2", 2, dy = -3.287f, rot = 2.476f, dx = 0.648f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("gl24_andar_prep", 2, dy = -3.686f, rot = 2.372f, dx = 1.382f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("gl2_andar_passada", 3, dy = -3.973f, rot = 2.148f, dx = 1.532f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("gl24_andar_volta", 2, dy = -3.940f, rot = 1.891f, dx = 1.027f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("gl13_andar_volta", 3, dy = -3.597f, rot = 1.684f, dx = 0.128f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("gl28_andar_volta", 2, dy = -3.058f, rot = 1.595f, dx = -2.08f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar_calcanhar", 2, dy = -2.604f, rot = 1.631f, dx = 0.118f),
-    QuadroAnim("t_andar_calcanhar", 2, dy = -2.234f, rot = 1.755f, dx = -0.981f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("gl13_andar_prep", 2, dy = -2.027f, rot = 1.941f, dx = -1.103f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("gl4_andar_passo", 2, dy = -2.027f, rot = 2.148f, dx = 1.217f),
-    QuadroAnim("gl17_andar_volta", 3, dy = -2.314f, rot = 2.372f, dx = -0.759f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -2.826f, rot = 2.488f, dx = -0.981f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -3.287f, rot = 2.476f, dx = -2.08f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("gl20_andar_prep", 2, dy = -3.686f, rot = 2.372f, dx = -0.976f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("gl4_andar_passo", 2, dy = -3.940f, rot = 2.199f, dx = 1.217f),
-    QuadroAnim("gl15_andar_prep", 2, dy = -3.993f, rot = 1.992f, dx = 0.648f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("gl15_andar_volta", 2, dy = -3.835f, rot = 1.797f, dx = 0.462f),
-    QuadroAnim("t_andar_agachado", 3, dy = -3.396f, rot = 1.631f, dx = 1.682f),
-    QuadroAnim("gl7_andar_passo", 3, dy = -2.713f, rot = 1.614f, dx = -1.979f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("gl7_andar_passo", 2, dy = -2.234f, rot = 1.755f, dx = -0.228f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("gl17_andar_prep", 2, dy = -2.027f, rot = 1.941f, dx = 0.838f, hurt = HURT_PE.copy(h=302f))))}
+    QuadroAnim("wc01", 2, dy = 0f, rot = 0.8f, dx = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc02", 3, dy = -0.201f, rot = 1.025f, dx = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc03", 2, dy = -0.75f, rot = 1.19f, dx = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc04", 2, dy = -1.5f, rot = 1.25f, dx = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc05", 2, dy = -2.25f, rot = 1.19f, dx = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc06", 3, dy = -2.799f, rot = 1.025f, dx = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc07", 2, dy = -3f, rot = 0.8f, dx = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc08", 3, dy = -2.799f, rot = 0.575f, dx = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc09", 2, dy = -2.25f, rot = 0.41f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, rot = 0.35f, dx = 0f),
+    QuadroAnim("wc11", 2, dy = -0.75f, rot = 0.41f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc12", 2, dy = -0.201f, rot = 0.575f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc13", 2, dy = 0f, rot = 0.8f, dx = 0f),
+    QuadroAnim("wc14", 3, dy = -0.201f, rot = 1.025f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc15", 2, dy = -0.75f, rot = 1.19f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc16", 2, dy = -1.5f, rot = 1.25f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc17", 2, dy = -2.25f, rot = 1.19f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc18", 2, dy = -2.799f, rot = 1.025f, dx = 0f),
+    QuadroAnim("wc19", 2, dy = -3f, rot = 0.8f, dx = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc20", 2, dy = -2.799f, rot = 0.575f, dx = 0f),
+    QuadroAnim("wc21", 3, dy = -2.25f, rot = 0.41f, dx = 0f),
+    QuadroAnim("wc22", 3, dy = -1.5f, rot = 0.35f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, rot = 0.41f, dx = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc24", 2, dy = -0.201f, rot = 0.575f, dx = 0f, hurt = HURT_PE.copy(h=302f))))}
 val CLIP_ANDAR_TRAS_GIL by lazy { ClipAnim("andarTrasGil", listOf(
-    QuadroAnim("g2_b_andar_andar233", 3, dy = -1.925f, rot = 3.920f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("g2_andar", 3, dy = -2.411f, rot = 4.160f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("g2_andar2", 2, dy = -3.011f, rot = 4.202f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("g2_andar", 2, dy = -3.460f, rot = 4.117f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("gl23_andar_tras_prep", 2, dy = -3.766f, rot = 3.946f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("gl18_andar_tras_volta", 3, dy = -3.840f, rot = 3.675f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("gl8_andar_tras", 3, dy = -3.460f, rot = 3.398f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("gl19_andar_tras_prep", 3, dy = -2.765f, rot = 3.309f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("gl23_andar_tras_volta", 2, dy = -2.207f, rot = 3.416f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("gl2_andar_tras_passada", 2, dy = -1.925f, rot = 3.595f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("g2_b_andar_andar233", 3, dy = -1.887f, rot = 3.867f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("g2_andar", 2, dy = -2.207f, rot = 4.099f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("g2_b_andar_andar233", 2, dy = -2.643f, rot = 4.197f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("g2_b_andar_andar233", 2, dy = -3.131f, rot = 4.190f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("gl7_andar_tras_passo", 2, dy = -3.553f, rot = 4.081f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("gl7_andar_tras_passo", 2, dy = -3.810f, rot = 3.894f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("gl2_andar_tras_passada", 3, dy = -3.810f, rot = 3.621f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("gl19_andar_tras_volta", 3, dy = -3.357f, rot = 3.368f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("gl4_andar_tras_guarda", 3, dy = -2.643f, rot = 3.318f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("gl18_andar_tras_prep", 2, dy = -2.118f, rot = 3.454f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("gl4_andar_tras_guarda", 2, dy = -1.887f, rot = 3.648f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f))))}
+    QuadroAnim("wc01", 3, dy = 0f, rot = 0.8f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc24", 3, dy = -0.201f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc22", 2, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc20", 2, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc19", 3, dy = -3f, rot = 0.8f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc18", 3, dy = -2.799f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc17", 3, dy = -2.25f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc16", 2, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc15", 2, dy = -0.75f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc14", 3, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc12", 2, dy = -0.201f, rot = 0.575f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc11", 2, dy = -0.75f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc09", 2, dy = -2.25f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc08", 2, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc07", 3, dy = -3f, rot = 0.8f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc06", 3, dy = -2.799f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc04", 3, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc03", 2, dy = -0.75f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f))))}
 val CLIP_CORRER_GIL by lazy { ClipAnim("correr", listOf(
-    QuadroAnim("gl13_correr_volta", 2, dy = -3.340f, rot = 4.709f, dx = 1.682f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("gl30_correr_prep", 2, dy = -4.000f, rot = 4.945f, dx = -0.759f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("gl24_correr_volta", 2, dy = -5.010f, rot = 4.999f, dx = 0.838f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("gl28_correr_volta", 2, dy = -5.899f, rot = 4.845f, dx = -0.981f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("gl13_correr_prep", 2, dy = -6.250f, rot = 4.556f, dx = 0.128f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("gl16_correr_volta", 2, dy = -5.899f, rot = 4.266f, dx = 1.382f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("gl6_dash_frente_mergulho", 2, dy = -5.010f, rot = 4.112f, dx = -2.08f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("gl4_correr_cabelo_voando", 2, dy = -4.000f, rot = 4.166f, dx = 1.027f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("gl16_correr_prep", 2, dy = -3.340f, rot = 4.402f, dx = -0.228f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("gl7_correr_cabelo", 2, dy = -3.340f, rot = 4.709f, dx = 0.462f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("gl20_virar_corrida_volta", 2, dy = -4.000f, rot = 4.945f, dx = -1.979f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("gl2_correr_passada", 2, dy = -5.010f, rot = 4.999f, dx = 0.648f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("gl24_correr_prep", 2, dy = -5.899f, rot = 4.845f, dx = 0.118f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("gl30_correr_volta", 2, dy = -6.250f, rot = 4.556f, dx = 1.232f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("gl7_dash_frente_baixo", 2, dy = -5.899f, rot = 4.266f, dx = 1.532f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("gl28_correr_prep", 2, dy = -5.010f, rot = 4.112f, dx = -0.976f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("gl25_correr_meio", 2, dy = -4.000f, rot = 4.166f, dx = 1.217f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("t_correr_aereo", 2, dy = -3.340f, rot = 4.402f, dx = -1.103f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
+    QuadroAnim("cr01", 2, dy = 0f, rot = 2.6f, dx = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr02", 2, dy = -0.819f, rot = 2.889f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr03", 2, dy = -2.892f, rot = 3.043f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr04", 2, dy = -5.25f, rot = 2.99f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr05", 2, dy = -6.789f, rot = 2.754f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr06", 2, dy = -6.789f, rot = 2.446f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr07", 2, dy = -5.25f, rot = 2.21f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr08", 2, dy = -2.892f, rot = 2.157f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr09", 2, dy = -0.819f, rot = 2.311f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr10", 2, dy = 0f, rot = 2.6f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr11", 2, dy = -0.819f, rot = 2.889f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr12", 2, dy = -2.892f, rot = 3.043f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr13", 2, dy = -5.25f, rot = 2.99f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr14", 2, dy = -6.789f, rot = 2.754f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr15", 2, dy = -6.789f, rot = 2.446f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr16", 2, dy = -5.25f, rot = 2.21f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr17", 2, dy = -2.892f, rot = 2.157f, dx = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr18", 2, dy = -0.819f, rot = 2.311f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
 val CLIP_CORRIDA_INICIO_GIL by lazy { ClipAnim("corridaInicio", listOf(
     QuadroAnim("correr2", 1, dy = -1.000f, escY = 0.995f, rot = 1.926f, ghost = 0.02f, hurt = HURT_PE, dx = 1.471f),
     QuadroAnim("correr3", 1, dy = -2.500f, escY = 0.990f, rot = 1.346f, ghost = 0.03f, hurt = HURT_PE, dx = -0.287f),
@@ -20944,20 +20969,20 @@ val CLIP_SUBIR_DEFESA_GIL by lazy { ClipAnim("subirDefesa", listOf(
     QuadroAnim("gl23_subir_defesa_volta", 1, hurt = HURT_GUARDA, dx = -0.714f, rot = -1.075f)), loop = false) }
 val CLIP_ANDAR_INICIO_GIL by lazy { ClipAnim("andarInicio", listOf(
     QuadroAnim("g2_idle2", 2, hurt = HURT_PE, dx = 1.682f, rot = -0.084f),
-    QuadroAnim("gl25_andar_inicio_meio", 2, dy = -0.500f, escY = 0.995f, rot = -0.319f, ghost = 0.02f, hurt = HURT_PE, dx = -0.328f),
-    QuadroAnim("gl20_andar_volta", 2, dy = -1.000f, escY = 0.990f, rot = 0.387f, ghost = 0.03f, hurt = HURT_PE, dx = -1.979f),
-    QuadroAnim("g2_andar", 2, dy = -2.000f, escY = 0.990f, rot = 2.310f, ghost = 0.04f, hurt = HURT_PE, dx = -1.468f),
-    QuadroAnim("g2_andar2", 2, dy = -3.000f, escY = 0.990f, rot = 3.894f, ghost = 0.04f, hurt = HURT_PE, dx = 0.648f),
-    QuadroAnim("g2_andar", 2, dy = -4.000f, escY = 0.990f, rot = 2.955f, ghost = 0.03f, hurt = HURT_PE, dx = 2.055f),
-    QuadroAnim("g2_andar2", 2, dy = -2.500f, escY = 0.990f, rot = 1.472f, ghost = 0.02f, hurt = HURT_PE, dx = 1.217f),
-    QuadroAnim("g2_andar", 2, dy = -1.000f, rot = 0.567f, hurt = HURT_PE, dx = -0.952f)), loop = false) }
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc21", 2, dy = -2.25f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, hurt = HURT_PE, dx = 0f)), loop = false) }
 val CLIP_ANDAR_FIM_GIL by lazy { ClipAnim("andarFim", listOf(
-    QuadroAnim("g2_andar2", 2, dy = -4.000f, escY = 0.990f, rot = 1.416f, ghost = 0.03f, hurt = HURT_PE, dx = 1.682f),
-    QuadroAnim("g2_andar", 2, dy = -2.500f, escY = 0.990f, rot = -0.319f, ghost = 0.03f, hurt = HURT_PE, dx = -0.328f),
-    QuadroAnim("g2_andar2", 2, dy = -1.000f, escY = 0.990f, rot = -0.613f, ghost = 0.02f, hurt = HURT_PE, dx = -1.979f),
-    QuadroAnim("g2_b_andar_andar267", 2, escX = 1.01f, escY = 0.980f, rot = -0.690f, ghost = 0.02f, hurt = HURT_PE, dx = -1.468f),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc16", 2, dy = -1.5f, escX = 1f, escY = 1f, rot = 1.25f, ghost = 0f, hurt = HURT_PE, dx = 0f),
     QuadroAnim("g2_idle2", 2, escY = 0.985f, rot = 0.394f, ghost = 0.02f, hurt = HURT_PE, dx = 0.648f),
-    QuadroAnim("gl25_andar_fim_meio", 2, dy = -0.500f, escY = 0.990f, rot = 0.455f, hurt = HURT_PE, dx = 2.055f),
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE, dx = 0f),
     QuadroAnim("g2_idle2", 2, dy = -0.500f, escY = 0.995f, hurt = HURT_PE, dx = 1.217f, rot = -0.528f),
     QuadroAnim("g2_b_idle_idle233", 2, hurt = HURT_PE, dx = -0.952f, rot = -1.433f)), loop = false) }
 val CLIP_ENTRAR_GUARDA_GIL by lazy { ClipAnim("entrarGuarda", listOf(
@@ -21635,70 +21660,70 @@ val CLIP_IDLE_JAO by lazy { ClipAnim("idle", listOf(
     QuadroAnim("j30_idle_volta", 18, dy = -2.250f, escY = 0.999f, rot = -0.739f, hurt = HURT_PE.copy(h=313f), dx = -0.684f),
     QuadroAnim("j16_idle_prep", 8, dy = -1.170f, escY = 0.996f, rot = -0.189f, hurt = HURT_PE.copy(h=316f), dx = -0.671f))) }
 val CLIP_ANDAR_JAO by lazy { ClipAnim("andar", listOf(
-    QuadroAnim("j2_andar", 2, dy = -1.963f, rot = 2.009f, dx = -0.43f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("j20_andar_prep", 3, dy = -2.260f, rot = 2.236f, dx = 0.12f, escY = 0.995f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("j17_andar_prep", 2, dy = -2.787f, rot = 2.349f, dx = -0.446f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("j4_andar_passo", 2, dy = -3.255f, rot = 2.330f, dx = -0.313f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("j4_andar_passo", 2, dy = -3.652f, rot = 2.217f, dx = 0.484f),
-    QuadroAnim("j20_andar_volta", 3, dy = -3.919f, rot = 1.983f, dx = 0.413f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("t_andar_calcanhar", 3, dy = -3.796f, rot = 1.675f, dx = -0.395f, escY = 0.995f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("j13_andar_volta", 2, dy = -3.365f, rot = 1.497f, dx = -0.446f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("j15_andar_volta", 3, dy = -2.787f, rot = 1.459f, dx = -0.052f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("t_andar_agachado", 3, dy = -2.177f, rot = 1.610f, dx = 0.559f, escY = 0.995f),
-    QuadroAnim("j15_andar_prep", 2, dy = -1.942f, rot = 1.850f, dx = -0.547f, escY = 0.995f),
-    QuadroAnim("j7_andar_passo", 2, dy = -1.997f, rot = 2.060f, dx = 0.158f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("j7_andar_passo", 2, dy = -2.260f, rot = 2.236f, dx = -0.547f, escY = 0.995f),
-    QuadroAnim("j2_andar2", 2, dy = -2.671f, rot = 2.338f, dx = -0.019f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("j24_andar_prep", 3, dy = -3.255f, rot = 2.330f, dx = 0.41f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -3.730f, rot = 2.177f, dx = -0.196f, escY = 0.995f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -3.919f, rot = 1.983f, dx = -0.496f),
-    QuadroAnim("j24_andar_volta", 2, dy = -3.891f, rot = 1.772f, dx = -0.43f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("t_andar_calcanhar", 2, dy = -3.652f, rot = 1.590f, dx = 0.266f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("j28_andar_volta", 2, dy = -3.255f, rot = 1.477f, dx = -0.019f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("j13_andar_prep", 2, dy = -2.787f, rot = 1.459f, dx = -0.196f, escY = 0.995f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("j28_andar_prep", 3, dy = -2.260f, rot = 1.572f, dx = 0.335f, escY = 0.995f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("j17_andar_volta", 2, dy = -1.963f, rot = 1.798f, dx = -0.223f, hurt = HURT_PE.copy(h=319f))))}
+    QuadroAnim("wc01", 2, dy = 0f, rot = 0.8f, dx = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc02", 3, dy = -0.201f, rot = 1.025f, dx = 0f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc03", 2, dy = -0.75f, rot = 1.19f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc04", 2, dy = -1.5f, rot = 1.25f, dx = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc05", 2, dy = -2.25f, rot = 1.19f, dx = 0f),
+    QuadroAnim("wc06", 3, dy = -2.799f, rot = 1.025f, dx = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc07", 3, dy = -3f, rot = 0.8f, dx = 0f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc08", 2, dy = -2.799f, rot = 0.575f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc09", 3, dy = -2.25f, rot = 0.41f, dx = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc10", 3, dy = -1.5f, rot = 0.35f, dx = 0f, escY = 1f),
+    QuadroAnim("wc11", 2, dy = -0.75f, rot = 0.41f, dx = 0f, escY = 1f),
+    QuadroAnim("wc12", 2, dy = -0.201f, rot = 0.575f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc14", 2, dy = -0.201f, rot = 1.025f, dx = 0f, escY = 1f),
+    QuadroAnim("wc15", 2, dy = -0.75f, rot = 1.19f, dx = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc16", 3, dy = -1.5f, rot = 1.25f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc17", 2, dy = -2.25f, rot = 1.19f, dx = 0f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc18", 2, dy = -2.799f, rot = 1.025f, dx = 0f),
+    QuadroAnim("wc19", 2, dy = -3f, rot = 0.8f, dx = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc20", 2, dy = -2.799f, rot = 0.575f, dx = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc21", 2, dy = -2.25f, rot = 0.41f, dx = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc22", 2, dy = -1.5f, rot = 0.35f, dx = 0f, escY = 1f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc23", 3, dy = -0.75f, rot = 0.41f, dx = 0f, escY = 1f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc24", 2, dy = -0.201f, rot = 0.575f, dx = 0f, hurt = HURT_PE.copy(h=319f))))}
 val CLIP_ANDAR_TRAS_JAO by lazy { ClipAnim("andarTrasJao", listOf(
-    QuadroAnim("ja2_andar_tras_passada", 2, dy = -1.411f, rot = 4.486f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("j23_andar_tras_prep", 3, dy = -1.730f, rot = 4.718f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("ja2_andar_tras_passada", 3, dy = -2.412f, rot = 4.826f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("j2_andar", 2, dy = -2.984f, rot = 4.735f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("j2_andar", 3, dy = -3.334f, rot = 4.512f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("j23_andar_tras_volta", 3, dy = -3.289f, rot = 4.188f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("j19_andar_tras_volta", 3, dy = -2.771f, rot = 3.961f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("t_soco_recupera", 2, dy = -2.167f, rot = 3.936f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("j18_andar_tras_volta", 2, dy = -1.730f, rot = 4.034f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("j19_andar_tras_prep", 3, dy = -1.411f, rot = 4.266f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("j2_andar", 3, dy = -1.500f, rot = 4.589f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("j2_andar2", 3, dy = -2.049f, rot = 4.800f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("j2_b_andar_andar267", 2, dy = -2.655f, rot = 4.809f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("j2_b_andar_andar267", 2, dy = -3.077f, rot = 4.699f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("j2_b_andar_andar233", 2, dy = -3.334f, rot = 4.512f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("j4_andar_tras_guarda", 2, dy = -3.364f, rot = 4.293f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("j7_andar_tras_passo", 2, dy = -3.160f, rot = 4.094f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("j7_andar_tras_passo", 2, dy = -2.771f, rot = 3.961f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("j4_andar_tras_guarda", 2, dy = -2.289f, rot = 3.928f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("j8_andar_tras", 2, dy = -1.829f, rot = 4.001f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("j18_andar_tras_prep", 3, dy = -1.448f, rot = 4.213f, escY = 0.996f, ghost = 0.035f)))}
+    QuadroAnim("wc01", 2, dy = 0f, rot = 0.8f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc24", 3, dy = -0.201f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc23", 3, dy = -0.75f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc22", 2, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc20", 3, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc19", 3, dy = -3f, rot = 0.8f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc18", 3, dy = -2.799f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc17", 2, dy = -2.25f, rot = 1.19f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc16", 2, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc15", 3, dy = -0.75f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc14", 3, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc12", 3, dy = -0.201f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc11", 2, dy = -0.75f, rot = 0.41f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc10", 2, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc09", 2, dy = -2.25f, rot = 0.41f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc08", 2, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc07", 2, dy = -3f, rot = 0.8f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc06", 2, dy = -2.799f, rot = 1.025f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc04", 2, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc03", 2, dy = -0.75f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc02", 3, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f)))}
 val CLIP_CORRER_JAO by lazy { ClipAnim("correr", listOf(
-    QuadroAnim("j13_correr_volta", 2, dy = -3.340f, rot = 4.639f, dx = 0.559f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("j16_correr_prep", 2, dy = -4.000f, rot = 4.875f, dx = 0.41f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("j24_correr_volta", 2, dy = -5.010f, rot = 4.928f, dx = -0.313f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("j28_correr_volta", 2, dy = -5.899f, rot = 4.774f, dx = -0.446f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("j16_correr_volta", 2, dy = -6.250f, rot = 4.485f, dx = -0.052f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("j16_dash_frente_prep", 2, dy = -5.899f, rot = 4.196f, dx = 0.266f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("j7_dash_frente_baixo", 2, dy = -5.010f, rot = 4.042f, dx = -0.395f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("j25_correr_meio", 2, dy = -4.000f, rot = 4.095f, dx = -0.43f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("j13_correr_prep", 2, dy = -3.340f, rot = 4.331f, dx = -0.019f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("j6_dash_frente_mergulho", 2, dy = -3.340f, rot = 4.639f, dx = 0.484f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("j7_correr_passo", 2, dy = -4.000f, rot = 4.875f, dx = 0.335f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("j20_virar_corrida_prep", 2, dy = -5.010f, rot = 4.928f, dx = -0.196f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("j4_correr_ombro", 2, dy = -5.899f, rot = 4.774f, dx = -0.496f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("j24_correr_prep", 2, dy = -6.250f, rot = 4.485f, dx = 0.12f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("ja2_correr_passada", 2, dy = -5.899f, rot = 4.196f, dx = 0.413f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("t_correr_aereo", 2, dy = -5.010f, rot = 4.042f, dx = -0.223f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("j2_correr", 2, dy = -4.000f, rot = 4.095f, dx = -0.547f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("j28_correr_prep", 2, dy = -3.340f, rot = 4.331f, dx = 0.158f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
+    QuadroAnim("cr01", 2, dy = 0f, rot = 2.6f, dx = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr02", 2, dy = -0.819f, rot = 2.889f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr03", 2, dy = -2.892f, rot = 3.043f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr04", 2, dy = -5.25f, rot = 2.99f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr05", 2, dy = -6.789f, rot = 2.754f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr06", 2, dy = -6.789f, rot = 2.446f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr07", 2, dy = -5.25f, rot = 2.21f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr08", 2, dy = -2.892f, rot = 2.157f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr09", 2, dy = -0.819f, rot = 2.311f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr10", 2, dy = 0f, rot = 2.6f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr11", 2, dy = -0.819f, rot = 2.889f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr12", 2, dy = -2.892f, rot = 3.043f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr13", 2, dy = -5.25f, rot = 2.99f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr14", 2, dy = -6.789f, rot = 2.754f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr15", 2, dy = -6.789f, rot = 2.446f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr16", 2, dy = -5.25f, rot = 2.21f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr17", 2, dy = -2.892f, rot = 2.157f, dx = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr18", 2, dy = -0.819f, rot = 2.311f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
 val CLIP_CORRIDA_INICIO_JAO by lazy { ClipAnim("corridaInicio", listOf(
     QuadroAnim("correr2", 1, dy = -1.000f, escY = 0.990f, rot = 2.349f, ghost = 0.02f, hurt = HURT_PE, dx = 0.489f),
     QuadroAnim("correr3", 1, dy = -2.500f, escY = 0.985f, rot = 2.818f, ghost = 0.03f, hurt = HURT_PE, dx = 0.446f),
@@ -22259,20 +22284,20 @@ val CLIP_SUBIR_DEFESA_JAO by lazy { ClipAnim("subirDefesa", listOf(
     QuadroAnim("j23_subir_defesa_volta", 1, hurt = HURT_GUARDA, dx = -0.403f, rot = -0.288f, escY = 0.995f)), loop = false) }
 val CLIP_ANDAR_INICIO_JAO by lazy { ClipAnim("andarInicio", listOf(
     QuadroAnim("j2_idle2", 2, hurt = HURT_PE, dx = 0.559f, rot = 0.399f, escY = 0.995f),
-    QuadroAnim("j25_andar_inicio_meio", 2, dy = -0.500f, escY = 0.990f, rot = 1.364f, ghost = 0.02f, hurt = HURT_PE, dx = 0.509f),
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE, dx = 0f),
     QuadroAnim("j2_b_idle_idle267", 2, dy = -1.000f, escY = 0.985f, rot = 1.739f, ghost = 0.03f, hurt = HURT_PE, dx = 0.335f),
-    QuadroAnim("j2_andar", 2, dy = -2.000f, escY = 0.985f, rot = 2.056f, ghost = 0.04f, hurt = HURT_PE, dx = 0.079f),
-    QuadroAnim("j2_andar2", 2, dy = -3.000f, escY = 0.985f, rot = 2.360f, ghost = 0.04f, hurt = HURT_PE, dx = -0.196f),
-    QuadroAnim("j2_andar", 2, dy = -4.000f, escY = 0.985f, rot = 1.697f, ghost = 0.03f, hurt = HURT_PE, dx = -0.424f),
-    QuadroAnim("j2_andar2", 2, dy = -2.500f, escY = 0.985f, rot = 1.609f, ghost = 0.02f, hurt = HURT_PE, dx = -0.547f),
-    QuadroAnim("j2_andar", 2, dy = -1.000f, rot = 1.616f, hurt = HURT_PE, dx = -0.537f, escY = 0.995f)), loop = false) }
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, hurt = HURT_PE, dx = 0f, escY = 1f)), loop = false) }
 val CLIP_ANDAR_FIM_JAO by lazy { ClipAnim("andarFim", listOf(
-    QuadroAnim("j2_andar2", 2, dy = -4.000f, escY = 0.985f, rot = 1.899f, ghost = 0.03f, hurt = HURT_PE, dx = 0.559f),
-    QuadroAnim("j2_andar", 2, dy = -2.500f, escY = 0.985f, rot = 1.364f, ghost = 0.03f, hurt = HURT_PE, dx = 0.509f),
-    QuadroAnim("j2_andar2", 2, dy = -1.000f, escY = 0.985f, rot = 0.739f, ghost = 0.02f, hurt = HURT_PE, dx = 0.335f),
-    QuadroAnim("j2_b_andar_andar233", 2, escX = 1.01f, escY = 0.975f, rot = -0.944f, ghost = 0.02f, hurt = HURT_PE, dx = 0.079f),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc16", 2, dy = -1.5f, escX = 1f, escY = 1f, rot = 1.25f, ghost = 0f, hurt = HURT_PE, dx = 0f),
     QuadroAnim("j2_idle2", 2, escY = 0.980f, rot = -1.140f, ghost = 0.02f, hurt = HURT_PE, dx = -0.196f),
-    QuadroAnim("j25_andar_fim_meio", 2, dy = -0.500f, escY = 0.985f, rot = -0.803f, hurt = HURT_PE, dx = -0.424f),
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE, dx = 0f),
     QuadroAnim("j2_idle2", 2, dy = -0.500f, escY = 0.990f, hurt = HURT_PE, dx = -0.547f, rot = -0.391f),
     QuadroAnim("j2_b_idle_idle267", 2, hurt = HURT_PE, dx = -0.537f, rot = -0.384f, escY = 0.995f)), loop = false) }
 val CLIP_ENTRAR_GUARDA_JAO by lazy { ClipAnim("entrarGuarda", listOf(
@@ -22950,72 +22975,72 @@ val CLIP_IDLE_PV by lazy { ClipAnim("idle", listOf(
     QuadroAnim("pv16_idle_volta", 18, dy = -3.342f, escY = 1.004f, rot = 0.970f, hurt = HURT_PE.copy(h=313f), dx = 0.924f),
     QuadroAnim("pv16_idle_prep", 8, dy = -3.736f, escY = 1.001f, rot = -0.222f, hurt = HURT_PE.copy(h=316f), dx = 2.171f))) }
 val CLIP_ANDAR_PV by lazy { ClipAnim("andar", listOf(
-    QuadroAnim("pv20_andar_prep", 2, dy = -3.287f, rot = 2.234f, dx = 0.007f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("pv8_andar_passo", 3, dy = -3.574f, rot = 2.458f, dx = 0.653f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv2_andar2", 2, dy = -4.086f, rot = 2.573f, dx = -0.228f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv8_andar_passo", 2, dy = -4.547f, rot = 2.561f, dx = 0.373f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv2_andar", 2, dy = -4.946f, rot = 2.458f, dx = 0.556f),
-    QuadroAnim("pv3_andar_quique", 3, dy = -5.233f, rot = 2.234f, dx = -1.392f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("pv28_andar_volta", 2, dy = -5.200f, rot = 1.976f, dx = 0.007f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("pv13_andar_volta", 2, dy = -4.946f, rot = 1.803f, dx = 0.19f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv17_andar_volta", 3, dy = -4.434f, rot = 1.687f, dx = -0.647f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("pv13_andar_prep", 2, dy = -3.864f, rot = 1.717f, dx = 0.373f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv24_andar_volta", 2, dy = -3.494f, rot = 1.841f, dx = -0.386f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("pv28_andar_prep", 3, dy = -3.267f, rot = 2.078f, dx = -1.555f),
-    QuadroAnim("t_andar_passagem", 2, dy = -3.366f, rot = 2.332f, dx = 0.739f),
-    QuadroAnim("pv5_andar_passo", 2, dy = -3.663f, rot = 2.491f, dx = 0.686f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv5_andar_passo", 2, dy = -4.086f, rot = 2.573f, dx = -0.725f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar_calcanhar", 2, dy = -4.547f, rot = 2.561f, dx = -0.451f),
-    QuadroAnim("t_andar_calcanhar", 3, dy = -5.026f, rot = 2.420f, dx = 1.757f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv15_andar_prep", 2, dy = -5.253f, rot = 2.183f, dx = -1.228f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("pv24_andar_prep", 2, dy = -5.200f, rot = 1.976f, dx = 0.739f),
-    QuadroAnim("pv15_andar_volta", 2, dy = -4.946f, rot = 1.803f, dx = -1.457f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("pv3_andar_quique", 2, dy = -4.547f, rot = 1.699f, dx = 0.19f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv17_andar_prep", 3, dy = -3.973f, rot = 1.699f, dx = -1.065f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("t_andar_passagem", 2, dy = -3.494f, rot = 1.841f, dx = -0.386f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("t_andar_agachado", 2, dy = -3.287f, rot = 2.027f, dx = -1.457f, hurt = HURT_PE.copy(h=302f))))}
+    QuadroAnim("wc01", 2, dy = 0f, rot = 0.8f, dx = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc02", 3, dy = -0.201f, rot = 1.025f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc03", 2, dy = -0.75f, rot = 1.19f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc04", 2, dy = -1.5f, rot = 1.25f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc05", 2, dy = -2.25f, rot = 1.19f, dx = 0f),
+    QuadroAnim("wc06", 3, dy = -2.799f, rot = 1.025f, dx = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc07", 2, dy = -3f, rot = 0.8f, dx = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc08", 2, dy = -2.799f, rot = 0.575f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc09", 3, dy = -2.25f, rot = 0.41f, dx = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, rot = 0.35f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc11", 2, dy = -0.75f, rot = 0.41f, dx = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc12", 3, dy = -0.201f, rot = 0.575f, dx = 0f),
+    QuadroAnim("wc13", 2, dy = 0f, rot = 0.8f, dx = 0f),
+    QuadroAnim("wc14", 2, dy = -0.201f, rot = 1.025f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc15", 2, dy = -0.75f, rot = 1.19f, dx = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc16", 2, dy = -1.5f, rot = 1.25f, dx = 0f),
+    QuadroAnim("wc17", 3, dy = -2.25f, rot = 1.19f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc18", 2, dy = -2.799f, rot = 1.025f, dx = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc19", 2, dy = -3f, rot = 0.8f, dx = 0f),
+    QuadroAnim("wc20", 2, dy = -2.799f, rot = 0.575f, dx = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc21", 2, dy = -2.25f, rot = 0.41f, dx = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc22", 3, dy = -1.5f, rot = 0.35f, dx = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, rot = 0.41f, dx = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc24", 2, dy = -0.201f, rot = 0.575f, dx = 0f, hurt = HURT_PE.copy(h=302f))))}
 val CLIP_ANDAR_TRAS_PV by lazy { ClipAnim("andarTrasPv", listOf(
-    QuadroAnim("pv2_b_andar_andar233", 3, dy = -2.883f, rot = 3.536f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("pv2_andar", 3, dy = -3.353f, rot = 3.775f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv2_andar2", 2, dy = -3.939f, rot = 3.824f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("pv2_andar", 2, dy = -4.386f, rot = 3.747f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("pv2_b_andar_andar233", 3, dy = -4.753f, rot = 3.536f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("pv5_andar_tras_guarda", 2, dy = -4.789f, rot = 3.269f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv19_andar_tras_volta", 3, dy = -4.481f, rot = 3.040f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("pv9_andar_tras_passo", 3, dy = -3.818f, rot = 2.927f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("pv9_andar_tras_passo", 2, dy = -3.250f, rot = 3.007f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv8_andar_tras_guarda", 2, dy = -2.933f, rot = 3.168f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("pv23_andar_tras_volta", 2, dy = -2.818f, rot = 3.377f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv2_b_andar_andar267", 2, dy = -2.933f, rot = 3.586f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("pv2_andar", 3, dy = -3.353f, rot = 3.775f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv3_andar_tras_quique", 2, dy = -3.939f, rot = 3.824f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("pv3_andar_tras_quique", 2, dy = -4.386f, rot = 3.747f, escY = 0.996f, ghost = 0.035f),
-    QuadroAnim("pv2_b_andar_andar267", 2, dy = -4.704f, rot = 3.586f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv18_andar_tras_prep", 3, dy = -4.811f, rot = 3.323f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=316f)),
-    QuadroAnim("pv19_andar_tras_prep", 2, dy = -4.567f, rot = 3.079f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("pv18_andar_tras_volta", 2, dy = -4.173f, rot = 2.956f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f)),
-    QuadroAnim("pv8_andar_tras_guarda", 3, dy = -3.579f, rot = 2.940f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=319f)),
-    QuadroAnim("pv5_andar_tras_guarda", 2, dy = -3.070f, rot = 3.079f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=309f)),
-    QuadroAnim("pv23_andar_tras_prep", 2, dy = -2.847f, rot = 3.269f, escY = 0.996f, ghost = 0.035f, hurt = HURT_PE.copy(h=302f))))}
+    QuadroAnim("wc01", 3, dy = 0f, rot = 0.8f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc24", 3, dy = -0.201f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc23", 2, dy = -0.75f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc22", 2, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc21", 3, dy = -2.25f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc20", 2, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc18", 3, dy = -2.799f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc17", 3, dy = -2.25f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc16", 2, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc15", 2, dy = -0.75f, rot = 1.19f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc14", 2, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc13", 2, dy = 0f, rot = 0.8f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc12", 3, dy = -0.201f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc11", 2, dy = -0.75f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc10", 2, dy = -1.5f, rot = 0.35f, escY = 1f, ghost = 0f),
+    QuadroAnim("wc09", 2, dy = -2.25f, rot = 0.41f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc08", 3, dy = -2.799f, rot = 0.575f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=316f)),
+    QuadroAnim("wc06", 2, dy = -2.799f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc05", 2, dy = -2.25f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f)),
+    QuadroAnim("wc04", 3, dy = -1.5f, rot = 1.25f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=319f)),
+    QuadroAnim("wc03", 2, dy = -0.75f, rot = 1.19f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=309f)),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, escY = 1f, ghost = 0f, hurt = HURT_PE.copy(h=302f))))}
 val CLIP_CORRER_PV by lazy { ClipAnim("correr", listOf(
-    QuadroAnim("pv28_correr_volta", 2, dy = -4.673f, rot = 4.610f, dx = -1.555f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("pv13_correr_volta", 2, dy = -5.332f, rot = 4.846f, dx = 0.653f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("pv16_dash_frente_prep", 2, dy = -6.343f, rot = 4.899f, dx = -0.725f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("pv28_correr_prep", 2, dy = -7.231f, rot = 4.745f, dx = 0.373f, smear = 0.16f, ghost = 0.107f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
-    QuadroAnim("pv7_dash_frente_mergulho", 2, dy = -7.582f, rot = 4.456f, dx = -0.647f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("pv20_virar_corrida_prep", 2, dy = -7.231f, rot = 4.167f, dx = -1.228f, ghost = 0.067f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("pv24_correr_volta", 2, dy = -6.343f, rot = 4.013f, dx = 0.19f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("pv13_correr_prep", 2, dy = -5.332f, rot = 4.066f, dx = 0.007f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("pv25_correr_meio", 2, dy = -4.673f, rot = 4.302f, dx = -0.386f, smear = 0.08f, ghost = 0.12f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
-    QuadroAnim("pv24_correr_prep", 2, dy = -4.673f, rot = 4.610f, dx = -0.451f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("pv3_correr_passada", 2, dy = -5.332f, rot = 4.846f, dx = 1.757f, smear = 0.24f, ghost = 0.16f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("pv8_correr_inclinado", 2, dy = -6.343f, rot = 4.899f, dx = -1.457f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("t_correr_aereo", 2, dy = -7.231f, rot = 4.745f, dx = 0.556f, smear = 0.08f, ghost = 0.053f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("pv8_dash_frente_baixo", 2, dy = -7.582f, rot = 4.456f, dx = -1.065f, ghost = 0.1f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
-    QuadroAnim("pv16_correr_volta", 2, dy = -7.231f, rot = 4.167f, dx = -1.392f, ghost = 0.033f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
-    QuadroAnim("pv2_correr", 2, dy = -6.343f, rot = 4.013f, dx = -0.228f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
-    QuadroAnim("pv5_correr_ombro", 2, dy = -5.332f, rot = 4.066f, dx = 0.739f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
-    QuadroAnim("pv16_correr_prep", 2, dy = -4.673f, rot = 4.302f, dx = 0.686f, smear = 0.16f, ghost = 0.14f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
+    QuadroAnim("cr01", 2, dy = 0f, rot = 2.6f, dx = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr02", 2, dy = -0.819f, rot = 2.889f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr03", 2, dy = -2.892f, rot = 3.043f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr04", 2, dy = -5.25f, rot = 2.99f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -40f, h = 304f)),
+    QuadroAnim("cr05", 2, dy = -6.789f, rot = 2.754f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr06", 2, dy = -6.789f, rot = 2.446f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr07", 2, dy = -5.25f, rot = 2.21f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr08", 2, dy = -2.892f, rot = 2.157f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr09", 2, dy = -0.819f, rot = 2.311f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 308f)),
+    QuadroAnim("cr10", 2, dy = 0f, rot = 2.6f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr11", 2, dy = -0.819f, rot = 2.889f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr12", 2, dy = -2.892f, rot = 3.043f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr13", 2, dy = -5.25f, rot = 2.99f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr14", 2, dy = -6.789f, rot = 2.754f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -45f, h = 306f)),
+    QuadroAnim("cr15", 2, dy = -6.789f, rot = 2.446f, dx = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -46f, h = 304f)),
+    QuadroAnim("cr16", 2, dy = -5.25f, rot = 2.21f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f)),
+    QuadroAnim("cr17", 2, dy = -2.892f, rot = 2.157f, dx = 0f, hurt = HURT_PE.copy(x = -46f, h = 302f)),
+    QuadroAnim("cr18", 2, dy = -0.819f, rot = 2.311f, dx = 0f, smear = 0f, ghost = 0f, hurt = HURT_PE.copy(x = -32f, h = 306f))))}
 val CLIP_CORRIDA_INICIO_PV by lazy { ClipAnim("corridaInicio", listOf(
     QuadroAnim("correr2", 1, dy = -2.608f, escY = 0.995f, rot = 1.073f, ghost = 0.02f, hurt = HURT_PE, dx = -1.361f),
     QuadroAnim("correr3", 1, dy = -2.892f, escY = 0.990f, rot = 2.971f, ghost = 0.03f, hurt = HURT_PE, dx = 0.331f),
@@ -23576,20 +23601,20 @@ val CLIP_SUBIR_DEFESA_PV by lazy { ClipAnim("subirDefesa", listOf(
     QuadroAnim("pv23_subir_defesa_volta", 1, hurt = HURT_GUARDA, dx = 1.303f, dy = -1.539f, rot = -0.307f)), loop = false) }
 val CLIP_ANDAR_INICIO_PV by lazy { ClipAnim("andarInicio", listOf(
     QuadroAnim("pv2_idle2", 2, hurt = HURT_PE, dx = -1.555f, dy = -1.838f, rot = -1.060f),
-    QuadroAnim("pv25_andar_inicio_meio", 2, dy = -0.947f, escY = 0.995f, rot = 1.538f, ghost = 0.02f, hurt = HURT_PE, dx = 0.379f),
+    QuadroAnim("wc20", 2, dy = -2.799f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE, dx = 0f),
     QuadroAnim("pv2_b_idle_idle267", 2, dy = -3.077f, escY = 0.990f, rot = 1.638f, ghost = 0.03f, hurt = HURT_PE, dx = 1.757f),
-    QuadroAnim("pv2_andar", 2, dy = -2.664f, escY = 0.990f, rot = 1.226f, ghost = 0.04f, hurt = HURT_PE, dx = 0.562f),
-    QuadroAnim("pv2_andar2", 2, dy = -4.722f, escY = 0.990f, rot = 3.689f, ghost = 0.04f, hurt = HURT_PE, dx = -1.457f),
-    QuadroAnim("pv2_andar", 2, dy = -5.585f, escY = 0.990f, rot = 0.737f, ghost = 0.03f, hurt = HURT_PE, dx = -1.341f),
-    QuadroAnim("pv2_andar2", 2, dy = -3.374f, escY = 0.990f, rot = 2.976f, ghost = 0.02f, hurt = HURT_PE, dx = 0.739f),
-    QuadroAnim("pv2_andar", 2, dy = -3.052f, rot = 1.590f, hurt = HURT_PE, dx = 1.737f)), loop = false) }
+    QuadroAnim("wc22", 2, dy = -1.5f, escY = 1f, rot = 0.35f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc23", 2, dy = -0.75f, escY = 1f, rot = 0.41f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc24", 2, dy = -0.201f, escY = 1f, rot = 0.575f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc01", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc02", 2, dy = -0.201f, rot = 1.025f, hurt = HURT_PE, dx = 0f)), loop = false) }
 val CLIP_ANDAR_FIM_PV by lazy { ClipAnim("andarFim", listOf(
-    QuadroAnim("pv2_andar2", 2, dy = -5.838f, escY = 0.990f, rot = 0.440f, ghost = 0.03f, hurt = HURT_PE, dx = -1.555f),
-    QuadroAnim("pv2_andar", 2, dy = -2.947f, escY = 0.990f, rot = 1.538f, ghost = 0.03f, hurt = HURT_PE, dx = 0.379f),
-    QuadroAnim("pv25_andar_fim_meio", 2, dy = -3.077f, escY = 0.990f, rot = 0.638f, ghost = 0.02f, hurt = HURT_PE, dx = 1.757f),
-    QuadroAnim("pv2_b_andar_andar267", 2, escX = 1.01f, escY = 0.980f, rot = -1.774f, ghost = 0.02f, hurt = HURT_PE, dx = 0.562f, dy = -0.664f),
+    QuadroAnim("wc13", 2, dy = 0f, escY = 1f, rot = 0.8f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc14", 2, dy = -0.201f, escY = 1f, rot = 1.025f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc15", 2, dy = -0.75f, escY = 1f, rot = 1.19f, ghost = 0f, hurt = HURT_PE, dx = 0f),
+    QuadroAnim("wc16", 2, escX = 1f, escY = 1f, rot = 1.25f, ghost = 0f, hurt = HURT_PE, dx = 0f, dy = -1.5f),
     QuadroAnim("pv2_b_idle_idle267", 2, escY = 0.985f, rot = 0.189f, ghost = 0.02f, hurt = HURT_PE, dx = -1.457f, dy = -1.722f),
-    QuadroAnim("pv20_andar_volta", 2, dy = -2.085f, escY = 0.990f, rot = -1.763f, hurt = HURT_PE, dx = -1.341f),
+    QuadroAnim("wc18", 2, dy = -2.799f, escY = 1f, rot = 1.025f, hurt = HURT_PE, dx = 0f),
     QuadroAnim("pv2_idle2", 2, dy = -1.374f, escY = 0.995f, hurt = HURT_PE, dx = 0.739f, rot = 0.976f),
     QuadroAnim("pv2_b_idle_idle267", 2, hurt = HURT_PE, dx = 1.737f, dy = -2.052f, rot = -0.410f)), loop = false) }
 val CLIP_ENTRAR_GUARDA_PV by lazy { ClipAnim("entrarGuarda", listOf(
@@ -27072,6 +27097,34 @@ class JogoView(context: Context) : View(context) {
         "Cantos baixos", "Invertido")
     // Tamanho do direcional: 0 pequeno 1 normal 2 grande
     private var tamanhoDirecionalOpcao = 1
+    // 2026-12-31 LAYOUT LIVRE (pedido do Guigo): alem dos
+    // presets, OPCOES > TOQUE > "Editar layout" abre um
+    // editor onde ele ARRASTA o direcional e cada botao
+    // pra onde quiser e aumenta/diminui cada grupo com
+    // -/+ em passos de 5% (escala fina 70%..160%). Fica
+    // salvo no aparelho; "Restaurar toque" volta tudo ao
+    // padrao e trocar de preset desliga o livre (o preset
+    // manda de novo). Posicoes em px da tela virtual
+    // 960x540, sempre limitadas a area segura.
+    private var layoutLivreAtivo = false
+    private var dirLivreX = -1f // centro absoluto; -1 = preset
+    private var dirLivreY = -1f
+    private var dirEscalaFina = 1f
+    private var botoesEscalaFina = 1f
+    // deslocamento (dx,dy) de cada uma das 4 casas
+    private val botoesLivres = FloatArray(8)
+    private var editorLayoutAtivo = false
+    // alvo do editor: 0 = direcional, 1..4 = casa do botao
+    private var editorAlvo = 0
+    private var editorPonteiro = -1
+    private var editorPegaDX = 0f
+    private var editorPegaDY = 0f
+    private fun restaurarLayoutLivre() {
+        layoutLivreAtivo = false
+        dirLivreX = -1f; dirLivreY = -1f
+        dirEscalaFina = 1f; botoesEscalaFina = 1f
+        botoesLivres.fill(0f)
+    }
     // 2026-12-30 DIRECIONAL FLUTUANTE (pesquisa de
     // joysticks virtuais): tocar na metade do
     // direcional fora da cruz ancora o centro sob o
@@ -27090,7 +27143,9 @@ class JogoView(context: Context) : View(context) {
             x: Float, y: Float): Boolean {
         if (tela != Tela.LUTA || pausado) return false
         val invertido = layoutToqueOpcao == 4
-        val naMetade = if (invertido) x > 490f else x < 470f
+        val naMetade = if (layoutLivreAtivo)
+            abs(x - centroDirecionalX()) < 300f
+            else if (invertido) x > 490f else x < 470f
         if (!naMetade || y < 185f) return false
         val cx = centroDirecionalX(); val cy = centroDirecionalY()
         val esc = escalaDirecional()
@@ -27106,14 +27161,19 @@ class JogoView(context: Context) : View(context) {
     /** Centro/escala do direcional pelo preset+tamanho.
      *  Escala 1 = geometria antiga (toque 198px); o
      *  padrao novo e 1,22 (desenho e toque maiores). */
-    private fun centroDirecionalX(): Float = when (layoutToqueOpcao) {
-        1 -> 178f; 3 -> 168f; 4 -> 755f; else -> 205f }
-    private fun centroDirecionalY(): Float = when (layoutToqueOpcao) {
-        1 -> 386f; 2 -> 322f; 3 -> 398f; else -> 368f }
+    private fun centroDirecionalX(): Float =
+        if (layoutLivreAtivo && dirLivreX >= 0f) dirLivreX
+        else when (layoutToqueOpcao) {
+            1 -> 178f; 3 -> 168f; 4 -> 755f; else -> 205f }
+    private fun centroDirecionalY(): Float =
+        if (layoutLivreAtivo && dirLivreY >= 0f) dirLivreY
+        else when (layoutToqueOpcao) {
+            1 -> 386f; 2 -> 322f; 3 -> 398f; else -> 368f }
     private fun escalaDirecional(): Float =
         (when (layoutToqueOpcao) { 1 -> 0.95f; else -> 1.22f }) *
         when (tamanhoDirecionalOpcao) {
-            0 -> 0.88f; 2 -> 1.16f; else -> 1f }
+            0 -> 0.88f; 2 -> 1.16f; else -> 1f } *
+        if (layoutLivreAtivo) dirEscalaFina else 1f
     /** Posicoes (x,y,raio) das 4 casas dos botoes pelo
      *  preset; a permutacao mapaToque segue valendo. */
     private fun posicoesBotoesToque(): Array<FloatArray> =
@@ -27143,6 +27203,15 @@ class JogoView(context: Context) : View(context) {
                 floatArrayOf(736f, 440f, 30f),
                 floatArrayOf(820f, 440f, 32f),
                 floatArrayOf(900f, 440f, 36f))
+        }.also { casas ->
+            // 2026-12-31 layout livre: cada casa anda o
+            // deslocamento que ele arrastou no editor
+            if (layoutLivreAtivo) for (i in casas.indices) {
+                casas[i][0] = (casas[i][0] +
+                    botoesLivres[i * 2]).coerceIn(40f, 920f)
+                casas[i][1] = (casas[i][1] +
+                    botoesLivres[i * 2 + 1]).coerceIn(120f, 500f)
+            }
         }
 
     // ---- PvP 2 jogadores (0.9.28) ----
@@ -28851,6 +28920,10 @@ class JogoView(context: Context) : View(context) {
                     Long =
                 try { prefs.getLong(chave, padrao) }
                 catch (e: Exception) { padrao }
+            fun lerFloat(chave: String, padrao: Float):
+                    Float =
+                try { prefs.getFloat(chave, padrao) }
+                catch (e: Exception) { padrao }
             val tempo = lerInt("op_tempo", 60)
             tempoRound = if (tempo in listOf(30, 60, 99,
                 TEMPO_INFINITO)) tempo else 60
@@ -28952,6 +29025,31 @@ class JogoView(context: Context) : View(context) {
                 "op_layout_toque", 0).coerceIn(0, 4)
             tamanhoDirecionalOpcao = lerInt(
                 "op_tamanho_direcional", 1).coerceIn(0, 2)
+            // 2026-12-31 layout livre: so aceita valores
+            // na faixa segura; qualquer coisa estranha
+            // desliga o livre e o preset volta a mandar
+            layoutLivreAtivo = lerBool(
+                "op_layout_livre", false)
+            dirLivreX = lerFloat("op_dir_livre_x", -1f)
+            dirLivreY = lerFloat("op_dir_livre_y", -1f)
+            dirEscalaFina = lerFloat(
+                "op_dir_escala_fina", 1f).coerceIn(0.7f, 1.6f)
+            botoesEscalaFina = lerFloat(
+                "op_botoes_escala_fina", 1f)
+                .coerceIn(0.7f, 1.6f)
+            val livresSalvos = lerTexto(
+                "op_botoes_livres")?.takeIf { it.length <= 128 }
+                ?.split(",")?.map { it.trim().toFloatOrNull() }
+            if (livresSalvos != null &&
+                    livresSalvos.size == 8 &&
+                    livresSalvos.all { it != null &&
+                        it in -420f..420f })
+                for (i in 0..7)
+                    botoesLivres[i] = livresSalvos[i]!!
+            if (dirLivreX !in 60f..900f ||
+                    dirLivreY !in 140f..480f) {
+                dirLivreX = -1f; dirLivreY = -1f
+            }
             // 0.79.0 acessibilidade: fora da faixa
             // cai no padrao, igual as outras opcoes
             acessFlash = lerInt(
@@ -29091,6 +29189,16 @@ class JogoView(context: Context) : View(context) {
                     layoutToqueOpcao)
                 .putInt("op_tamanho_direcional",
                     tamanhoDirecionalOpcao)
+                .putBoolean("op_layout_livre",
+                    layoutLivreAtivo)
+                .putFloat("op_dir_livre_x", dirLivreX)
+                .putFloat("op_dir_livre_y", dirLivreY)
+                .putFloat("op_dir_escala_fina",
+                    dirEscalaFina.coerceIn(0.7f, 1.6f))
+                .putFloat("op_botoes_escala_fina",
+                    botoesEscalaFina.coerceIn(0.7f, 1.6f))
+                .putString("op_botoes_livres",
+                    botoesLivres.joinToString(","))
                 .putInt("op_acess_flash", acessFlash)
                 .putInt("op_acess_tremor", acessTremor)
                 .putInt("op_acess_vibracao",
@@ -55801,6 +55909,10 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                         else -> "Normal" }))
                 linhas.add(Triple("toque7",
                     "Restaurar toque", "padrão"))
+                linhas.add(Triple("toque8",
+                    "Editar layout (arrastar)",
+                    if (layoutLivreAtivo) "personalizado"
+                    else "abrir"))
             }
             else -> {
                 for (i in 0..7) {
@@ -55868,6 +55980,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             "toque5" -> "posição dos controles: Grande, Compacto, Alto, Cantos baixos ou Invertido"
             "toque6" -> "tamanho do direcional: Pequeno, Normal ou Grande"
             "toque7" -> "volta os controles de toque ao layout e tamanhos padrão"
+            "toque8" -> "arraste o direcional e os botões pra onde quiser e ajuste o tamanho de cada um; fica salvo"
             "treino0" -> "quem fica de boneco parado no treino"
             "treino1" -> "energia cheia no treino pra testar super e MAX"
             "treino2" -> "vida do boneco cheia ou regenerando no treino"
@@ -55887,7 +56000,60 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             else ""
         }
 
+    /** 2026-12-31 EDITOR DE LAYOUT: os controles de
+     *  verdade desenhados onde vao ficar na luta, com
+     *  anel no selecionado; arrastar move, -/+ muda o
+     *  tamanho do grupo (direcional ou botoes) em 5%.
+     *  SALVAR grava e volta; RESTAURAR volta ao padrao. */
+    private fun desenharEditorLayout(c: Canvas) {
+        desenharFundoMenu(c, comLua = false)
+        texto(c, "EDITAR LAYOUT", 480f, 44f, 34f,
+            Color.WHITE)
+        texto(c, "arraste o direcional e os botões · toque num controle pra selecionar",
+            480f, 72f, 17f, Color.rgb(200, 180, 230),
+            negrito = false)
+        desenharControles(c)
+        // anel do selecionado
+        p.style = Paint.Style.STROKE; p.strokeWidth = 4f
+        p.color = Color.rgb(250, 204, 21)
+        if (editorAlvo == 0) {
+            val esc = escalaDirecional()
+            c.drawCircle(centroDirecionalX(),
+                centroDirecionalY(), 108f * esc, p)
+        } else {
+            val casa = posicoesBotoesToque()[editorAlvo - 1]
+            c.drawCircle(casa[0], casa[1],
+                (casa[2] + 16f) * botoesEscalaFina, p)
+        }
+        p.style = Paint.Style.FILL
+        val nomeAlvo = if (editorAlvo == 0) "Direcional"
+            else "Botão ${editorAlvo}ª casa"
+        val pct = ((if (editorAlvo == 0) dirEscalaFina
+            else botoesEscalaFina) * 100f).toInt()
+        texto(c, "$nomeAlvo · tamanho $pct%",
+            480f, 108f, 21f, Color.rgb(250, 204, 21))
+        // barra de botoes do editor (topo, longe dos
+        // controles que moram embaixo)
+        fun botaoEditor(nome: String, x0: Float,
+                rotulo: String) {
+            botoes[nome] = RectF(x0, 122f, x0 + 150f, 164f)
+            painelInclinado(c, x0, 122f, x0 + 150f, 164f,
+                false, 12f)
+            texto(c, rotulo, x0 + 75f, 150f, 20f,
+                Color.WHITE)
+        }
+        botaoEditor("editorMenos", 60f, "− MENOR")
+        botaoEditor("editorMais", 226f, "+ MAIOR")
+        botaoEditor("editorRestaurar", 534f, "RESTAURAR")
+        botaoEditor("editorSalvar", 700f, "SALVAR ✓")
+        texto(c, "o tamanho vale pro grupo do selecionado (direcional ou botões) · fica salvo no aparelho",
+            480f, 190f, 15f, Color.rgb(200, 180, 230),
+            negrito = false)
+    }
+
     private fun desenharOpcoes(c: Canvas) {
+        if (editorLayoutAtivo) {
+            desenharEditorLayout(c); return }
         desenharFundoMenu(c, comLua = false)
         // 0.70.0 OPCOES em paginas: 1 GERAL (a de
         // sempre), 2 CONTROLES (gamepad remapeavel),
@@ -58610,7 +58776,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // saiu do meio embaixo, onde nao estava no video)
         val posicoes = posicoesBotoesToque()
         val escalaToque = when (tamanhoToqueOpcao) {
-            0 -> 0.88f; 2 -> 1.12f; else -> 1f }
+            0 -> 0.88f; 2 -> 1.12f; else -> 1f } *
+            if (layoutLivreAtivo) botoesEscalaFina else 1f
         // 2026-12-22 pedido do Guigo: botao vermelho
         // escrito SOCO pra todos (o Darkness continua
         // lutando de garras; so o rotulo muda).
@@ -74437,7 +74604,127 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         }
     }
 
+    /** 2026-12-31 toque do editor de layout: DOWN
+     *  seleciona o controle mais perto (ou aperta um
+     *  botao da barra), MOVE arrasta o selecionado,
+     *  UP solta e ja salva. Nunca vaza pra luta/menu. */
+    private fun toqueEditorLayout(
+            event: MotionEvent): Boolean {
+        val escala = min(width / VW, height / VH)
+        val ox = (width - VW * escala) / 2f
+        val oy = (height - VH * escala) / 2f
+        fun conv(px: Float, py: Float) =
+            Pair((px - ox) / escala, (py - oy) / escala)
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN,
+            MotionEvent.ACTION_POINTER_DOWN -> {
+                val idx = event.actionIndex
+                val (vx, vy) = conv(event.getX(idx),
+                    event.getY(idx))
+                val barra = listOf("editorMenos",
+                    "editorMais", "editorRestaurar",
+                    "editorSalvar").firstOrNull {
+                    botoes[it]?.contains(vx, vy) == true }
+                if (barra != null) {
+                    when (barra) {
+                        "editorMenos", "editorMais" -> {
+                            val passo = if (barra ==
+                                "editorMais") 0.05f else -0.05f
+                            if (editorAlvo == 0)
+                                dirEscalaFina = (dirEscalaFina +
+                                    passo).coerceIn(0.7f, 1.6f)
+                            else botoesEscalaFina =
+                                (botoesEscalaFina + passo)
+                                    .coerceIn(0.7f, 1.6f)
+                            somMenu("mover")
+                        }
+                        "editorRestaurar" -> {
+                            restaurarLayoutLivre()
+                            layoutLivreAtivo = true
+                            dirLivreX = centroDirecionalX()
+                            dirLivreY = centroDirecionalY()
+                            somMenu("voltar")
+                        }
+                        else -> {
+                            editorLayoutAtivo = false
+                            somMenu("confirmar")
+                        }
+                    }
+                    salvarOpcoes()
+                    return true
+                }
+                // controle mais perto do dedo
+                var melhor = 0
+                var melhorDist = Float.MAX_VALUE
+                val dDir = (vx - centroDirecionalX()) *
+                    (vx - centroDirecionalX()) +
+                    (vy - centroDirecionalY()) *
+                    (vy - centroDirecionalY())
+                melhorDist = dDir
+                val casas = posicoesBotoesToque()
+                for (i in casas.indices) {
+                    val d = (vx - casas[i][0]) *
+                        (vx - casas[i][0]) +
+                        (vy - casas[i][1]) *
+                        (vy - casas[i][1])
+                    if (d < melhorDist) {
+                        melhorDist = d; melhor = i + 1 }
+                }
+                editorAlvo = melhor
+                editorPonteiro = event.getPointerId(idx)
+                if (melhor == 0) {
+                    editorPegaDX = vx - centroDirecionalX()
+                    editorPegaDY = vy - centroDirecionalY()
+                } else {
+                    editorPegaDX = vx - casas[melhor - 1][0]
+                    editorPegaDY = vy - casas[melhor - 1][1]
+                }
+            }
+            MotionEvent.ACTION_MOVE -> {
+                for (i in 0 until event.pointerCount) {
+                    if (event.getPointerId(i) !=
+                            editorPonteiro) continue
+                    val (vx, vy) = conv(event.getX(i),
+                        event.getY(i))
+                    if (editorAlvo == 0) {
+                        dirLivreX = (vx - editorPegaDX)
+                            .coerceIn(90f, 870f)
+                        dirLivreY = (vy - editorPegaDY)
+                            .coerceIn(240f, 460f)
+                    } else {
+                        // deslocamento em relacao a casa
+                        // do preset (sem o livre aplicado)
+                        val livreAntes = layoutLivreAtivo
+                        layoutLivreAtivo = false
+                        val base = posicoesBotoesToque()
+                            [editorAlvo - 1]
+                        layoutLivreAtivo = livreAntes
+                        botoesLivres[(editorAlvo - 1) * 2] =
+                            (vx - editorPegaDX - base[0])
+                                .coerceIn(-420f, 420f)
+                        botoesLivres[(editorAlvo - 1) * 2 + 1] =
+                            (vy - editorPegaDY - base[1])
+                                .coerceIn(-320f, 120f)
+                    }
+                }
+            }
+            MotionEvent.ACTION_UP,
+            MotionEvent.ACTION_POINTER_UP,
+            MotionEvent.ACTION_CANCEL -> {
+                if (event.getPointerId(event.actionIndex) ==
+                        editorPonteiro) {
+                    editorPonteiro = -1
+                    salvarOpcoes() // arrastou = ja ficou salvo
+                }
+            }
+        }
+        return true
+    }
+
     private fun onTouchEventJogo(event: MotionEvent): Boolean {
+        if (editorLayoutAtivo && tela == Tela.OPCOES)
+            return toqueEditorLayout(event)
+        if (editorLayoutAtivo) editorLayoutAtivo = false
         val escala = min(width / VW, height / VH)
         val ox = (width - VW * escala) / 2f
         val oy = (height - VH * escala) / 2f
@@ -75325,8 +75612,13 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                             in 0..3 -> girarMapa(mapaToque, i)
                             4 -> tamanhoToqueOpcao =
                                 (tamanhoToqueOpcao + 1) % 3
-                            5 -> layoutToqueOpcao =
-                                (layoutToqueOpcao + 1) % 5
+                            5 -> {
+                                layoutToqueOpcao =
+                                    (layoutToqueOpcao + 1) % 5
+                                // preset novo manda: o
+                                // livre sai de cena
+                                restaurarLayoutLivre()
+                            }
                             6 -> tamanhoDirecionalOpcao =
                                 (tamanhoDirecionalOpcao + 1) % 3
                             7 -> {
@@ -75335,6 +75627,22 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                                 tamanhoToqueOpcao = 1
                                 layoutToqueOpcao = 0
                                 tamanhoDirecionalOpcao = 1
+                                restaurarLayoutLivre()
+                            }
+                            8 -> {
+                                // entra no editor ja com o
+                                // livre ligado a partir de
+                                // onde os controles estao
+                                if (!layoutLivreAtivo) {
+                                    layoutLivreAtivo = true
+                                    dirLivreX =
+                                        centroDirecionalX()
+                                    dirLivreY =
+                                        centroDirecionalY()
+                                }
+                                editorLayoutAtivo = true
+                                editorAlvo = 0
+                                editorPonteiro = -1
                             }
                         }
                     }
