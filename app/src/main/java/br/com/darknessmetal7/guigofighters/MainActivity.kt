@@ -5801,6 +5801,12 @@ class MainActivity : Activity() {
     // START) prova; sem ele em 2,6s, intro desenhada.
     private var introVideoRenderizou = false
     private var introVideoInicioMs = 0L
+    // 2026-12-30 TRES INTROS SORTEADAS (aprovadas pelo
+    // Guigo 19:19, so Mobile): Usina/Garage/Amarelinho,
+    // 1 sorteada a cada abertura depois da desenvolvedora
+    // (Apresenta -> logo completa nao pulavel -> intro
+    // pulavel). Slug da sorteada, pro log e pro fallback.
+    private var introVarianteNome = "usina"
     private val introVigia = Handler(Looper.getMainLooper())
 
     // 0.605.0 LOGO_TEAM_DARKNESS_METAL_2026_12_29: logo da
@@ -5997,6 +6003,27 @@ class MainActivity : Activity() {
 
     private fun iniciarIntroVideo(raiz: FrameLayout) {
         try {
+            // Sorteio de 1 das 3 intros aprovadas a cada
+            // abertura (videos finais sem rotulo/legenda de
+            // previa, 960x540, 1296 quadros a 60fps, 21,60s
+            // com danca coerente (23:38), riff
+            // pesadao ate o logo). A desenvolvedora ja tocou
+            // completa e nao pulavel antes daqui; esta intro
+            // continua pulavel como sempre.
+            val variantesIntro = listOf(
+                Triple(R.raw.intro_usina, "usina",
+                    "Usina do Metal"),
+                Triple(R.raw.intro_garage, "garage",
+                    "Garage Grindhouse"),
+                Triple(R.raw.intro_amarelinho, "amarelinho",
+                    "Bar Amarelinho"))
+            val varianteIntro = variantesIntro[
+                Random.nextInt(variantesIntro.size)]
+            introVarianteNome = varianteIntro.second
+            LogJogo.registrar("INFO",
+                "intro_variante_sorteada",
+                "variante=${varianteIntro.second} " +
+                    "nome=${varianteIntro.third}")
             val vv = VideoView(this)
             // 2026-12-30: SEM fundo preto no VideoView -- o
             // fundo opaco da view pode tapar a superficie do
@@ -6059,12 +6086,12 @@ class MainActivity : Activity() {
             }
             vv.setVideoURI(Uri.parse(
                 "android.resource://" + packageName +
-                    "/" + R.raw.intro_aquela_galera))
+                    "/" + varianteIntro.first))
             // Sem legenda sobre o video (pedido do Guigo,
             // intro sem escrito no canto): o proprio
-            // video fecha com TOQUE NA TELA OU APERTE
-            // START sobre a lua. Toque pula a intro (a logo
-            // antes dela nao pula), com carencia de 700ms.
+            // video fecha com "toque na tela" sobre a lua.
+            // Toque pula a intro (a logo antes dela nao
+            // pula), com carencia de 700ms.
             val pular = View.OnTouchListener { _, ev ->
                 // pular SO a intro, com gesto novo: carencia
                 // de 700ms pra toque fantasma da abertura
@@ -6095,7 +6122,8 @@ class MainActivity : Activity() {
             // desenhado, nao preto; se vier preta opaca, a
             // vigia de renderizacao abaixo derruba o video e
             // a mesma intro desenhada anda do comeco.
-            jogo?.prepararIntroAtrasDoVideo()
+            jogo?.prepararIntroAtrasDoVideo(
+                varianteIntro.second)
             jogo?.visibility = View.VISIBLE
             vv.requestFocus()
             // VideoView enfileira o start ate preparar;
@@ -6148,16 +6176,19 @@ class MainActivity : Activity() {
                         paraIntroDesenhada = true)
                 }
             }, 2600L)
-            // Teto absoluto: video de 15s nunca prende a
-            // abertura (completion perdido = titulo)
+            // Teto absoluto: video de 21,60s (intro danca
+            // coerente 60fps, 2026-12-30 23:38) nunca prende
+            // a abertura (completion perdido = titulo);
+            // 24,5s da margem pro preparo do codec
             introVigia.postDelayed({
                 if (introVideoAtiva && !introVideoPausada) {
                     LogJogo.registrar("AVISO",
                         "intro_video_teto", "caiu pro titulo")
                     encerrarIntroVideo()
                 }
-            }, 17500L)
-            LogJogo.registrar("INFO", "intro_video", "comecou")
+            }, 24500L)
+            LogJogo.registrar("INFO", "intro_video",
+                "comecou variante=$introVarianteNome")
         } catch (t: Throwable) {
             LogJogo.erro("intro_video_falhou", t)
             encerrarIntroVideo(paraIntroDesenhada = true)
@@ -24774,7 +24805,7 @@ class Lutador(var def: LutadorDef, var x: Float, val lado: Int, var skin: Int = 
     var virado = if (lado == 0) 1 else -1
     var vida = def.vidaMax
     var vidaExibida = -1f // HUD 0.9.32: dano branco atrasado
-    var energia = 30f
+    var energia = 0f // BARRA_ESPECIAL_2026_12_30 round comeca zerado, teto 300 (3 barras)
     var agachado = false
     var andando = 0            // -1, 0, 1
     var ataque = 0             // 0 nenhum, 1 soco, 2 chute, 3 especial, 4 taunt,
@@ -24806,9 +24837,9 @@ class Lutador(var def: LutadorDef, var x: Float, val lado: Int, var skin: Int = 
     // snapshot (duracao/startup/ativo/recuperacao ja viajam).
     var cadeiaSocoCancel = 0
     // COMBO_DIRECIONAL_2026_12_30: cancels normal->normal ja
-    // usados nesta cadeia (teto 2: soco->chute->soco ou
-    // chute->soco->chute fecha no especial direcional; o
-    // alternado infinito soco/chute nao existe) e marca de
+    // usados nesta cadeia (FECHAMENTO_2026_12_31 teto 1:
+    // soco->chute ou chute->soco fecha no especial de uma
+    // das 5 direcoes; o alternado infinito nao existe) e marca de
     // que o golpe atual nasceu cancelando um normal que
     // CONECTOU (combo basico: o especial direcional de
     // fechamento sai no tempo e cobra so o que a barra tem,
@@ -25213,6 +25244,10 @@ class JogoView(context: Context) : View(context) {
     // splash/intro desenhada nao avancam nem tocam musica
     // por baixo; ao pular/terminar, cai direto no titulo
     var introVideoAtiva = false
+    // 2026-12-30: variante sorteada da intro (usina/
+    // garage/amarelinho) pra intro desenhada de fallback
+    // mostrar a placa do lugar certo se o video falhar
+    var introVarianteSorteada = "usina"
     // 2026-12-30: logo da desenvolvedora na tela -- o
     // fluxo splash/intro fica congelado atras dela (antes
     // o splash avancava por baixo da logo e a abertura
@@ -25232,7 +25267,11 @@ class JogoView(context: Context) : View(context) {
     // atras congelada no 1o quadro (tempoTela nao anda com
     // introVideoAtiva em atualizarFluxoArcade); falha do
     // video so solta o relogio dela, sem tela preta no meio
-    fun prepararIntroAtrasDoVideo() {
+    fun prepararIntroAtrasDoVideo(
+            variante: String = "usina") {
+        introVarianteSorteada = if (variante in
+                listOf("usina", "garage", "amarelinho"))
+            variante else "usina"
         introVideoAtiva = true
         aberturaLogoAtiva = false
         tela = Tela.INTRO
@@ -25455,7 +25494,7 @@ class JogoView(context: Context) : View(context) {
     private var sobrevivenciaAtivo = false
     private var sobrevivenciaVitorias = 0
     private var sobrevivenciaVida = -1f // -1 = cheia
-    private var sobrevivenciaEnergia = 30f
+    private var sobrevivenciaEnergia = 0f // BARRA_ESPECIAL_2026_12_30
     private var sobrevivenciaOponente = 1
     private val sobrevivenciaFila = mutableListOf<Int>()
     private var desafiosAtivo = false
@@ -25635,7 +25674,7 @@ class JogoView(context: Context) : View(context) {
             l.garraEtapa = 0; l.empurraoCD = false
         }
         j1.virado = 1; j2.virado = -1
-        j1.energia = 100f
+        j1.energia = 300f // BARRA_ESPECIAL_2026_12_30 desafios: 3 barras cheias
         for (l in listOf(j1, j2)) {
             l.projetilPendente = false
             l.impulsoPendente = false
@@ -25766,7 +25805,7 @@ class JogoView(context: Context) : View(context) {
             l.energia = max(l.energia, 30f)
         }
         j1.virado = 1; j2.virado = -1
-        if (treinoEnergiaCheia) j1.energia = 100f
+        if (treinoEnergiaCheia) j1.energia = 300f // BARRA_ESPECIAL_2026_12_30
         projeteis.clear()
         comboHits = 0; comboSeq.clear(); comboT = 0f
         treinoComboDano = 0f
@@ -32713,7 +32752,7 @@ class JogoView(context: Context) : View(context) {
         l.vidaMaxPropria = if (forte) l.def.vidaMax * 1.24f
             else l.def.vidaMax
         l.vida = l.vidaMaxAtual()
-        l.energia = 30f
+        l.energia = 0f // BARRA_ESPECIAL_2026_12_30
         l.trocaEstiloT = 8f; l.limiaresEstilo = 0
         return l
     }
@@ -32793,7 +32832,7 @@ class JogoView(context: Context) : View(context) {
     private fun reiniciarSobrevivencia() {
         sobrevivenciaVitorias = 0
         sobrevivenciaVida = -1f
-        sobrevivenciaEnergia = 30f
+        sobrevivenciaEnergia = 0f // BARRA_ESPECIAL_2026_12_30 onda 1 zerada; carry so entre ondas
         sobrevivenciaFila.clear()
         sobrevivenciaOponente =
             sortearOponenteSobrevivencia()
@@ -33080,12 +33119,13 @@ class JogoView(context: Context) : View(context) {
             // entra com energia crescente (teto 100)
             vidaInicialJ1 = sobrevivenciaVida
             j1.energia = sobrevivenciaEnergia
-            j2.energia = min(100f, 30f +
+            j2.energia = min(300f, 30f + // BARRA_ESPECIAL_2026_12_30 teto 300
                 5f * sobrevivenciaVitorias)
         }
         projeteis.clear(); particulas.clear()
         efeitos.clear(); rastros.clear()
-        comecarRound()
+        comecarRound(preservarEnergia =
+            sobrevivenciaAtivo && modo == Modo.ARCADE) // BARRA_ESPECIAL_2026_12_30
         tela = Tela.LUTA
         pausado = false
         iniciarGravacaoReplay() // 0.59.0 grava a luta inteira
@@ -33210,8 +33250,9 @@ class JogoView(context: Context) : View(context) {
         val vidaFicaJ2 = if (vencedor === j2)
             min(j2.vidaMaxAtual(), j2.vida + j2.vidaMaxAtual() * 0.15f)
             else -1f
-        val energiaJ1 = if (vencedor === j1) j1.energia else 30f
-        val energiaJ2 = if (vencedor === j2) j2.energia else 30f
+        // BARRA_ESPECIAL_2026_12_30 time: vencedor mantem a barra, quem entra comeca zerado
+        val energiaJ1 = if (vencedor === j1) j1.energia else 0f
+        val energiaJ2 = if (vencedor === j2) j2.energia else 0f
         val vencedorEhJ1 = vencedor === j1
         val vencedorEhJ2 = vencedor === j2
         // Quem ficou em campo mantem o estilo que estava copiando
@@ -33242,7 +33283,7 @@ class JogoView(context: Context) : View(context) {
             else -> "LUTA $round"
         }
         comboHits = 0; comboSeq.clear(); comboT = 0f
-        comecarRound()
+        comecarRound(preservarEnergia = true) // BARRA_ESPECIAL_2026_12_30 vencedor do time mantem
         precarregarSpritesLuta() // 0.56.0: quem entrou
     }
 
@@ -33302,7 +33343,9 @@ class JogoView(context: Context) : View(context) {
         }
     }
 
-    private fun comecarRound() {
+    // BARRA_ESPECIAL_2026_12_30: energia zera a cada round; preservar so
+    // no avanco de time (vencedor fica) e na Sobrevivencia (carry de onda)
+    private fun comecarRound(preservarEnergia: Boolean = false) {
         // 0.73.0 Desafios comeca perto (combo sem
         // precisar atravessar a tela)
         if (desafiosAtivo && modo == Modo.TREINO) {
@@ -33337,7 +33380,7 @@ class JogoView(context: Context) : View(context) {
             l.levantarT = 24f / 60f // SFA2_NORMAL levantar
             l.animEspecialT = 0f // 0.67.0 sem fantasma
             l.animEspecialTipo = 0 // do round anterior
-            l.energia = max(l.energia, 30f)
+            if (!preservarEnergia) l.energia = 0f // BARRA_ESPECIAL_2026_12_30
         }
         j1.virado = 1; j2.virado = -1
         entradaLocal.reiniciar(); entradaRemota.reiniciar()
@@ -33416,7 +33459,7 @@ class JogoView(context: Context) : View(context) {
         // 0.73.0 energia cheia nos Desafios (super
         // testavel desde o 1o desafio)
         if (desafiosAtivo && modo == Modo.TREINO) {
-            j1.energia = 100f
+            j1.energia = 300f // BARRA_ESPECIAL_2026_12_30
             desafioProgresso = 0
             desafioUltimaInstancia = -1
         }
@@ -33969,17 +34012,17 @@ class JogoView(context: Context) : View(context) {
             // e MAX sempre prontos pro jogador
             if (desafiosAtivo ||
                 (!desafiosAtivo && treinoEnergiaCheia))
-                j1.energia = 100f
+                j1.energia = 300f // BARRA_ESPECIAL_2026_12_30 treino cheio = 3 barras
             else j1.energia =
-                min(100f, j1.energia + dt * 25f)
+                min(300f, j1.energia + dt * 25f) // BARRA_ESPECIAL_2026_12_30 so treino
             // 0.75.0 boneco da sequencia com energia
             // cheia: especial/super gravados saem
             // igual na reproducao, sem esperar barra
             if (gravandoSequenciaTreino() ||
                 reproduzindoSequenciaTreino())
-                j2.energia = 100f
+                j2.energia = 300f // BARRA_ESPECIAL_2026_12_30
             else j2.energia =
-                min(100f, j2.energia + dt * 25f)
+                min(300f, j2.energia + dt * 25f) // BARRA_ESPECIAL_2026_12_30 so treino
         } else if (fase == 1 && (j1.vida <= 0f || j2.vida <= 0f)) {
             fimDoRound(tempoEsgotado = false)
         }
@@ -37892,15 +37935,10 @@ class JogoView(context: Context) : View(context) {
         // e o combo basico tem que fechar). Drena a barra
         // inteira: repetir exige reconstruir energia, e do
         // neutro/whiff/block o preco cheio continua valendo.
-        val descontoBaixo = tipo == 5 &&
-            l.cancelComboBasico &&
-            !l.descontoComboBasicoUsado && l.energia >= 20f
-        val custoEspecial = if (descontoBaixo)
-            min(custoEspecialBruto, l.energia)
-            else custoEspecialBruto
-        if (descontoBaixo &&
-                custoEspecial < custoEspecialBruto)
-            l.descontoComboBasicoUsado = true
+        // BARRA_ESPECIAL_2026_12_30: sem desconto de fechamento --
+        // especial dentro/fora do combo cobra o custo cheio da
+        // variacao (regra do Guigo: sempre consome a barra)
+        val custoEspecial = custoEspecialBruto
         if (custoEspecial > 0f && l.energia < custoEspecial) {
             if (ehMeuLutador(l)) somMenu("erro")
             return
@@ -37930,7 +37968,7 @@ class JogoView(context: Context) : View(context) {
                 "DARKNESS", "ALEX", "PIU", "NUSCAS",
                 "RAFAEL", "GIL", "PV" -> 20f
                 "MUSHI", "JÃO" -> 25f
-                else -> 0f // Batuta/Jonathan: agarrão
+                else -> 20f // BARRA_ESPECIAL_2026_12_30 Batuta/Jonathan cima tambem consome
             }
             else -> 0f // especial normal/forte sempre sai
         }
@@ -38410,10 +38448,14 @@ class JogoView(context: Context) : View(context) {
             } else somLutador(l, "especial",
                 if (forte) 1f else 0.75f)
         } else if (tipo == 4) {
-            // Taunt provoca e rende um pouco (0.27.0: +6, sem farm)
-            l.energia = min(100f, l.energia + 6f)
+            // BARRA_ESPECIAL_2026_12_30 taunt so provoca, sem energia
             somLutador(l, "taunt")
-            tocarVozPersonagem(l, 1)
+            // FECHAMENTO_2026_12_31 Piu: o taunt ja agenda o
+            // pato REAL no fecho (somLutador); a voz do pacote
+            // dele no taunt e o mesmo pato real e dobrava.
+            // So a fala dos outros sai do pacote aqui.
+            if (!(l.def.nome == "PIU" && !l.assombrado))
+                tocarVozPersonagem(l, 1)
         } else if (tipo == 1) {
             somLutador(l, "soco")
         } else if (tipo == 2) {
@@ -38550,17 +38592,14 @@ class JogoView(context: Context) : View(context) {
             "DARKNESS", "ALEX", "PIU", "NUSCAS",
             "RAFAEL", "GIL", "PV" -> 20f
             "MUSHI", "JÃO" -> 25f
-            else -> 0f // BATUTA/JONATHAN: agarrão de risco
+            else -> 20f // BARRA_ESPECIAL_2026_12_30 BATUTA/JONATHAN cima consome 20
         }
         // COMBO_DIRECIONAL_2026_12_30: cima+especial
         // fechando o combo basico cobra so o que a barra tem
         // (igual ao baixo); do neutro o preco cheio vale.
-        val descontoCima = l.cancelComboBasico &&
-            !l.descontoComboBasicoUsado && l.energia >= 20f
-        val custoEfetivo = if (descontoCima)
-            min(custo, l.energia) else custo
-        if (descontoCima && custoEfetivo < custo)
-            l.descontoComboBasicoUsado = true
+        // BARRA_ESPECIAL_2026_12_30 cima+especial cobra cheio,
+        // dentro ou fora do combo (sem desconto)
+        val custoEfetivo = custo
         if (l.energia < custoEfetivo) {
             l.garraEtapa = 0; l.garraRotulo = ""
             if (ehMeuLutador(l)) somMenu("erro")
@@ -38717,7 +38756,7 @@ class JogoView(context: Context) : View(context) {
                 // sem quack e sem anel de bounce)
                 l.ataque = 4; l.jaAcertou = true
                 l.dancaT = l.ataqueT
-                l.energia = min(100f, l.energia + 10f) // custo 20: saldo -10
+                // BARRA_ESPECIAL_2026_12_30 unico do Piu nao devolve energia (cura fica)
                 l.vida = min(l.vidaMaxAtual(), l.vida + 4f)
                 if (!l.assombrado) aneisBounce(l.x,
                     CHAO - 170f, l.virado, 8, 1f)
@@ -42102,16 +42141,21 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             return false
         if (decorrido > l.ataqueStartup + l.ataqueAtivoT +
             l.ataqueRecuperacao * 0.45f) return false
-        // COMBO_DIRECIONAL_2026_12_30: teto dos cancels
-        // normal->normal (2 por cadeia). Soco->chute e
-        // chute->soco valem pros dois lados do combo basico,
-        // mas o 3o cancel de normal nao sai: depois de 3
-        // normais so fecha em especial/direcional/super (ou
-        // a recuperacao inteira, punivel). Sem isso o
-        // alternado soco/chute seria infinito no hitstun
-        // (inclusive o gancho das garras relancando o juggle).
+        // COMBO_DIRECIONAL_2026_12_30 +
+        // FECHAMENTO_2026_12_31: teto dos cancels
+        // normal->normal (1 por cadeia, igual 3DS
+        // comboEtapa e R36S normalChainUsado). Combo
+        // basico fechado pelo Guigo: soco->chute ou
+        // chute->soco e depois uma das 5 variacoes de
+        // especial (neutro/cima/baixo/frente/tras).
+        // O 2o cancel de normal nao sai: depois dos 2
+        // normais so fecha em especial/direcional/super
+        // (ou a recuperacao inteira, punivel). Sem isso
+        // o alternado soco/chute seria infinito no
+        // hitstun. Garras (etapa propria) seguem abaixo.
         if (l.ataque in 1..2 && proximoTipo in 1..2 &&
-            l.cadeiaNormalCancel >= 2) return false
+            l.garraEtapa == 0 &&
+            l.cadeiaNormalCancel >= 1) return false
         // GARRAS (0.29.0): a sequencia continua rasgo a rasgo --
         // 1o rasgo cancela em tudo (cruzado/gancho/rekka),
         // cruzado fecha no gancho ou na rekka, rekka avanca
@@ -42152,7 +42196,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // chute/especial/super. COMBO_DIRECIONAL_2026_12_30:
         // chute que acertou tambem cancela em SOCO (combo
         // basico chute->soco->especial direcional, igual ao
-        // soco->chute->especial), com o teto de 2 cancels
+        // soco->chute->especial), com o teto de 1 cancel
         // normal->normal acima segurando o infinito.
         return if (l.ataque == 1) true
             else proximoTipo in listOf(1, 3, 5, 6, 7, 8, 10)
@@ -42822,7 +42866,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         l.impulsoPendente = false
         l.unicoPendente = false
         if (!iniciarEvasao(l, dirTela)) return false
-        l.energia = min(100f, l.energia + devolve)
+        l.energia = min(300f, l.energia + devolve) // BARRA_ESPECIAL_2026_12_30 devolve custo do especial convertido
         return true
     }
 
@@ -43674,7 +43718,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 l.puloCorrida = false
             }
         }
-        l.energia = min(100f, l.energia + dt * 3.2f)
+        // BARRA_ESPECIAL_2026_12_30 sem ganho passivo: barra so enche com normal limpo
     }
 
     private fun aplicarDano(alvo: Lutador, atacante: Lutador, danoBase: Float, tipo: Int = 0,
@@ -43753,10 +43797,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             alvo.piscar = 0.07f; alvo.flashImpactoT = 1f / 60f
             if (atacante.ataque == tipo)
                 atacante.ataqueConectou = true
-            atacante.energia = min(100f,
-                atacante.energia + danoArmadura * 0.9f)
-            alvo.energia = min(100f,
-                alvo.energia + danoArmadura * 0.5f)
+            // BARRA_ESPECIAL_2026_12_30 armadura nao enche barra de ninguem
             val (armX, armY) = contato ?: pontoContato(atacante, alvo)
             ultimoContatoX = armX; ultimoContatoY = armY
             ultimoContatoDir = atacante.virado
@@ -43872,7 +43913,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
                 alvo.blockstun = 6f / 60f; alvo.hitstun = 0f
                 alvo.bloqueioT = 0.16f; alvo.piscar = 0.07f
                 alvo.flashImpactoT = 1f / 60f
-                alvo.energia = min(100f, alvo.energia + 4f)
+                // BARRA_ESPECIAL_2026_12_30 escape nao enche barra
                 hitstopT = max(hitstopT, 4f / 60f)
                 val (escX, escY) = contato ?:
                     pontoContato(atacante, alvo)
@@ -44197,21 +44238,15 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // defendido defensor +4; 3DS atacante 0). Antes
         // dano*0,9 devolvia ~22 dos 70 e dano*0,5 dava
         // ~12 ao defensor, inclusive defendido.
-        if (tipo == 10) {
-            if (parteSuper == 0) {
-                if (!defendeu && !escudado) {
-                    atacante.energia = min(100f,
-                        atacante.energia + 7f)
-                    alvo.energia = min(100f, alvo.energia + 5f)
-                } else if (defendeu) {
-                    alvo.energia = min(100f, alvo.energia + 4f)
-                }
-            }
-        } else {
-            atacante.energia = min(100f,
-                atacante.energia + dano * 0.9f)
-            alvo.energia = min(100f, alvo.energia + dano * 0.5f)
-        }
+        // BARRA_ESPECIAL_2026_12_30: barra (0..300, 3 stocks de
+        // 100) enche DEVAGAR so com soco/chute normais (tipo 1/2,
+        // sem empurrao CD) que acertam inimigo NAO defendendo:
+        // +10 por normal limpo (10 normais = 1 barra cheia).
+        // Defendido/escudo/armadura/especial/super/defensor: nada.
+        if (tipo in 1..2 && !empurraoCdHit &&
+                !defendeu && !escudado && !projetil)
+            atacante.energia = min(300f,
+                atacante.energia + 10f)
         // Hitstun/blockstun POR FORCA em ticks 60Hz (0.25.0):
         // leve trava pouco, pesado trava muito; defender trava
         // ~60% do hitstun (defender e melhor, mas nao age no
@@ -47102,7 +47137,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             if (!inteiro(v[6], -1, 1) || v[6] == "0")
                 return false // virado
             if (!real(v[7], -1f, 200f)) return false // vida
-            if (!real(v[8], -50f, 100f)) return false // energia
+            if (!real(v[8], -50f, 300f)) return false // energia BARRA_ESPECIAL_2026_12_30
             if (!inteiro(v[9], -1, 1)) return false // andando
             if (!inteiro(v[12], 0, 10)) return false // ataque
             if (!inteiro(v[18], 0, 9)) return false // vitorias
@@ -51867,7 +51902,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             "\"Foi fácil, juro! Podem concordar!\"",
             "Os amigos concordaram, pra ele ficar",
             "Dessa vez ele ficou até o fim,",
-            "sem pose pra ninguém ver.")
+            "carequinha de bandana azul, com a turma.")
         7 -> listOf(
             "Jão Sequela, o Agente Seco, diagnosticou",
             "cada golpe antes de ele acontecer.",
@@ -51932,8 +51967,8 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             "Falante, birrento, inteligente e talentoso:",
             "o drama passa, o talento fica, amigo!")
         5 -> listOf(
-            "Dramático e poser do rock, estressa com bobeira:",
-            "dessa vez ele ficou até o fim, sem pose.")
+            "Dramático e impulsivo, de bandana azul:",
+            "dessa vez ele ficou até o fim, com a turma.")
         6 -> listOf(
             "A sombra de quem ousar enfrentá-la:",
             "olhos vermelhos no corredor escuro.")
@@ -52594,6 +52629,26 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         }
         val camY = suavizar((t - 4.8f) / 3.2f) * 400f
         desenharPracaNoite(c, camY)
+        // Fallback reflete a variante sorteada: placa do
+        // lugar (Usina/Garage/Amarelinho) sobre o palco,
+        // subindo junto com a camera; a cena desenhada em
+        // si continua a praca do show
+        if (camY < 150f) {
+            val (nomeLocal, corLocal) =
+                when (introVarianteSorteada) {
+                    "garage" -> "GARAGE GRINDHOUSE" to
+                        Color.rgb(255, 92, 72)
+                    "amarelinho" -> "BAR AMARELINHO" to
+                        Color.rgb(255, 214, 64)
+                    else -> "USINA DO METAL" to
+                        Color.rgb(255, 214, 80)
+                }
+            painelInclinado(c, 292f, 56f + camY, 668f,
+                108f + camY, true, 18f)
+            textoInclinado(c, nomeLocal, 480f, 92f + camY,
+                if (nomeLocal.length > 15) 27f else 30f,
+                corLocal)
+        }
         val chao = 468f + camY
         // 2026-12-22 SHOW DE METAL: antes do soco (t<3,4) a
         // praca esta em festa -- feixes coloridos varrendo,
@@ -57318,7 +57373,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             "Toque duplo ▶▶ + segurar = corrida · ◀◀ = dash pra trás (KOF)",
             "Corrida + ▲ rápido = pulo baixo longo · segurar ▲ = pulo alto",
             "Pousar segurando ▶ retoma a corrida · dash + ▲ = pulo bem longo",
-            "SOCO cancela em CHUTE/ESPECIAL/SUPER · CHUTE cancela em ESPECIAL/SUPER (só no acerto!) · BAIXO+SOCO baixo · BAIXO+CHUTE rasteira derruba",
+            "COMBO BÁSICO: SOCO→CHUTE ou CHUTE→SOCO (só no acerto limpo, na janela certinha) e depois ESPECIAL neutro/cima/baixo/frente/trás — cada direção é um especial diferente e sempre consome a barra · BAIXO+SOCO baixo · BAIXO+CHUTE rasteira derruba",
             "Defesa trava (blockstun) · combo perde dano a cada hit · no ar só SOCO/CHUTE",
             "DEFESA PERFEITA: comece a defender até 3 frames antes do golpe encostar = sem chip, trava e empurrão pela metade (agarrão fura!)",
             "ATAQUE CRUZADO: pulo que passa por cima e bate do outro lado — defenda segurando longe do oponente, trocando a direção da guarda!",
@@ -57340,7 +57395,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             "COMBO E NARRADOR: acertos seguidos sem o oponente se recuperar somam no contador e o narrador avisa em português — combinação de 3 golpes (meio entediado), de 5 (empolgado), de 7, de 10... (cada vez mais empolgado) (com a leitura de acessibilidade ligada, o aparelho anuncia em voz alta). A janela é de 0,85s sem acertar e o dano cai a cada golpe (100/90/80/68/56/45%), sem combo infinito",
             "DESAFIOS (menu): 5 combos guiados por lutador contra boneco parado, energia cheia — só acerto limpo conta, um passo por golpe (multi-acerto do SUPER conta 1) e a janela é a do combo: 0,85s sem acertar zera o progresso. ◀ ▶ troca de desafio, REPOSICIONAR volta os dois pra perto; progresso fica salvo no aparelho (60 no total; os 5 do Sombra depois de liberar ele)",
             "ESPECIAL (30) · forte BAIXO+ESPECIAL (50) · projétil: BATUTA (Punho Sísmico) e JÃO (Diagnóstico Seco, lento e curto)",
-            "MODO MAX: BAIXO+TAUNT ou o botão do Modo MAX com 50 de energia = 8s de dano +15% (especial/projétil/chip) · TAUNT sozinho provoca (+6)",
+            "MODO MAX: BAIXO+TAUNT ou o botão do Modo MAX com 50 de energia = 8s de dano +15% (especial/projétil/chip) · TAUNT sozinho só provoca, sem encher a barra · a barra (até 3) só enche com soco/chute normal acertando quem não está defendendo",
             "SUPER (golpe de desespero): BAIXO, BAIXO-FRENTE, FRENTE ×2 + ESPECIAL com 70 de energia — a marca dourada na barra avisa SUPER PRONTO! Acerto limpo com o oponente no chão vira sequência de 5 golpes (mesmo dano total); defendido ou no ar é golpe único",
             "Congelada cinematográfica e invulnerável no preparo; errou ou defenderam, recuperação longa e punível. Sem 70, o comando vira o ESPECIAL normal.",
             "Vida baixa (25% ou menos): o SUPER vira SDM, +35% de dano! DARKNESS GARRAS DO ECLIPSE · BATUTA ONDA SÍSMICA GIGANTE · NUSCAS GIRO SAMAMBAIA TOTAL · PIU BEAT FINAL DA TURMA · MUSHI JUDÔ QUE JOGA LONGE (agarrão, escape vale) · ALEX CORTE PELAS COSTAS · JÃO FORMATAÇÃO GERAL · RAFAEL NÃO PARA DE FALAR · GIL KURTINHO TOTAL · PV PV NO TALO",
@@ -57360,7 +57415,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
             "Frente: garra · ombrada · giro · rodado curto · avanço de agarrão · avanço baixo · upgrade · perna alta · passo · chute tornado",
             "CIMA + ESPECIAL = golpe único de cada personagem:",
             "DARKNESS Teleporte (20) · BATUTA Agarrão Forte (perto projeta e derruba, longe ombrada; escape de agarrão vale!)",
-            "NUSCAS Giro que Muda de Lado (20, sem dano: passa girando pro outro lado de perto/médio) · PIU Esforço com quack (20, cura um pouco e devolve 10 de energia — saldo -10 —, mas demora e fica vulnerável: use de longe ou com o oponente caído)",
+            "NUSCAS Giro que Muda de Lado (20, sem dano: passa girando pro outro lado de perto/médio) · PIU Esforço com pato real (20, cura um pouco sem devolver energia, mas demora e fica vulnerável: use de longe ou com o oponente caído)",
             "MUSHI Contra-Ataque de Judô (25: postura curta — golpe corpo a corpo que encostar de perto nela projeta quem bateu e derruba; agarrão e projétil furam a postura e golpe de longe/no ar não é contra-atacado, então espere a janela passar)",
             "ALEX Sumiço pelas Costas (20: surge baixo atrás protegido, próximo soco/chute +3 — troque a direção da guarda! A CPU também precisa trocar e nem sempre consegue a tempo, igual ao cruzado)",
             "JÃO Sem Mimimi Técnico (25: postura de contra-ataque igual à do Mushi, devolve com ombrada seca; agarrão e projétil furam)",
@@ -58425,7 +58480,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
     /** Barra de energia KOF (0.9.32): inclinada igual a de vida,
      *  moldura metalica, 3 stocks marcados (30/60/90 = custo dos
      *  especiais), numero de stocks cheios e rotulo com contorno.
-     *  So visual: energia continua 0-100 como sempre. */
+     *  BARRA_ESPECIAL_2026_12_30 energia 0..300 em 3 stocks. */
     private fun barraEnergia(c: Canvas, l: Lutador, esquerda: Boolean) {
         val x0 = if (esquerda) 28f else 692f
         val larg = 240f
@@ -58457,7 +58512,7 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         p.style = Paint.Style.FILL
         p.color = Color.rgb(8, 18, 34)
         c.drawPath(caminhoEnergia(0f), p)
-        val frac = (l.energia / 100f).coerceIn(0f, 1f)
+        val frac = (l.energia / 300f).coerceIn(0f, 1f) // BARRA_ESPECIAL_2026_12_30 3 barras de 100
         c.save(); c.clipPath(caminhoEnergia(0f))
         val chaveEnergia = if (l.energia >= 30f) 1 else 0
         if (gradEnergiaCache == null ||
@@ -58476,9 +58531,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         p.shader = null
         p.color = Color.argb(64, 255, 255, 255)
         c.drawRect(x0, y0, x0 + larg, y0 + 5f, p)
-        // Divisorias dos stocks (30/60/90)
-        p.color = Color.argb(200, 4, 10, 24)
-        for (stock in listOf(0.3f, 0.6f, 0.9f)) {
+        // BARRA_ESPECIAL_2026_12_30 divisorias das 3 barras (100/200)
+        p.color = Color.argb(220, 4, 10, 24)
+        for (stock in listOf(1f / 3f, 2f / 3f)) {
             val sx = if (esquerda) x0 + larg * stock
                 else x0 + larg * (1f - stock)
             c.drawRect(sx - 2f, y0, sx + 2f, y1, p)
@@ -58486,8 +58541,9 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         c.restore()
         // 0.69.0 marca dos 70 do SUPER na barra
         // (dourada acesa = da pra soltar)
-        val marcaSuperX = if (esquerda) x0 + larg * 0.7f
-            else x0 + larg * 0.3f
+        // BARRA_ESPECIAL_2026_12_30 marca dos 70 dentro da 1a barra
+        val marcaSuperX = if (esquerda) x0 + larg * (70f / 300f)
+            else x0 + larg * (1f - 70f / 300f)
         p.color = if (l.energia >= 70f)
             Color.rgb(250, 204, 21)
             else Color.argb(170, 120, 90, 21)
@@ -72335,6 +72391,11 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // smear e lia como corpo borrado mudando de
         // tamanho. O arco de smear do golpe fica.
         ghostAtual = 0f
+        // DANCA_COERENTE_2026_12_30 (Guigo: tremida/fantasma
+        // e tamanho mudando tambem no jogo normal): smear
+        // desligado igual ghost/crossfade/variantes -- a
+        // pose real do quadro le sozinha, sem arco borrado.
+        smearAtual = 0f
         // INBETWEEN DE POSE (0.60.0): a proxima pose entra ATRAS
         // do sprite atual com alpha crescente baixo e a anterior
         // sai atras apagando -- o rosto atual, opaco e na frente,
@@ -73120,8 +73181,24 @@ CLIP_CORRIDA_INICIO_PARADO_DARKNESS
         // largura 0,86..1,08, altura 0,88..1,08 (golpe
         // segue esc=1,0 estavel; fatorQ da queda igual
         // nos dois eixos, sem mudar proporcao deitado)
-        escalaX = escalaX.coerceIn(0.86f, 1.08f) * fatorQ
-        escalaY = escalaY.coerceIn(0.88f, 1.08f) * fatorQ
+        // DANCA_COERENTE_2026_12_30: escala UNIFORME e
+        // CONSTANTE (so fatorQ da queda, igual nos dois
+        // eixos e igual ao da caixa em caixaMundo) -- sem
+        // squash/stretch de clip, pre-pulo, pouso,
+        // levantar, agachamento, reacao, bloqueio ou
+        // virada mudando tamanho/proporcao entre quadros.
+        // Rotacao/deslocamento: so os autorais do quadro
+        // do clip (rotAnim/dxAnim, que a caixa acompanha
+        // via dxVisual) -- sem rotacao senoidal (Piu/
+        // Nuscas), inclinacao extra de dash/recuo/ar e
+        // empurrao visual de reacao/bloqueio/recuo
+        // dessincronizando corpo e hitbox/hurtbox.
+        // Pose, ticks, frame data, caixas, combo, defesa
+        // e ritmo 0,65x intactos: muda so o desenho.
+        escalaX = fatorQ
+        escalaY = fatorQ
+        rotacao = rotAnim
+        deslocX = virado * dxAnim * sv
         val largura = larguraCanvasReal(alturaBaseSprite, bmp)
         // Flash branco de 1 tick (0.25.0) + piscar de invuln.
         // 0.79.0 flash reduzido/desligado: sprite nao
