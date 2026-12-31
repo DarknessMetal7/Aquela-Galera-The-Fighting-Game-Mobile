@@ -11,8 +11,8 @@ android {
         applicationId = "br.com.darknessmetal7.guigofighters"
         minSdk = 26
         targetSdk = 35
-        versionCode = 679
-        versionName = "0.616.0"
+        versionCode = 680
+        versionName = "0.617.0"
     }
 
     buildTypes {
@@ -35,3 +35,24 @@ kotlin {
 
 // Sem dependencias externas: jogo leve, tudo desenhado por codigo.
 // INTERNET/Wi-Fi Direct/Bluetooth so pro PvP 2 jogadores.
+
+// Intros aprovadas + Piu reais via base64 em tools/ (binario nao sobe
+// pela integracao): decodifica antes de compilar, sempre por cima.
+tasks.register("decodificarAssetsBase64") {
+    doLast {
+        val raiz = rootProject.projectDir
+        fun decodificar(partes: List<java.io.File>, destino: java.io.File) {
+            destino.parentFile.mkdirs()
+            val texto = partes.sortedBy { it.name }.joinToString("") { it.readText() }
+            destino.writeBytes(java.util.Base64.getMimeDecoder().decode(texto))
+            println("Asset decodificado: ${destino.name} ${destino.length()} bytes")
+        }
+        for (nome in listOf("usina", "garage", "amarelinho")) {
+            val partes = java.io.File(raiz, "tools").listFiles { f -> f.name.startsWith("intro_$nome.mp4.b64.part") }!!.toList()
+            decodificar(partes, java.io.File(projectDir, "src/main/res/raw/intro_$nome.mp4"))
+        }
+        decodificar(listOf(java.io.File(raiz, "tools/piu-pato.wav.b64")), java.io.File(projectDir, "src/main/assets/piu/pato.wav"))
+        decodificar(listOf(java.io.File(raiz, "tools/vozes.adpcm.b64")), java.io.File(projectDir, "src/main/assets/narrador/vozes.adpcm"))
+    }
+}
+tasks.named("preBuild") { dependsOn("decodificarAssetsBase64") }
