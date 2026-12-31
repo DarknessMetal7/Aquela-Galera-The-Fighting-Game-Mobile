@@ -38,9 +38,11 @@ kotlin {
 
 // Intros aprovadas + Piu reais via base64 em tools/ (binario nao sobe
 // pela integracao): decodifica antes de compilar, sempre por cima.
+val raizProjeto = rootProject.projectDir
+val pastaApp = projectDir
 tasks.register("decodificarAssetsBase64") {
     doLast {
-        val raiz = rootProject.projectDir
+        val raiz = raizProjeto
         fun decodificar(partes: List<java.io.File>, destino: java.io.File) {
             destino.parentFile.mkdirs()
             val texto = partes.sortedBy { it.name }.joinToString("") { it.readText() }
@@ -49,10 +51,10 @@ tasks.register("decodificarAssetsBase64") {
         }
         for (nome in listOf("usina", "garage", "amarelinho")) {
             val partes = java.io.File(raiz, "tools").listFiles { f -> f.name.startsWith("intro_$nome.mp4.b64.part") }!!.toList()
-            decodificar(partes, java.io.File(projectDir, "src/main/res/raw/intro_$nome.mp4"))
+            decodificar(partes, java.io.File(pastaApp, "src/main/res/raw/intro_$nome.mp4"))
         }
-        decodificar(listOf(java.io.File(raiz, "tools/piu-pato.wav.b64")), java.io.File(projectDir, "src/main/assets/piu/pato.wav"))
-        decodificar(listOf(java.io.File(raiz, "tools/vozes.adpcm.b64")), java.io.File(projectDir, "src/main/assets/narrador/vozes.adpcm"))
+        decodificar(listOf(java.io.File(raiz, "tools/piu-pato.wav.b64")), java.io.File(pastaApp, "src/main/assets/piu/pato.wav"))
+        decodificar(listOf(java.io.File(raiz, "tools/vozes.adpcm.b64")), java.io.File(pastaApp, "src/main/assets/narrador/vozes.adpcm"))
     }
 }
 tasks.named("preBuild") { dependsOn("decodificarAssetsBase64") }
