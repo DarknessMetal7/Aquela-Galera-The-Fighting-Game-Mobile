@@ -30815,16 +30815,15 @@ class JogoView(context: Context) : View(context) {
                     else if (tipo == "impactoRodado") 0.34
                     else 0.46
                 val largura = if (rodadoFinal) 0.34 else 0.24
-                val giro = exp(-((t / dur - centro) *
+                val giro = Math.exp(-((t / dur - centro) *
                     (t / dur - centro)) /
                     (2.0 * largura * largura))
-                val whoosh = sin(2.0 * PI * (180.0 +
+                val whoosh = sin(2.0 * Math.PI * (180.0 +
                     720.0 * (t / dur)) * t) * giro * 0.34
-                val chiado = (rnd.nextDouble() * 2.0 - 1.0) *
-                    giro * 0.16
+                val chiado = ruidoCru * giro * 0.16
                 val estalo = if (tipo == "impactoRodado" &&
                         t < 0.045)
-                    (rnd.nextDouble() * 2.0 - 1.0) *
+                    ruidoCru *
                         (1.0 - t / 0.045) * 0.30 else 0.0
                 extra = whoosh + chiado + estalo
             }
