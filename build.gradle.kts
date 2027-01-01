@@ -89,13 +89,13 @@ run {
         920326L
     )
 
-    // Sprites andar/correr sem tremida (504 PNG wc01-24 + cr01-18
+    // Sprites andar/correr continuo (504 PNG wc01-24 + cr01-18, 2027-01-01; partes 47-48 antigas no repo nao sao mais lidas)
     // dos 12 lutadores) num zip partido em base64 em tools/.
     // Extrai pra app/src/main/assets/sprites/<lutador>/skin1/.
     // Enquanto as partes nao chegam todas (subida em lotes), pula;
     // mas se o MainActivity ja usa wc01, parte faltando e erro,
     // pra nunca sair APK verde sem os sprites do andar.
-    val partesWcCr = (0..48).map {
+    val partesWcCr = (0..46).map {
         "tools/walk-run-wc-cr.zip.b64.part" + it.toString().padStart(2, '0')
     }
     val presentes = partesWcCr.count { File(raiz, it).isFile }
@@ -148,5 +148,34 @@ run {
             "Sprites wc/cr ainda incompletos (" + presentes + "/" +
                 partesWcCr.size + " partes); pulando por enquanto."
         )
+    }
+
+    // Bandana do Alex (2026-12-31): 3 PNG a12 nasceram sem a faixa
+    // na testa. O zip de sprites do CI (sprites-alex-parte1.zip) e
+    // binario e nao sobe pela integracao, entao os 3 PNG corrigidos
+    // vao em base64 e sobrescrevem os extraidos pelo workflow
+    // (esta decodificacao roda depois da extracao, na configuracao).
+    run {
+        val fonte = File(raiz, "tools/alex-bandana-a12.zip.b64")
+        if (!fonte.isFile) error("Asset base64 faltando: tools/alex-bandana-a12.zip.b64")
+        val bytes = decodificador.decode(fonte.readText())
+        if (bytes.size != 391499) {
+            error("alex-bandana-a12.zip tamanho errado: " + bytes.size + ", esperado 391499")
+        }
+        val zip = ZipInputStream(ByteArrayInputStream(bytes))
+        var extraidos = 0
+        while (true) {
+            val entrada = zip.nextEntry ?: break
+            if (!entrada.isDirectory) {
+                val alvo = File(raiz, "app/src/main/assets/" + entrada.name)
+                alvo.parentFile.mkdirs()
+                alvo.outputStream().use { saida -> zip.copyTo(saida) }
+                extraidos++
+            }
+            zip.closeEntry()
+        }
+        zip.close()
+        if (extraidos != 3) error("Bandana Alex extraidos: " + extraidos + ", esperado 3")
+        println("Bandana Alex decodificada: " + extraidos + " PNG")
     }
 }

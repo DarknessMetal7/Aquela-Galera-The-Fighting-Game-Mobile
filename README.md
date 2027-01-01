@@ -1,3 +1,5 @@
+> **0.621.0/code685 (2027-01-01):** subida em bloco autorizada pelo Guigo: correcao da intro antiga vazando nas laterais (fundo opaco/JogoView INVISIBLE), correcoes do video teste de 2026-12-31 (bandana do Alex nos 3 PNG a12 via overlay base64 no Gradle raiz, flash parcial, letreiro SHOW fora da Historia, previa do Sombra bloqueado com ?/cadeado, anuncio 1 VS 1 reposicionado) e andar/correr continuo 504 PNG wc/cr (morph continuo entre chaves reais, zip base64 regenerado em 47 partes). Verde de CI nao e aparelho: falta testar no Galaxy.
+>
 > **0.620.1/code684 (2026-12-31):** correção do pin de tamanho do pacote de vozes no build.gradle.kts da raiz (927823→920326 bytes, round-trip b64=asset provado por sha256), que derrubou o CI run 53044080298 no passo APK debug. Conteúdo igual ao 0.620.0 abaixo. Só aparelho confirma.
 >
 > **0.620.0/code683 (2026-12-31, local sem subir, não pronto):** FRENTE3_PIU: entrada do Piu só a frase real "eu vou mixar sua cara" (pacote AGVZ id9 frase só 1,97s, sem pato antes; id10 pato real taunt, vitória sem voz do pacote), apresentação do round estica com Piu pra frase terminar antes do LUTEM (igual 3DS/R36S). Só aparelho confirma.
