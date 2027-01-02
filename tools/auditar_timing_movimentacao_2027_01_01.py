@@ -341,7 +341,12 @@ fonte("recuar dos 11 le o proprio clip (sem loop de bloquear)",
 fonte("barra so normal limpo +10, teto 300",
       "atacante.energia = min(300f," in src
       and "tipo in 1..2 && !empurraoCdHit" in src)
-fonte("versao 0.623.0", 'VERSAO_JOGO = "0.623.0"' in src)
+# versao: consistencia codigo x gradle, sem pino fixo (2027-01-02)
+_gradle = (RAIZ / "app/build.gradle.kts").read_text(encoding="utf-8")
+_v_kt = re.search(r'VERSAO_JOGO = "([^"]+)"', src)
+_v_gr = re.search(r'versionName = "([^"]+)"', _gradle)
+fonte("versao codigo == gradle",
+      bool(_v_kt and _v_gr and _v_kt.group(1) == _v_gr.group(1)))
 
 # ghost/smear no DADO (desenho zera; registrar magnitude)
 g = max((q["ghost"] for c in CLIPS.values() for q in c["quadros"]), default=0)

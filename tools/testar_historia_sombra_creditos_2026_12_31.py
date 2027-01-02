@@ -27,10 +27,14 @@ def check(cond, msg):
 
 
 t = MOB.read_text(encoding="utf-8")
-check('VERSAO_JOGO = "0.620.0"' in t, "versao 0.620.0")
+# consistencia codigo x gradle (sem pino fixo: pino velho gerava falha falsa
+# a cada bump de outra frente; corrigido 2027-01-01, 0.625.0/689 na epoca)
+import re as _re
+_m = _re.search(r'VERSAO_JOGO = "([^"]+)"', t)
 gradle = (ROOT / "mobile/app/build.gradle.kts").read_text()
-check("versionCode = 683" in gradle and
-      'versionName = "0.620.0"' in gradle, "gradle 683/0.620.0")
+_g = _re.search(r'versionName = "([^"]+)"', gradle)
+check(bool(_m) and bool(_g) and _m.group(1) == _g.group(1),
+      f"versao codigo={_m.group(1) if _m else '?'} gradle={_g.group(1) if _g else '?'}")
 
 # 11 textos da copia, Jhonatan (8) fora
 bloco = t[t.index("fun textosSombraCopia"):
@@ -39,7 +43,9 @@ for idx in (0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11):
     check(f"\n        {idx} ->" in bloco or idx == 0,
           f"texto copia idx {idx}")
 check("\n        8 ->" not in bloco, "Jhonatan sem cena")
-check(bloco.count("O Sombra") >= 11, "11 linhas Sombra")
+check("copiou" not in bloco and "cara do" not in bloco
+      and "virou o" not in bloco,
+      "sem texto do que copiou (2027-01-01)")
 
 # historia: morph + taunt da copia + linhas trocam
 check("desenharClipCena(c, ASSOMBRADO_IDX, \"idle\"" in t,
@@ -47,7 +53,7 @@ check("desenharClipCena(c, ASSOMBRADO_IDX, \"idle\"" in t,
 check('desenharClipCena(c, copia, "taunt"' in t,
       "copia manda no taunt")
 check("textosSombraCopia(idx)" in t, "linhas da copia")
-check("A cópia se desfez: ninguém manda na turma." in t,
+check("A sombra se desfez: ninguém manda na turma." in t,
       "final copia se desfaz (legenda)")
 
 # creditos: 11 entradas ordem selecao + cenarios
@@ -81,8 +87,8 @@ check("salvarAoVoltarMenuPendente = true" in t,
 # paridade de textos com as irmas
 for nome, path in (("3DS", DS), ("R36S", R36)):
     irma = path.read_text(encoding="utf-8", errors="ignore")
-    for s in ("O Sombra copiou o Darkness, garra por garra,",
-              "Copia qualquer um e faz a turma lutar",
+    for s in ("Uma sombra conhecida tomou a praça...",
+              "O chefão que faz a turma lutar",
               "Fim do jogo", "Obrigado por jogar!",
               "Team Darkness Metal"):
         check(s in irma, f"paridade {nome}: {s[:34]!r}")

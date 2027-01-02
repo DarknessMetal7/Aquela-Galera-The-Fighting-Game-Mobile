@@ -22,10 +22,15 @@ def trecho(inicio, fim):
     a = KT.index(inicio)
     return KT[a:KT.index(fim, a)]
 
-# versao
-check("VERSAO_JOGO 0.624.0", 'VERSAO_JOGO = "0.624.0"' in KT)
-check("Gradle 0.624.0/code688",
-      'versionName = "0.624.0"' in GRADLE and "versionCode = 688" in GRADLE)
+# versao: consistencia codigo x gradle (sem pino fixo que apodrece
+# a cada bump de outra frente; conferido 2027-01-02)
+_m_kt = re.search(r'VERSAO_JOGO = "([^"]+)"', KT)
+_m_gr = re.search(r'versionName = "([^"]+)"', GRADLE)
+_m_cd = re.search(r"versionCode = (\d+)", GRADLE)
+check("VERSAO_JOGO == Gradle versionName",
+      bool(_m_kt and _m_gr and _m_kt.group(1) == _m_gr.group(1)))
+check("Gradle versionCode presente",
+      bool(_m_cd and int(_m_cd.group(1)) > 0))
 
 # flash parcial: mistura, nao silhueta branca inteira; tela <=52/255
 check("flash sprite parcial 0.42+148",
